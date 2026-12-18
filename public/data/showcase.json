@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "locale": "en-US",
+  "stamp": "V2 OVERHAUL",
+  "hero": {
+    "title": "Combat VFX & Item Forge Log",
+    "summary": "Field notes from the V2 overhaul of League of Terraria for tModLoader, paired with a synced ledger of all 171 compiled items and the Prismatic Anvil.",
+    "specimens": [
+      "black_hole_gauntlet",
+      "aatrox_darkin_blade",
+      "galeforce",
+      "prowlers_claw",
+      "sunfire_aegis",
+      "heartsteel",
+      "jhin_whisper",
+      "yasuo_steel_tempest"
+    ],
+    "caption": "Wave 1 flagship specimens · 60 fps arena clips pending"
+  },
+  "mediaStandard": {
+    "fps": 60,
+    "format": "MP4 (H.264 · yuv420p · faststart · muted)",
+    "fancyLighting": "OFF",
+    "stage": "Flat Arena"
+  },
+  "slices": [
+    {
+      "id": "v2-s3",
+      "code": "V2-S3",
+      "status": "ready",
+      "label": "V2-S3 · Black Hole & Auras",
+      "summary": "Rebuilt LoLAuraRing.fx as a seamless 2D noise aura shader with combat fade and dynamic ground lighting, alongside a custom black-hole shader with CustomSky darkening and boss lightning tethers.",
+      "items": [
+        {
+          "id": "black_hole_gauntlet",
+          "wide": true,
+          "tag": "Shader · CustomSky",
+          "clipScript": "data/clips/black_hole_gauntlet.example.json",
+          "headline": "Black Hole Gauntlet: sky fade & supernova finisher",
+          "bullets": [
+            "Custom black-hole shader paired with CustomSky darkening and crackling lightning tethers.",
+            "Pulls NPCs inward, deflects normal hostile projectiles, and tethers bosses within 24 tiles (-8% damage).",
+            "Finishes with a supernova shockwave burst after 3.5s active duration (12s cooldown)."
+          ],
+          "media": null
+        },
+        {
+          "id": "sunfire_aegis",
+          "tag": "LoLAuraRing.fx · Fire",
+          "clipScript": null,
+          "headline": "Seamless 2D Immolate ring with combat fade",
+          "bullets": [
+            "Runs on the rebuilt LoLAuraRing.fx seamless 2D noise shader with dynamic ground lighting.",
+            "Fades to 0% out of combat so traversal and building stay uncluttered.",
+            "Burns enemies within 7 tiles every second with a 2.5s Hellfire debuff."
+          ],
+          "media": null
+        },
+        {
+          "id": "hollow_radiance",
+          "tag": "LoLAuraRing.fx · Ember",
+          "clipScript": null,
+          "headline": "Hollow Radiance aura & ember blast on kill",
+          "bullets": [
+            "Built on the seamless 2D LoLAuraRing.fx shader with an ember blast when foes die within 3s.",
+            "Applies 2s Shadowflame inside a 7-tile burning radius around the player.",
+            "Adds Magic Resist to mitigate projectile, beam, and elemental DoT damage."
+          ],
+          "media": null
+        },
+        {
+          "id": "void_immolation",
+          "tag": "LoLAuraRing.fx · Bézier",
+          "clipScript": null,
+          "headline": "13-tile Void aura with Bézier soul-drain wisps",
+          "bullets": [
+            "Expanded 13-tile LoLAuraRing.fx aura with dynamic ground light and combat fade-out.",
+            "Curved Bézier soul-drain wisps pull back toward the player as enemies take tick damage.",
+            "Restores 0.6% max life per target drained under the shared combat healing cap."
+          ],
+          "media": null
+        },
+        {
+          "id": "unending_despair",
+          "tag": "LoLAuraRing.fx · Bézier",
+          "clipScript": null,
+          "headline": "4-second Anguish pulse with Bézier soul-drain wisps",
+          "bullets": [
+            "Pairs the LoLAuraRing.fx ring with curved Bézier soul-drain wisps returning to the caster.",
+            "Every 4s in combat, damages enemies within 10 tiles and heals 0.8% max life each (3% cycle cap).",
+            "Follows the shared 1.5% max life per second combat healing limit."
+          ],
+          "media": null
+        },
+        {
+          "id": "frozen_heart",
+          "tag": "LoLAuraRing.fx · Snow",
+          "clipScript": null,
+          "headline": "22-tile chill aura with ambient snow VFX",
+          "bullets": [
+            "Frost-toned LoLAuraRing.fx aura layered with drifting snow particles around the player.",
+            "Slows non-boss enemies inside a 22-tile radius by 15%.",
+            "Reduces contact and projectile damage taken from chilled enemies by 8%."
+          ],
+          "media": null
+        },
+        {
+          "id": "heartsteel",
+          "tag": "Stack Proc · CLANG!",
+          "clipScript": null,
+          "headline": "Signature CLANG! stack proc preserved",
+          "bullets": [
+            "Retains the CLANG! activation punch and permanent health stacking feedback.",
+            "Charges for 3s within 20 tiles; next close hit adds damage scaling with bonus life and defense.",
+            "Per-target cooldown: 12s against bosses, 15s against ordinary enemies."
+          ],
+          "media": null
+        }
+      ]
+    },
+    {
+      "id": "v2-s2",
+      "code": "V2-S2",
+      "status": "ready",
+      "label": "V2-S2 · Combat Feel & Dashes",
+      "summary": "Sweetspot combo cadence, responsive dashes, and readable target lock for flagship weapons and active gear prior to the aura shader pass.",
+      "items": [
+        {
+          "id": "aatrox_darkin_blade",
+          "tag": "Melee · Sweetspot",
+          "clipScript": "data/clips/aatrox_darkin_blade.example.json",
+          "headline": "Three-hit sweetspot combo & World Ender",
+          "bullets": [
+            "Each hit in the three-strike combo deals 55% more damage at its sweetspot.",
+            "Right-click activates World Ender for 10s and grants flight while holding the blade.",
+            "Kills and sweetspot hits on bosses add 4s; boss hits against you remove 3s."
+          ],
+          "media": null
+        },
+        {
+          "id": "galeforce",
+          "tag": "Accessory · Dash",
+          "clipScript": null,
+          "headline": "Supersonic dash with 4 homing wind seekers",
+          "bullets": [
+            "Wind's Fury fires up to two secondary Jester arrows for 35% damage on ranged shots.",
+            "Double-tap A/D or press LoL Dash to dash 19.4 tiles and launch 4 piercing seekers.",
+            "1.2s base cooldown, scaling down to a 0.75s floor with Ability Haste."
+          ],
+          "media": null
+        },
+        {
+          "id": "prowlers_claw",
+          "tag": "Active · Dash Mark",
+          "clipScript": null,
+          "headline": "Sandswipe dash behind target & detonating mark",
+          "bullets": [
+            "Dashes 15 tiles toward the cursor, slipping behind enemies within 6 tiles of your path.",
+            "Deals opening damage and applies a 3s mark amplifying physical damage taken by 15%.",
+            "Mark detonates for accumulated damage when the window ends (3s cooldown)."
+          ],
+          "media": null
+        }
+      ]
+    },
+    {
+      "id": "v2-s4",
+      "code": "V2-S4",
+      "status": "wip",
+      "label": "V2-S4 · Preview (WIP)",
+      "summary": "Preview of signature weapons still being finished — awaiting V2-S4 commit and live arena capture.",
+      "items": [
+        {
+          "id": "jhin_whisper",
+          "tag": "WIP · Pending arena",
+          "clipScript": null,
+          "headline": "Four Beats & Curtain Call",
+          "bullets": [
+            "In progress inside the V2-S4 working slice; arena capture not recorded yet.",
+            "Converts 70% bonus attack speed to damage (60% cap); shot four always crits and blooms a lotus.",
+            "Right-click toggles Curtain Call for 8s: four free shots piercing up to 3 tiles of cover."
+          ],
+          "media": null
+        },
+        {
+          "id": "yasuo_steel_tempest",
+          "tag": "WIP · Pending arena",
+          "clipScript": null,
+          "headline": "Gathering Storm Q1–Q3 & EQ spin",
+          "bullets": [
+            "In progress inside the V2-S4 working slice; arena capture not recorded yet.",
+            "Q1 and Q2 alternate wind waves; at 2 stacks, Q3 launches a wall-piercing 45-tile tornado.",
+            "Right-click performs a 10-tile Sweeping Blade dash (1.4s CD) linking into EQ/EQ3 spins."
+          ],
+          "media": null
+        }
+      ]
+    }
+  ],
+  "foundation": {
+    "title": "V2-S1 Foundation & Capture Standard",
+    "entries": [
+      {
+        "tag": "V2-S1",
+        "text": "Shader and render-target pipeline groundwork shared across LoLAuraRing.fx, CustomSky darkening, and Bézier trail draw paths."
+      },
+      {
+        "tag": "MP4 Spec",
+        "text": "H.264 yuv420p, 60 fps, muted, +faststart, nearest-neighbor scaling with matching WebP poster frames encoded by tools/encode_showcase.py."
+      },
+      {
+        "tag": "Lighting",
+        "text": "FancyLighting OFF by default during arena captures so shader luminance and aura edges stay faithful to vanilla tModLoader rendering."
+      },
+      {
+        "tag": "Next Step",
+        "text": "Finish V2-S4 polish, implement /lolqa arena in the mod repo, and record all 12 Wave 1 HUD-less clips."
+      }
+    ]
+  }
+}

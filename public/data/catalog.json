@@ -1,0 +1,7468 @@
+{
+  "locale": "en-US",
+  "anvil": "prismatic_anvil",
+  "tiers": [
+    {
+      "id": "T0_Starter",
+      "order": 0,
+      "stage": "Pre-Boss / King Slime",
+      "rarity": "White",
+      "statBudgetScale": 0.45,
+      "goldMultiplierCopper": 10,
+      "defaultStation": "WorkBenches",
+      "unlockBoss": null
+    },
+    {
+      "id": "T1_PreBoss",
+      "order": 1,
+      "stage": "Eye of Cthulhu",
+      "rarity": "Blue",
+      "statBudgetScale": 0.65,
+      "goldMultiplierCopper": 15,
+      "defaultStation": "Anvils",
+      "unlockBoss": "EyeOfCthulhu"
+    },
+    {
+      "id": "T2_EvilBoss",
+      "order": 2,
+      "stage": "Eater of Worlds / Brain of Cthulhu",
+      "rarity": "Green",
+      "statBudgetScale": 0.85,
+      "goldMultiplierCopper": 25,
+      "defaultStation": "Anvils",
+      "unlockBoss": "EvilBoss"
+    },
+    {
+      "id": "T3_Skeletron",
+      "order": 3,
+      "stage": "Queen Bee / Skeletron",
+      "rarity": "Orange",
+      "statBudgetScale": 1.0,
+      "goldMultiplierCopper": 40,
+      "defaultStation": "Anvils",
+      "unlockBoss": "Skeletron"
+    },
+    {
+      "id": "T4_PreHardmodeEnd",
+      "order": 4,
+      "stage": "Pre-Wall of Flesh",
+      "rarity": "Orange",
+      "statBudgetScale": 1.15,
+      "goldMultiplierCopper": 60,
+      "defaultStation": "TinkerersWorkbench",
+      "unlockBoss": "Skeletron"
+    },
+    {
+      "id": "T5_EarlyHardmode",
+      "order": 5,
+      "stage": "Queen Slime / Early Hardmode (Pre-Mechs)",
+      "rarity": "LightRed",
+      "statBudgetScale": 1.35,
+      "goldMultiplierCopper": 90,
+      "defaultStation": "MythrilAnvil",
+      "unlockBoss": "WallOfFlesh"
+    },
+    {
+      "id": "T6_MechBosses",
+      "order": 6,
+      "stage": "3 Mechanical Bosses (Pre-Plantera)",
+      "rarity": "Pink",
+      "statBudgetScale": 1.6,
+      "goldMultiplierCopper": 130,
+      "defaultStation": "MythrilAnvil",
+      "unlockBoss": "MechBossAny"
+    },
+    {
+      "id": "T7_Plantera",
+      "order": 7,
+      "stage": "Plantera (Pre-Golem)",
+      "rarity": "Lime",
+      "statBudgetScale": 1.85,
+      "goldMultiplierCopper": 180,
+      "defaultStation": "MythrilAnvil",
+      "unlockBoss": "Plantera"
+    },
+    {
+      "id": "T8_Golem",
+      "order": 8,
+      "stage": "Golem (Pre-Cultist)",
+      "rarity": "Yellow",
+      "statBudgetScale": 2.1,
+      "goldMultiplierCopper": 240,
+      "defaultStation": "MythrilAnvil",
+      "unlockBoss": "Golem"
+    },
+    {
+      "id": "T9_Cultist",
+      "order": 9,
+      "stage": "Fishron / Empress / Cultist / Pillars",
+      "rarity": "Cyan",
+      "statBudgetScale": 2.4,
+      "goldMultiplierCopper": 320,
+      "defaultStation": "LunarCraftingStation",
+      "unlockBoss": "Cultist"
+    },
+    {
+      "id": "T10_MoonLord",
+      "order": 10,
+      "stage": "Moon Lord (TRUE Vanilla Endgame)",
+      "rarity": "Red",
+      "statBudgetScale": 2.9,
+      "goldMultiplierCopper": 480,
+      "defaultStation": "LunarCraftingStation",
+      "unlockBoss": "MoonLord"
+    }
+  ],
+  "items": [
+    {
+      "id": "atmas_reckoning",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Atma's Reckoning",
+        "+60 max life  +9 defense\n[c/FFD166:Impaler]\nBonus life grants up to 15% physical crit.\n[c/9AA0A6:Scales with Bonus Life]",
+        "[c/FFD166:Impaler]\nGain 1% physical critical chance per 20 bonus\nlife, up to 15%."
+      ],
+      "stats": {
+        "maxLife": 60,
+        "defense": 9
+      },
+      "passive": [
+        "atmas_crit"
+      ],
+      "active": null,
+      "score": 94.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "heartsteel": 1,
+        "phantom_dancer": 1,
+        "chain_vest": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentSolar",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/atmas_reckoning.png"
+    },
+    {
+      "id": "diadem_of_songs",
+      "slot": "active_accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Diadem of Songs",
+        "+125 max mana  +30 max life\n+8% Heal & Shield Power  +2 mana regeneration\n+12% summon damage\n[c/FFD166:Siege Commander]\nGain one sentry slot. Whip hits can\ntrigger Hand of Baron.\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n12% healing and shielding.\n[c/6EE7B7:Active: Hand of Baron (18s CD)]\nPromote all your LoL sentries\n(portals count) and buff nearby allies.",
+        "[c/FFD166:Siege Commander]\n+1 sentry slots. Whip hits trigger Hand of Baron\nwhen ready.\n[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +12%\nhealing and shielding.\n[c/6EE7B7:Active: Hand of Baron (18s CD)]\nPromote all your LoL sentries for 12s, including\nportals. Gain +12% summon damage and whip speed.\nNearby allies gain 8 defense, 15 magic resist and\n10% movement speed.\nDedicated slot stats\n+82 max mana\n+19 max life\n+5.6% Heal & Shield Power\n+1 mana regeneration\n+8.5% summon damage"
+      ],
+      "stats": {
+        "maxMana": 125,
+        "maxLife": 30,
+        "healShieldPowerPct": 8.0,
+        "manaRegen": 2,
+        "summonDamagePct": 12
+      },
+      "passive": [
+        "banner_sentry_slot",
+        "ally_aura_tether"
+      ],
+      "active": "hand_of_baron",
+      "score": 165.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "moonstone_renewer": 1,
+        "redemption": 1,
+        "banner_of_command": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "PapyrusScarab",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/diadem_of_songs.png"
+    },
+    {
+      "id": "muramana",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Muramana",
+        "+80 max mana  +7% melee damage\n+7% ranged damage  +10 Ability Haste\n[c/FFD166:Shock]\nPhysical hits spend 4 mana for extra damage.\n[c/9AA0A6:Scales with Max Mana]",
+        "[c/FFD166:Shock]\nPhysical hits spend 4 mana to add 8% of max mana\nas damage. The bonus softens above 12% of hit\ndamage. Cooldown 0.4s."
+      ],
+      "stats": {
+        "maxMana": 80,
+        "meleeDamagePct": 7,
+        "rangedDamagePct": 7,
+        "abilityHaste": 10
+      },
+      "passive": [
+        "muramana_shock"
+      ],
+      "active": null,
+      "score": 110.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "tear_of_the_goddess": 1,
+        "sheen": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/muramana.png"
+    },
+    {
+      "id": "seraphs_embrace",
+      "slot": "active_accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Seraph's Embrace",
+        "+120 max mana  +14% magic damage\n+20 Ability Haste\n[c/6EE7B7:Active: Mana Shield (12s CD)]\nSpend 30% of current mana for a 5s shield.",
+        "[c/6EE7B7:Active: Mana Shield (12s CD)]\nSpend 30% of current mana for a 5s shield worth\n130% of mana spent. Growth slows above 25% max\nlife. A single shield cannot exceed 30% max life.\nDedicated slot stats\n+88 max mana\n+10.4% magic damage\n+14.9 Ability Haste"
+      ],
+      "stats": {
+        "maxMana": 120,
+        "magicDamagePct": 14,
+        "abilityHaste": 20
+      },
+      "passive": [],
+      "active": "seraph_shield",
+      "score": 148.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "tear_of_the_goddess": 1,
+        "lost_chapter": 1,
+        "banshees_veil": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "MagnetFlower",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/seraphs_embrace.png"
+    },
+    {
+      "id": "zephyr",
+      "slot": "boots",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Zephyr",
+        "+8% attack speed  +15% movement speed\n+15 Ability Haste  +16% Tenacity\n[c/FFD166:Tempo / Stagger]\nSpread 8% of incoming damage over 3s.",
+        "[c/FFD166:Tempo / Stagger]\nDelay 8% of damage after shields over 3s. Death’s\nDance takes priority.\nDedicated slot stats\n+4.1% attack speed\n+15% movement speed\n+7.7 Ability Haste\n+8.2% Tenacity"
+      ],
+      "stats": {
+        "attackSpeedPct": 8,
+        "moveSpeedPct": 15.0,
+        "abilityHaste": 15,
+        "tenacityPct": 16
+      },
+      "passive": [
+        "cooldown_or_stagger"
+      ],
+      "active": null,
+      "score": 146.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots_of_swiftness": 1,
+        "berserkers_greaves": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentSolar",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [
+        "boots_of_jarvan_i"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/zephyr.png"
+    },
+    {
+      "id": "goredrinker",
+      "slot": "active_accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Goredrinker",
+        "+45 max life  +10% melee damage\n+15 Ability Haste\n[c/6EE7B7:Active: Thirsting Slash (10s CD)]\nSlash nearby enemies to heal missing life.",
+        "[c/6EE7B7:Active: Thirsting Slash (10s CD)]\nSlash within 8 tiles for 110 base melee damage.\nHeal 8% of missing life plus 2% per additional\nenemy, up to 16% of max life.\nDedicated slot stats\n+27 max life\n+6.1% melee damage\n+9.1 Ability Haste"
+      ],
+      "stats": {
+        "maxLife": 45,
+        "meleeDamagePct": 10,
+        "abilityHaste": 15
+      },
+      "passive": [],
+      "active": "goredrinker_slash",
+      "score": 113.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "phage": 1,
+        "vampiric_scepter": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/goredrinker.png"
+    },
+    {
+      "id": "prowlers_claw",
+      "slot": "active_accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Prowler's Claw",
+        "+12% melee damage  +8% ranged damage\n+10 Armor Penetration  +18 Ability Haste\n[c/6EE7B7:Active: Sandswipe (3s CD)]\nDash 15 tiles. Snap to foes within 6 of the path.\nMark on contact for bonus damage and a burst.",
+        "[c/6EE7B7:Active: Sandswipe (3s CD)]\nDash 15 tiles toward the cursor. Pass behind a foe\nwithin 6 tiles of your path. Hit for 180 and mark\nfor 3s. +15% physical damage. Mark explodes for\n200 plus 25% of damage dealt.\nDedicated slot stats\n+8.8% melee damage\n+5.8% ranged damage\n+7.3 Armor Penetration\n+13.2 Ability Haste"
+      ],
+      "stats": {
+        "meleeDamagePct": 12,
+        "rangedDamagePct": 8,
+        "armorPenFlat": 10,
+        "abilityHaste": 18
+      },
+      "passive": [],
+      "active": "prowler_dash",
+      "score": 149.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "youmuus_ghostblade": 1,
+        "eclipse": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "MasterNinjaGear",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/prowlers_claw.png"
+    },
+    {
+      "id": "black_hole_gauntlet",
+      "slot": "active_accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Black Hole Gauntlet",
+        "+65 max life  +12 defense\n+25 Magic Resist\n[c/6EE7B7:Active: Event Horizon (12s CD)]\nRange 35 tiles. Pull foes, bend shots within 24.\nTether bosses (-8%). Supernova after 3.5s.",
+        "[c/6EE7B7:Active: Event Horizon (12s CD)]\nCast up to 35 tiles away, stopping at walls. For\n3.5s, pull enemies, bend ordinary hostile shots\nand tether bosses within 24 tiles. Tethered bosses\ndeal 8% less damage. Deal 95 magic damage every\nthird of a second, then 1100 in a supernova.\nDedicated slot stats\n+42 max life\n+7 defense\n+18.3 Magic Resist\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 65,
+        "defense": 12,
+        "magicResist": 25
+      },
+      "passive": [],
+      "active": "black_hole_vortex",
+      "score": 167.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "frozen_heart": 1,
+        "iceborn_gauntlet": 1,
+        "randuins_omen": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "FrozenShield",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/black_hole_gauntlet.png"
+    },
+    {
+      "id": "cloak_of_starry_night",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Cloak of Starry Night",
+        "+45 max life  +45 Magic Resist\n[c/FFD166:Warmog's Heart]\n[c/FFB38A:Requires 120 bonus life and 70 defense.]\nHeal rapidly after 5s without life loss.\n[c/FFD166:Boundless Vitality]\nBoost healing and shields by 20%.\n[c/FFD166:Magebane Shield]\nGain a shield after 10s out of combat.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Warmog's Heart]\nRequires 120 bonus life and 70 defense. After 5s\nwithout direct life loss, heal 2.75% of max life\nper second and move 10% faster. A shielded hit\nsets the timer back 2.5s.\n[c/FFD166:Boundless Vitality]\nHealing and shielding increase by 20%, up to 40%\nacross all sources.\n[c/FFD166:Magebane Shield]\nAfter 10s out of combat, gain a projectile shield\nworth 18% of max life.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 45,
+        "magicResist": 45
+      },
+      "passive": [
+        "warmogs_heart",
+        "spirit_amp",
+        "kaenic_shield"
+      ],
+      "active": null,
+      "score": 139.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "warmogs_armor": 1,
+        "spirit_visage": 1,
+        "kaenic_rookern": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/cloak_of_starry_night.png"
+    },
+    {
+      "id": "detonation_orb",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Detonation Orb",
+        "[c/FFD166:Detonation Orb]\nStore 22% of magic damage for 3s.\nRight-click to detonate early.",
+        "[c/FFD166:Detonation Orb]\nStore 22% of magic damage on the target. Detonate\nafter 3s, on right-click or when lethal. Holds up\nto four targets and 4,000 damage each."
+      ],
+      "stats": {},
+      "passive": [
+        "detonation_orb_burst"
+      ],
+      "active": null,
+      "score": 705.88,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 200,
+        "useTime": 17,
+        "knockback": 5.5,
+        "shootSpeed": 16.5,
+        "mana": 14,
+        "archetype": "magic_detonation"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ludens_echo": 1,
+        "shadowflame": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "CelestialEmblem",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        40,
+        40
+      ],
+      "sprite": "assets/items/detonation_orb.png"
+    },
+    {
+      "id": "divine_sunderer",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Divine Sunderer",
+        "[c/FFD166:Spellblade]\nMelee hits deal 38% extra damage every 1.5s.\nRight-click to launch a projectile.",
+        "[c/FFD166:Spellblade]\nMelee: the next eligible hit deals 38% extra\ndamage. Haste reduces the 1.5s cooldown.\nRight-click to launch a projectile."
+      ],
+      "stats": {},
+      "passive": [
+        "spellblade"
+      ],
+      "active": null,
+      "score": 685.71,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 240,
+        "useTime": 21,
+        "knockback": 8.0,
+        "archetype": "melee_cleave"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "trinity_force": 1,
+        "sundered_sky": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "DestroyerEmblem",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        62,
+        62
+      ],
+      "sprite": "assets/items/divine_sunderer.png"
+    },
+    {
+      "id": "dragonheart",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Dragonheart",
+        "+5% all damage  +8 defense\n+60 max life\n[c/FFD166:Dragon Soul]\nCollect up to eight boss souls to increase\ndamage, life and defense.",
+        "[c/FFD166:Dragon Soul]\nEach distinct vanilla boss grants a soul, up to\neight. Each soul grants 1.5% damage, 2% base life\nand 2% defense while equipped."
+      ],
+      "stats": {
+        "allDamagePct": 5,
+        "defense": 8,
+        "maxLife": 60
+      },
+      "passive": [
+        "boss_milestone_souls"
+      ],
+      "active": null,
+      "score": 117.5,
+      "weapon": null,
+      "method": "moonlord_relic",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/dragonheart.png"
+    },
+    {
+      "id": "everfrost",
+      "slot": "weapon",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Everfrost",
+        "[c/FFD166:Glaciate]\nRight-click to root foes in a cone.\nBosses take more magic damage instead.",
+        "[c/FFD166:Glaciate]\nRight-click to root enemies in a cone for 1.5s.\nBosses instead take 10% more magic damage from you\nfor 3s (14s cooldown)."
+      ],
+      "stats": {},
+      "passive": [
+        "everfrost_glaciate"
+      ],
+      "active": null,
+      "score": 411.43,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 144,
+        "useTime": 21,
+        "knockback": 6,
+        "archetype": "magic_bolt",
+        "mana": 14,
+        "shootSpeed": 15
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "rylais_crystal_scepter": 1,
+        "lost_chapter": 1,
+        "glacial_buckler": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentNebula",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/everfrost.png"
+    },
+    {
+      "id": "galeforce",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Galeforce",
+        "+8% crit chance  +14% melee damage\n+14% ranged damage  +10% attack speed\n+9% movement speed\n[c/FFD166:Wind's Fury]\nRanged shots fire up to two extra arrows\nat other targets for 35% damage.\n[c/6EE7B7:Active: Supersonic (1.2s CD)]\nDouble-tap A/D or press LoL Dash.\nDash 19.4 tiles and fire 4 homing wind seekers.",
+        "[c/FFD166:Wind's Fury]\nRanged shots fire up to two Jester’s arrows at\nsecondary targets for 35% damage. At most one\ntargets a boss or segment.\n[c/6EE7B7:Active: Supersonic (1.2s CD)]\nDouble-tap A/D or press LoL Dash. Dash 19.4 tiles\nand fire 4 homing wind seekers. Each pierces for\n180 base ranged damage. Haste reduces cooldown to\na minimum of 0.75s.\nDedicated slot stats\n+4.2% crit chance\n+7.3% melee damage\n+7.3% ranged damage\n+5.2% attack speed\n+4.7% movement speed"
+      ],
+      "stats": {
+        "critChancePct": 8,
+        "meleeDamagePct": 14,
+        "rangedDamagePct": 14,
+        "attackSpeedPct": 10,
+        "moveSpeedPct": 9.0
+      },
+      "passive": [
+        "runaan_bolts"
+      ],
+      "active": "rocketbelt_dash",
+      "score": 210.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "runaans_hurricane": 1,
+        "phantom_dancer": 1
+      },
+      "mats": [
+        {
+          "item": "EoCShield",
+          "count": 1
+        },
+        {
+          "item": "MasterNinjaGear",
+          "count": 1
+        },
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/galeforce.png"
+    },
+    {
+      "id": "gamblers_blade",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Gambler's Blade",
+        "+20% attack speed  +12% movement speed\n+30 Ability Haste\n[c/FFD166:Escalation]\nHits grant 1.5% attack speed per stack.\nStacks up to 6 times.",
+        "[c/FFD166:Escalation]\nHits grant +1.5% attack speed for 2.5s, up to 6\nstacks."
+      ],
+      "stats": {
+        "attackSpeedPct": 20,
+        "moveSpeedPct": 12.0,
+        "abilityHaste": 30
+      },
+      "passive": [
+        "stacking_ramp"
+      ],
+      "active": null,
+      "score": 172.0,
+      "weapon": null,
+      "method": "moonlord_relic",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/gamblers_blade.png"
+    },
+    {
+      "id": "gargoyle_stoneplate",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Gargoyle Stoneplate",
+        "+10 defense  +8% movement speed\n+18.8 Ability Haste  +30 Magic Resist\n[c/FFD166:Colossal Consumption]\nCharge near foes to empower a hit\nand gain permanent life.\n[c/FFD166:Titan's Resolve]\nHits dealt or taken build power.\n[c/FFE58A:Become a Colossus at 25 stacks.]\n[c/FFD166:Stoneplate Bastion]\nGain shields at 60% and 30% life.\n[c/6EE7B7:Active: Devotion (14s CD)]\nShield yourself for 4s.\n[c/9AA0A6:Scales with Bonus Life, Defense, Max Life]",
+        "[c/FFD166:Colossal Consumption]\nCharge for 3s within 20 tiles. Hit at close range\nfor a scaling base of 45 plus 35% of bonus life\nand 85% of defense. Gain 4 permanent life, up to\n80 before scaling. Cooldown per target: 12s for\nbosses, 15s otherwise.\n[c/FFD166:Titan's Resolve]\nDeal or take damage to build up to 25 stacks for\n10s. Each adds 0.4% damage. Every three grant 1\ndefense. At full stacks gain 6% damage reduction,\n15% thorns, knockback immunity and 1 life per\nsecond.\n[c/FFD166:Stoneplate Bastion]\nAt 60% life, gain a shield (30s cooldown). At 30%,\ngain a larger shield, taunt enemies, protect\nallies and drain nearby foes (40s cooldown).\nDamage reduction boosts both shields. Both shields\nscale with max life.\n[c/6EE7B7:Active: Devotion (14s CD)]\nGain a 4s shield from 12% max life, 55% defense\nand 25 times your magic damage bonus. Growth slows\nabove 25% max life. A single shield cannot exceed\n30% max life.\nDedicated slot stats\n+6 defense\n+5% movement speed\n+11.8 Ability Haste\n+18.8 Magic Resist\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "defense": 10,
+        "moveSpeedPct": 8,
+        "abilityHaste": 18.8,
+        "magicResist": 30
+      },
+      "passive": [
+        "heartsteel_bonk",
+        "colossus_resolve",
+        "stoneplate_bastion"
+      ],
+      "active": "locket_shield",
+      "score": 176.36,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "jaksho_the_protean": 1,
+        "heartsteel": 1,
+        "titans_resolve": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "PaladinsShield",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/gargoyle_stoneplate.png"
+    },
+    {
+      "id": "hexbolt_companion",
+      "slot": "weapon",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Hexbolt Companion",
+        "[c/FFD166:Hexbolt Sentry]\nPlace a sentry that fires at nearby foes.\n[c/FFD166:Covering Fire]\nPromoted sentries fire a bonus bolt\nevery third shot.",
+        "[c/FFD166:Hexbolt Sentry]\nPlace a sentry that fires every 22 ticks, or 18\nwhile promoted. Each promoted third shot adds a\nfull-damage bolt.\n[c/FFD166:Covering Fire]\nWhile promoted by Hand of Baron, the sentry fires\nan extra powerful bolt every third shot."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc",
+        "runaan_bolts"
+      ],
+      "active": null,
+      "score": 424.62,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 92,
+        "useTime": 13,
+        "knockback": 4.0,
+        "shootSpeed": 14.0,
+        "mana": 12,
+        "archetype": "summon_sentry"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "runaans_hurricane": 1,
+        "kraken_slayer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/hexbolt_companion.png"
+    },
+    {
+      "id": "puppeteer",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Puppeteer",
+        "[c/FFD166:Frenzy]\nWhip marks boost summon damage by 18%.",
+        "[c/FFD166:Frenzy]\nWhip hits mark a target for 4s. Summon hits\nagainst it deal 18% more damage."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc"
+      ],
+      "active": null,
+      "score": 590.0,
+      "weapon": {
+        "damageClass": "SummonMeleeSpeed",
+        "baseDamage": 177,
+        "useTime": 18,
+        "knockback": 5.0,
+        "shootSpeed": 14.0,
+        "archetype": "summon_whip"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "staff_of_flowing_water": 1,
+        "dawncore": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/puppeteer.png"
+    },
+    {
+      "id": "reality_fracture",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Reality Fracture",
+        "[c/FFD166:Void Swarm]\nOpen a portal for up to four Voidspawn.\n[c/FFD166:Harmonious Aura]\nNearby portals grant 10% attack speed.",
+        "[c/FFD166:Void Swarm]\nSpawn a Voidspawn every 1.25s before haste. Limit\nfour, or five while promoted, including alternate\nattacks.\n[c/FFD166:Harmonious Aura]\nYour portal grants 10% attack speed nearby.\nMultiple portals do not stack."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc",
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 581.25,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 155,
+        "useTime": 16,
+        "knockback": 4.5,
+        "shootSpeed": 15.0,
+        "mana": 14,
+        "archetype": "summon_zzrot"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "zzrot_portal": 1,
+        "nashors_tooth": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "PygmyNecklace",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/reality_fracture.png"
+    },
+    {
+      "id": "reapers_toll",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Reaper's Toll",
+        "[c/FFD166:Reap]\nEvery third hit deals extra damage based\non current and missing enemy life.\n[c/FFD166:Escalation]\nHits build up to 18% ranged attack speed.\n[c/9AA0A6:Scales with Enemy Life, Weapon Damage]",
+        "[c/FFD166:Reap]\nEvery third ranged hit adds 3.5% of current enemy\nlife and 2% of missing life. The bonus grows more\nslowly above 85% of hit damage.\n[c/FFD166:Escalation]\nHits grant 3% ranged attack speed per stack, up to\nsix. Stacks expire after 2.5s without a hit."
+      ],
+      "stats": {},
+      "passive": [
+        "on_hit_hp",
+        "stacking_ramp"
+      ],
+      "active": null,
+      "score": 700.0,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 140,
+        "useTime": 12,
+        "knockback": 4.5,
+        "shootSpeed": 20.0,
+        "archetype": "ranged_3hit"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kraken_slayer": 1,
+        "guinsoos_rageblade": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "SniperScope",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/reapers_toll.png"
+    },
+    {
+      "id": "void_immolation",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Void Immolation",
+        "+95 max life  +14 defense\n+25 Ability Haste  +4 life regeneration\n+32 Magic Resist\n[c/FFD166:Immolate]\nBurn within 13 tiles each second.\nShadowflame. Drain beams heal you.\n[c/9AA0A6:Scales with Defense, Bonus Life]",
+        "[c/FFD166:Immolate]\nBurn foes within 13 tiles once per second. Base\ndamage is 65 plus 85% of defense and 5% of bonus\nlife, scaled by progression. Shadowflame (2.5s).\nDrain beams heal 0.6% max life per foe, subject to\nthe combat healing cap.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 95,
+        "defense": 14,
+        "abilityHaste": 25,
+        "lifeRegen": 4,
+        "magicResist": 32
+      },
+      "passive": [
+        "immolate"
+      ],
+      "active": null,
+      "score": 305.9,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "sunfire_aegis": 1,
+        "hollow_radiance": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "HeroShield",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/void_immolation.png"
+    },
+    {
+      "id": "wooglets_witchcap",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Wooglet's Witchcap",
+        "+20% magic damage  +6 defense\n[c/FFD166:Magical Opus]\nAmplifies total magic damage by 15%.\n[c/6EE7B7:Active: Time Stop (16s CD)]\nBecome invulnerable but unable to act.",
+        "[c/FFD166:Magical Opus]\nMultiply total magic damage by 1.15. Only the\nstrongest amplifier applies.\n[c/6EE7B7:Active: Time Stop (16s CD)]\nEnter stasis for 2.5s. You cannot act or take\ndamage. If automatic activation is enabled,\nsurvive a lethal blow at 1 life. Fixed cooldown."
+      ],
+      "stats": {
+        "magicDamagePct": 20,
+        "defense": 6
+      },
+      "passive": [
+        "rabadon_amp"
+      ],
+      "active": "zhonya_stasis",
+      "score": 107.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "rabadons_deathcap": 1,
+        "zhonyas_hourglass": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "CelestialEmblem",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/wooglets_witchcap.png"
+    },
+    {
+      "id": "deathblade",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Deathblade",
+        "[c/FFD166:Perfection]\nCritical strikes deal 35% more damage.\n[c/FFD166:Death and Taxes]\nExecute non-boss foes below 7% life.",
+        "[c/FFD166:Perfection]\nIncreases Critical Strike Damage by +35%.\n[c/FFD166:Death and Taxes]\nWhen damage leaves a non-boss at or below 7% life,\ndeliver a finishing strike."
+      ],
+      "stats": {},
+      "passive": [
+        "infinity_crit",
+        "execute_collector"
+      ],
+      "active": null,
+      "score": 783.33,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 235,
+        "useTime": 18,
+        "knockback": 6.5,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "infinity_edge": 1,
+        "the_collector": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "DestroyerEmblem",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/deathblade.png"
+    },
+    {
+      "id": "talisman_of_ascension",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Talisman Of Ascension",
+        "+8% all damage  +7 defense\n+45 max life\n[c/FFD166:Ascended Reroll]\nReforge to reroll four random bonuses.",
+        "[c/FFD166:Ascended Reroll]\nFour random bonuses. Reforge to reroll."
+      ],
+      "stats": {
+        "allDamagePct": 8,
+        "defense": 7,
+        "maxLife": 45
+      },
+      "passive": [
+        "talisman_random_affix"
+      ],
+      "active": null,
+      "score": 116.0,
+      "weapon": null,
+      "method": "moonlord_relic",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/talisman_of_ascension.png"
+    },
+    {
+      "id": "the_golden_spatula",
+      "slot": "accessory",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "The Golden Spatula",
+        "+20 max mana  +60 max life\n+8 defense  +6% crit chance\n+10% attack speed  +8% movement speed\n+12 Ability Haste  +1.5% Omnivamp\n+12% all damage  +5 Magic Resist\n[c/FFD166:Spellblade]\nAll classes: +20% damage every 2s.\n[c/FFD166:Rebirth]\nSurvive a lethal hit with 25% life.",
+        "[c/FFD166:Spellblade]\nAll classes: the next eligible hit deals 20% extra\ndamage. Haste reduces the 2s cooldown.\n[c/FFD166:Rebirth]\nSurvive a lethal hit with 25% life and 1.5s\nimmunity. Fixed 240s cooldown. Cannot trigger\nduring stasis or for 0.5s afterward.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxMana": 20,
+        "maxLife": 60,
+        "defense": 8,
+        "critChancePct": 6,
+        "attackSpeedPct": 10,
+        "moveSpeedPct": 8,
+        "abilityHaste": 12,
+        "omnivampPct": 1.5,
+        "allDamagePct": 12,
+        "magicResist": 5
+      },
+      "passive": [
+        "spellblade",
+        "revive_ga"
+      ],
+      "active": null,
+      "score": 298.65,
+      "weapon": null,
+      "method": "moonlord_relic",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/the_golden_spatula.png"
+    },
+    {
+      "id": "ultra_hydra",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Ultra Hydra",
+        "[c/FFD166:Sovereign Great Cleave]\nCleave and heal, then launch a forward cone\nand finish with a wider shockwave.\n[c/9AA0A6:Scales with Bonus Life, Weapon Damage]",
+        "[c/FFD166:Sovereign Great Cleave]\nFirst cleave and heal, then launch a piercing\ncone, then a wider finishing wave. Each splash or\nwave deals 33% of swing damage plus 15% of bonus\nlife. The life bonus softens above 30% of swing\ndamage. The last swing and wave deal up to 40%\nmore damage based on each foe’s missing life."
+      ],
+      "stats": {},
+      "passive": [
+        "ultra_hydra_combo"
+      ],
+      "active": null,
+      "score": 725.0,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 290,
+        "useTime": 24,
+        "knockback": 6,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ravenous_hydra": 1,
+        "titanic_hydra": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "FireGauntlet",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/ultra_hydra.png"
+    },
+    {
+      "id": "faerie_charm",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Faerie Charm",
+        "+1 mana regeneration",
+        ""
+      ],
+      "stats": {
+        "manaRegen": 1
+      },
+      "passive": [],
+      "active": null,
+      "score": 6.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.2,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "bandleglass_mirror",
+        "forbidden_idol"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/faerie_charm.png"
+    },
+    {
+      "id": "dagger",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Dagger",
+        "+4% attack speed",
+        ""
+      ],
+      "stats": {
+        "attackSpeedPct": 4.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 14.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.25,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "berserkers_greaves",
+        "hearthbound_axe",
+        "phantom_dancer",
+        "recurve_bow",
+        "scouts_slingshot",
+        "zeal"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/dagger.png"
+    },
+    {
+      "id": "glowing_mote",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Glowing Mote",
+        "+8 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "abilityHaste": 8
+      },
+      "passive": [],
+      "active": null,
+      "score": 17.6,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.25,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "bamis_cinder",
+        "bandleglass_mirror",
+        "caulfields_warhammer",
+        "fiendish_codex",
+        "glacial_buckler",
+        "ionian_boots_of_lucidity",
+        "kindlegem",
+        "lost_chapter",
+        "sheen"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/glowing_mote.png"
+    },
+    {
+      "id": "cloth_armor",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Cloth Armor",
+        "+2 defense",
+        ""
+      ],
+      "stats": {
+        "defense": 2
+      },
+      "passive": [],
+      "active": null,
+      "score": 9.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.3,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "bramble_vest",
+        "chain_vest",
+        "glacial_buckler",
+        "plated_steelcaps",
+        "seekers_armguard",
+        "steel_sigil",
+        "wardens_mail"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/cloth_armor.png"
+    },
+    {
+      "id": "rejuvenation_bead",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Rejuvenation Bead",
+        "+1 life regeneration",
+        ""
+      ],
+      "stats": {
+        "lifeRegen": 1
+      },
+      "passive": [],
+      "active": null,
+      "score": 8.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.3,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "crystalline_bracer",
+        "knights_vow",
+        "spectres_cowl"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/rejuvenation_bead.png"
+    },
+    {
+      "id": "sapphire_crystal",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Sapphire Crystal",
+        "+30 max mana",
+        ""
+      ],
+      "stats": {
+        "maxMana": 30
+      },
+      "passive": [],
+      "active": null,
+      "score": 12.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.3,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "glacial_buckler",
+        "lost_chapter"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/sapphire_crystal.png"
+    },
+    {
+      "id": "dark_seal",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Dark Seal",
+        "+6 max life  +3.5% magic damage",
+        ""
+      ],
+      "stats": {
+        "maxLife": 6,
+        "magicDamagePct": 3.5
+      },
+      "passive": [],
+      "active": null,
+      "score": 19.4,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.35,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/dark_seal.png"
+    },
+    {
+      "id": "long_sword",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Long Sword",
+        "+2.2% melee damage  +2.2% ranged damage",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 2.2,
+        "rangedDamagePct": 2.2
+      },
+      "passive": [],
+      "active": null,
+      "score": 17.6,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.35,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "caulfields_warhammer",
+        "eclipse",
+        "hearthbound_axe",
+        "hexdrinker",
+        "last_whisper",
+        "noonquiver",
+        "phage",
+        "rectrix",
+        "serrated_dirk",
+        "steel_sigil",
+        "tiamat",
+        "tunneler",
+        "vampiric_scepter"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/long_sword.png"
+    },
+    {
+      "id": "amplifying_tome",
+      "slot": "weapon",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Amplifying Tome",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 32.73,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 12,
+        "useTime": 22,
+        "knockback": 3.0,
+        "shootSpeed": 11.0,
+        "mana": 6,
+        "archetype": "magic_bolt"
+      },
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "aether_wisp",
+        "bandleglass_mirror",
+        "blighting_jewel",
+        "fated_ashes",
+        "fiendish_codex",
+        "guinsoos_rageblade",
+        "haunting_guise",
+        "hextech_alternator",
+        "imperial_mandate",
+        "lost_chapter",
+        "oblivion_orb",
+        "rylais_crystal_scepter",
+        "seekers_armguard",
+        "verdant_barrier"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/amplifying_tome.png"
+    },
+    {
+      "id": "dorans_bow",
+      "slot": "weapon",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Doran's Bow",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 32.5,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 13,
+        "useTime": 24,
+        "knockback": 2.5,
+        "shootSpeed": 11.0,
+        "archetype": "ranged_bow"
+      },
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/dorans_bow.png"
+    },
+    {
+      "id": "dorans_ring",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Doran's Ring",
+        "+9 max life  +2.9% magic damage",
+        ""
+      ],
+      "stats": {
+        "maxLife": 9,
+        "magicDamagePct": 2.9
+      },
+      "passive": [],
+      "active": null,
+      "score": 19.7,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/dorans_ring.png"
+    },
+    {
+      "id": "null_magic_mantle",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Null-Magic Mantle",
+        "+9 Magic Resist",
+        "Magic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "magicResist": 9
+      },
+      "passive": [],
+      "active": null,
+      "score": 19.8,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "hexdrinker",
+        "mercurys_treads",
+        "negatron_cloak",
+        "spectres_cowl",
+        "verdant_barrier"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/null_magic_mantle.png"
+    },
+    {
+      "id": "ruby_crystal",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Ruby Crystal",
+        "+18 max life",
+        ""
+      ],
+      "stats": {
+        "maxLife": 18
+      },
+      "passive": [],
+      "active": null,
+      "score": 16.2,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "bamis_cinder",
+        "crystalline_bracer",
+        "dead_mans_plate",
+        "force_of_nature",
+        "giants_belt",
+        "haunting_guise",
+        "iceborn_gauntlet",
+        "kindlegem",
+        "phage",
+        "spectres_cowl",
+        "steraks_gage",
+        "sunfire_aegis",
+        "thornmail",
+        "tunneler",
+        "unending_despair",
+        "winged_moonplate"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/ruby_crystal.png"
+    },
+    {
+      "id": "tear_of_the_goddess",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Tear of the Goddess",
+        "+24 max mana  +1 mana regeneration",
+        ""
+      ],
+      "stats": {
+        "maxMana": 24,
+        "manaRegen": 1
+      },
+      "passive": [],
+      "active": null,
+      "score": 15.6,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.4,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "muramana",
+        "seraphs_embrace"
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "sprite": "assets/items/tear_of_the_goddess.png"
+    },
+    {
+      "id": "cull",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Cull",
+        "+2.5% melee damage  +2.5% ranged damage\n+1 life regeneration",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 2.5,
+        "rangedDamagePct": 2.5,
+        "lifeRegen": 1
+      },
+      "passive": [],
+      "active": null,
+      "score": 28.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.45,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/cull.png"
+    },
+    {
+      "id": "dorans_blade",
+      "slot": "weapon",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Doran's Blade",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 32.73,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 12,
+        "useTime": 22,
+        "knockback": 4.5,
+        "archetype": "melee_swing"
+      },
+      "method": "shop",
+      "gold": 0.45,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/dorans_blade.png"
+    },
+    {
+      "id": "dorans_helm",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Doran's Helm",
+        "+10 max life  +1 defense\n+3 Magic Resist",
+        "Magic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 10,
+        "defense": 1,
+        "magicResist": 3
+      },
+      "passive": [],
+      "active": null,
+      "score": 20.1,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.45,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/dorans_helm.png"
+    },
+    {
+      "id": "dorans_shield",
+      "slot": "accessory",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Doran's Shield",
+        "+12 max life  +1 defense",
+        ""
+      ],
+      "stats": {
+        "maxLife": 12,
+        "defense": 1
+      },
+      "passive": [],
+      "active": null,
+      "score": 15.3,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.45,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/dorans_shield.png"
+    },
+    {
+      "id": "cloak_of_agility",
+      "slot": "accessory",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "Cloak of Agility",
+        "+6% crit chance",
+        ""
+      ],
+      "stats": {
+        "critChancePct": 6.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 27.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.9,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "infinity_edge",
+        "noonquiver",
+        "the_collector",
+        "zeal"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/cloak_of_agility.png"
+    },
+    {
+      "id": "blasting_wand",
+      "slot": "accessory",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "Blasting Wand",
+        "+5% magic damage",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 5
+      },
+      "passive": [],
+      "active": null,
+      "score": 20.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.27,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "dawncore",
+        "lich_bane",
+        "malignance",
+        "morellonomicon",
+        "nashors_tooth",
+        "rylais_crystal_scepter"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/blasting_wand.png"
+    },
+    {
+      "id": "pickaxe",
+      "slot": "accessory",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "Pickaxe",
+        "+3.6% melee damage  +3.6% ranged damage",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 3.6,
+        "rangedDamagePct": 3.6
+      },
+      "passive": [],
+      "active": null,
+      "score": 28.8,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.31,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "black_cleaver",
+        "blade_of_the_ruined_king",
+        "deaths_dance",
+        "eclipse",
+        "guinsoos_rageblade",
+        "infinity_edge",
+        "statikk_shiv",
+        "steraks_gage",
+        "the_collector"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/pickaxe.png"
+    },
+    {
+      "id": "needlessly_large_rod",
+      "slot": "accessory",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "Needlessly Large Rod",
+        "+7% magic damage",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 7
+      },
+      "passive": [],
+      "active": null,
+      "score": 28.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.8,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "banshees_veil",
+        "rabadons_deathcap",
+        "shadowflame",
+        "zhonyas_hourglass"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/needlessly_large_rod.png"
+    },
+    {
+      "id": "b_f_sword",
+      "slot": "accessory",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "B. F. Sword",
+        "+5% melee damage  +5% ranged damage",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 5,
+        "rangedDamagePct": 5
+      },
+      "passive": [],
+      "active": null,
+      "score": 40.0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.95,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "aatrox_darkin_blade",
+        "infinity_edge"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/b_f_sword.png"
+    },
+    {
+      "id": "boots",
+      "slot": "boots",
+      "tier": 1,
+      "tierId": "T1_PreBoss",
+      "rarity": "Blue",
+      "text": [
+        "Boots",
+        "+8.8% movement speed",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 8.8
+      },
+      "passive": [],
+      "active": null,
+      "score": 26.4,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.45,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "berserkers_greaves",
+        "boots_of_swiftness",
+        "gluttonous_greaves",
+        "ionian_boots_of_lucidity",
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "sprite": "assets/items/boots.png"
+    },
+    {
+      "id": "ionian_boots_of_lucidity",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Ionian Boots of Lucidity",
+        "+15.8% movement speed  +10 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "abilityHaste": 10.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 69.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "boots_of_jarvan_i"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/ionian_boots_of_lucidity.png"
+    },
+    {
+      "id": "boots_of_swiftness",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Boots of Swiftness",
+        "+19.2% movement speed",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 19.2
+      },
+      "passive": [],
+      "active": null,
+      "score": 57.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "zephyr"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/boots_of_swiftness.png"
+    },
+    {
+      "id": "berserkers_greaves",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Berserker's Greaves",
+        "+15.8% movement speed  +7% attack speed\n[c/9AA0A6:Combat stats reduced in the boots slot]",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "attackSpeedPct": 7
+      },
+      "passive": [],
+      "active": null,
+      "score": 71.9,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1,
+        "dagger": 2
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "zephyr"
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "sprite": "assets/items/berserkers_greaves.png"
+    },
+    {
+      "id": "gluttonous_greaves",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Gluttonous Greaves",
+        "+15.8% movement speed  +0.8% Omnivamp",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "omnivampPct": 0.8
+      },
+      "passive": [],
+      "active": null,
+      "score": 53.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "immortal_path"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/gluttonous_greaves.png"
+    },
+    {
+      "id": "immortal_path",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Immortal Path",
+        "+15% movement speed  +1.2% Omnivamp",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15,
+        "omnivampPct": 1.2
+      },
+      "passive": [],
+      "active": null,
+      "score": 54.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "gluttonous_greaves": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/immortal_path.png"
+    },
+    {
+      "id": "sorcerers_shoes",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Sorcerer's Shoes",
+        "+15.8% movement speed  +5 Magic Penetration",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "magicPenFlat": 5
+      },
+      "passive": [],
+      "active": null,
+      "score": 62.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "boots_of_jarvan_i"
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "sprite": "assets/items/sorcerers_shoes.png"
+    },
+    {
+      "id": "plated_steelcaps",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Plated Steelcaps",
+        "+15.8% movement speed  +4 defense",
+        ""
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "defense": 4
+      },
+      "passive": [],
+      "active": null,
+      "score": 65.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1,
+        "cloth_armor": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "boots_of_jarvan_i"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/plated_steelcaps.png"
+    },
+    {
+      "id": "mercurys_treads",
+      "slot": "boots",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Mercury's Treads",
+        "+15.8% movement speed  +12% Tenacity\n+11 Magic Resist",
+        "Dedicated slot stats\n+15.8% movement speed\n+5.2% Tenacity\n+4.7 Magic Resist\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "moveSpeedPct": 15.8,
+        "tenacityPct": 12,
+        "magicResist": 11
+      },
+      "passive": [],
+      "active": null,
+      "score": 101.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "boots": 1,
+        "null_magic_mantle": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "boots_of_jarvan_i"
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "sprite": "assets/items/mercurys_treads.png"
+    },
+    {
+      "id": "boots_of_jarvan_i",
+      "slot": "boots",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Boots of Jarvan I",
+        "+24% movement speed  +6% attack speed\n+5 Magic Penetration  +5 defense\n+12 Magic Resist  +15% Tenacity\n+10 Ability Haste\n[c/FFD166:Harmonious Aura]\nRetains Terraspark movement abilities.\nYou and nearby allies move 8% faster.",
+        "[c/FFD166:Harmonious Aura]\nRetains Terraspark traversal. You and teammates\nwithin 30 tiles gain 8% movement speed.\nDedicated slot stats\n+24% movement speed\n+3.6% attack speed\n+3 Magic Penetration\n+2 defense\n+7.2 Magic Resist\n+9% Tenacity\n+6 Ability Haste\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "moveSpeedPct": 24.0,
+        "attackSpeedPct": 6,
+        "magicPenFlat": 5,
+        "defense": 5,
+        "magicResist": 12,
+        "tenacityPct": 15,
+        "abilityHaste": 10
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 216.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "zephyr": 1,
+        "sorcerers_shoes": 1,
+        "mercurys_treads": 1,
+        "plated_steelcaps": 1,
+        "ionian_boots_of_lucidity": 1
+      },
+      "mats": [
+        {
+          "item": "LunarBar",
+          "count": 10
+        },
+        {
+          "item": "TerrasparkBoots",
+          "count": 1
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/boots_of_jarvan_i.png"
+    },
+    {
+      "id": "health_potion",
+      "slot": "consumable",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Health Potion",
+        "Restores 50 HP. Causes Potion Sickness.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.05,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/health_potion.png"
+    },
+    {
+      "id": "refillable_potion",
+      "slot": "consumable",
+      "tier": 0,
+      "tierId": "T0_Starter",
+      "rarity": "White",
+      "text": [
+        "Refillable Potion",
+        "Restores 50 life per charge. Causes Potion\nSickness. Refills on respawn or at the Nurse.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 0.15,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/refillable_potion.png"
+    },
+    {
+      "id": "elixir_of_iron",
+      "slot": "consumable",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Elixir of Iron",
+        "+5 defense and +8 Magic Resist for 5 minutes.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.25,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/elixir_of_iron.png"
+    },
+    {
+      "id": "elixir_of_sorcery",
+      "slot": "consumable",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Elixir of Sorcery",
+        "+7% magic damage for 5 minutes.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.25,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        32,
+        32
+      ],
+      "sprite": "assets/items/elixir_of_sorcery.png"
+    },
+    {
+      "id": "elixir_of_wrath",
+      "slot": "consumable",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Elixir of Wrath",
+        "+7% melee and ranged damage and +1% omnivamp for 5\nminutes.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 0,
+      "weapon": null,
+      "method": "shop",
+      "gold": 1.25,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/elixir_of_wrath.png"
+    },
+    {
+      "id": "forbidden_idol",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Forbidden Idol",
+        "+8% Heal & Shield Power  +2 mana regeneration",
+        ""
+      ],
+      "stats": {
+        "healShieldPowerPct": 8,
+        "manaRegen": 2
+      },
+      "passive": [],
+      "active": null,
+      "score": 40.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "faerie_charm": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "ardent_censer",
+        "banner_of_command",
+        "dawncore",
+        "mikaels_blessing",
+        "redemption",
+        "staff_of_flowing_water"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/forbidden_idol.png"
+    },
+    {
+      "id": "scouts_slingshot",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Scout's Slingshot",
+        "+8% attack speed",
+        ""
+      ],
+      "stats": {
+        "attackSpeedPct": 8.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 28.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "dagger": 2
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "rapid_firecannon",
+        "runaans_hurricane",
+        "statikk_shiv"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/scouts_slingshot.png"
+    },
+    {
+      "id": "recurve_bow",
+      "slot": "weapon",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Recurve Bow",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 82.11,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 26,
+        "useTime": 19,
+        "knockback": 3.0,
+        "shootSpeed": 13.0,
+        "archetype": "ranged_bow"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "dagger": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "blade_of_the_ruined_king",
+        "guinsoos_rageblade",
+        "kraken_slayer",
+        "nashors_tooth",
+        "terminus",
+        "titans_resolve"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/recurve_bow.png"
+    },
+    {
+      "id": "rectrix",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Rectrix",
+        "+3.3% melee damage  +3.3% ranged damage\n+4.8% movement speed",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 3.3,
+        "rangedDamagePct": 3.3,
+        "moveSpeedPct": 4.8
+      },
+      "passive": [],
+      "active": null,
+      "score": 40.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "kraken_slayer",
+        "youmuus_ghostblade"
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "sprite": "assets/items/rectrix.png"
+    },
+    {
+      "id": "bramble_vest",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Bramble Vest",
+        "+4 defense\n[c/FFD166:Grievous Wounds]\nHits reduce defense by 4.\n[c/FFD166:Thorns]\nReflect contact damage back at attackers.",
+        "[c/FFD166:Grievous Wounds]\nHits reduce enemy defense by 4 for 4s. Only the\nstrongest reduction applies.\n[c/FFD166:Thorns]\nReflect 25% of contact damage plus 10 as magic\ndamage."
+      ],
+      "stats": {
+        "defense": 4
+      },
+      "passive": [
+        "grievous_wounds",
+        "thorn_reflect"
+      ],
+      "active": null,
+      "score": 18.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloth_armor": 2
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "thornmail"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/bramble_vest.png"
+    },
+    {
+      "id": "chain_vest",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Chain Vest",
+        "+6 defense",
+        ""
+      ],
+      "stats": {
+        "defense": 6
+      },
+      "passive": [],
+      "active": null,
+      "score": 27.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloth_armor": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "atmas_reckoning",
+        "dead_mans_plate",
+        "iceborn_gauntlet",
+        "jaksho_the_protean",
+        "knights_vow",
+        "sunfire_aegis",
+        "thornmail",
+        "titans_resolve",
+        "unending_despair",
+        "zzrot_portal"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/chain_vest.png"
+    },
+    {
+      "id": "crystalline_bracer",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Crystalline Bracer",
+        "+24 max life  +2 life regeneration",
+        ""
+      ],
+      "stats": {
+        "maxLife": 24,
+        "lifeRegen": 2
+      },
+      "passive": [],
+      "active": null,
+      "score": 37.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1,
+        "rejuvenation_bead": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "heartsteel",
+        "warmogs_armor"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/crystalline_bracer.png"
+    },
+    {
+      "id": "kindlegem",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Kindlegem",
+        "+24 max life  +10 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "maxLife": 24,
+        "abilityHaste": 10.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 43.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "black_cleaver",
+        "cosmic_drive",
+        "echoes_of_helia",
+        "knights_vow",
+        "mikaels_blessing",
+        "moonstone_renewer",
+        "morellonomicon",
+        "spirit_visage",
+        "unending_despair"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/kindlegem.png"
+    },
+    {
+      "id": "oblivion_orb",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Oblivion Orb",
+        "+5% magic damage\n[c/FFD166:Grievous Wounds]\nHits reduce defense by 4.",
+        "[c/FFD166:Grievous Wounds]\nHits reduce enemy defense by 4 for 4s. Only the\nstrongest reduction applies."
+      ],
+      "stats": {
+        "magicDamagePct": 5
+      },
+      "passive": [
+        "grievous_wounds"
+      ],
+      "active": null,
+      "score": 20.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "morellonomicon"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/oblivion_orb.png"
+    },
+    {
+      "id": "winged_moonplate",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Winged Moonplate",
+        "+24 max life  +4.8% movement speed",
+        ""
+      ],
+      "stats": {
+        "maxLife": 24,
+        "moveSpeedPct": 4.8
+      },
+      "passive": [],
+      "active": null,
+      "score": 36.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "dead_mans_plate",
+        "force_of_nature"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/winged_moonplate.png"
+    },
+    {
+      "id": "fiendish_codex",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Fiendish Codex",
+        "+4% magic damage  +10 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 4.0,
+        "abilityHaste": 10.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 38.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "cosmic_drive",
+        "cryptbloom",
+        "nashors_tooth",
+        "redemption",
+        "riftmaker",
+        "staff_of_flowing_water"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/fiendish_codex.png"
+    },
+    {
+      "id": "negatron_cloak",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Negatron Cloak",
+        "+21 Magic Resist",
+        "Magic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "magicResist": 21
+      },
+      "passive": [],
+      "active": null,
+      "score": 46.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "null_magic_mantle": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "banner_of_command",
+        "force_of_nature",
+        "jaksho_the_protean",
+        "kaenic_rookern",
+        "zzrot_portal"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/negatron_cloak.png"
+    },
+    {
+      "id": "aether_wisp",
+      "slot": "weapon",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Aether Wisp",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 47.5,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 19,
+        "useTime": 24,
+        "knockback": 3.0,
+        "shootSpeed": 12.0,
+        "mana": 10,
+        "archetype": "summon_staff"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "ardent_censer",
+        "cosmic_drive",
+        "lich_bane",
+        "shurelyas_battlesong",
+        "statikk_shiv",
+        "stormsurge",
+        "zzrot_portal"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/aether_wisp.png"
+    },
+    {
+      "id": "bamis_cinder",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Bami's Cinder",
+        "+18 max life  +5 Ability Haste\n[c/FFD166:Immolate]\nBurn within 6 tiles each second.\nOn Fire!\n[c/9AA0A6:Scales with Defense, Bonus Life]",
+        "[c/FFD166:Immolate]\nBurn foes within 6 tiles once per second. Base\ndamage is 14 plus 25% of defense and 2% of bonus\nlife, scaled by progression. On Fire! (2s)."
+      ],
+      "stats": {
+        "maxLife": 18,
+        "abilityHaste": 5.0
+      },
+      "passive": [
+        "immolate"
+      ],
+      "active": null,
+      "score": 27.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "hollow_radiance",
+        "sunfire_aegis"
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "sprite": "assets/items/bamis_cinder.png"
+    },
+    {
+      "id": "bandleglass_mirror",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Bandleglass Mirror",
+        "+3.2% magic damage  +10 Ability Haste\n+2 mana regeneration",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 3.2,
+        "abilityHaste": 10.0,
+        "manaRegen": 2
+      },
+      "passive": [],
+      "active": null,
+      "score": 46.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "faerie_charm": 1,
+        "amplifying_tome": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "echoes_of_helia",
+        "imperial_mandate",
+        "moonstone_renewer",
+        "shurelyas_battlesong"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/bandleglass_mirror.png"
+    },
+    {
+      "id": "fated_ashes",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Fated Ashes",
+        "+5% magic damage\n[c/FFD166:Torment]\nMagic hits burn enemies for 3s.\n[c/9AA0A6:Scales with Enemy Life, Weapon Damage]",
+        "[c/FFD166:Torment]\nMagic hits burn for 3s, once per second for 0.5%\nof enemy max life. Damage softens above 14% of\nweapon DPS and has a scaling floor of 12. Ignores\nhalf of defense. Refreshes without stacking."
+      ],
+      "stats": {
+        "magicDamagePct": 5
+      },
+      "passive": [
+        "magic_burn"
+      ],
+      "active": null,
+      "score": 20.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "blackfire_torch",
+        "liandrys_torment"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/fated_ashes.png"
+    },
+    {
+      "id": "giants_belt",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Giant's Belt",
+        "+35 max life",
+        ""
+      ],
+      "stats": {
+        "maxLife": 35
+      },
+      "passive": [],
+      "active": null,
+      "score": 31.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "heartsteel",
+        "jaksho_the_protean",
+        "randuins_omen",
+        "rylais_crystal_scepter",
+        "titanic_hydra",
+        "warmogs_armor"
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "sprite": "assets/items/giants_belt.png"
+    },
+    {
+      "id": "glacial_buckler",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Glacial Buckler",
+        "+30 max mana  +4 defense\n+8 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "maxMana": 30,
+        "defense": 4,
+        "abilityHaste": 8
+      },
+      "passive": [],
+      "active": null,
+      "score": 47.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloth_armor": 1,
+        "sapphire_crystal": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "banner_of_command",
+        "everfrost",
+        "frozen_heart"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/glacial_buckler.png"
+    },
+    {
+      "id": "sheen",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Sheen",
+        "+12 Ability Haste\n[c/FFD166:Spellblade]\nMelee: +25% damage every 1.5s.",
+        "[c/FFD166:Spellblade]\nMelee: the next eligible hit deals 25% extra\ndamage. Haste reduces the 1.5s cooldown."
+      ],
+      "stats": {
+        "abilityHaste": 12
+      },
+      "passive": [
+        "spellblade"
+      ],
+      "active": null,
+      "score": 26.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "iceborn_gauntlet",
+        "lich_bane",
+        "muramana",
+        "trinity_force"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/sheen.png"
+    },
+    {
+      "id": "vampiric_scepter",
+      "slot": "accessory",
+      "tier": 2,
+      "tierId": "T2_EvilBoss",
+      "rarity": "Green",
+      "text": [
+        "Vampiric Scepter",
+        "+3.3% melee damage  +3.3% ranged damage\n+1.5% Life Steal",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 3.3,
+        "rangedDamagePct": 3.3,
+        "lifeStealPct": 1.5
+      },
+      "passive": [],
+      "active": null,
+      "score": 35.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 1
+      },
+      "mats": [
+        {
+          "item": "DemoniteBar",
+          "count": 4
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "aatrox_darkin_blade",
+        "blade_of_the_ruined_king",
+        "goredrinker",
+        "hextech_gunblade",
+        "ravenous_hydra"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/vampiric_scepter.png"
+    },
+    {
+      "id": "serrated_dirk",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Serrated Dirk",
+        "+4.4% melee damage  +4.4% ranged damage\n+4 Armor Penetration",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 4.4,
+        "rangedDamagePct": 4.4,
+        "armorPenFlat": 4
+      },
+      "passive": [],
+      "active": null,
+      "score": 47.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "jhin_whisper",
+        "the_collector",
+        "youmuus_ghostblade"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/serrated_dirk.png"
+    },
+    {
+      "id": "wardens_mail",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Warden's Mail",
+        "+10 defense  +2% damage reduction",
+        ""
+      ],
+      "stats": {
+        "defense": 10,
+        "damageReductionPct": 2
+      },
+      "passive": [],
+      "active": null,
+      "score": 59.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloth_armor": 2
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "frozen_heart",
+        "randuins_omen"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/wardens_mail.png"
+    },
+    {
+      "id": "caulfields_warhammer",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Caulfield's Warhammer",
+        "+4.4% melee damage  +4.4% ranged damage\n+10 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 4.4,
+        "rangedDamagePct": 4.4,
+        "abilityHaste": 10.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 57.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "deaths_dance",
+        "eclipse",
+        "goredrinker",
+        "hextech_gunblade",
+        "maw_of_malmortius",
+        "muramana",
+        "ravenous_hydra",
+        "sundered_sky"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/caulfields_warhammer.png"
+    },
+    {
+      "id": "blighting_jewel",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Blighting Jewel",
+        "+4% magic damage  +7.2% Magic Penetration",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 4.0,
+        "magicPenPct": 7.2
+      },
+      "passive": [],
+      "active": null,
+      "score": 39.04,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "cryptbloom"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/blighting_jewel.png"
+    },
+    {
+      "id": "hextech_alternator",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Hextech Alternator",
+        "+7.2% magic damage  +5 Ability Haste",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 7.2,
+        "abilityHaste": 5
+      },
+      "passive": [],
+      "active": null,
+      "score": 39.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 2
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "hextech_gunblade",
+        "ludens_echo",
+        "shadowflame",
+        "stormsurge"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/hextech_alternator.png"
+    },
+    {
+      "id": "phage",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Phage",
+        "+20 max life  +4% melee damage\n+4% ranged damage",
+        ""
+      ],
+      "stats": {
+        "maxLife": 20,
+        "meleeDamagePct": 4,
+        "rangedDamagePct": 4
+      },
+      "passive": [],
+      "active": null,
+      "score": 50.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1,
+        "long_sword": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "black_cleaver",
+        "goredrinker",
+        "trinity_force"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/phage.png"
+    },
+    {
+      "id": "steel_sigil",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Steel Sigil",
+        "+5 defense  +3.3% melee damage\n+3.3% ranged damage",
+        ""
+      ],
+      "stats": {
+        "defense": 5,
+        "meleeDamagePct": 3.3,
+        "rangedDamagePct": 3.3
+      },
+      "passive": [],
+      "active": null,
+      "score": 48.9,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloth_armor": 2,
+        "long_sword": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "deaths_dance"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/steel_sigil.png"
+    },
+    {
+      "id": "tunneler",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Tunneler",
+        "+30 max life  +3.3% melee damage\n+3.3% ranged damage",
+        ""
+      ],
+      "stats": {
+        "maxLife": 30,
+        "meleeDamagePct": 3.3,
+        "rangedDamagePct": 3.3
+      },
+      "passive": [],
+      "active": null,
+      "score": 53.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "steraks_gage",
+        "sundered_sky",
+        "titanic_hydra"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/tunneler.png"
+    },
+    {
+      "id": "hearthbound_axe",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Hearthbound Axe",
+        "+7% melee damage  +7% ranged damage\n+8% attack speed",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 7,
+        "rangedDamagePct": 7,
+        "attackSpeedPct": 8.0
+      },
+      "passive": [],
+      "active": null,
+      "score": 84.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2,
+        "dagger": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "kraken_slayer",
+        "terminus",
+        "trinity_force"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/hearthbound_axe.png"
+    },
+    {
+      "id": "lost_chapter",
+      "slot": "weapon",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Lost Chapter",
+        "",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 90.0,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 30,
+        "useTime": 20,
+        "knockback": 3.5,
+        "shootSpeed": 12.5,
+        "mana": 8,
+        "archetype": "magic_bolt"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1,
+        "sapphire_crystal": 1,
+        "glowing_mote": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "blackfire_torch",
+        "everfrost",
+        "ludens_echo",
+        "malignance",
+        "seraphs_embrace"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/lost_chapter.png"
+    },
+    {
+      "id": "tiamat",
+      "slot": "weapon",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Tiamat",
+        "[c/FFD166:Cleave]\nMelee hits splash 20% damage nearby.",
+        "[c/FFD166:Cleave]\nMelee hits splash 20% damage in a 3.5-tile radius\naround the target."
+      ],
+      "stats": {},
+      "passive": [
+        "cleave"
+      ],
+      "active": null,
+      "score": 96.52,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 37,
+        "useTime": 23,
+        "knockback": 5.5,
+        "archetype": "melee_cleave"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "ravenous_hydra",
+        "titanic_hydra"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/tiamat.png"
+    },
+    {
+      "id": "zeal",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Zeal",
+        "+4% crit chance  +6% attack speed\n+4.8% movement speed",
+        ""
+      ],
+      "stats": {
+        "critChancePct": 4,
+        "attackSpeedPct": 6.0,
+        "moveSpeedPct": 4.8
+      },
+      "passive": [],
+      "active": null,
+      "score": 53.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "cloak_of_agility": 1,
+        "dagger": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "phantom_dancer",
+        "rapid_firecannon",
+        "runaans_hurricane",
+        "yasuo_steel_tempest",
+        "youmuus_ghostblade"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/zeal.png"
+    },
+    {
+      "id": "spectres_cowl",
+      "slot": "accessory",
+      "tier": 3,
+      "tierId": "T3_Skeletron",
+      "rarity": "Orange",
+      "text": [
+        "Spectre's Cowl",
+        "+24 max life  +2 life regeneration\n+18 Magic Resist",
+        "Magic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 24,
+        "lifeRegen": 2,
+        "magicResist": 18
+      },
+      "passive": [],
+      "active": null,
+      "score": 77.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "ruby_crystal": 1,
+        "null_magic_mantle": 1,
+        "rejuvenation_bead": 1
+      },
+      "mats": [
+        {
+          "item": "Bone",
+          "count": 15
+        }
+      ],
+      "station": "Anvils",
+      "upgrades": [
+        "hollow_radiance",
+        "kaenic_rookern",
+        "spirit_visage"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/spectres_cowl.png"
+    },
+    {
+      "id": "haunting_guise",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Haunting Guise",
+        "+36 max life  +6.4% magic damage",
+        ""
+      ],
+      "stats": {
+        "maxLife": 36,
+        "magicDamagePct": 6.4
+      },
+      "passive": [],
+      "active": null,
+      "score": 58.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "liandrys_torment",
+        "riftmaker"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/haunting_guise.png"
+    },
+    {
+      "id": "hexdrinker",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Hexdrinker",
+        "+5.5% melee damage  +5.5% ranged damage\n+16 Magic Resist\n[c/FFD166:Lifeline]\nBelow 30% life, gain a shield for 3s.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Lifeline]\nBelow 30% life, gain a shield worth 15% of max\nlife for 3s. Haste reduces the 60s cooldown.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "meleeDamagePct": 5.5,
+        "rangedDamagePct": 5.5,
+        "magicResist": 16
+      },
+      "passive": [
+        "lifeline"
+      ],
+      "active": null,
+      "score": 79.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2,
+        "null_magic_mantle": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "maw_of_malmortius"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/hexdrinker.png"
+    },
+    {
+      "id": "noonquiver",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Noonquiver",
+        "+8% crit chance  +3.3% melee damage\n+3.3% ranged damage",
+        ""
+      ],
+      "stats": {
+        "critChancePct": 8.0,
+        "meleeDamagePct": 3.3,
+        "rangedDamagePct": 3.3
+      },
+      "passive": [],
+      "active": null,
+      "score": 62.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 1,
+        "cloak_of_agility": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "lord_dominiks_regards"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/noonquiver.png"
+    },
+    {
+      "id": "last_whisper",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Last Whisper",
+        "+4.4% melee damage  +4.4% ranged damage\n+9.9% Armor Penetration",
+        ""
+      ],
+      "stats": {
+        "meleeDamagePct": 4.4,
+        "rangedDamagePct": 4.4,
+        "armorPenPct": 9.9
+      },
+      "passive": [],
+      "active": null,
+      "score": 66.88,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "long_sword": 2
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "lord_dominiks_regards"
+      ],
+      "size": [
+        38,
+        38
+      ],
+      "sprite": "assets/items/last_whisper.png"
+    },
+    {
+      "id": "seekers_armguard",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Seeker's Armguard",
+        "+7% magic damage  +4 defense",
+        ""
+      ],
+      "stats": {
+        "magicDamagePct": 7,
+        "defense": 4
+      },
+      "passive": [],
+      "active": null,
+      "score": 46.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 2,
+        "cloth_armor": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "zhonyas_hourglass"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/seekers_armguard.png"
+    },
+    {
+      "id": "verdant_barrier",
+      "slot": "accessory",
+      "tier": 4,
+      "tierId": "T4_PreHardmodeEnd",
+      "rarity": "Orange",
+      "text": [
+        "Verdant Barrier",
+        "+8% magic damage  +16 Magic Resist",
+        "Magic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "magicDamagePct": 8,
+        "magicResist": 16
+      },
+      "passive": [],
+      "active": null,
+      "score": 67.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 2,
+        "null_magic_mantle": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 6
+        }
+      ],
+      "station": "TinkerersWorkbench",
+      "upgrades": [
+        "banshees_veil"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/verdant_barrier.png"
+    },
+    {
+      "id": "phantom_dancer",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Phantom Dancer",
+        "+7% crit chance  +14% attack speed\n+12% movement speed\n[c/FFD166:Escalation]\nHits grant 1.5% attack speed per stack.\nStacks up to 6 times.",
+        "[c/FFD166:Escalation]\nHits grant +1.5% attack speed for 2.5s, up to 6\nstacks."
+      ],
+      "stats": {
+        "critChancePct": 7,
+        "attackSpeedPct": 14,
+        "moveSpeedPct": 12.0
+      },
+      "passive": [
+        "stacking_ramp"
+      ],
+      "active": null,
+      "score": 116.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "dagger": 2,
+        "zeal": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "atmas_reckoning",
+        "galeforce"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/phantom_dancer.png"
+    },
+    {
+      "id": "rapid_firecannon",
+      "slot": "weapon",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Rapid Firecannon",
+        "[c/FFD166:Energized]\nEvery 3s, fire a faster shot for 70% more.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Energized]\nEvery 3s, fire a shot with 35% more velocity and\n70% extra weapon damage. Haste shortens the\ncooldown."
+      ],
+      "stats": {},
+      "passive": [
+        "energized"
+      ],
+      "active": null,
+      "score": 213.33,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 64,
+        "useTime": 18,
+        "knockback": 4.0,
+        "shootSpeed": 16.0,
+        "archetype": "ranged_gun"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "zeal": 1,
+        "scouts_slingshot": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        44,
+        32
+      ],
+      "sprite": "assets/items/rapid_firecannon.png"
+    },
+    {
+      "id": "runaans_hurricane",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Runaan's Hurricane",
+        "+7% crit chance  +10% attack speed\n+6% movement speed\n[c/FFD166:Wind's Fury]\nRanged shots fire up to two extra arrows\nat other targets for 30% damage.",
+        "[c/FFD166:Wind's Fury]\nRanged shots fire up to two Jester’s arrows at\nsecondary targets for 30% damage. At most one\ntargets a boss or segment."
+      ],
+      "stats": {
+        "critChancePct": 7,
+        "attackSpeedPct": 10,
+        "moveSpeedPct": 6.0
+      },
+      "passive": [
+        "runaan_bolts"
+      ],
+      "active": null,
+      "score": 84.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "zeal": 1,
+        "scouts_slingshot": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentVortex",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "galeforce",
+        "hexbolt_companion"
+      ],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/runaans_hurricane.png"
+    },
+    {
+      "id": "youmuus_ghostblade",
+      "slot": "active_accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Youmuu's Ghostblade",
+        "+6% melee damage  +6% ranged damage\n+5% movement speed  +7 Armor Penetration\n[c/6EE7B7:Active: Wraith Step (10s CD)]\nPass through foes and empower your next hit.",
+        "[c/6EE7B7:Active: Wraith Step (10s CD)]\nMove 45% faster and avoid enemy contact for 2.5s.\nYour first hit gains 20 armor penetration.\nDedicated slot stats\n+4.3% melee damage\n+4.3% ranged damage\n+3.6% movement speed\n+5 Armor Penetration"
+      ],
+      "stats": {
+        "meleeDamagePct": 6,
+        "rangedDamagePct": 6,
+        "moveSpeedPct": 5,
+        "armorPenFlat": 7
+      },
+      "passive": [],
+      "active": "ghostblade_haste",
+      "score": 84.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "serrated_dirk": 1,
+        "rectrix": 1,
+        "zeal": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "prowlers_claw"
+      ],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/youmuus_ghostblade.png"
+    },
+    {
+      "id": "eclipse",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Eclipse",
+        "+13.2% melee damage  +13.2% ranged damage\n+15 Ability Haste\n[c/FFD166:Tempo / Stagger]\nSpread 14% of incoming damage over 3s.",
+        "[c/FFD166:Tempo / Stagger]\nDelay 14% of damage after shields over 3s. Death’s\nDance takes priority."
+      ],
+      "stats": {
+        "meleeDamagePct": 13.2,
+        "rangedDamagePct": 13.2,
+        "abilityHaste": 15.0
+      },
+      "passive": [
+        "cooldown_or_stagger"
+      ],
+      "active": null,
+      "score": 138.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "caulfields_warhammer": 1,
+        "pickaxe": 1,
+        "long_sword": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "prowlers_claw"
+      ],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/eclipse.png"
+    },
+    {
+      "id": "black_cleaver",
+      "slot": "weapon",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Black Cleaver",
+        "[c/FFD166:Carve]\nHits and cleaves grant +2 armor pen for 4s.\nOnce per swing per target, max 6 stacks.",
+        "[c/FFD166:Carve]\nHits and cleaves grant 2 armor penetration against\nthe target per swing for 4s (max 6 stacks)."
+      ],
+      "stats": {},
+      "passive": [
+        "armor_shred"
+      ],
+      "active": null,
+      "score": 285.71,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 100,
+        "useTime": 21,
+        "knockback": 6.5,
+        "archetype": "melee_cleave"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "phage": 1,
+        "kindlegem": 1,
+        "pickaxe": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/black_cleaver.png"
+    },
+    {
+      "id": "guinsoos_rageblade",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Guinsoo's Rageblade",
+        "+4.8% magic damage  +6.6% melee damage\n+6.6% ranged damage  +12% attack speed\n[c/FFD166:Sear]\nHits burn enemies for 3s.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Sear]\nHits burn for 3s. Each second deals at least 26\nbase damage, scaling with weapon power. Refreshes\nwithout stacking."
+      ],
+      "stats": {
+        "magicDamagePct": 4.8,
+        "meleeDamagePct": 6.6,
+        "rangedDamagePct": 6.6,
+        "attackSpeedPct": 12
+      },
+      "passive": [
+        "periodic_dot_proc"
+      ],
+      "active": null,
+      "score": 114.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 1,
+        "recurve_bow": 1,
+        "pickaxe": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "reapers_toll"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/guinsoos_rageblade.png"
+    },
+    {
+      "id": "hextech_gunblade",
+      "slot": "active_accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Hextech Gunblade",
+        "+10% magic damage  +7% melee damage\n+7% ranged damage  +1.5% Omnivamp\n[c/FFD166:Hybrid Charge]\n[c/FFB38A:Alternate physical and magic hits 3 times.]\n[c/6EE7B7:Active: Lightning Siphon (4.5s CD)]\nFire a hybrid bolt and heal 20 life.",
+        "[c/FFD166:Hybrid Charge]\nAlternate three hits between physical and magic\ndamage to charge the bolt.\n[c/6EE7B7:Active: Lightning Siphon (4.5s CD)]\nAfter three alternating physical and magic hits,\nstrike a foe within 30 tiles for 60 physical and\n60 magic base damage. Restore 20 life.\nDedicated slot stats\n+6.3% magic damage\n+4.4% melee damage\n+4.4% ranged damage\n+0.9% Omnivamp"
+      ],
+      "stats": {
+        "magicDamagePct": 10,
+        "meleeDamagePct": 7,
+        "rangedDamagePct": 7,
+        "omnivampPct": 1.5
+      },
+      "passive": [
+        "gunblade_hybrid"
+      ],
+      "active": "gunblade_bolt",
+      "score": 107.25,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "hextech_alternator": 1,
+        "vampiric_scepter": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/hextech_gunblade.png"
+    },
+    {
+      "id": "kraken_slayer",
+      "slot": "weapon",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Kraken Slayer",
+        "[c/FFD166:Bring It Down]\nEvery third shot deals bonus damage.\nHits also build ranged attack speed.\n[c/9AA0A6:Scales with Enemy Life, Weapon Damage]",
+        "[c/FFD166:Bring It Down]\nEvery third hit adds 30% of hit damage plus 1.8%\nof enemy max life. The life bonus softens above\n45% of hit damage. Hits grant 2.5% ranged attack\nspeed, up to six stacks."
+      ],
+      "stats": {},
+      "passive": [
+        "stacking_ramp"
+      ],
+      "active": null,
+      "score": 291.43,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 68,
+        "useTime": 14,
+        "knockback": 3.5,
+        "shootSpeed": 17.0,
+        "archetype": "ranged_3hit"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "rectrix": 1,
+        "hearthbound_axe": 1,
+        "recurve_bow": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "hexbolt_companion",
+        "reapers_toll"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/kraken_slayer.png"
+    },
+    {
+      "id": "statikk_shiv",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Statikk Shiv",
+        "+6% magic damage  +8% melee damage\n+8% ranged damage  +10% attack speed\n+4.8% movement speed\n[c/FFD166:Chain Lightning]\nChain lightning jumps to nearby enemies.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Chain Lightning]\nHits arc to up to three nearby foes for 45% weapon\ndamage each."
+      ],
+      "stats": {
+        "magicDamagePct": 6,
+        "meleeDamagePct": 8,
+        "rangedDamagePct": 8,
+        "attackSpeedPct": 10,
+        "moveSpeedPct": 4.8
+      },
+      "passive": [
+        "periodic_dot_proc"
+      ],
+      "active": null,
+      "score": 137.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "scouts_slingshot": 1,
+        "aether_wisp": 1,
+        "pickaxe": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/statikk_shiv.png"
+    },
+    {
+      "id": "terminus",
+      "slot": "weapon",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Terminus",
+        "[c/FFD166:Juxtaposition (Light & Dark)]\nHits alternate defenses and penetration.\n[c/FFB38A:Right-click at full stacks to fire twice.]\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Juxtaposition (Light & Dark)]\nHits alternate Light (2 defense, 6 Magic Resist)\nand Dark (4% and 2 flat physical and magic\npenetration). Each stacks three times. Bonus\ndamage is 12% of hit damage every 9 ticks.\nRight-click spends all six stacks to fire two 85%\nshots. Cooldown 6s."
+      ],
+      "stats": {},
+      "passive": [
+        "terminus_juxtaposition"
+      ],
+      "active": null,
+      "score": 420.0,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 105,
+        "useTime": 15,
+        "knockback": 4.0,
+        "shootSpeed": 18.0,
+        "archetype": "ranged_terminus"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "hearthbound_axe": 1,
+        "recurve_bow": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentVortex",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/terminus.png"
+    },
+    {
+      "id": "the_collector",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "The Collector",
+        "+7% crit chance  +9% melee damage\n+9% ranged damage  +5 Armor Penetration\n[c/FFD166:Death and Taxes]\nExecute non-boss foes below 5% life.",
+        "[c/FFD166:Death and Taxes]\nWhen damage leaves a non-boss at or below 5% life,\ndeliver a finishing strike."
+      ],
+      "stats": {
+        "critChancePct": 7,
+        "meleeDamagePct": 9,
+        "rangedDamagePct": 9,
+        "armorPenFlat": 5
+      },
+      "passive": [
+        "execute_collector"
+      ],
+      "active": null,
+      "score": 118.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "pickaxe": 1,
+        "serrated_dirk": 1,
+        "cloak_of_agility": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "deathblade"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/the_collector.png"
+    },
+    {
+      "id": "maw_of_malmortius",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Maw of Malmortius",
+        "+10% melee damage  +10% ranged damage\n+15 Ability Haste  +20 Magic Resist\n[c/FFD166:Lifeline]\nBelow 30% life, gain a shield for 4s.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Lifeline]\nBelow 30% life, gain a shield worth 20% of max\nlife for 4s. Haste reduces the 60s cooldown.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "meleeDamagePct": 10,
+        "rangedDamagePct": 10,
+        "abilityHaste": 15.0,
+        "magicResist": 20
+      },
+      "passive": [
+        "lifeline"
+      ],
+      "active": null,
+      "score": 157.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "hexdrinker": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/maw_of_malmortius.png"
+    },
+    {
+      "id": "sundered_sky",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Sundered Sky",
+        "+60 max life  +8.8% melee damage\n+8.8% ranged damage  +15 Ability Haste\n[c/FFD166:Lightshield Strike]\nYour first physical hit on a foe crits\nand restores missing life.",
+        "[c/FFD166:Lightshield Strike]\nYour first physical hit on each foe crits and\nrestores 3% of missing life. Fixed 6s cooldown per\ntarget."
+      ],
+      "stats": {
+        "maxLife": 60,
+        "meleeDamagePct": 8.8,
+        "rangedDamagePct": 8.8,
+        "abilityHaste": 15
+      },
+      "passive": [
+        "sundered_sky_crit"
+      ],
+      "active": null,
+      "score": 157.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "tunneler": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "divine_sunderer"
+      ],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/sundered_sky.png"
+    },
+    {
+      "id": "blade_of_the_ruined_king",
+      "slot": "weapon",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Blade of The Ruined King",
+        "[c/FFD166:Mist's Edge]\nMelee hits deal extra damage based on life.\n[c/9AA0A6:Scales with Enemy Life, Weapon Damage]",
+        "[c/FFD166:Mist's Edge]\nMelee hits add 2.5% of current enemy life. The\nbonus grows more slowly above 25% of hit damage\nagainst bosses or 50% against other enemies."
+      ],
+      "stats": {},
+      "passive": [
+        "on_hit_hp"
+      ],
+      "active": null,
+      "score": 310.59,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 88,
+        "useTime": 17,
+        "knockback": 5.0,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "vampiric_scepter": 1,
+        "recurve_bow": 1,
+        "pickaxe": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/blade_of_the_ruined_king.png"
+    },
+    {
+      "id": "steraks_gage",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Sterak's Gage",
+        "+72 max life  +18% Tenacity\n[c/FFD166:Lifeline]\nBelow 30% life, gain a shield for 4s.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Lifeline]\nBelow 30% life, gain a 4s shield worth 16% of max\nlife plus 20% of bonus life, capped at 26% of max\nlife before bonuses. Haste reduces the 60s\ncooldown."
+      ],
+      "stats": {
+        "maxLife": 72,
+        "tenacityPct": 18
+      },
+      "passive": [
+        "lifeline"
+      ],
+      "active": null,
+      "score": 109.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "pickaxe": 1,
+        "tunneler": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/steraks_gage.png"
+    },
+    {
+      "id": "deaths_dance",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Death's Dance",
+        "+8 defense  +11% melee damage\n+11% ranged damage  +15 Ability Haste\n[c/FFD166:Ignore Pain]\nDelay 14% of damage taken. Takedowns\nclear the bleed and heal you.",
+        "[c/FFD166:Ignore Pain]\nDelay 14% of damage over 3s. A takedown clears the\nbleed and restores 2% of max life, once every 2s."
+      ],
+      "stats": {
+        "defense": 8,
+        "meleeDamagePct": 11,
+        "rangedDamagePct": 11,
+        "abilityHaste": 15.0
+      },
+      "passive": [
+        "deaths_dance_stagger"
+      ],
+      "active": null,
+      "score": 157.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "steel_sigil": 1,
+        "pickaxe": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentVortex",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/deaths_dance.png"
+    },
+    {
+      "id": "lord_dominiks_regards",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Lord Dominik's Regards",
+        "+7% crit chance  +8% melee damage\n+8% ranged damage  +15% Armor Penetration\n[c/FFD166:Escalation]\nHits grant 1.5% attack speed per stack.\nStacks up to 6 times.",
+        "[c/FFD166:Escalation]\nHits grant +1.5% attack speed for 2.5s, up to 6\nstacks."
+      ],
+      "stats": {
+        "critChancePct": 7,
+        "meleeDamagePct": 8,
+        "rangedDamagePct": 8,
+        "armorPenPct": 15
+      },
+      "passive": [
+        "stacking_ramp"
+      ],
+      "active": null,
+      "score": 143.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "last_whisper": 1,
+        "noonquiver": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/lord_dominiks_regards.png"
+    },
+    {
+      "id": "ravenous_hydra",
+      "slot": "weapon",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Ravenous Hydra",
+        "[c/FFD166:Ravenous Cleave]\nCleave nearby foes and heal per extra hit.\n[c/9AA0A6:Scales with Bonus Life, Weapon Damage]",
+        "[c/FFD166:Ravenous Cleave]\nCleave within five tiles for 33% of hit damage\nplus 15% of bonus life. The life bonus softens\nabove 30% of hit damage. Heal 2 life per extra\ntarget within the shared combat healing limit."
+      ],
+      "stats": {},
+      "passive": [
+        "ravenous_cleave"
+      ],
+      "active": null,
+      "score": 362.5,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 145,
+        "useTime": 24,
+        "knockback": 6,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "tiamat": 1,
+        "vampiric_scepter": 1,
+        "caulfields_warhammer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "ultra_hydra"
+      ],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/ravenous_hydra.png"
+    },
+    {
+      "id": "titanic_hydra",
+      "slot": "weapon",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Titanic Hydra",
+        "[c/FFD166:Titanic Cleave]\nEach swing sends a piercing cone forward.\n[c/9AA0A6:Scales with Bonus Life, Weapon Damage]",
+        "[c/FFD166:Titanic Cleave]\nEach swing sends a piercing shockwave forward in a\ncone. Each splash or wave deals 33% of swing\ndamage plus 15% of bonus life. The life bonus\nsoftens above 30% of swing damage."
+      ],
+      "stats": {},
+      "passive": [
+        "titanic_cleave"
+      ],
+      "active": null,
+      "score": 342.86,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 160,
+        "useTime": 28,
+        "knockback": 6,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "tiamat": 1,
+        "tunneler": 1,
+        "giants_belt": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "ultra_hydra"
+      ],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/titanic_hydra.png"
+    },
+    {
+      "id": "trinity_force",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Trinity Force",
+        "+40 max life  +7.9% melee damage\n+7.9% ranged damage  +8% attack speed\n+15 Ability Haste\n[c/FFD166:Spellblade]\nPhysical: +30% damage every 1.5s.",
+        "[c/FFD166:Spellblade]\nPhysical: the next eligible hit deals 30% extra\ndamage. Haste reduces the 1.5s cooldown."
+      ],
+      "stats": {
+        "maxLife": 40,
+        "meleeDamagePct": 7.9,
+        "rangedDamagePct": 7.9,
+        "attackSpeedPct": 8,
+        "abilityHaste": 15.0
+      },
+      "passive": [
+        "spellblade"
+      ],
+      "active": null,
+      "score": 160.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "sheen": 1,
+        "phage": 1,
+        "hearthbound_axe": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentVortex",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [
+        "divine_sunderer"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/trinity_force.png"
+    },
+    {
+      "id": "infinity_edge",
+      "slot": "weapon",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Infinity Edge",
+        "[c/FFD166:Perfection]\nCritical strikes deal 25% more damage.",
+        "[c/FFD166:Perfection]\nIncreases Critical Strike Damage by +25%."
+      ],
+      "stats": {},
+      "passive": [
+        "infinity_crit"
+      ],
+      "active": null,
+      "score": 495.0,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 165,
+        "useTime": 20,
+        "knockback": 7.0,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "b_f_sword": 1,
+        "pickaxe": 1,
+        "cloak_of_agility": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentSolar",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [
+        "deathblade"
+      ],
+      "size": [
+        62,
+        62
+      ],
+      "sprite": "assets/items/infinity_edge.png"
+    },
+    {
+      "id": "yasuo_steel_tempest",
+      "slot": "weapon",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Steel Tempest",
+        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate. Two hits ready Q3.\nRight-click to dash. Attack mid-dash to spin.\n[c/9AA0A6:Scales with Melee damage]",
+        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate even on a miss. Their waves\ntravel 22 and 26 tiles. Each cast that hits grants\none stack for 6s. At two stacks, Q3 sends a\ntornado through walls for 45 tiles. It knocks up\nmobs and hits bosses twice more for 12% each.\nRight-click for Sweeping Blade, a 10-tile dash\nwith a 1.4s cooldown. Attack during the dash for\nEQ, a spin that builds a stack. At two stacks, EQ3\nknocks up nearby mobs instead of firing a tornado."
+      ],
+      "stats": {},
+      "passive": [
+        "steel_tempest"
+      ],
+      "active": null,
+      "score": 192.0,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 64,
+        "useTime": 20,
+        "knockback": 4.5,
+        "shootSpeed": 1.0,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "zeal": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofFlight",
+          "count": 12
+        },
+        {
+          "item": "SoulofLight",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/yasuo_steel_tempest.png"
+    },
+    {
+      "id": "jhin_whisper",
+      "slot": "weapon",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Whisper",
+        "[c/FFD166:Four Beats]\nShot four crits. Direct kills may bloom (4%).\nRight-click to toggle Curtain Call.\n[c/9AA0A6:Scales with Attack speed]",
+        "[c/FFD166:Four Beats]\nUses bullets at a fixed pace. Converts 70% of\nbonus attack speed to damage, up to 60%. Shot four\ncrits, adds damage based on 11% of missing health,\nblooms a lotus and grants 25% movement speed\nbefore reloading. Captive Audience gives direct\nkills a 4% chance to bloom a lotus. Right-click to\ntoggle Curtain Call for 8s. Fire four free shots\nthrough up to three tiles of cover. The first\nthree deal 175%. The fourth deals 250%, always\ncrits and blooms a lotus. Base cooldown is 10s\nafter firing."
+      ],
+      "stats": {},
+      "passive": [
+        "whisper_rhythm"
+      ],
+      "active": null,
+      "score": 291.67,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 175,
+        "useTime": 36,
+        "knockback": 6.0,
+        "shootSpeed": 22.0,
+        "archetype": "ranged_gun"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "serrated_dirk": 1
+      },
+      "mats": [
+        {
+          "item": "Minishark",
+          "count": 1
+        },
+        {
+          "item": "Ectoplasm",
+          "count": 10
+        },
+        {
+          "item": "BeetleHusk",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        64,
+        64
+      ],
+      "sprite": "assets/items/jhin_whisper.png"
+    },
+    {
+      "id": "aatrox_darkin_blade",
+      "slot": "weapon",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "The Darkin Blade",
+        "[c/FFD166:The Darkin Blade]\nThree strikes. Sweetspots deal +55% damage.\nRight-click for World Ender (10s).\n[c/9AA0A6:Scales with Melee damage]",
+        "[c/FFD166:The Darkin Blade]\nEach hit of the three-strike combo deals 55% more\ndamage at its sweetspot. Right-click to activate\nWorld Ender for 10s. Fly while holding this blade.\nKills and sweetspot hits on bosses add 4s, up to\n10s remaining. Boss hits against you remove 3s.\nThe 20s cooldown starts when the effect ends."
+      ],
+      "stats": {},
+      "passive": [
+        "darkin_blade"
+      ],
+      "active": null,
+      "score": 426.92,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 185,
+        "useTime": 26,
+        "knockback": 7.5,
+        "shootSpeed": 1.0,
+        "archetype": "melee_cleave"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "b_f_sword": 1,
+        "vampiric_scepter": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentSolar",
+          "count": 10
+        },
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        66,
+        66
+      ],
+      "sprite": "assets/items/aatrox_darkin_blade.png"
+    },
+    {
+      "id": "rylais_crystal_scepter",
+      "slot": "weapon",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Rylai's Crystal Scepter",
+        "[c/FFD166:Frostburn]\nInflict Frostburn and slow non-boss foes.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Frostburn]\nInflicts Frostburn for 3s and slows non-bosses by\n25% for 2s."
+      ],
+      "stats": {},
+      "passive": [
+        "periodic_dot_proc"
+      ],
+      "active": null,
+      "score": 221.05,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 70,
+        "useTime": 19,
+        "knockback": 4.0,
+        "shootSpeed": 14.0,
+        "mana": 10,
+        "archetype": "magic_frost"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "blasting_wand": 1,
+        "giants_belt": 1,
+        "amplifying_tome": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "everfrost"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/rylais_crystal_scepter.png"
+    },
+    {
+      "id": "malignance",
+      "slot": "weapon",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Malignance",
+        "[c/FFD166:Hatefog]\nHits create damaging fog that weakens\nenemies against magic.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Hatefog]\nCreate fog for 2.5s. It deals one third of weapon\ndamage every 0.5s and grants 8 magic penetration\nagainst enemies inside. Haste reduces the 6.0s\ncooldown."
+      ],
+      "stats": {},
+      "passive": [
+        "spell_echo_burst"
+      ],
+      "active": null,
+      "score": 230.0,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 69,
+        "useTime": 18,
+        "knockback": 4.5,
+        "shootSpeed": 15.5,
+        "mana": 13,
+        "archetype": "magic_echo"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "lost_chapter": 1,
+        "blasting_wand": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/malignance.png"
+    },
+    {
+      "id": "ludens_echo",
+      "slot": "weapon",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Luden's Echo",
+        "[c/FFD166:Arcane Echo]\nRelease three echo bolts every 5s.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Arcane Echo]\nHits launch three bolts for 45% of hit damage\neach. Fixed 5s cooldown."
+      ],
+      "stats": {},
+      "passive": [
+        "spell_echo_burst"
+      ],
+      "active": null,
+      "score": 296.84,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 94,
+        "useTime": 19,
+        "knockback": 5.0,
+        "shootSpeed": 15.0,
+        "mana": 12,
+        "archetype": "magic_echo"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "lost_chapter": 1,
+        "hextech_alternator": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "detonation_orb"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/ludens_echo.png"
+    },
+    {
+      "id": "blackfire_torch",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Blackfire Torch",
+        "+60 max mana  +11% magic damage\n+15 Ability Haste\n[c/FFD166:Baleful Blaze]\nMagic hits ignite foes. Burning enemies\nincrease your magic damage.",
+        "[c/FFD166:Baleful Blaze]\nMagic hits burn for 3s, dealing 30 base damage per\nsecond with progression scaling. Each burning\nenemy grants 2% magic damage, up to 8%."
+      ],
+      "stats": {
+        "maxMana": 60,
+        "magicDamagePct": 11,
+        "abilityHaste": 15
+      },
+      "passive": [
+        "blackfire_blaze"
+      ],
+      "active": null,
+      "score": 101.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "lost_chapter": 1,
+        "fated_ashes": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/blackfire_torch.png"
+    },
+    {
+      "id": "stormsurge",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Stormsurge",
+        "+12% magic damage  +7.2% movement speed\n+7 Magic Penetration\n[c/FFD166:Squall]\nBurst down a target within 2.5s to call\nlightning after 2s or on kill. 14s CD.\n[c/9AA0A6:Scales with Magic Damage]",
+        "[c/FFD166:Squall]\nWithin 2.5s, deal 20% of enemy max life or three\ntimes hit damage, whichever is lower. Lightning\nstrikes after 2s or on kill for triple hit damage,\nat least 95 scaled by magic power. Cooldown 14s."
+      ],
+      "stats": {
+        "magicDamagePct": 12,
+        "moveSpeedPct": 7.2,
+        "magicPenFlat": 7
+      },
+      "passive": [
+        "stormsurge_squall"
+      ],
+      "active": null,
+      "score": 90.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "hextech_alternator": 1,
+        "aether_wisp": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/stormsurge.png"
+    },
+    {
+      "id": "morellonomicon",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Morellonomicon",
+        "+42 max life  +12% magic damage\n+10 Ability Haste\n[c/FFD166:Grievous Wounds]\nHits reduce defense by 10.",
+        "[c/FFD166:Grievous Wounds]\nHits reduce enemy defense by 10 for 4s. Only the\nstrongest reduction applies."
+      ],
+      "stats": {
+        "maxLife": 42,
+        "magicDamagePct": 12.0,
+        "abilityHaste": 10
+      },
+      "passive": [
+        "grievous_wounds"
+      ],
+      "active": null,
+      "score": 107.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "oblivion_orb": 1,
+        "blasting_wand": 1,
+        "kindlegem": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/morellonomicon.png"
+    },
+    {
+      "id": "lich_bane",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Lich Bane",
+        "+14% magic damage  +7.2% movement speed\n+10 Ability Haste\n[c/FFD166:Spellblade]\nMagic hits deal 30% extra damage every 1.5s.",
+        "[c/FFD166:Spellblade]\nThe next magic hit deals 30% extra damage. Haste\nreduces the 1.5s cooldown."
+      ],
+      "stats": {
+        "magicDamagePct": 14,
+        "moveSpeedPct": 7.2,
+        "abilityHaste": 10.0
+      },
+      "passive": [
+        "spellblade"
+      ],
+      "active": null,
+      "score": 99.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "sheen": 1,
+        "aether_wisp": 1,
+        "blasting_wand": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        34,
+        34
+      ],
+      "sprite": "assets/items/lich_bane.png"
+    },
+    {
+      "id": "nashors_tooth",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Nashor's Tooth",
+        "+12.8% magic damage  +10% attack speed\n+8 Ability Haste  +10% summon damage\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n6% attack speed.",
+        "[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +6% attack\nspeed."
+      ],
+      "stats": {
+        "magicDamagePct": 12.8,
+        "attackSpeedPct": 10,
+        "abilityHaste": 8,
+        "summonDamagePct": 10
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 143.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "recurve_bow": 1,
+        "blasting_wand": 1,
+        "fiendish_codex": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "reality_fracture"
+      ],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/nashors_tooth.png"
+    },
+    {
+      "id": "banshees_veil",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Banshee's Veil",
+        "+12% magic damage  +20 Magic Resist\n[c/FFD166:Spell Shield]\nBlock the next projectile after 4s of safety.",
+        "[c/FFD166:Spell Shield]\nAfter 4s without taking a hit, gain a shield that\nblocks the next incoming projectile hit. Fixed 30s\ncooldown.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "magicDamagePct": 12,
+        "magicResist": 20
+      },
+      "passive": [
+        "spell_shield"
+      ],
+      "active": null,
+      "score": 92.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "needlessly_large_rod": 1,
+        "verdant_barrier": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "seraphs_embrace"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/banshees_veil.png"
+    },
+    {
+      "id": "cosmic_drive",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Cosmic Drive",
+        "+42 max life  +11.2% magic damage\n+4.8% movement speed  +25 Ability Haste\n[c/FFD166:Spelldance]\nEvery third magic hit boosts movement.",
+        "[c/FFD166:Spelldance]\nEvery third magic hit grants 20% movement speed\nfor 3s."
+      ],
+      "stats": {
+        "maxLife": 42,
+        "magicDamagePct": 11.2,
+        "moveSpeedPct": 4.8,
+        "abilityHaste": 25.0
+      },
+      "passive": [
+        "cosmic_spelldance"
+      ],
+      "active": null,
+      "score": 152.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kindlegem": 1,
+        "aether_wisp": 1,
+        "fiendish_codex": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/cosmic_drive.png"
+    },
+    {
+      "id": "cryptbloom",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Cryptbloom",
+        "+12% magic damage  +20 Ability Haste\n+16.5% Magic Penetration\n[c/FFD166:Life From Death]\nKills and boss hits heal nearby allies.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Life From Death]\nKills or boss hits restore 4% of max life to you\nand nearby allies. Cooldown 12s."
+      ],
+      "stats": {
+        "magicDamagePct": 12.0,
+        "abilityHaste": 20.0,
+        "magicPenPct": 16.5
+      },
+      "passive": [
+        "cryptbloom_nova"
+      ],
+      "active": null,
+      "score": 144.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "blighting_jewel": 1,
+        "fiendish_codex": 2
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/cryptbloom.png"
+    },
+    {
+      "id": "liandrys_torment",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Liandry's Torment",
+        "+36 max life  +9.6% magic damage\n[c/FFD166:Torment]\nMagic hits burn enemies for 3s.\n[c/9AA0A6:Scales with Enemy Life, Weapon Damage]",
+        "[c/FFD166:Torment]\nMagic hits burn for 3s, once per second for 1.2%\nof enemy max life. Damage softens above 14% of\nweapon DPS and has a scaling floor of 24. Ignores\nhalf of defense. Refreshes without stacking."
+      ],
+      "stats": {
+        "maxLife": 36,
+        "magicDamagePct": 9.6
+      },
+      "passive": [
+        "magic_burn"
+      ],
+      "active": null,
+      "score": 70.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "haunting_guise": 1,
+        "fated_ashes": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/liandrys_torment.png"
+    },
+    {
+      "id": "riftmaker",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Riftmaker",
+        "+60 max life  +10% magic damage\n+20 Ability Haste\n[c/FFD166:Void Corruption]\nGain magic damage in combat. At full\npower, magic hits restore life.",
+        "[c/FFD166:Void Corruption]\nGain 1.5% magic damage per second in combat, up to\n7.5%. At full stacks, heal for 3% of magic damage\nwithin the shared limit of 1.5% max life per\nsecond."
+      ],
+      "stats": {
+        "maxLife": 60,
+        "magicDamagePct": 10,
+        "abilityHaste": 20
+      },
+      "passive": [
+        "riftmaker_corruption"
+      ],
+      "active": null,
+      "score": 138.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "haunting_guise": 1,
+        "fiendish_codex": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/riftmaker.png"
+    },
+    {
+      "id": "shadowflame",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Shadowflame",
+        "+14% magic damage  +7 Magic Penetration\n[c/FFD166:Cinderbloom]\nMagic always crits below 25% enemy life.",
+        "[c/FFD166:Cinderbloom]\nMagic hits critically strike against enemies below\n25% life and deal 20% more critical damage."
+      ],
+      "stats": {
+        "magicDamagePct": 14,
+        "magicPenFlat": 7
+      },
+      "passive": [
+        "shadowflame_crit"
+      ],
+      "active": null,
+      "score": 77.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "hextech_alternator": 1,
+        "needlessly_large_rod": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "detonation_orb"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/shadowflame.png"
+    },
+    {
+      "id": "zhonyas_hourglass",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Zhonya's Hourglass",
+        "+10% magic damage  +5 defense\n[c/6EE7B7:Active: Time Stop (18s CD)]\nBecome invulnerable but unable to act.",
+        "[c/6EE7B7:Active: Time Stop (18s CD)]\nEnter stasis for 2.5s. You cannot act or take\ndamage. If automatic activation is enabled,\nsurvive a lethal blow at 1 life. Fixed cooldown."
+      ],
+      "stats": {
+        "magicDamagePct": 10,
+        "defense": 5
+      },
+      "passive": [],
+      "active": "zhonya_stasis",
+      "score": 62.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "needlessly_large_rod": 1,
+        "seekers_armguard": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "wooglets_witchcap"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/zhonyas_hourglass.png"
+    },
+    {
+      "id": "rabadons_deathcap",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Rabadon's Deathcap",
+        "+16% magic damage\n[c/FFD166:Magical Opus]\nAmplifies total magic damage by 12%.",
+        "[c/FFD166:Magical Opus]\nMultiply total magic damage by 1.12. Only the\nstrongest amplifier applies."
+      ],
+      "stats": {
+        "magicDamagePct": 16
+      },
+      "passive": [
+        "rabadon_amp"
+      ],
+      "active": null,
+      "score": 64.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "needlessly_large_rod": 2
+      },
+      "mats": [
+        {
+          "item": "FragmentNebula",
+          "count": 6
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [
+        "wooglets_witchcap"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/rabadons_deathcap.png"
+    },
+    {
+      "id": "ardent_censer",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Ardent Censer",
+        "+7.2% magic damage  +4.8% movement speed\n+8% Heal & Shield Power  +2 mana regeneration\n+8% summon damage\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n6% attack speed.",
+        "[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +6% attack\nspeed. Enchanter pulses also grant 6% attack speed\nand 10% summon damage."
+      ],
+      "stats": {
+        "magicDamagePct": 7.2,
+        "moveSpeedPct": 4.8,
+        "healShieldPowerPct": 8.0,
+        "manaRegen": 2,
+        "summonDamagePct": 8
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 115.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "aether_wisp": 1,
+        "forbidden_idol": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/ardent_censer.png"
+    },
+    {
+      "id": "echoes_of_helia",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Echoes of Helia",
+        "+24 max life  +5.6% magic damage\n+20 Ability Haste  +2 mana regeneration\n[c/FFD166:Soul Siphon]\nMagic hits heal a nearby ally every 5s.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Soul Siphon]\nA magic hit heals one injured teammate within 30\ntiles for 2% of their max life. Cooldown 5s."
+      ],
+      "stats": {
+        "maxLife": 24,
+        "magicDamagePct": 5.6,
+        "abilityHaste": 20.0,
+        "manaRegen": 2
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 100.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kindlegem": 1,
+        "bandleglass_mirror": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        36,
+        36
+      ],
+      "sprite": "assets/items/echoes_of_helia.png"
+    },
+    {
+      "id": "moonstone_renewer",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Moonstone Renewer",
+        "+24 max life  +4% magic damage\n+20 Ability Haste  +2 mana regeneration\n[c/FFD166:Starlit Grace]\nHeal up to two nearby allies every 4s.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Starlit Grace]\nEvery 4s, heal up to two injured teammates within\n30 tiles for 2% of their max life each."
+      ],
+      "stats": {
+        "maxLife": 24,
+        "magicDamagePct": 4.0,
+        "abilityHaste": 20.0,
+        "manaRegen": 2
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 93.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kindlegem": 1,
+        "bandleglass_mirror": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "diadem_of_songs"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/moonstone_renewer.png"
+    },
+    {
+      "id": "shurelyas_battlesong",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Shurelya's Battlesong",
+        "+8% magic damage  +4.8% movement speed\n+15 Ability Haste  +2 mana regeneration\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n12% movement speed.",
+        "[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +12%\nmovement speed."
+      ],
+      "stats": {
+        "magicDamagePct": 8.0,
+        "moveSpeedPct": 4.8,
+        "abilityHaste": 15.0,
+        "manaRegen": 2
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 91.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "aether_wisp": 1,
+        "bandleglass_mirror": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/shurelyas_battlesong.png"
+    },
+    {
+      "id": "staff_of_flowing_water",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Staff of Flowing Water",
+        "+5.6% magic damage  +10 Ability Haste\n+8% Heal & Shield Power  +2 mana regeneration\n+8% summon damage\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n6% magic damage.",
+        "[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +6% magic\ndamage. Enchanter pulses also grant 6% magic\ndamage and 10% summon damage."
+      ],
+      "stats": {
+        "magicDamagePct": 5.6,
+        "abilityHaste": 10.0,
+        "healShieldPowerPct": 8.0,
+        "manaRegen": 2,
+        "summonDamagePct": 8
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 116.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "fiendish_codex": 1,
+        "forbidden_idol": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "puppeteer"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/staff_of_flowing_water.png"
+    },
+    {
+      "id": "knights_vow",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Knight's Vow",
+        "+24 max life  +6 defense\n+10 Ability Haste  +2 life regeneration\n[c/FFD166:Sacrifice]\nTake 5% of a nearby ally’s damage.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Sacrifice]\nTake 5% of damage for teammates within 30 tiles,\nup to 3% of your max life per hit."
+      ],
+      "stats": {
+        "maxLife": 24,
+        "defense": 6,
+        "abilityHaste": 10.0,
+        "lifeRegen": 2
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 86.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kindlegem": 1,
+        "chain_vest": 1,
+        "rejuvenation_bead": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/knights_vow.png"
+    },
+    {
+      "id": "mikaels_blessing",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Mikael's Blessing",
+        "+30 max life  +15 Ability Haste\n+9.6% Heal & Shield Power  +2 mana regeneration\n[c/FFD166:Purify]\nCleanse a nearby ally every 40s.",
+        "[c/FFD166:Purify]\nRemove disabling effects from one teammate within\n30 tiles every 40s. Does not remove potion\nsickness or cooldowns."
+      ],
+      "stats": {
+        "maxLife": 30,
+        "abilityHaste": 15.0,
+        "healShieldPowerPct": 9.6,
+        "manaRegen": 2
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 105.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "kindlegem": 1,
+        "forbidden_idol": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/mikaels_blessing.png"
+    },
+    {
+      "id": "redemption",
+      "slot": "accessory",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Redemption",
+        "+4.8% magic damage  +15 Ability Haste\n+8% Heal & Shield Power  +2 mana regeneration\n[c/FFD166:Redemption]\nCall a healing zone when you or a nearby\nally fall below 45% life.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Redemption]\nWhen you or an ally within 30 tiles fall below 45%\nlife, create a healing zone after 2.5s. Restores\nup to 18% max life. Fixed 45s cooldown and 40s\nlockout per recipient."
+      ],
+      "stats": {
+        "magicDamagePct": 4.8,
+        "abilityHaste": 15.0,
+        "healShieldPowerPct": 8.0,
+        "manaRegen": 2
+      },
+      "passive": [
+        "redemption_heal"
+      ],
+      "active": null,
+      "score": 92.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "fiendish_codex": 1,
+        "forbidden_idol": 1
+      },
+      "mats": [
+        {
+          "item": "SoulofLight",
+          "count": 5
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "diadem_of_songs"
+      ],
+      "size": [
+        46,
+        46
+      ],
+      "sprite": "assets/items/redemption.png"
+    },
+    {
+      "id": "imperial_mandate",
+      "slot": "weapon",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Imperial Mandate",
+        "[c/FFD166:Coordinated Fire]\nWhip marks cause hits to deal extra damage.\n[c/9AA0A6:Scales with Weapon Damage]",
+        "[c/FFD166:Coordinated Fire]\nWhip marks add 30% of weapon damage to your summon\nhits or a teammate’s hits, once per target every\n0.75s."
+      ],
+      "stats": {},
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 180.0,
+      "weapon": {
+        "damageClass": "SummonMeleeSpeed",
+        "baseDamage": 66,
+        "useTime": 22,
+        "knockback": 3.5,
+        "shootSpeed": 12.0,
+        "archetype": "summon_whip"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "amplifying_tome": 2,
+        "bandleglass_mirror": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/imperial_mandate.png"
+    },
+    {
+      "id": "dawncore",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Dawncore",
+        "+7.2% magic damage  +10% Heal & Shield Power\n+2 mana regeneration  +10% summon damage\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n6% attack speed.",
+        "[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +6% attack\nspeed."
+      ],
+      "stats": {
+        "magicDamagePct": 7.2,
+        "healShieldPowerPct": 10,
+        "manaRegen": 2,
+        "summonDamagePct": 10
+      },
+      "passive": [
+        "ally_aura_tether"
+      ],
+      "active": null,
+      "score": 115.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "blasting_wand": 1,
+        "forbidden_idol": 2
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "puppeteer"
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "sprite": "assets/items/dawncore.png"
+    },
+    {
+      "id": "frozen_heart",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Frozen Heart",
+        "+40 max mana  +9 defense\n+20 Ability Haste\n[c/FFD166:Frozen Heart]\nSlow nearby non-boss foes by 15%.\nThey deal 8% less damage to you.",
+        "[c/FFD166:Frozen Heart]\nWithin 22 tiles, non-boss enemies move 15% slower\nand deal 8% less contact and projectile damage to\nyou."
+      ],
+      "stats": {
+        "maxMana": 40,
+        "defense": 9,
+        "abilityHaste": 20.0
+      },
+      "passive": [
+        "frozen_heart_aura"
+      ],
+      "active": null,
+      "score": 100.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "wardens_mail": 1,
+        "glacial_buckler": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "black_hole_gauntlet"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/frozen_heart.png"
+    },
+    {
+      "id": "zzrot_portal",
+      "slot": "weapon",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Zz'Rot Portal",
+        "[c/FFD166:Void Swarm]\nOpen a portal for up to three Voidspawn.",
+        "[c/FFD166:Void Swarm]\nSpawn a Voidspawn every 1.5s before haste. Limit\nthree, or four while promoted, including alternate\nattacks."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc"
+      ],
+      "active": null,
+      "score": 248.57,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 58,
+        "useTime": 14,
+        "knockback": 3.0,
+        "shootSpeed": 12.0,
+        "mana": 12,
+        "archetype": "summon_zzrot"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "chain_vest": 1,
+        "negatron_cloak": 1,
+        "aether_wisp": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "reality_fracture"
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/zzrot_portal.png"
+    },
+    {
+      "id": "banner_of_command",
+      "slot": "active_accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Banner of Command",
+        "+7 defense  +16 Magic Resist\n+15 Ability Haste\n[c/FFD166:Siege Commander]\nGain one sentry slot. Whip hits can\ntrigger Hand of Baron.\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n8% defense.\n[c/6EE7B7:Active: Hand of Baron (20s CD)]\nPromote your nearest LoL sentry\n(portals count) and buff nearby allies.",
+        "[c/FFD166:Siege Commander]\n+1 sentry slots. Whip hits trigger Hand of Baron\nwhen ready.\n[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +8%\ndefense.\n[c/6EE7B7:Active: Hand of Baron (20s CD)]\nPromote your nearest LoL sentry for 12s, including\nportals. Gain +12% summon damage and whip speed.\nNearby allies gain 8 defense, 15 magic resist and\n10% movement speed.\nDedicated slot stats\n+4 defense\n+11.9 Magic Resist\n+11.1 Ability Haste\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "defense": 7,
+        "magicResist": 16,
+        "abilityHaste": 15
+      },
+      "passive": [
+        "banner_sentry_slot",
+        "ally_aura_tether"
+      ],
+      "active": "hand_of_baron",
+      "score": 99.7,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "glacial_buckler": 1,
+        "forbidden_idol": 1,
+        "negatron_cloak": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "diadem_of_songs"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/banner_of_command.png"
+    },
+    {
+      "id": "thornmail",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Thornmail",
+        "+18 max life  +10 defense\n[c/FFD166:Grievous Wounds]\nHits reduce defense by 8.\n[c/FFD166:Thorns]\nReflect contact damage back at attackers.",
+        "[c/FFD166:Grievous Wounds]\nHits reduce enemy defense by 8 for 4s. Only the\nstrongest reduction applies.\n[c/FFD166:Thorns]\nReflect half of contact damage plus 35% of defense\nas magic damage. Returns diminish above 18% of max\nlife."
+      ],
+      "stats": {
+        "maxLife": 18,
+        "defense": 10
+      },
+      "passive": [
+        "grievous_wounds",
+        "thorn_reflect"
+      ],
+      "active": null,
+      "score": 61.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "bramble_vest": 1,
+        "chain_vest": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        32,
+        32
+      ],
+      "sprite": "assets/items/thornmail.png"
+    },
+    {
+      "id": "randuins_omen",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Randuin's Omen",
+        "+35 max life  +8 defense\n[c/6EE7B7:Active: Humility (12s CD)]\nSlow nearby foes and weaken boss armor.",
+        "[c/6EE7B7:Active: Humility (12s CD)]\nShockwave within 12 tiles slows non-bosses by 25%\nfor 3.0s and inflicts Ichor on bosses instead.\nHaste reduces cooldown.\nDedicated slot stats\n+31 max life\n+7 defense"
+      ],
+      "stats": {
+        "maxLife": 35,
+        "defense": 8
+      },
+      "passive": [],
+      "active": "randuin_slow",
+      "score": 67.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "wardens_mail": 1,
+        "giants_belt": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "black_hole_gauntlet"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/randuins_omen.png"
+    },
+    {
+      "id": "spirit_visage",
+      "slot": "accessory",
+      "tier": 6,
+      "tierId": "T6_MechBosses",
+      "rarity": "Pink",
+      "text": [
+        "Spirit Visage",
+        "+48 max life  +10 Ability Haste\n+2 life regeneration  +26 Magic Resist\n[c/FFD166:Boundless Vitality]\nBoost healing and shields by 18%.",
+        "[c/FFD166:Boundless Vitality]\nHealing and shielding increase by 18%, up to 40%\nacross all sources.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 48,
+        "abilityHaste": 10.0,
+        "lifeRegen": 2,
+        "magicResist": 26
+      },
+      "passive": [
+        "spirit_amp"
+      ],
+      "active": null,
+      "score": 138.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "spectres_cowl": 1,
+        "kindlegem": 1
+      },
+      "mats": [
+        {
+          "item": "HallowedBar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "cloak_of_starry_night"
+      ],
+      "size": [
+        44,
+        44
+      ],
+      "sprite": "assets/items/spirit_visage.png"
+    },
+    {
+      "id": "force_of_nature",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Force of Nature",
+        "+48 max life  +4.8% movement speed\n+30 Magic Resist\n[c/FFD166:Steadfast]\nProjectile hits build Magic Resist.\nFull stacks grant movement speed.",
+        "[c/FFD166:Steadfast]\nEach projectile hit grants 3 Magic Resist for 6s.\nAt six stacks gain 12% movement speed.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 48,
+        "moveSpeedPct": 4.8,
+        "magicResist": 30
+      },
+      "passive": [
+        "fon_steadfast"
+      ],
+      "active": null,
+      "score": 123.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "negatron_cloak": 1,
+        "ruby_crystal": 1,
+        "winged_moonplate": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/force_of_nature.png"
+    },
+    {
+      "id": "hollow_radiance",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Hollow Radiance",
+        "+48 max life  +5 Ability Haste\n+2 life regeneration  +22 Magic Resist\n[c/FFD166:Immolate]\nBurn within 7 tiles each second.\nShadowflame. Ash wave on kill.\n[c/9AA0A6:Scales with Defense, Bonus Life]",
+        "[c/FFD166:Immolate]\nBurn foes within 7 tiles once per second. Base\ndamage is 30 plus 50% of defense and 3.5% of bonus\nlife, scaled by progression. Shadowflame (2s).\nDeath within 3s releases an ash wave.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 48,
+        "abilityHaste": 5,
+        "lifeRegen": 2,
+        "magicResist": 22
+      },
+      "passive": [
+        "immolate"
+      ],
+      "active": null,
+      "score": 118.6,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "bamis_cinder": 1,
+        "spectres_cowl": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "void_immolation"
+      ],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/hollow_radiance.png"
+    },
+    {
+      "id": "sunfire_aegis",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Sunfire Aegis",
+        "+42 max life  +8 defense\n+5 Ability Haste\n[c/FFD166:Immolate]\nBurn within 7 tiles each second.\nHellfire\n[c/9AA0A6:Scales with Defense, Bonus Life]",
+        "[c/FFD166:Immolate]\nBurn foes within 7 tiles once per second. Base\ndamage is 32 plus 60% of defense and 4% of bonus\nlife, scaled by progression. Hellfire (2.5s)."
+      ],
+      "stats": {
+        "maxLife": 42,
+        "defense": 8,
+        "abilityHaste": 5
+      },
+      "passive": [
+        "immolate"
+      ],
+      "active": null,
+      "score": 84.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "bamis_cinder": 1,
+        "chain_vest": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "void_immolation"
+      ],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/sunfire_aegis.png"
+    },
+    {
+      "id": "unending_despair",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Unending Despair",
+        "+48 max life  +8 defense\n+10 Ability Haste\n[c/FFD166:Anguish]\nDrain nearby enemies every 4s in combat.\n[c/9AA0A6:Scales with Defense, Bonus Life, Max Life]",
+        "[c/FFD166:Anguish]\nEvery 4s in combat, hit enemies within 10 tiles\nfor 35 base damage plus 50% defense and 3% bonus\nlife, scaled by progression. Heal 0.8% max life\neach, up to 3% per cycle, subject to the shared\nhealing limit. Shared combat healing is limited to\n1.5% max life per second."
+      ],
+      "stats": {
+        "maxLife": 48,
+        "defense": 8,
+        "abilityHaste": 10
+      },
+      "passive": [
+        "unending_anguish"
+      ],
+      "active": null,
+      "score": 101.2,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "chain_vest": 1,
+        "kindlegem": 1,
+        "ruby_crystal": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/unending_despair.png"
+    },
+    {
+      "id": "dead_mans_plate",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Dead Man's Plate",
+        "+42 max life  +9 defense\n+4.8% movement speed\n[c/FFD166:Momentum]\nMoving charges your next physical hit.\nIt deals extra damage and slows.",
+        "[c/FFD166:Momentum]\nMovement builds up to 100 Momentum and 15%\nmovement speed. Your next physical hit spends it\nfor bonus damage and slows the target."
+      ],
+      "stats": {
+        "maxLife": 42,
+        "defense": 9,
+        "moveSpeedPct": 4.8
+      },
+      "passive": [
+        "dead_mans_momentum"
+      ],
+      "active": null,
+      "score": 92.7,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "winged_moonplate": 1,
+        "ruby_crystal": 1,
+        "chain_vest": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        50,
+        50
+      ],
+      "sprite": "assets/items/dead_mans_plate.png"
+    },
+    {
+      "id": "iceborn_gauntlet",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Iceborn Gauntlet",
+        "+36 max life  +8 defense\n+20 Ability Haste\n[c/FFD166:Spellblade]\nMelee hits deal 30% extra damage every 1.5s\nand slow non-boss foes by 20%.",
+        "[c/FFD166:Spellblade]\nEvery 1.5s, a melee hit deals 30% extra damage and\nslows non-boss enemies by 20% for 1.5s. Haste\nreduces the cooldown."
+      ],
+      "stats": {
+        "maxLife": 36,
+        "defense": 8,
+        "abilityHaste": 20.0
+      },
+      "passive": [
+        "spellblade"
+      ],
+      "active": null,
+      "score": 112.4,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "sheen": 1,
+        "ruby_crystal": 1,
+        "chain_vest": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "black_hole_gauntlet"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/iceborn_gauntlet.png"
+    },
+    {
+      "id": "kaenic_rookern",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Kaenic Rookern",
+        "+48 max life  +2 life regeneration\n+38 Magic Resist\n[c/FFD166:Magebane Shield]\nGain a shield after 12s out of combat.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Magebane Shield]\nAfter 12s out of combat, gain a projectile shield\nworth 15% of max life.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 48,
+        "lifeRegen": 2,
+        "magicResist": 38
+      },
+      "passive": [
+        "kaenic_shield"
+      ],
+      "active": null,
+      "score": 142.8,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "spectres_cowl": 1,
+        "negatron_cloak": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "cloak_of_starry_night"
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/kaenic_rookern.png"
+    },
+    {
+      "id": "heartsteel",
+      "slot": "accessory",
+      "tier": 7,
+      "tierId": "T7_Plantera",
+      "rarity": "Lime",
+      "text": [
+        "Heartsteel",
+        "+85 max life  +2 life regeneration\n[c/FFD166:Colossal Consumption]\nCharge near foes to empower a hit\nand gain permanent life.\n[c/9AA0A6:Scales with Bonus Life, Defense]",
+        "[c/FFD166:Colossal Consumption]\nCharge for 3s within 20 tiles. Hit at close range\nfor a scaling base of 45 plus 35% of bonus life\nand 85% of defense. Gain 4 permanent life, up to\n80 before scaling. Cooldown per target: 12s for\nbosses, 15s otherwise."
+      ],
+      "stats": {
+        "maxLife": 85,
+        "lifeRegen": 2
+      },
+      "passive": [
+        "heartsteel_bonk"
+      ],
+      "active": null,
+      "score": 92.5,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "giants_belt": 2,
+        "crystalline_bracer": 1
+      },
+      "mats": [
+        {
+          "item": "ChlorophyteBar",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "atmas_reckoning",
+        "gargoyle_stoneplate"
+      ],
+      "size": [
+        36,
+        36
+      ],
+      "sprite": "assets/items/heartsteel.png"
+    },
+    {
+      "id": "warmogs_armor",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Warmog's Armor",
+        "+90 max life  +3 life regeneration\n[c/FFD166:Warmog's Heart]\n[c/FFB38A:Requires 120 bonus life and 70 defense.]\nHeal rapidly after 6s without life loss.\n[c/9AA0A6:Scales with Max Life]",
+        "[c/FFD166:Warmog's Heart]\nRequires 120 bonus life and 70 defense. After 6s\nwithout direct life loss, heal 2.5% of max life\nper second and move 10% faster. Shielded hits set\nthe timer back 2.5s."
+      ],
+      "stats": {
+        "maxLife": 90,
+        "lifeRegen": 3
+      },
+      "passive": [
+        "warmogs_heart"
+      ],
+      "active": null,
+      "score": 105.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "giants_belt": 2,
+        "crystalline_bracer": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "cloak_of_starry_night"
+      ],
+      "size": [
+        52,
+        52
+      ],
+      "sprite": "assets/items/warmogs_armor.png"
+    },
+    {
+      "id": "jaksho_the_protean",
+      "slot": "accessory",
+      "tier": 9,
+      "tierId": "T9_Cultist",
+      "rarity": "Cyan",
+      "text": [
+        "Jak'Sho, The Protean",
+        "+42 max life  +7 defense\n+29 Magic Resist\n[c/FFD166:Voidborn Resilience]\nAfter 5s in combat, gain 15% defense\nand Magic Resist.",
+        "[c/FFD166:Voidborn Resilience]\nAfter 5s in combat, gain 15% defense and Magic\nResist until combat ends.\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+      ],
+      "stats": {
+        "maxLife": 42,
+        "defense": 7,
+        "magicResist": 29
+      },
+      "passive": [
+        "jaksho_resilience"
+      ],
+      "active": null,
+      "score": 133.1,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "giants_belt": 1,
+        "chain_vest": 1,
+        "negatron_cloak": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentSolar",
+          "count": 6
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "gargoyle_stoneplate"
+      ],
+      "size": [
+        48,
+        48
+      ],
+      "sprite": "assets/items/jaksho_the_protean.png"
+    },
+    {
+      "id": "titans_resolve",
+      "slot": "accessory",
+      "tier": 8,
+      "tierId": "T8_Golem",
+      "rarity": "Yellow",
+      "text": [
+        "Titan's Resolve",
+        "+7 defense  +6% attack speed\n+5% all damage\n[c/FFD166:Titan's Resolve]\nHits dealt or taken build power.\n[c/FFE58A:Become a Colossus at 25 stacks.]",
+        "[c/FFD166:Titan's Resolve]\nDeal or take damage to build up to 25 stacks for\n10s. Each adds 0.4% damage. Every three grant 1\ndefense. At full stacks gain 6% damage reduction,\n15% thorns, knockback immunity and 1 life per\nsecond."
+      ],
+      "stats": {
+        "defense": 7,
+        "attackSpeedPct": 6,
+        "allDamagePct": 5
+      },
+      "passive": [
+        "colossus_resolve"
+      ],
+      "active": null,
+      "score": 80.0,
+      "weapon": null,
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "recurve_bow": 1,
+        "chain_vest": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [
+        "gargoyle_stoneplate"
+      ],
+      "size": [
+        54,
+        54
+      ],
+      "sprite": "assets/items/titans_resolve.png"
+    },
+    {
+      "id": "prismatic_anvil",
+      "slot": "relic",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Prismatic Anvil",
+        "Use to choose one of four Prismatic relics.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": null,
+      "weapon": null,
+      "method": "drop",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [
+        "dragonheart",
+        "gamblers_blade",
+        "talisman_of_ascension",
+        "the_golden_spatula"
+      ],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/prismatic_anvil.png"
+    }
+  ]
+}

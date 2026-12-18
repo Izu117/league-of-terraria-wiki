@@ -1,0 +1,408 @@
+"""Sync League of Terraria SSOT data, en-US localization, and item sprites into public/ (stdlib only)."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import date
+import getpass
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import sys
+
+ANVIL = "prismatic_anvil"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+WIN_DRIVE_PATH_RE = re.compile(
+    r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]+(?:Users|Windows|Program Files|[A-Za-z0-9._-]+[/\\]+)",
+    re.IGNORECASE,
+)
+FORBIDDEN_MARKERS = (
+    "ddragon_ref",
+    "refs/",
+)
+VIET_DIACRITIC_RE = re.compile(
+    r"[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]"
+)
+DEFAULT_LEGAL = (
+    'League of Terraria was created under Riot Games\' "Legal Jibber Jabber" '
+    "policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project."
+)
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def parse_build_txt(path: Path) -> dict[str, str]:
+    info: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        info[k.strip()] = v.strip()
+    return info
+
+
+def parse_legal_line(path: Path) -> str:
+    if not path.is_file():
+        return DEFAULT_LEGAL
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if "Legal Jibber Jabber" in line:
+            return line.strip()
+    return DEFAULT_LEGAL
+
+
+def parse_localization_en(mod_root: Path) -> dict[str, list[str]]:
+    path = mod_root / "Localization/en-US_Mods.LeagueOfItemsReborn.hjson"
+    raw = path.read_text(encoding="utf-8-sig")
+    result: dict[str, list[str]] = {}
+    for key, body in re.findall(r"(?ms)^[ \t]+(LoI_\w+|PrismaticAnvilItem):\s*\{(.*?)^[ \t]+\}", raw):
+        fields: dict[str, str] = {}
+        name_m = re.search(r"(?m)^\s*DisplayName:[ \t]*(.*)$", body)
+        if name_m:
+            val = name_m.group(1).strip().rstrip(",")
+            fields["DisplayName"] = json.loads(val) if val.startswith('"') else val
+        tip_block = re.search(r"Tooltip:\s*'''\s*\n(.*?)\n\s*'''", body, re.S)
+        if tip_block:
+            fields["Tooltip"] = "\n".join(line.strip() for line in tip_block.group(1).splitlines())
+        else:
+            tip_line = re.search(r"(?m)^\s*Tooltip:[ \t]*(.*)$", body)
+            if tip_line:
+                val = tip_line.group(1).strip().rstrip(",")
+                fields["Tooltip"] = json.loads(val) if val.startswith('"') else val
+        shift = re.search(r"ShiftTooltip:\s*'''\s*\n(.*?)\n\s*'''", body, re.S)
+        detail = "\n".join(line.strip() for line in shift[1].splitlines()) if shift else ""
+        tip = fields.get("Tooltip", "")
+        if detail and tip:
+            lines = tip.splitlines()
+            if lines and "hold shift" in lines[-1].lower():
+                lines = lines[:-1]
+            tip = "\n".join(lines).strip()
+        result[key] = [fields.get("DisplayName", key), tip, detail]
+    return result
+
+
+def read_png_checked(path: Path, label: str) -> tuple[bytes, list[int]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing PNG asset: {label}")
+    data = path.read_bytes()
+    if not data.startswith(PNG_MAGIC) or len(data) < 24:
+        raise ValueError(f"Invalid PNG header: {label}")
+    w, h = struct.unpack(">II", data[16:24])
+    if w <= 0 or h <= 0:
+        raise ValueError(f"Invalid PNG dimensions for {label}: {w}x{h}")
+    return data, [w, h]
+
+
+def write_bytes_idempotent(target: Path, data: bytes, check_only: bool, drifts: list[str]) -> bool:
+    if target.is_file() and target.read_bytes() == data:
+        return False
+    if check_only:
+        drifts.append(target.as_posix())
+        return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return True
+
+
+def dump_json_bytes(obj: object) -> bytes:
+    return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def _build_privacy_terms() -> tuple[str, ...]:
+    terms = list(FORBIDDEN_MARKERS)
+    try:
+        user = getpass.getuser().strip()
+    except Exception:
+        user = ""
+    if len(user) >= 4:
+        terms.append(user)
+    extra = os.environ.get("LOI_PRIVACY_TERMS", "")
+    for part in extra.split(","):
+        term = part.strip()
+        if term:
+            terms.append(term)
+    return tuple(dict.fromkeys(terms))
+
+
+def scan_text_for_leaks(text: str, label: str) -> None:
+    drive_match = WIN_DRIVE_PATH_RE.search(text)
+    if drive_match:
+        raise ValueError(f"Forbidden Windows path '{drive_match.group(0)}' found in {label}")
+    lower = text.lower()
+    for marker in _build_privacy_terms():
+        if marker.lower() in lower:
+            raise ValueError(f"Forbidden path/marker '{marker}' found in {label}")
+    cleaned = text.replace("Bézier", "Bezier").replace("bézier", "bezier")
+    match = VIET_DIACRITIC_RE.search(cleaned)
+    if match:
+        raise ValueError(f"Unexpected non-English Vietnamese character '{match.group(0)}' in {label}")
+
+
+def build_catalog(mod_root: Path) -> tuple[dict, list[tuple[str, bytes]], int]:
+    items = read_json(mod_root / "Assets/Data/items_compiled.json")["items"]
+    graph_nodes = read_json(mod_root / "data/crafting_graph.json")["nodes"]
+    graph = {n["id"]: n for n in graph_nodes}
+    weights = read_json(mod_root / "data/stats.json")["statWeights"]
+    tiers = sorted(read_json(mod_root / "data/tiers.json")["tiers"], key=lambda t: t["order"])
+    tier_order = {t["id"]: t["order"] for t in tiers}
+    en_loc = parse_localization_en(mod_root)
+
+    rows: dict[str, dict] = {}
+    relics: list[str] = []
+    icon_blobs: list[tuple[str, bytes]] = []
+    weapon_count = 0
+
+    for item in items:
+        key = item["id"]
+        recipe = item["recipe"]
+        method = recipe.get("obtainMethod") or item.get("obtainMethod") or "craft"
+        if method == "moonlord_relic":
+            relics.append(key)
+        weapon = item.get("weaponData")
+        if weapon:
+            weapon_count += 1
+            score = round(weapon["baseDamage"] * 60 / weapon["useTime"], 2)
+        else:
+            score = round(sum(float(v) * weights.get(k, 1) for k, v in item["stats"].items()), 2)
+
+        sprite_bytes, size = read_png_checked(
+            mod_root / "Assets/Textures/Items" / f"{key}.png",
+            f"item:{key}",
+        )
+        icon_blobs.append((f"assets/items/{key}.png", sprite_bytes))
+
+        gold = round(item["terrariaValueCopper"] / 10000, 2) if method == "shop" else None
+        rows[key] = {
+            "id": key,
+            "slot": item["slotType"],
+            "tier": tier_order[item["tier"]],
+            "tierId": item["tier"],
+            "rarity": item.get("rarity", "White"),
+            "text": en_loc[item["internalName"]],
+            "stats": item.get("stats", {}),
+            "passive": [p["id"] for p in item.get("passives", [])],
+            "active": (item.get("active") or {}).get("id"),
+            "score": score,
+            "weapon": weapon,
+            "method": method,
+            "gold": gold,
+            "parts": dict(Counter(recipe.get("components", []))),
+            "mats": recipe.get("terrariaMaterials", []),
+            "station": recipe.get("station", "") if method == "craft" else "",
+            "upgrades": list(dict.fromkeys(graph[key]["upgradesInto"])),
+            "size": size,
+            "sprite": f"assets/items/{key}.png",
+        }
+
+    if len(rows) != len(items) or set(rows) != set(graph):
+        raise ValueError("Item count mismatch between items_compiled.json and crafting_graph.json")
+
+    for key, row in rows.items():
+        expected_upgrades = {k for k, v in rows.items() if key in v["parts"]}
+        if set(row["upgrades"]) != expected_upgrades:
+            raise ValueError(f"Asymmetric upgradesInto for item '{key}'")
+        if not rows.keys() >= row["parts"].keys():
+            raise ValueError(f"Unresolved component link for item '{key}'")
+
+    anvil_text = ["Prismatic Anvil", "Dropped by Moon Lord. Use to choose one relic below.", ""]
+    entry = en_loc.get("PrismaticAnvilItem")
+    if entry and entry[1]:
+        anvil_text = [entry[0], entry[1], entry[2] if len(entry) > 2 else ""]
+
+    anvil_bytes, anvil_size = read_png_checked(
+        mod_root / "Assets/Textures/Items_Custom" / f"{ANVIL}.png",
+        f"item:{ANVIL}",
+    )
+    icon_blobs.append((f"assets/items/{ANVIL}.png", anvil_bytes))
+
+    rows[ANVIL] = {
+        "id": ANVIL,
+        "slot": "relic",
+        "tier": tiers[-1]["order"],
+        "tierId": tiers[-1]["id"],
+        "rarity": tiers[-1]["rarity"],
+        "text": anvil_text,
+        "stats": {},
+        "passive": [],
+        "active": None,
+        "score": None,
+        "weapon": None,
+        "method": "drop",
+        "gold": None,
+        "parts": {},
+        "mats": [],
+        "station": "",
+        "upgrades": relics,
+        "size": anvil_size,
+        "sprite": f"assets/items/{ANVIL}.png",
+    }
+
+    catalog = {
+        "locale": "en-US",
+        "anvil": ANVIL,
+        "tiers": tiers,
+        "items": list(rows.values()),
+    }
+    return catalog, icon_blobs, weapon_count
+
+
+def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tuple[int, int]:
+    entries = 0
+    clips_present = 0
+    seen_ids: set[str] = set()
+    slices = showcase.get("slices", [])
+    if not isinstance(slices, list) or not slices:
+        raise ValueError("showcase.json must contain a non-empty 'slices' array")
+
+    for spec_id in showcase.get("hero", {}).get("specimens", []):
+        if spec_id not in valid_ids:
+            raise ValueError(f"Hero specimen '{spec_id}' does not exist in compiled catalog")
+
+    out_resolved = out_dir.resolve()
+    for sl in slices:
+        if not sl.get("id"):
+            raise ValueError("Every showcase slice requires an 'id'")
+        items = sl.get("items", [])
+        for entry in items:
+            item_id = entry.get("id")
+            if item_id not in valid_ids:
+                raise ValueError(f"Showcase item '{item_id}' does not exist in compiled catalog")
+            if item_id in seen_ids:
+                raise ValueError(f"Duplicate showcase item '{item_id}'")
+            seen_ids.add(item_id)
+            entries += 1
+            media = entry.get("media")
+            if media is not None:
+                for field in ("mp4", "poster"):
+                    rel = media.get(field)
+                    if not rel or not isinstance(rel, str):
+                        raise ValueError(f"Showcase item '{item_id}' media.{field} must be a non-empty string")
+                    target = (out_dir / rel).resolve()
+                    if not target.is_relative_to(out_resolved):
+                        raise ValueError(f"Unsafe media path outside public/: {rel}")
+                    if not target.is_file():
+                        raise FileNotFoundError(f"Missing media asset for '{item_id}': {rel}")
+                clips_present += 1
+    return entries, clips_present
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Sync League of Terraria SSOT data (en-US) into public/")
+    parser.add_argument(
+        "--mod-root",
+        type=Path,
+        default=Path(os.environ.get("LOI_MOD_ROOT") or (Path(__file__).resolve().parents[2] / "LeagueOfItemsReborn")),
+    )
+    parser.add_argument("--out", type=Path, default=Path("public"))
+    parser.add_argument("--showcase", type=Path, default=Path("data/showcase.json"))
+    parser.add_argument("--build-date", default=date.today().isoformat())
+    parser.add_argument("--check", action="store_true", help="Verify public/ matches inputs without writing")
+    args = parser.parse_args()
+
+    mod_root = args.mod_root.resolve()
+    out_dir = args.out.resolve()
+    showcase_path = args.showcase.resolve()
+
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.build_date):
+        print(f"error: invalid --build-date '{args.build_date}' (expected YYYY-MM-DD)", file=sys.stderr)
+        return 1
+    if not mod_root.is_dir():
+        print(f"error: --mod-root not found: {mod_root}", file=sys.stderr)
+        return 1
+    if not showcase_path.is_file():
+        print(f"error: --showcase not found: {showcase_path}", file=sys.stderr)
+        return 1
+
+    build_info = parse_build_txt(mod_root / "build.txt")
+    legal_line = parse_legal_line(mod_root / "description.txt")
+    catalog, icon_blobs, weapon_count = build_catalog(mod_root)
+    valid_ids = {item["id"] for item in catalog["items"]}
+
+    brand_blobs: list[tuple[str, bytes]] = []
+    for name in ("icon.png", "icon_small.png"):
+        blob, _ = read_png_checked(mod_root / name, f"brand:{name}")
+        brand_blobs.append((f"assets/brand/{name}", blob))
+
+    showcase = read_json(showcase_path)
+    showcase_entries, clips_present = validate_showcase(showcase, valid_ids, out_dir)
+
+    meta = {
+        "displayName": build_info.get("displayName", "League of Terraria"),
+        "author": build_info.get("author", "Izu"),
+        "version": build_info.get("version", "0.0.0"),
+        "locale": "en-US",
+        "legalLine": legal_line,
+        "syncDate": args.build_date,
+        "totalItems": len(catalog["items"]) - 1,
+        "catalogCount": len(catalog["items"]),
+        "weapons": weapon_count,
+        "showcaseCount": showcase_entries,
+        "clipsPresent": clips_present,
+        "clipsPending": showcase_entries - clips_present,
+    }
+
+    catalog_bytes = dump_json_bytes(catalog)
+    showcase_bytes = dump_json_bytes(showcase)
+    meta_bytes = dump_json_bytes(meta)
+
+    for label, blob in (
+        ("public/data/catalog.json", catalog_bytes),
+        ("public/data/showcase.json", showcase_bytes),
+        ("public/data/meta.json", meta_bytes),
+    ):
+        scan_text_for_leaks(blob.decode("utf-8"), label)
+
+    drifts: list[str] = []
+    icons_updated = 0
+    for rel, blob in icon_blobs + brand_blobs:
+        if write_bytes_idempotent(out_dir / rel, blob, args.check, drifts):
+            if rel.startswith("assets/items/"):
+                icons_updated += 1
+
+    write_bytes_idempotent(out_dir / "data/catalog.json", catalog_bytes, args.check, drifts)
+    write_bytes_idempotent(out_dir / "data/showcase.json", showcase_bytes, args.check, drifts)
+    write_bytes_idempotent(out_dir / "data/meta.json", meta_bytes, args.check, drifts)
+    write_bytes_idempotent(out_dir / ".nojekyll", b"", args.check, drifts)
+
+    if args.check and drifts:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "drift_count": len(drifts),
+                    "drift_sample": [Path(p).name for p in drifts[:10]],
+                },
+                ensure_ascii=False,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+
+    summary = {
+        "ok": True,
+        "mode": "check" if args.check else "sync",
+        "locale": "en-US",
+        "items": len(catalog["items"]) - 1,
+        "catalog_total": len(catalog["items"]),
+        "weapons": weapon_count,
+        "showcase_entries": showcase_entries,
+        "clips_present": clips_present,
+        "icons_total": len(icon_blobs),
+        "icons_updated": icons_updated,
+        "version": meta["version"],
+        "sync_date": meta["syncDate"],
+    }
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(1)

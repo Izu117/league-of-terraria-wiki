@@ -1,0 +1,15 @@
+# Raw video captures & GIF exports (never commit or ship in public/)
+raw_clips/
+*.gif
+
+# Temporary QA & encoding artifacts
+qa/tmp/
+qa/shots/
+qa/report.json
+qa/contact-sheet.png
+.impeccable/cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log

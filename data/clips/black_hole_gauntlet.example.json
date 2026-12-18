@@ -1,0 +1,25 @@
+{
+  "id": "black_hole_gauntlet",
+  "tag": "v2-s3",
+  "slice": "v2-s3",
+  "arena": "flat_10tile_dummies",
+  "equip": ["black_hole_gauntlet"],
+  "fancyLighting": false,
+  "hideHud": true,
+  "seconds": 5.0,
+  "fps": 60,
+  "seq": [
+    { "t": 0.1, "op": "key", "key": "f11", "hold_ms": 60 },
+    { "t": 0.4, "op": "move", "cx": 820, "cy": 360 },
+    { "t": 0.6, "op": "key", "key": "z", "hold_ms": 80 },
+    { "t": 4.7, "op": "key", "key": "f11", "hold_ms": 60 }
+  ],
+  "encode": {
+    "start": 0.3,
+    "duration": 4.3,
+    "width": 854,
+    "fps": 60,
+    "scaler": "neighbor",
+    "crf": 21
+  }
+}

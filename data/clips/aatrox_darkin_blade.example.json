@@ -1,0 +1,28 @@
+{
+  "id": "aatrox_darkin_blade",
+  "tag": "v2-s2",
+  "slice": "v2-s2",
+  "arena": "flat_10tile_dummies",
+  "equip": ["aatrox_darkin_blade"],
+  "fancyLighting": false,
+  "hideHud": true,
+  "seconds": 4.5,
+  "fps": 60,
+  "seq": [
+    { "t": 0.1, "op": "key", "key": "f11", "hold_ms": 60 },
+    { "t": 0.4, "op": "move", "cx": 860, "cy": 360 },
+    { "t": 0.55, "op": "click", "cx": 860, "cy": 360, "button": "right", "hold_ms": 80 },
+    { "t": 0.95, "op": "click", "cx": 860, "cy": 360, "button": "left", "hold_ms": 90 },
+    { "t": 1.65, "op": "click", "cx": 860, "cy": 360, "button": "left", "hold_ms": 90 },
+    { "t": 2.35, "op": "click", "cx": 860, "cy": 360, "button": "left", "hold_ms": 90 },
+    { "t": 4.2, "op": "key", "key": "f11", "hold_ms": 60 }
+  ],
+  "encode": {
+    "start": 0.35,
+    "duration": 3.6,
+    "width": 854,
+    "fps": 60,
+    "scaler": "neighbor",
+    "crf": 21
+  }
+}
