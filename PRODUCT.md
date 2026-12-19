@@ -12,9 +12,9 @@ Zero-build static HTML/CSS/JS served from `public/` and published to GitHub Page
 
 ## Users
 
-Terraria / tModLoader players, mod testers, and curious visitors evaluating **League of Terraria** (`LeagueOfItemsReborn`). They visit to:
+Terraria / tModLoader players, mod testers, and curious visitors evaluating **League of Terraria**. They visit to:
 
-- Read concise release notes and visual previews of the V2 combat VFX and item overhaul (`V2-S3`, `V2-S2`, `V2-S4 WIP`).
+- Read concise release notes and visual previews of the V2 combat VFX and item overhaul (`V2-S4`, `V2-S3`, `V2-S2`).
 - Look up any of the 171 compiled items plus the **Prismatic Anvil** relic box by name, ID, tier, slot, source, stats, passive/active tooltip, Shift notes, and two-way crafting/upgrade recipe links.
 - Share direct canonical links to a specific release slice (`#release/<slice-id>`), item (`#item/<id>`), or view (`#devlog`, `#wiki`).
 
@@ -24,7 +24,7 @@ Provide a fast, truthful, self-contained English devlog and searchable item wiki
 
 ## Positioning
 
-Unlike generic mod forums or manually maintained spreadsheets, every stat, recipe link, upgrade path, sprite dimension, legal line, and tooltip comes straight from the mod's compiled SSOT (`items_compiled.json`, `crafting_graph.json`, `Localization/en-US_Mods.LeagueOfItemsReborn.hjson`, and `Assets/Textures/Items/`), paired with honest clip status (`0 / 12` until real 60 fps arena MP4 captures exist).
+The catalog uses compiled stats, recipes, sprites and English tooltips. Each featured item has a `clips[]` list of labeled MP4 takes with WebP posters and per-take lighting metadata. The arena standard is 60 fps with FancyLighting ON at night.
 
 ## Operating Context
 
@@ -35,15 +35,15 @@ Unlike generic mod forums or manually maintained spreadsheets, every stat, recip
 ## Capabilities and Constraints
 
 - **100% English UI and catalog** (`<html lang="en">`, `en-US` localization only; no language switcher).
-- **Two hash-routed views:** `Devlog` (`#`, `#devlog`, `#release/<slice-id>`) and `Wiki` (`#wiki`, `#item/<id>`).
-- **Zero fabricated media or claims:** `0 / 12` arena clips recorded; `V2-S4` explicitly labeled `WIP`.
+- **Three tabs** group milestones in Devlog (`#devlog`, `#release/<slice-id>`), recorded items in Animations (`#animations`, `#animations/<id>`) and the catalog in Wiki (`#wiki`, `#item/<id>`).
+- V2-S4 is ready. All 12 featured items await capture. Only Devlog and the Wiki infobox show pending plates.
 - **Pixel-art integrity:** All 172 item sprites render pixelated/crisp-edges at exact integer multiples preserving native aspect ratio (including non-square `rapid_firecannon` at `44×32`).
 - **GitHub Pages subpath parity:** Every internal link/asset is strictly relative (`./...`), and canonical copy-link URLs preserve the directory pathname while omitting `index.html` and query parameters.
 - **Writable scope:** Strictly contained to the `league-of-terraria-wiki` repository.
 
 ## Brand Commitments
 
-- Name: **League of Terraria** (`Devlog & Wiki`).
+- Name: **League of Terraria** (`Devlog, Animations & Wiki`).
 - Authoritative brand mark: `public/assets/brand/icon_small.png` (`30×30` pixelated) and `public/assets/brand/icon.png`.
 - Mandatory Riot Games notice (verbatim from `description.txt`): `League of Terraria was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.`
 - Voice: direct, grounded, sharp indie tModLoader modder prose — no marketing clichés.
@@ -54,11 +54,11 @@ Unlike generic mod forums or manually maintained spreadsheets, every stat, recip
 - `public/assets/brand/icon.png`, `public/assets/brand/icon_small.png` — mod emblem icons.
 - `public/data/catalog.json`, `public/data/meta.json`, `public/data/showcase.json` — synced SSOT JSON (v1.1.0, `171` items + `prismatic_anvil`, `32` weapons, `12` showcase entries).
 - `qa/tmp/out/test_fx-v1.mp4` & poster — synthetic test clip for Playwright video smoke testing only (never shipped in `public/`).
-- **Absent (must not be fabricated):** Live Wave 1 arena MP4 captures (`0 / 12` recorded; pending `/lolqa arena` and `V2-S4` completion).
+- **Absent (must not be fabricated):** Live Wave 1 arena MP4 captures (`0 / 12` recorded).
 
 ## Product Principles
 
-1. **Truth over theater:** Report exact item counts, clip counts (`0 / 12`), and `WIP` slices honestly; never substitute placeholder animations or fake gameplay videos.
+1. **Truth over theater:** Report exact item counts, recorded item counts and release status honestly; never substitute placeholder animations or fake gameplay videos.
 2. **Instant reference utility:** Let players jump straight from any devlog entry into its full item infobox and traverse recipes two ways without losing scroll position.
 3. **Zero external dependencies:** Ship self-hosted fonts, crisp inline SVG icons, and relative static assets under a strict CSP.
 4. **Sharp pixel fidelity:** Treat Terraria sprites as primary artifacts—integer-scaled, aspect-preserved, and free of overlaid badges or text.

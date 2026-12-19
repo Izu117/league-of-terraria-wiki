@@ -250,9 +250,10 @@ def build_catalog(mod_root: Path) -> tuple[dict, list[tuple[str, bytes]], int]:
     return catalog, icon_blobs, weapon_count
 
 
-def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tuple[int, int]:
+def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tuple[int, int, int]:
     entries = 0
     clips_present = 0
+    items_with_clips = 0
     seen_ids: set[str] = set()
     slices = showcase.get("slices", [])
     if not isinstance(slices, list) or not slices:
@@ -275,19 +276,34 @@ def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tup
                 raise ValueError(f"Duplicate showcase item '{item_id}'")
             seen_ids.add(item_id)
             entries += 1
-            media = entry.get("media")
-            if media is not None:
-                for field in ("mp4", "poster"):
-                    rel = media.get(field)
-                    if not rel or not isinstance(rel, str):
-                        raise ValueError(f"Showcase item '{item_id}' media.{field} must be a non-empty string")
+            clips = entry.get("clips")
+            if not isinstance(clips, list):
+                raise ValueError(f"Showcase item '{item_id}' requires a clips array")
+            items_with_clips += bool(clips)
+            clip_ids = set()
+            for clip in clips:
+                if not isinstance(clip, dict):
+                    raise ValueError(f"Invalid clip for '{item_id}'")
+                for field in ("id", "label", "mp4", "poster"):
+                    value = clip.get(field)
+                    if not isinstance(value, str) or not value.strip():
+                        raise ValueError(f"Invalid clip {field} for '{item_id}'")
+                clip_id = clip["id"].strip()
+                if clip_id in clip_ids:
+                    raise ValueError(f"Duplicate clip '{clip_id}' for '{item_id}'")
+                clip_ids.add(clip_id)
+                for field, extension in (("mp4", ".mp4"), ("poster", ".webp")):
+                    rel = clip[field]
+                    if (rel.startswith("/") or ".." in Path(rel).parts
+                            or re.search(r"[:\\%?#]", rel) or Path(rel).suffix.lower() != extension):
+                        raise ValueError(f"Invalid relative {field} path for '{item_id}': {rel}")
                     target = (out_dir / rel).resolve()
                     if not target.is_relative_to(out_resolved):
                         raise ValueError(f"Unsafe media path outside public/: {rel}")
                     if not target.is_file():
                         raise FileNotFoundError(f"Missing media asset for '{item_id}': {rel}")
                 clips_present += 1
-    return entries, clips_present
+    return entries, clips_present, items_with_clips
 
 
 def main() -> int:
@@ -328,7 +344,7 @@ def main() -> int:
         brand_blobs.append((f"assets/brand/{name}", blob))
 
     showcase = read_json(showcase_path)
-    showcase_entries, clips_present = validate_showcase(showcase, valid_ids, out_dir)
+    showcase_entries, clips_present, items_with_clips = validate_showcase(showcase, valid_ids, out_dir)
 
     meta = {
         "displayName": build_info.get("displayName", "League of Terraria"),
@@ -342,7 +358,9 @@ def main() -> int:
         "weapons": weapon_count,
         "showcaseCount": showcase_entries,
         "clipsPresent": clips_present,
-        "clipsPending": showcase_entries - clips_present,
+        "clipsPending": showcase_entries - items_with_clips,
+        "clips_present": clips_present,
+        "items_with_clips": items_with_clips,
     }
 
     catalog_bytes = dump_json_bytes(catalog)
@@ -391,6 +409,7 @@ def main() -> int:
         "weapons": weapon_count,
         "showcase_entries": showcase_entries,
         "clips_present": clips_present,
+        "items_with_clips": items_with_clips,
         "icons_total": len(icon_blobs),
         "icons_updated": icons_updated,
         "version": meta["version"],

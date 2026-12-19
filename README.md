@@ -1,6 +1,10 @@
-# League of Terraria — Devlog & Item Wiki
+# League of Terraria — Devlog, Animations & Wiki
 
-Zero-build, offline-first GitHub Pages devlog and item reference for **League of Terraria** (`LeagueOfItemsReborn`, tModLoader). Everything in `public/` is English-only, self-hosted, and uses strictly relative `./` paths so it runs identically on `127.0.0.1` and under `/league-of-terraria-wiki/`.
+Zero-build, offline-first GitHub Pages devlog and item reference for **League of Terraria**. Everything in `public/` is English-only, self-hosted, and uses strictly relative `./` paths so it runs identically on `127.0.0.1` and under `/league-of-terraria-wiki/`.
+
+Devlog groups release notes by milestone (`#release/v2-s4` is ready). Animations lists recorded items newest first (`#animations`, `#animations/<id>`). Wiki covers all 172 entries (`#wiki`, `#item/<id>`).
+
+Wave 1 is live in the local build with **12 recorded items and 15 HUD-less 60 fps clips** (8.45 MB including WebP posters). Aatrox, Jhin and Yasuo each have two takes. All use FancyLighting ON at night under the glass sky.
 
 ## Structure
 
@@ -59,7 +63,7 @@ python tools/sync_wiki_data.py
 python tools/sync_wiki_data.py --check
 ```
 
-Defaults to the sibling `../LeagueOfItemsReborn` folder (override with `--mod-root <path>` or `LOI_MOD_ROOT`). Reads `Assets/Data/items_compiled.json`, `data/crafting_graph.json`, `data/stats.json`, `data/tiers.json`, `Localization/en-US_Mods.LeagueOfItemsReborn.hjson`, `build.txt`, `description.txt`, compiled item PNGs, `prismatic_anvil.png`, `icon.png`, and `icon_small.png`. Fails immediately if any private path marker or non-English Vietnamese character leaks into `public/data/*.json`.
+Use `--mod-root <path>` or `LOI_MOD_ROOT` to override the default source. The sync validates English localization, sprites, showcase IDs and media paths. The report counts MP4 entries in `clips_present` and distinct recorded items in `items_with_clips`.
 
 ## Encode Showcase Clips (Immutable 60 fps MP4 + WebP Poster)
 
@@ -72,7 +76,7 @@ python tools/encode_showcase.py raw_clips/bhg-raw.mp4 `
   --strip qa/tmp/bhg-strip.png
 ```
 
-See [data/clips/README.md](data/clips/README.md) for recording standards (`FancyLighting OFF`, `F11` HUD-less arena captures). After encoding into `public/assets/media/`, wire the `media` object in `data/showcase.json` and run `python tools/sync_wiki_data.py`.
+Record HUD-less arena footage at 60 fps with **FancyLighting ON at night**. Keep `clips: []` until the MP4 and WebP exist under `public/assets/media/`. Append each take to the item's `clips[]` in `data/showcase.json` using a unique ID, label, relative file paths and actual capture metadata. See the [clip schema](data/clips/README.md), then rerun the sync.
 
 ## Deterministic QA Suite
 
@@ -81,7 +85,7 @@ python -m py_compile tools/sync_wiki_data.py tools/encode_showcase.py preview.py
 node qa/verify_wiki.mjs
 ```
 
-Produces sanitized `qa/report.json` and labeled 9-panel `qa/contact-sheet.png` (including desktop hero, dark spotlight, video smoke, wiki index, infobox dialog, broken-video fallback + expanded `<details>`, mobile `390×844` hero & infobox, and `2×` typography/header crop).
+Produces sanitized `qa/report.json` and labeled 9-panel `qa/contact-sheet.png` (including desktop hero, dark spotlight, live multi-clip gallery, broken-video fallback and empty filter state, wiki index, infobox dialog, mobile `390×844` hero & infobox, and `2×` typography/header crop).
 
 ## GitHub Pages Deployment
 
@@ -95,6 +99,5 @@ Two supported options:
 ## Pre-Public Checklist
 
 - [ ] Review Riot Games *Legal Jibber Jabber* compliance and icon/asset copyright before making the repo public.
-- [ ] Finish `V2-S4` in `LeagueOfItemsReborn` and implement `/lolqa arena`.
-- [ ] Record all 12 Wave 1 arena clips (`60 fps`, `FancyLighting OFF`, HUD-less), encode with `tools/encode_showcase.py`, wire `data/showcase.json`, and rerun `sync_wiki_data.py --check` + `node qa/verify_wiki.mjs`.
+- [ ] Verify Wave 1 with `sync_wiki_data.py --check` + `node qa/verify_wiki.mjs`.
 - [ ] Complete Owner visual & playtest review before publishing.

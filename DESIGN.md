@@ -1,12 +1,13 @@
 # Design System — Archival Forge Broadsheet & Field Codex
 
-This document defines the v2 replacement visual world for **League of Terraria — Devlog & Item Wiki**, replacing the discarded v1 dark SaaS dashboard (`Segoe UI`, navy `#0b1019`, rounded glowing pills, 2×2 KPI card).
+This document defines the v2 replacement visual world for **League of Terraria — Devlog, Animations & Wiki**, replacing the discarded v1 dark SaaS dashboard (`Segoe UI`, navy `#0b1019`, rounded glowing pills, 2×2 KPI card).
 
 ## Physical Scene & Surface Modes
 
 A printed workshop field guide and iron-bound ledger laid open beside a Terraria test rig under warm daylight—flat warm archival parchment for reading and scanning stats, punctuated by stark obsidian specimen plates and a full-bleed forge-iron spotlight band so pixel-art sprites and future 60 fps combat clips sit against deep true dark without glare.
 
-- **Devlog (`#`, `#devlog`, `#release/<slice-id>`):** `Experience` / `Read` mode. Editorial broadsheet pacing: obsidian masthead, sharp metadata ledger strip, asymmetric hero with a museum-grade `4×2` specimen tray on the left and numbered index ledger on the right, full-bleed obsidian Spotlight band for `black_hole_gauntlet`, hairline-ruled highlight rows, and collapsed `<details>` ledger for `V2-S1` foundation notes.
+- **Devlog (`#`, `#devlog`, `#release/<slice-id>`):** `Experience` / `Read` mode. Editorial broadsheet pacing: obsidian masthead, sharp metadata ledger strip, asymmetric hero with a museum-grade `4×2` specimen tray on the left and numbered index ledger on the right, full-bleed obsidian Spotlight band for The Darkin Blade and Black Hole Gauntlet, hairline-ruled highlight rows, and collapsed `<details>` ledger for `V2-S1` foundation notes.
+- **Animations (`#animations`, `#animations/<id>`)** lists recorded items by update date with a ruled filter ledger. The three tabs stack below the brand on small screens. Counts represent distinct recorded items and catalog entries.
 - **Wiki (`#wiki`, `#item/<id>`):** `Operate` / `Read` mode. Dense, calm, hairline-ruled archival catalog index with zero nested boxes, crisp filter ledger strip, clean empty state, and a native `<dialog>` Terraria-style broadsheet Infobox with two-way clickable recipe/upgrade links.
 
 ## Color Palette & Measured Contrast
@@ -74,9 +75,10 @@ Preloaded in `<head>`: `spectral-700.woff2`, `source-sans-3-400.woff2`, `source-
 ## Media Plate Component
 
 - Sharp `16:9` `#0B0E14` (or `#07090D` inside Spotlight) frame with controls strictly **below** the frame (never overlaid).
-- When `media` is `null`: displays the centered integer-scaled pixel sprite above a crisp geometric 10-tile ground ruler at the bottom edge, and a hairline-bordered status strip below (`Arena clip pending · 60 fps MP4` + script filename if present).
-- When `media.mp4` is present: `<video muted loop playsinline preload="none" poster="...">`, `IntersectionObserver` auto-play at ≥35% visibility (disabled under `prefers-reduced-motion: reduce` and `saveData: true`). Below-plate bar carries `Play / Pause` (`aria-pressed`), `1× / 0.5×` speed toggle, `Auto-loop · muted` note, `Open clip`, and tabular metadata (`60 fps · FL OFF · <tag>`).
-- On `<video>` `error` (or source failure): reveals a clean non-overlapping fallback plate displaying the poster/sprite and clear English recovery message (`Clip failed to load — open the direct MP4 or check the arena export.`).
+- When `clips[]` is empty on Devlog or Wiki: displays the centered integer-scaled pixel sprite above a crisp geometric 10-tile ground ruler at the bottom edge, and a hairline-bordered status strip below (`Arena clip pending · 60 fps MP4` + script filename if present).
+- When a take exists: `<video muted loop playsinline preload="none" poster="...">`, `IntersectionObserver` auto-play at ≥35% visibility (disabled under `prefers-reduced-motion: reduce` and `saveData: true`). Below-plate bar carries `Play / Pause` (`aria-pressed`), `1× / 0.5×` speed toggle, `Auto-loop · muted` note, `Open clip`, and tabular metadata (`60 fps · FL ON · Night · <tag>`).
+- Multiple takes use labeled, square `aria-pressed` buttons between the plate and controls. Each take supplies its MP4, poster, lighting and tag. The arena standard is FancyLighting ON at night.
+- On `<video>` `error` (or source failure): reveals a clean non-overlapping fallback plate with a clear English recovery message (`Clip failed to load — open the direct MP4 or check the arena export.`).
 
 ## Anti-Slop Bans
 

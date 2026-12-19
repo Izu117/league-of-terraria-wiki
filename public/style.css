@@ -295,24 +295,15 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   letter-spacing: -0.01em;
 }
 
-.brand-sub {
-  display: none;
-  margin-left: 4px;
-  padding-left: 12px;
-  border-left: 1px solid var(--on-dark-rule);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.75rem;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--on-dark-2);
-}
-
 @media (min-width: 640px) {
   .header-row { min-height: 64px; }
   .brand-name { font-size: 1.35rem; }
-  .brand-sub { display: inline; }
+}
+
+@media (max-width: 640px) {
+  .header-row { flex-direction: column; gap: 0; }
+  .main-nav { border-top: 1px solid var(--on-dark-hair); }
+  .main-nav .nav-tab { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
 }
 
 .main-nav {
@@ -389,6 +380,21 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .meta-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    row-gap: 1px;
+    background: var(--hair);
+  }
+  .meta-bar .meta-cell,
+  .meta-bar .meta-actions { background: var(--vellum); justify-content: center; border-top: 0; }
+  .meta-bar .meta-stamp { justify-content: center; }
+  #ledger-items { grid-column: span 2; }
+  .meta-bar #ledger-clips { padding: 0 3px; }
+  .meta-bar .meta-actions { grid-column: 1 / -1; }
 }
 
 .meta-bar::before {
@@ -1087,16 +1093,10 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 72px;
+  height: 72px;
   background-color: var(--obsidian);
   border: 1px solid var(--rule);
-}
-
-.hl-sprite-mark img {
-  max-width: 40px;
-  max-height: 40px;
-  object-fit: contain;
 }
 
 .hl-title-text {
@@ -1295,6 +1295,28 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   color: var(--ink-2);
 }
 
+.clip-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: var(--iron);
+  border: 1.5px solid var(--rule);
+}
+.clip-switcher button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  overflow-wrap: anywhere;
+  background: var(--vellum-alt);
+  color: var(--iron);
+  border: 0;
+  font: 600 0.9375rem var(--font-body);
+  cursor: pointer;
+}
+.clip-switcher button:hover { background: var(--vellum); }
+.clip-switcher button[aria-pressed="true"] { background: var(--brass); color: var(--obsidian); }
+
 .media-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1309,6 +1331,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .media-controls-left {
   display: flex;
+  min-width: 0;
   align-items: stretch;
   flex-wrap: wrap;
 }
@@ -1385,6 +1408,8 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .media-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
   margin-left: auto;
 }
@@ -1400,7 +1425,8 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   border-left: 1.5px solid var(--rule);
   text-decoration: underline;
   text-underline-offset: 3px;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background-color 120ms ease-out, color 120ms ease-out;
 }
 
@@ -2073,4 +2099,31 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.animation-filters {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr) 1.4fr auto;
+  border: 1px solid var(--rule);
+  gap: 1px;
+  background: var(--hair-strong);
+}
+.animation-filters > * {
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  min-height: 44px;
+  background: var(--vellum-alt);
+}
+.animation-filters label { color: var(--ink-3); }
+.animation-filters .filter-select { flex: 1; padding: 0 4px; border: 0; min-width: 0; }
+.animation-filters .btn-reset { margin: 0; justify-content: center; }
+#animation-empty { padding: 44px 0; border-bottom: 1px solid var(--hair); }
+#animation-empty p { margin-top: 8px; color: var(--ink-2); }
+@media (max-width: 960px) {
+  .animation-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .animation-filters label { display: grid; padding: 6px 8px 0; }
+  .animation-filters .filter-select { padding: 0; width: 100%; }
+  .animation-filters .btn-reset { grid-area: 1 / 2; }
 }

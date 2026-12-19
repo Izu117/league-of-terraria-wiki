@@ -9,6 +9,8 @@
   "catalogCount": 172,
   "weapons": 32,
   "showcaseCount": 12,
-  "clipsPresent": 0,
-  "clipsPending": 12
+  "clipsPresent": 15,
+  "clipsPending": 0,
+  "clips_present": 15,
+  "items_with_clips": 12
 }

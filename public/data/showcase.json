@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "locale": "en-US",
-  "stamp": "V2 OVERHAUL",
+  "stamp": "V2-S4",
   "hero": {
     "title": "Combat VFX & Item Forge Log",
     "summary": "Field notes from the V2 overhaul of League of Terraria for tModLoader, paired with a synced ledger of all 171 compiled items and the Prismatic Anvil.",
@@ -15,20 +15,159 @@
       "jhin_whisper",
       "yasuo_steel_tempest"
     ],
-    "caption": "Wave 1 flagship specimens · 60 fps arena clips pending"
+    "caption": "Wave 1 flagship specimens"
   },
   "mediaStandard": {
     "fps": 60,
     "format": "MP4 (H.264 · yuv420p · faststart · muted)",
-    "fancyLighting": "OFF",
-    "stage": "Flat Arena"
+    "fancyLighting": "ON",
+    "stage": "Arena",
+    "lighting": "Night"
   },
   "slices": [
+    {
+      "id": "v2-s4",
+      "code": "V2-S4",
+      "status": "ready",
+      "summary": "World Ender gains articulated wings, Curtain Call builds to a fourth-shot crescendo, and Steel Tempest links wind slashes into dash spins.",
+      "items": [
+        {
+          "id": "aatrox_darkin_blade",
+          "tag": "Transformation · Melee",
+          "clipScript": "data/clips/aatrox_darkin_blade.example.json",
+          "headline": "The Darkin Blade — World Ender PA3",
+          "bullets": [
+            "Blender renders become 2×2 pixel art for the porcelain-white Iconoclast helm, torso armor, 16-frame halo and 24-frame articulated upper and lower wings.",
+            "An attack or dash cancels the 36-tick transformation cleanly.",
+            "Three tiers of filigree slashes mark the ultimate, with a 4-tick echo and visual hitstop. Q3 draws a 12-petal sigil inside a four-corner frame.",
+            "LoLWorldEnderSky runs locally and yields to BlackHoleSky."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s4",
+          "clips": [
+            {
+              "id": "ult-q123",
+              "label": "Ult Q1–Q3",
+              "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-v1-s4.mp4",
+              "poster": "./assets/media/aatrox_darkin_blade-ult-q123-v1-s4-poster.webp",
+              "durationSec": 4.2,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            },
+            {
+              "id": "transform",
+              "label": "Transform",
+              "mp4": "./assets/media/aatrox_darkin_blade-transform-v1-s4.mp4",
+              "poster": "./assets/media/aatrox_darkin_blade-transform-v1-s4-poster.webp",
+              "durationSec": 3.2,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            }
+          ]
+        },
+        {
+          "id": "jhin_whisper",
+          "tag": "Ranged · Four shots",
+          "clipScript": null,
+          "headline": "Whisper — Curtain Call V2",
+          "bullets": [
+            "The 40×56 kneeling sniper layer uses 2×2 pixels and holds the pose for 14 ticks after the fourth shot.",
+            "A seamless smoke ribbon trails each shot as left-click attacks progress from 1 to 4.",
+            "Numerals I–IV glow brighter as the pitch rises and lotuses bloom. Shot four adds a four-point star and a double shockwave."
+          ],
+          "category": "Weapon",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s4",
+          "clips": [
+            {
+              "id": "curtain-call",
+              "label": "Curtain Call (1–4)",
+              "mp4": "./assets/media/jhin_whisper-curtain-call-v1-s4.mp4",
+              "poster": "./assets/media/jhin_whisper-curtain-call-v1-s4-poster.webp",
+              "durationSec": 4.38,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            },
+            {
+              "id": "lmb-lotus",
+              "label": "LMB 1–4 & Lotus",
+              "mp4": "./assets/media/jhin_whisper-lmb-lotus-v1-s4.mp4",
+              "poster": "./assets/media/jhin_whisper-lmb-lotus-v1-s4-poster.webp",
+              "durationSec": 3.8,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            }
+          ]
+        },
+        {
+          "id": "yasuo_steel_tempest",
+          "tag": "Wind · Dash",
+          "clipScript": null,
+          "headline": "Steel Tempest — Choreography V2",
+          "bullets": [
+            "QueueWindCrescent draws WindRise, WindCleave, SpiralThrust and Spin in three passes.",
+            "The Q3 tornado travels 45 tiles through walls. EQ and EQ3 spins stay locked to the horizontal axis.",
+            "Sweeping Blade dashes 6.5 tiles toward an enemy within 8 tiles on a 0.47s cooldown, or 4.5 tiles without a target."
+          ],
+          "category": "Weapon",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s4",
+          "clips": [
+            {
+              "id": "q123",
+              "label": "Q1–Q3 Tornado",
+              "mp4": "./assets/media/yasuo_steel_tempest-q123-v1-s4.mp4",
+              "poster": "./assets/media/yasuo_steel_tempest-q123-v1-s4-poster.webp",
+              "durationSec": 3.8,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            },
+            {
+              "id": "eq3",
+              "label": "Sweeping Blade EQ3",
+              "mp4": "./assets/media/yasuo_steel_tempest-eq3-v1-s4.mp4",
+              "poster": "./assets/media/yasuo_steel_tempest-eq3-v1-s4-poster.webp",
+              "durationSec": 3.98,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s4"
+            }
+          ]
+        }
+      ],
+      "title": "V2-S4 · Three Champions Overhaul",
+      "tag": "v2-s4",
+      "date": "2026-12-19"
+    },
     {
       "id": "v2-s3",
       "code": "V2-S3",
       "status": "ready",
-      "label": "V2-S3 · Black Hole & Auras",
       "summary": "Rebuilt LoLAuraRing.fx as a seamless 2D noise aura shader with combat fade and dynamic ground lighting, alongside a custom black-hole shader with CustomSky darkening and boss lightning tethers.",
       "items": [
         {
@@ -42,7 +181,24 @@
             "Pulls NPCs inward, deflects normal hostile projectiles, and tethers bosses within 24 tiles (-8% damage).",
             "Finishes with a supernova shockwave burst after 3.5s active duration (12s cooldown)."
           ],
-          "media": null
+          "category": "Active",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "event-horizon",
+              "label": "Event Horizon",
+              "mp4": "./assets/media/black_hole_gauntlet-v1-s3.mp4",
+              "poster": "./assets/media/black_hole_gauntlet-v1-s3-poster.webp",
+              "durationSec": 4.88,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "sunfire_aegis",
@@ -54,7 +210,24 @@
             "Fades to 0% out of combat so traversal and building stay uncluttered.",
             "Burns enemies within 7 tiles every second with a 2.5s Hellfire debuff."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "aura",
+              "label": "Immolate Aura",
+              "mp4": "./assets/media/sunfire_aegis-v1-s3.mp4",
+              "poster": "./assets/media/sunfire_aegis-v1-s3-poster.webp",
+              "durationSec": 3.5,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "hollow_radiance",
@@ -66,7 +239,24 @@
             "Applies 2s Shadowflame inside a 7-tile burning radius around the player.",
             "Adds Magic Resist to mitigate projectile, beam, and elemental DoT damage."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "aura",
+              "label": "Desolate Aura",
+              "mp4": "./assets/media/hollow_radiance-v1-s3.mp4",
+              "poster": "./assets/media/hollow_radiance-v1-s3-poster.webp",
+              "durationSec": 3.5,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "void_immolation",
@@ -78,7 +268,24 @@
             "Curved Bézier soul-drain wisps pull back toward the player as enemies take tick damage.",
             "Restores 0.6% max life per target drained under the shared combat healing cap."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "aura",
+              "label": "Void Aura & Wisps",
+              "mp4": "./assets/media/void_immolation-v1-s3.mp4",
+              "poster": "./assets/media/void_immolation-v1-s3-poster.webp",
+              "durationSec": 3.8,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "unending_despair",
@@ -90,7 +297,24 @@
             "Every 4s in combat, damages enemies within 10 tiles and heals 0.8% max life each (3% cycle cap).",
             "Follows the shared 1.5% max life per second combat healing limit."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "anguish",
+              "label": "Anguish Pulse",
+              "mp4": "./assets/media/unending_despair-v1-s3.mp4",
+              "poster": "./assets/media/unending_despair-v1-s3-poster.webp",
+              "durationSec": 4.58,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "frozen_heart",
@@ -102,7 +326,24 @@
             "Slows non-boss enemies inside a 22-tile radius by 15%.",
             "Reduces contact and projectile damage taken from chilled enemies by 8%."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "aura",
+              "label": "Winter's Caress",
+              "mp4": "./assets/media/frozen_heart-v1-s3.mp4",
+              "poster": "./assets/media/frozen_heart-v1-s3-poster.webp",
+              "durationSec": 3.5,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         },
         {
           "id": "heartsteel",
@@ -114,29 +355,36 @@
             "Charges for 3s within 20 tiles; next close hit adds damage scaling with bonus life and defense.",
             "Per-target cooldown: 12s against bosses, 15s against ordinary enemies."
           ],
-          "media": null
+          "category": "Aura",
+          "updatedAt": "2026-12-19",
+          "version": "v2-s3",
+          "clips": [
+            {
+              "id": "clang",
+              "label": "Colossal CLANG!",
+              "mp4": "./assets/media/heartsteel-v1-s3.mp4",
+              "poster": "./assets/media/heartsteel-v1-s3-poster.webp",
+              "durationSec": 2.78,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s3"
+            }
+          ]
         }
-      ]
+      ],
+      "title": "V2-S3 · Black Hole & Auras",
+      "tag": "v2-s3",
+      "date": "2026-12-19"
     },
     {
       "id": "v2-s2",
       "code": "V2-S2",
       "status": "ready",
-      "label": "V2-S2 · Combat Feel & Dashes",
-      "summary": "Sweetspot combo cadence, responsive dashes, and readable target lock for flagship weapons and active gear prior to the aura shader pass.",
+      "summary": "Galeforce sends wind seekers along a dash. Prowler’s Claw slips behind a target and leaves a mark that detonates.",
       "items": [
-        {
-          "id": "aatrox_darkin_blade",
-          "tag": "Melee · Sweetspot",
-          "clipScript": "data/clips/aatrox_darkin_blade.example.json",
-          "headline": "Three-hit sweetspot combo & World Ender",
-          "bullets": [
-            "Each hit in the three-strike combo deals 55% more damage at its sweetspot.",
-            "Right-click activates World Ender for 10s and grants flight while holding the blade.",
-            "Kills and sweetspot hits on bosses add 4s; boss hits against you remove 3s."
-          ],
-          "media": null
-        },
         {
           "id": "galeforce",
           "tag": "Accessory · Dash",
@@ -147,7 +395,24 @@
             "Double-tap A/D or press LoL Dash to dash 19.4 tiles and launch 4 piercing seekers.",
             "1.2s base cooldown, scaling down to a 0.75s floor with Ability Haste."
           ],
-          "media": null
+          "category": "Active",
+          "updatedAt": "2026-12-18",
+          "version": "v2-s2",
+          "clips": [
+            {
+              "id": "cloudburst",
+              "label": "Cloudburst Dash",
+              "mp4": "./assets/media/galeforce-v1-s2.mp4",
+              "poster": "./assets/media/galeforce-v1-s2-poster.webp",
+              "durationSec": 3.6,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s2"
+            }
+          ]
         },
         {
           "id": "prowlers_claw",
@@ -159,42 +424,29 @@
             "Deals opening damage and applies a 3s mark amplifying physical damage taken by 15%.",
             "Mark detonates for accumulated damage when the window ends (3s cooldown)."
           ],
-          "media": null
+          "category": "Active",
+          "updatedAt": "2026-12-18",
+          "version": "v2-s2",
+          "clips": [
+            {
+              "id": "sandswipe",
+              "label": "Prowler Dash",
+              "mp4": "./assets/media/prowlers_claw-v1-s2.mp4",
+              "poster": "./assets/media/prowlers_claw-v1-s2-poster.webp",
+              "durationSec": 3.2,
+              "fps": 60,
+              "fancyLighting": true,
+              "lighting": "Night · Glass sky",
+              "width": 854,
+              "height": 480,
+              "tag": "v1-s2"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "id": "v2-s4",
-      "code": "V2-S4",
-      "status": "wip",
-      "label": "V2-S4 · Preview (WIP)",
-      "summary": "Preview of signature weapons still being finished — awaiting V2-S4 commit and live arena capture.",
-      "items": [
-        {
-          "id": "jhin_whisper",
-          "tag": "WIP · Pending arena",
-          "clipScript": null,
-          "headline": "Four Beats & Curtain Call",
-          "bullets": [
-            "In progress inside the V2-S4 working slice; arena capture not recorded yet.",
-            "Converts 70% bonus attack speed to damage (60% cap); shot four always crits and blooms a lotus.",
-            "Right-click toggles Curtain Call for 8s: four free shots piercing up to 3 tiles of cover."
-          ],
-          "media": null
-        },
-        {
-          "id": "yasuo_steel_tempest",
-          "tag": "WIP · Pending arena",
-          "clipScript": null,
-          "headline": "Gathering Storm Q1–Q3 & EQ spin",
-          "bullets": [
-            "In progress inside the V2-S4 working slice; arena capture not recorded yet.",
-            "Q1 and Q2 alternate wind waves; at 2 stacks, Q3 launches a wall-piercing 45-tile tornado.",
-            "Right-click performs a 10-tile Sweeping Blade dash (1.4s CD) linking into EQ/EQ3 spins."
-          ],
-          "media": null
-        }
-      ]
+      ],
+      "title": "V2-S2 · Mobility & Dashes",
+      "tag": "v2-s2",
+      "date": "2026-12-18"
     }
   ],
   "foundation": {
@@ -210,11 +462,11 @@
       },
       {
         "tag": "Lighting",
-        "text": "FancyLighting OFF by default during arena captures so shader luminance and aura edges stay faithful to vanilla tModLoader rendering."
+        "text": "Arena standard: FancyLighting ON at night. Each clip lists its own lighting conditions."
       },
       {
-        "tag": "Next Step",
-        "text": "Finish V2-S4 polish, implement /lolqa arena in the mod repo, and record all 12 Wave 1 HUD-less clips."
+        "tag": "Wave 1",
+        "text": "HUD-less arena captures with FancyLighting ON under the glass sky at night."
       }
     ]
   }

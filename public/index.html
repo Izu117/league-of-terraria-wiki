@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
   <meta name="color-scheme" content="light">
   <meta name="description" content="League of Terraria — English devlog and synced item wiki covering all 171 compiled items and the Prismatic Anvil for tModLoader.">
-  <title>League of Terraria — Devlog &amp; Item Wiki</title>
+  <title>League of Terraria — Devlog, Animations &amp; Wiki</title>
   <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/spectral-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/source-sans-3-400.woff2">
@@ -21,11 +21,14 @@
       <a class="brand" href="./#devlog" id="brand-link">
         <img class="pixel-art brand-mark" src="./assets/brand/icon_small.png" width="30" height="30" alt="">
         <span class="brand-name">League of Terraria</span>
-        <span class="brand-sub">Devlog &amp; Wiki</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a class="nav-tab" href="./#devlog" id="tab-devlog" data-tab="devlog">Devlog</a>
+        <a class="nav-tab" href="./#animations" id="tab-animations" data-tab="animations">
+          <span>Animations</span>
+          <span class="nav-count" id="nav-animations-count">0</span>
+        </a>
         <a class="nav-tab" href="./#wiki" id="tab-wiki" data-tab="wiki">
           <span>Wiki</span>
           <span class="nav-count" id="nav-wiki-count">172</span>
@@ -57,7 +60,7 @@
           <div class="hero-media">
             <div class="specimen-tray" id="specimen-tray" role="group" aria-label="Wave 1 flagship specimens"></div>
             <div class="tray-bar">
-              <span class="tray-caption" id="tray-caption">Wave 1 flagship specimens · 60 fps arena clips pending</span>
+              <span class="tray-caption" id="tray-caption">Wave 1 flagship specimens</span>
               <a class="tray-link" href="./#wiki" id="tray-browse-link"></a>
             </div>
           </div>
@@ -81,6 +84,38 @@
           </summary>
           <ul class="ledger-list" id="foundation-list"></ul>
         </details>
+      </div>
+    </section>
+
+    <section id="view-animations" class="view-panel" aria-label="Animations" hidden>
+      <div class="wrap wiki-wrap">
+        <div class="wiki-head">
+          <h1>Animations</h1>
+          <p class="wiki-count meta-num" id="animation-count" aria-live="polite"></p>
+        </div>
+        <form class="filter-ledger animation-filters" id="animation-filters" aria-label="Animation filters">
+          <strong>All Recorded</strong>
+          <label>Slice<select class="filter-select" name="slice"><option value="">All</option></select></label>
+          <label>Category<select class="filter-select" name="category">
+            <option value="">All</option><option>Weapon</option><option>Active</option><option>Aura</option>
+          </select></label>
+          <label>Lighting<select class="filter-select" name="lighting">
+            <option value="">All</option><option value="on">FL ON</option><option value="off">FL OFF</option>
+          </select></label>
+          <label>Sort<select class="filter-select" name="sort">
+            <option value="newest">Newest Updated</option><option value="tier">Tier High → Low</option><option value="name">Name</option>
+          </select></label>
+          <button class="btn-reset" type="button" id="animation-reset">Reset</button>
+        </form>
+        <div id="animation-list" class="hl-list"></div>
+        <div id="animation-empty" hidden>
+          <h2>No arena recordings yet</h2>
+          <p>All 12 V2 items are ready. Clean HUD-less 60 fps arena captures are queued.</p>
+          <div class="hl-actions">
+            <a class="btn btn-outline" href="./#devlog">View Devlog</a>
+            <a class="btn btn-outline" href="./#wiki">Browse Wiki</a>
+          </div>
+        </div>
       </div>
     </section>
 

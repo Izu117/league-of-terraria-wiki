@@ -1,10 +1,10 @@
 {
   "id": "aatrox_darkin_blade",
-  "tag": "v2-s2",
-  "slice": "v2-s2",
+  "tag": "v2-s4",
+  "slice": "v2-s4",
   "arena": "flat_10tile_dummies",
   "equip": ["aatrox_darkin_blade"],
-  "fancyLighting": false,
+  "fancyLighting": true,
   "hideHud": true,
   "seconds": 4.5,
   "fps": 60,

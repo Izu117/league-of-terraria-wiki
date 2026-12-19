@@ -4,7 +4,7 @@
   "slice": "v2-s3",
   "arena": "flat_10tile_dummies",
   "equip": ["black_hole_gauntlet"],
-  "fancyLighting": false,
+  "fancyLighting": true,
   "hideHud": true,
   "seconds": 5.0,
   "fps": 60,

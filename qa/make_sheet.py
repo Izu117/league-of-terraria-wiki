@@ -18,15 +18,15 @@ VERDIGRIS = (99, 201, 185)
 OXBLOOD = (232, 130, 132)
 
 DEFAULT_SLOTS = [
-    ("desktop-devlog-hero.png", "1. Desktop 1440x900 — Devlog Hero"),
-    ("desktop-spotlight.png", "2. Desktop 1440x900 — Dark Spotlight & Highlights"),
-    ("desktop-video-smoke.png", "3. Desktop 1440x900 — Video Smoke (Play / 0.5x)"),
-    ("desktop-wiki.png", "4. Desktop 1440x900 — Wiki Index (172 Entries)"),
-    ("desktop-infobox.png", "5. Desktop 1440x900 — Infobox Dialog"),
-    ("desktop-fallback-details.png", "6. Desktop 1440x900 — Broken Video & Details"),
-    ("mobile-devlog-hero.png", "7. Mobile 390x844 — Devlog Hero (Title First)"),
-    ("mobile-infobox.png", "8. Mobile 390x844 — Infobox Dialog"),
-    ("crop-2x-type.png", "9. 2x Crop — Typography, Header & Specimens"),
+    ("desktop-devlog-hero.png", "1. Desktop 1440×900 — Devlog Hero (12/12 Animated)"),
+    ("desktop-spotlight.png", "2. Desktop 1440×900 — Black Hole Gauntlet · Live Video"),
+    ("desktop-animations-multi.png", "3. Desktop 1440×900 — Animations (12/12 · Live Multi-Clip Gallery)"),
+    ("desktop-wiki.png", "4. Desktop 1440×900 — Wiki Index (172 Entries · MP4 Badges)"),
+    ("desktop-infobox.png", "5. Desktop 1440×900 — Aatrox Infobox · Live Multi-Clip"),
+    ("desktop-animations-empty.png", "6. Desktop 1440×900 — Broken Video Fallback & Empty Filter State"),
+    ("mobile-devlog-hero.png", "7. Mobile 390×844 — Devlog Hero (Title First)"),
+    ("mobile-infobox.png", "8. Mobile 390×844 — Animations & Aatrox Infobox"),
+    ("crop-2x-type.png", "9. 2× Crop — Typography, Header & Specimens"),
 ]
 
 
@@ -89,18 +89,25 @@ def build_sheet(shots_dir: Path, out_path: Path, summary_text: str | None = None
         draw.rectangle((x, y, x + cell_w, y + label_h), fill=(19, 23, 30), outline=FRAME_BORDER, width=1)
         draw.text((x + 12, y + 9), label, fill=VELLUM, font=label_font)
 
-        img_path = shots_dir / filename
         box = (x + 4, y + label_h + 4, x + cell_w - 4, y + label_h + cell_h - 4)
         bw, bh = box[2] - box[0], box[3] - box[1]
-        if img_path.is_file():
+        pair = {
+            "desktop-animations-empty.png": "desktop-fallback-details.png",
+            "mobile-infobox.png": "mobile-animations.png",
+        }.get(filename)
+        panels = [pair, filename] if pair else [filename]
+        bw = bw // len(panels)
+        for i, name in enumerate(panels):
+            img_path = shots_dir / name
+            left = box[0] + i * bw
+            if not img_path.is_file():
+                draw.text((left + 8, box[1] + 16), f"MISSING: {name}", fill=(143, 32, 36), font=label_font)
+                continue
             with Image.open(img_path) as raw:
                 fitted = ImageOps.contain(raw.convert("RGB"), (bw, bh), Image.Resampling.LANCZOS)
-                ox = box[0] + (bw - fitted.width) // 2
+                ox = left + (bw - fitted.width) // 2
                 oy = box[1] + (bh - fitted.height) // 2
                 sheet.paste(fitted, (ox, oy))
-        else:
-            draw.rectangle(box, outline=(143, 32, 36), width=2)
-            draw.text((box[0] + 16, box[1] + 16), f"MISSING: {filename}", fill=(143, 32, 36), font=label_font)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out_path, format="PNG", optimize=True)

@@ -62,6 +62,7 @@
     showcase: null,
     itemById: new Map(),
     showcaseById: new Map(),
+    recorded: [],
     activeTab: 'devlog',
     openItemId: null,
     lastFocusedEl: null,
@@ -82,10 +83,8 @@
   const el = {
     stateBanner: document.getElementById('state-banner'),
     navWikiCount: document.getElementById('nav-wiki-count'),
-    tabDevlog: document.getElementById('tab-devlog'),
-    tabWiki: document.getElementById('tab-wiki'),
-    viewDevlog: document.getElementById('view-devlog'),
-    viewWiki: document.getElementById('view-wiki'),
+    animationForm: document.getElementById('animation-filters'),
+    animationList: document.getElementById('animation-list'),
     ledgerStamp: document.getElementById('ledger-stamp'),
     ledgerVersion: document.getElementById('ledger-version'),
     ledgerDate: document.getElementById('ledger-date'),
@@ -310,20 +309,15 @@
     const wrap = makeEl('div', 'media-plate');
     const frame = makeEl('div', 'media-frame');
     const bar = makeEl('div', 'media-bar');
-    const media = entry?.media || null;
+    const clips = entry.clips;
+    wrap.appendChild(frame);
 
-    if (media && media.mp4) {
+    if (clips.length) {
       const video = document.createElement('video');
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
       video.preload = 'none';
-      if (media.poster) video.poster = relPath(media.poster);
-
-      const source = document.createElement('source');
-      source.src = relPath(media.mp4);
-      source.type = 'video/mp4';
-      video.appendChild(source);
       frame.appendChild(video);
 
       const fallback = makeEl('div', 'media-fallback');
@@ -355,14 +349,11 @@
       controlsLeft.appendChild(note);
       bar.appendChild(controlsLeft);
 
-      const rightMeta = [];
-      rightMeta.push(`${media.fps || 60} fps`);
-      rightMeta.push(media.fancyLighting ? 'FL ON' : 'FL OFF');
-      if (media.version) rightMeta.push(media.version);
-      bar.appendChild(makeEl('span', 'media-meta', rightMeta.join(' · ')));
+      const metadata = makeEl('span', 'media-meta');
+      metadata.setAttribute('aria-live', 'polite');
+      bar.appendChild(metadata);
 
       const openLink = makeEl('a', 'media-link');
-      openLink.href = relPath(media.mp4);
       openLink.target = '_blank';
       openLink.rel = 'noopener noreferrer';
       openLink.appendChild(makeEl('span', '', 'Open clip'));
@@ -376,6 +367,8 @@
       };
 
       const revealFallback = () => {
+        video.pause();
+        syncPlayButton();
         video.dataset.broken = 'true';
         video.hidden = true;
         fallback.hidden = false;
@@ -387,13 +380,53 @@
       video.addEventListener('play', syncPlayButton);
       video.addEventListener('pause', syncPlayButton);
       video.addEventListener('error', revealFallback);
-      source.addEventListener('error', revealFallback);
+
+      const switcher = makeEl('div', 'clip-switcher');
+      switcher.setAttribute('role', 'group');
+      switcher.setAttribute('aria-label', 'Choose clip');
+
+      function selectClip(clip) {
+        const resume = !video.paused && canAutoplay();
+        video.defaultPlaybackRate = video.playbackRate;
+        delete video.dataset.broken;
+        video.hidden = false;
+        fallback.hidden = true;
+        playBtn.disabled = speedBtn.disabled = false;
+        note.textContent = 'Auto-loop · muted';
+        if (clip.poster) video.poster = relPath(clip.poster);
+        else video.removeAttribute('poster');
+        video.src = openLink.href = relPath(clip.mp4);
+        video.setAttribute('aria-label', clip.label || item.text[0]);
+        metadata.textContent = [
+          `${clip.fps || 60} fps`, clip.fancyLighting ? 'FL ON' : 'FL OFF',
+          clip.lighting, clip.tag || clip.version,
+        ].filter(Boolean).join(' · ');
+        Array.from(switcher.children).forEach((button, i) => {
+          button.setAttribute('aria-pressed', String(clips[i] === clip));
+        });
+        video.load();
+        syncPlayButton();
+        if (resume) video.play().catch(() => {});
+      }
+
+      if (clips.length > 1) {
+        for (const clip of clips) {
+          const button = makeEl('button', '', clip.label);
+          button.type = 'button';
+          button.addEventListener('click', () => {
+            if (button.getAttribute('aria-pressed') !== 'true') selectClip(clip);
+          });
+          switcher.appendChild(button);
+        }
+        wrap.appendChild(switcher);
+      }
+      selectClip(clips[0]);
 
       playBtn.addEventListener('click', () => {
         if (video.dataset.broken === 'true') return;
         if (video.paused) {
           delete video.dataset.userPaused;
-          video.play().catch(revealFallback);
+          video.play().catch(() => {});
         } else {
           video.dataset.userPaused = 'true';
           video.pause();
@@ -410,7 +443,6 @@
       if (state.videoObserver && !opts.inDialog) {
         state.videoObserver.observe(video);
       }
-      syncPlayButton();
     } else {
       const stage = makeEl('div', 'specimen-stage');
       const maxPx = opts.wide ? 204 : opts.inDialog ? 128 : 168;
@@ -432,27 +464,33 @@
       }
     }
 
-    wrap.appendChild(frame);
     wrap.appendChild(bar);
     return wrap;
   }
 
   function renderMetaAndHero() {
     const { meta, showcase, catalog } = state;
+    const count = state.recorded.length;
+    document.getElementById('nav-animations-count').textContent = String(count);
     el.navWikiCount.textContent = String(catalog.items.length);
     el.ledgerStamp.textContent = showcase.stamp || 'V2 OVERHAUL';
     el.ledgerVersion.textContent = `v${meta.version}`;
     el.ledgerDate.textContent = meta.syncDate;
     el.ledgerDate.setAttribute('datetime', meta.syncDate);
     el.ledgerItems.textContent = `${meta.totalItems} items · ${meta.weapons} weapons`;
-    el.ledgerClips.textContent = `${meta.clipsPresent} / ${meta.showcaseCount} clips`;
+    el.ledgerClips.textContent = `${count} / ${state.showcaseById.size} animated`;
 
     setButtonIconLabel(el.heroCopyBtn, 'copy', 'Copy link');
     el.heroCopyBtn.onclick = () => copyCanonicalLink('#devlog', el.heroCopyBtn, el.heroCopyStatus, 'Copy link');
 
     el.heroTitle.textContent = showcase.hero.title;
     el.heroSummary.textContent = showcase.hero.summary;
-    el.trayCaption.textContent = showcase.hero.caption;
+    const totalClips = state.recorded.reduce((sum, entry) => sum + entry.clips.length, 0);
+    const fps = showcase.mediaStandard?.fps || 60;
+    const status = count
+      ? `${count} items · ${totalClips} live ${fps} fps arena clips`
+      : `${fps} fps arena clips pending`;
+    el.trayCaption.textContent = `${showcase.hero.caption} · ${status}`;
 
     el.trayBrowseLink.replaceChildren();
     el.trayBrowseLink.appendChild(makeEl('span', '', `Browse all ${catalog.items.length} items`));
@@ -478,9 +516,14 @@
     el.heroJumps.replaceChildren();
     const jumpEntries = showcase.slices.map((sl) => ({
       href: `./#release/${sl.id}`,
-      label: sl.label,
+      label: sl.title,
       meta: `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`,
     }));
+    jumpEntries.unshift({
+      href: './#animations',
+      label: 'Animations Gallery',
+      meta: `${count} recorded`,
+    });
     jumpEntries.push({
       href: './#wiki',
       label: 'Full Item Wiki',
@@ -500,6 +543,105 @@
     });
   }
 
+  function buildEntry(entry, idx, gallery, isWip = false) {
+    const item = state.itemById.get(entry.id);
+
+    const isWide = !gallery && Boolean(entry.wide);
+    const article = makeEl('article', isWide ? 'hl-row spotlight-band' : 'hl-row');
+    article.dataset.itemId = entry.id;
+    article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
+
+    const mediaCol = makeEl('div', 'hl-media');
+    mediaCol.appendChild(buildMediaPlate(item, entry, { wide: isWide, eager: isWide }));
+    article.appendChild(mediaCol);
+
+    const copyCol = makeEl('div', 'hl-copy');
+    const metaRow = makeEl('div', 'hl-meta');
+    metaRow.appendChild(makeEl('span', 'hl-index', String(idx + 1).padStart(2, '0')));
+    metaRow.appendChild(makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
+    if (isWip) {
+      metaRow.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
+    }
+    if (gallery) {
+      metaRow.appendChild(makeEl('span', 'hl-tag meta-num', `Updated ${entry.updatedAt} · ${entry.version}`));
+    } else if (entry.tag) {
+      metaRow.appendChild(makeEl('span', 'hl-tag', entry.tag));
+    }
+    copyCol.appendChild(metaRow);
+
+    const titleRow = makeEl('div', 'hl-title-row');
+    const mark = makeEl('div', 'hl-sprite-mark');
+    const markImg = makeSprite(item, 40, 1, 1);
+    markImg.loading = 'eager';
+    mark.appendChild(markImg);
+    titleRow.appendChild(mark);
+    const titleText = makeEl('div', 'hl-title-text');
+    titleText.appendChild(makeEl('h3', '', gallery ? item.text[0] : entry.headline));
+    titleText.appendChild(makeEl('span', 'hl-item-sub', gallery ? entry.headline : item.text[0]));
+    titleRow.appendChild(titleText);
+    copyCol.appendChild(titleRow);
+
+    const bullets = makeEl('ul', 'hl-bullets');
+    for (const b of entry.bullets || []) {
+      bullets.appendChild(makeEl('li', '', b));
+    }
+    copyCol.appendChild(bullets);
+
+    const actions = makeEl('div', 'hl-actions');
+    const openBtn = makeEl('a', isWide ? 'btn btn-solid' : 'btn btn-outline');
+    openBtn.href = `./#item/${entry.id}`;
+    openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
+    openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
+    actions.appendChild(openBtn);
+
+    const copyBtn = makeEl('button', 'btn btn-outline');
+    copyBtn.type = 'button';
+    setButtonIconLabel(copyBtn, 'copy', 'Copy link');
+    const statusLine = makeEl('p', 'copy-status');
+    statusLine.setAttribute('role', 'status');
+    statusLine.setAttribute('aria-live', 'polite');
+    copyBtn.addEventListener('click', () =>
+      copyCanonicalLink(`#${gallery ? 'animations' : 'item'}/${entry.id}`, copyBtn, statusLine, 'Copy link')
+    );
+    actions.appendChild(copyBtn);
+    copyCol.appendChild(actions);
+    copyCol.appendChild(statusLine);
+
+    article.appendChild(copyCol);
+    return article;
+  }
+
+  function renderAnimations() {
+    const { slice, category, lighting, sort } = el.animationForm.elements;
+    const entries = [];
+    for (const entry of state.recorded) {
+      if (slice.value && slice.value !== entry.version) continue;
+      if (category.value && category.value !== entry.category) continue;
+      const clips = entry.clips.filter(clip => !lighting.value || clip.fancyLighting === (lighting.value === 'on'));
+      if (clips.length) entries.push({ ...entry, clips });
+    }
+    entries.sort((a, b) => {
+      const left = state.itemById.get(a.id);
+      const right = state.itemById.get(b.id);
+      if (sort.value === 'tier') return right.tier - left.tier;
+      if (sort.value === 'name') return left.text[0].localeCompare(right.text[0]);
+      // Stable sort retains release and item order for matching dates.
+      return b.updatedAt.localeCompare(a.updatedAt);
+    });
+    for (const video of el.animationList.querySelectorAll('video')) {
+      video.pause();
+      state.videoObserver?.unobserve(video);
+    }
+    el.animationList.replaceChildren(...entries.map((entry, i) => buildEntry(entry, i, true)));
+    document.getElementById('animation-count').textContent = `${entries.length} of ${state.recorded.length} recorded`;
+    const empty = document.getElementById('animation-empty');
+    empty.hidden = entries.length > 0;
+    if (state.recorded.length) {
+      empty.querySelector('h2').textContent = 'No matching recordings';
+      empty.querySelector('p').textContent = 'Reset the filters to see every recorded item.';
+    }
+  }
+
   function renderSlices() {
     setupVideoObserver();
     el.devlogSlices.replaceChildren();
@@ -512,7 +654,7 @@
       const headerWrap = makeEl('div', 'wrap');
       const head = makeEl('div', 'slice-head');
       const titleGroup = makeEl('div', 'slice-title-group');
-      const h2 = makeEl('h2', '', sl.label);
+      const h2 = makeEl('h2', '', sl.title);
       h2.id = `heading-${sl.id}`;
       h2.tabIndex = -1;
       titleGroup.appendChild(h2);
@@ -531,70 +673,7 @@
 
       const listWrap = makeEl('div', 'wrap hl-list');
       sl.items.forEach((entry, idx) => {
-        const item = state.itemById.get(entry.id);
-        if (!item) return;
-
-        const isWide = Boolean(entry.wide);
-        const article = makeEl('article', isWide ? 'hl-row spotlight-band' : 'hl-row');
-        article.dataset.itemId = entry.id;
-        article.id = `entry-${entry.id}`;
-
-        const mediaCol = makeEl('div', 'hl-media');
-        mediaCol.appendChild(buildMediaPlate(item, entry, { wide: isWide, eager: isWide }));
-        article.appendChild(mediaCol);
-
-        const copyCol = makeEl('div', 'hl-copy');
-        const metaRow = makeEl('div', 'hl-meta');
-        metaRow.appendChild(makeEl('span', 'hl-index', String(idx + 1).padStart(2, '0')));
-        metaRow.appendChild(makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
-        if (isWip) {
-          metaRow.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
-        }
-        if (entry.tag) {
-          metaRow.appendChild(makeEl('span', 'hl-tag', entry.tag));
-        }
-        copyCol.appendChild(metaRow);
-
-        const titleRow = makeEl('div', 'hl-title-row');
-        const mark = makeEl('div', 'hl-sprite-mark');
-        const markImg = makeSprite(item, 40, 1, 1);
-        markImg.loading = 'eager';
-        mark.appendChild(markImg);
-        titleRow.appendChild(mark);
-        const titleText = makeEl('div', 'hl-title-text');
-        titleText.appendChild(makeEl('h3', '', entry.headline));
-        titleText.appendChild(makeEl('span', 'hl-item-sub', item.text[0]));
-        titleRow.appendChild(titleText);
-        copyCol.appendChild(titleRow);
-
-        const bullets = makeEl('ul', 'hl-bullets');
-        for (const b of entry.bullets || []) {
-          bullets.appendChild(makeEl('li', '', b));
-        }
-        copyCol.appendChild(bullets);
-
-        const actions = makeEl('div', 'hl-actions');
-        const openBtn = makeEl('a', isWide ? 'btn btn-solid' : 'btn btn-outline');
-        openBtn.href = `./#item/${entry.id}`;
-        openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
-        openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
-        actions.appendChild(openBtn);
-
-        const copyBtn = makeEl('button', 'btn btn-outline');
-        copyBtn.type = 'button';
-        setButtonIconLabel(copyBtn, 'copy', 'Copy link');
-        const statusLine = makeEl('p', 'copy-status');
-        statusLine.setAttribute('role', 'status');
-        statusLine.setAttribute('aria-live', 'polite');
-        copyBtn.addEventListener('click', () =>
-          copyCanonicalLink(`#item/${entry.id}`, copyBtn, statusLine, 'Copy link')
-        );
-        actions.appendChild(copyBtn);
-        copyCol.appendChild(actions);
-        copyCol.appendChild(statusLine);
-
-        article.appendChild(copyCol);
-        listWrap.appendChild(article);
+        listWrap.appendChild(buildEntry(entry, idx, false, isWip));
       });
 
       section.appendChild(listWrap);
@@ -672,7 +751,7 @@
       if (state.filters.v2Only && !state.showcaseById.has(item.id)) return false;
       if (state.filters.clipOnly) {
         const sc = state.showcaseById.get(item.id);
-        if (!sc || !sc.entry.media || !sc.entry.media.mp4) return false;
+        if (!sc?.entry.clips.length) return false;
       }
       if (q) {
         const hay = [
@@ -716,10 +795,10 @@
       el.wikiGrid.replaceChildren();
       el.wikiGrid.hidden = true;
       el.wikiEmpty.hidden = false;
-      if (state.filters.clipOnly) {
+      if (state.filters.clipOnly && !state.recorded.length) {
         el.emptyTitle.textContent = 'No arena clips published yet';
         el.emptyBody.textContent =
-          'Wave 1 60 fps MP4 clips (FancyLighting OFF) will appear here once recorded in the arena. Reset filters to browse all 172 catalog entries or view the 12 V2 Featured entries.';
+          'Wave 1 60 fps MP4 clips (FancyLighting ON at night) will appear here once recorded in the arena. Reset filters to browse all 172 catalog entries or view the 12 V2 Featured entries.';
       } else {
         el.emptyTitle.textContent = 'No matching items';
         el.emptyBody.textContent =
@@ -771,7 +850,7 @@
         if (sc.slice.status === 'wip') {
           tags.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
         }
-        if (sc.entry.media && sc.entry.media.mp4) {
+        if (sc.entry.clips.length) {
           tags.appendChild(makeEl('span', 'stamp stamp-mp4', 'MP4'));
         }
         body.appendChild(tags);
@@ -948,7 +1027,7 @@
     }
     if (sc) {
       appendTableRow(tbody, 'Slice', sc.slice.code + (sc.slice.status === 'wip' ? ' (WIP)' : ''));
-      appendTableRow(tbody, 'Clip', sc.entry.media?.mp4 ? 'MP4 Ready' : 'Pending');
+      appendTableRow(tbody, 'Clip', sc.entry.clips.length ? 'MP4 Ready' : 'Pending');
     }
     table.appendChild(tbody);
     aside.appendChild(table);
@@ -990,11 +1069,12 @@
 
   function closeItemDialog(updateHash = true) {
     if (el.dialog.open) {
+      el.dialog.querySelector('video')?.pause();
       el.dialog.close();
     }
     state.openItemId = null;
     if (updateHash && window.location.hash.startsWith('#item/')) {
-      const target = state.activeTab === 'wiki' ? '#wiki' : '#devlog';
+      const target = `#${state.activeTab}`;
       history.replaceState(null, '', target);
     }
     window.scrollTo({ top: state.savedScrollY, behavior: 'auto' });
@@ -1015,15 +1095,11 @@
 
   function setTab(tab) {
     state.activeTab = tab;
-    const isWiki = tab === 'wiki';
-    el.viewDevlog.hidden = isWiki;
-    el.viewWiki.hidden = !isWiki;
-    if (isWiki) {
-      el.tabWiki.setAttribute('aria-current', 'page');
-      el.tabDevlog.removeAttribute('aria-current');
-    } else {
-      el.tabDevlog.setAttribute('aria-current', 'page');
-      el.tabWiki.removeAttribute('aria-current');
+    for (const link of document.querySelectorAll('.nav-tab')) {
+      const active = link.dataset.tab === tab;
+      document.getElementById(`view-${link.dataset.tab}`).hidden = !active;
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     }
   }
 
@@ -1039,8 +1115,23 @@
     }
 
     if (el.dialog.open) {
+      el.dialog.querySelector('video')?.pause();
       el.dialog.close();
       state.openItemId = null;
+    }
+
+    if (raw === '#animations' || raw.startsWith('#animations/')) {
+      setTab('animations');
+      const id = raw.slice('#animations/'.length);
+      if (id) el.animationForm.reset();
+      renderAnimations();
+      const target = id && document.getElementById(`animation-${id}`);
+      if (target) target.scrollIntoView();
+      else {
+        window.scrollTo(0, 0);
+        if (id) showBanner('No recording is available for this item.');
+      }
+      return;
     }
 
     if (raw === '#wiki') {
@@ -1068,6 +1159,11 @@
 
   function wireEvents() {
     window.addEventListener('hashchange', applyRoute);
+    el.animationForm.addEventListener('change', renderAnimations);
+    document.getElementById('animation-reset').addEventListener('click', () => {
+      el.animationForm.reset();
+      renderAnimations();
+    });
 
     el.wikiSearch.addEventListener('input', () => {
       state.filters.q = el.wikiSearch.value;
@@ -1138,7 +1234,10 @@
         state.itemById.set(item.id, item);
       }
       for (const sl of showcase.slices) {
+        el.animationForm.elements.slice.add(new Option(sl.code, sl.id));
         for (const entry of sl.items) {
+          entry.clips ??= entry.media?.mp4 ? [entry.media] : [];
+          if (entry.clips.length) state.recorded.push(entry);
           state.showcaseById.set(entry.id, { slice: sl, entry });
         }
       }
