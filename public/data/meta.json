@@ -12,5 +12,8 @@
   "clipsPresent": 15,
   "clipsPending": 0,
   "clips_present": 15,
-  "items_with_clips": 12
+  "items_with_clips": 12,
+  "takeCount": 15,
+  "variantCount": 17,
+  "pairedTakeCount": 2
 }

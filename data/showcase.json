@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "locale": "en-US",
   "stamp": "V2-S4",
   "hero": {
@@ -22,7 +22,7 @@
     "format": "MP4 (H.264 · yuv420p · faststart · muted)",
     "fancyLighting": "ON",
     "stage": "Arena",
-    "lighting": "Night"
+    "defaultScene": "night"
   },
   "slices": [
     {
@@ -46,32 +46,78 @@
           "category": "Weapon",
           "updatedAt": "2026-12-19",
           "version": "v2-s4",
+          "trigger": {
+            "key": "LMB ×3",
+            "label": "Sweetspot Combo"
+          },
           "clips": [
             {
               "id": "ult-q123",
               "label": "Ult Q1–Q3",
-              "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-v1-s4.mp4",
-              "poster": "./assets/media/aatrox_darkin_blade-ult-q123-v1-s4-poster.webp",
-              "durationSec": 4.2,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "trigger": {
+                "key": "LMB ×3",
+                "label": "Sweetspot Combo"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-s4.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-s4-poster.webp",
+                  "durationSec": 2.9,
+                  "fps": 60,
+                  "frames": 174,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-s4.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-s4-poster.webp",
+                  "durationSec": 2.9,
+                  "fps": 60,
+                  "frames": 174,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
+                }
+              }
             },
             {
               "id": "transform",
-              "label": "Transform",
-              "mp4": "./assets/media/aatrox_darkin_blade-transform-v1-s4.mp4",
-              "poster": "./assets/media/aatrox_darkin_blade-transform-v1-s4-poster.webp",
-              "durationSec": 3.2,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "label": "World Ender",
+              "trigger": {
+                "key": "RMB",
+                "label": "World Ender"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-s4.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-s4-poster.webp",
+                  "durationSec": 1.6,
+                  "fps": 60,
+                  "frames": 96,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-s4.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-s4-poster.webp",
+                  "durationSec": 1.6,
+                  "fps": 60,
+                  "frames": 96,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
+                }
+              }
             }
           ]
         },
@@ -88,32 +134,54 @@
           "category": "Weapon",
           "updatedAt": "2026-12-19",
           "version": "v2-s4",
+          "trigger": {
+            "key": "RMB",
+            "label": "4-Shot Sniper"
+          },
           "clips": [
             {
               "id": "curtain-call",
               "label": "Curtain Call (1–4)",
-              "mp4": "./assets/media/jhin_whisper-curtain-call-v1-s4.mp4",
-              "poster": "./assets/media/jhin_whisper-curtain-call-v1-s4-poster.webp",
-              "durationSec": 4.38,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "trigger": {
+                "key": "RMB",
+                "label": "4-Shot Sniper"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-v1-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-v1-s4-poster.webp",
+                  "durationSec": 4.38,
+                  "fps": 60,
+                  "frames": 263,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s4"
+                }
+              }
             },
             {
               "id": "lmb-lotus",
               "label": "LMB 1–4 & Lotus",
-              "mp4": "./assets/media/jhin_whisper-lmb-lotus-v1-s4.mp4",
-              "poster": "./assets/media/jhin_whisper-lmb-lotus-v1-s4-poster.webp",
-              "durationSec": 3.8,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "trigger": {
+                "key": "LMB",
+                "label": "4th Shot & Lotus"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-v1-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-v1-s4-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s4"
+                }
+              }
             }
           ]
         },
@@ -130,32 +198,54 @@
           "category": "Weapon",
           "updatedAt": "2026-12-19",
           "version": "v2-s4",
+          "trigger": {
+            "key": "LMB ×3",
+            "label": "Steel Tempest"
+          },
           "clips": [
             {
               "id": "q123",
               "label": "Q1–Q3 Tornado",
-              "mp4": "./assets/media/yasuo_steel_tempest-q123-v1-s4.mp4",
-              "poster": "./assets/media/yasuo_steel_tempest-q123-v1-s4-poster.webp",
-              "durationSec": 3.8,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "trigger": {
+                "key": "LMB ×3",
+                "label": "Steel Tempest"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-v1-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-v1-s4-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s4"
+                }
+              }
             },
             {
               "id": "eq3",
               "label": "Sweeping Blade EQ3",
-              "mp4": "./assets/media/yasuo_steel_tempest-eq3-v1-s4.mp4",
-              "poster": "./assets/media/yasuo_steel_tempest-eq3-v1-s4-poster.webp",
-              "durationSec": 3.98,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s4"
+              "trigger": {
+                "key": "RMB + LMB",
+                "label": "Sweeping Blade"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-v1-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-v1-s4-poster.webp",
+                  "durationSec": 3.98,
+                  "fps": 60,
+                  "frames": 239,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s4"
+                }
+              }
             }
           ]
         }
@@ -184,19 +274,28 @@
           "category": "Active",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Z",
+            "label": "Event Horizon"
+          },
           "clips": [
             {
               "id": "event-horizon",
               "label": "Event Horizon",
-              "mp4": "./assets/media/black_hole_gauntlet-v1-s3.mp4",
-              "poster": "./assets/media/black_hole_gauntlet-v1-s3-poster.webp",
-              "durationSec": 4.88,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/black_hole_gauntlet-v1-s3.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-v1-s3-poster.webp",
+                  "durationSec": 4.88,
+                  "fps": 60,
+                  "frames": 293,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -213,19 +312,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "Combat Aura"
+          },
           "clips": [
             {
               "id": "aura",
               "label": "Immolate Aura",
-              "mp4": "./assets/media/sunfire_aegis-v1-s3.mp4",
-              "poster": "./assets/media/sunfire_aegis-v1-s3-poster.webp",
-              "durationSec": 3.5,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/sunfire_aegis-v1-s3.mp4",
+                  "poster": "./assets/media/sunfire_aegis-v1-s3-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -242,19 +350,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "Combat Aura"
+          },
           "clips": [
             {
               "id": "aura",
               "label": "Desolate Aura",
-              "mp4": "./assets/media/hollow_radiance-v1-s3.mp4",
-              "poster": "./assets/media/hollow_radiance-v1-s3-poster.webp",
-              "durationSec": 3.5,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/hollow_radiance-v1-s3.mp4",
+                  "poster": "./assets/media/hollow_radiance-v1-s3-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -271,19 +388,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "Combat Aura"
+          },
           "clips": [
             {
               "id": "aura",
               "label": "Void Aura & Wisps",
-              "mp4": "./assets/media/void_immolation-v1-s3.mp4",
-              "poster": "./assets/media/void_immolation-v1-s3-poster.webp",
-              "durationSec": 3.8,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/void_immolation-v1-s3.mp4",
+                  "poster": "./assets/media/void_immolation-v1-s3-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -300,19 +426,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "Combat Aura"
+          },
           "clips": [
             {
               "id": "anguish",
               "label": "Anguish Pulse",
-              "mp4": "./assets/media/unending_despair-v1-s3.mp4",
-              "poster": "./assets/media/unending_despair-v1-s3-poster.webp",
-              "durationSec": 4.58,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/unending_despair-v1-s3.mp4",
+                  "poster": "./assets/media/unending_despair-v1-s3-poster.webp",
+                  "durationSec": 4.58,
+                  "fps": 60,
+                  "frames": 275,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -329,19 +464,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "Combat Aura"
+          },
           "clips": [
             {
               "id": "aura",
               "label": "Winter's Caress",
-              "mp4": "./assets/media/frozen_heart-v1-s3.mp4",
-              "poster": "./assets/media/frozen_heart-v1-s3-poster.webp",
-              "durationSec": 3.5,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/frozen_heart-v1-s3.mp4",
+                  "poster": "./assets/media/frozen_heart-v1-s3-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         },
@@ -358,19 +502,28 @@
           "category": "Aura",
           "updatedAt": "2026-12-19",
           "version": "v2-s3",
+          "trigger": {
+            "key": "Passive",
+            "label": "3s Charge + Hit"
+          },
           "clips": [
             {
               "id": "clang",
               "label": "Colossal CLANG!",
-              "mp4": "./assets/media/heartsteel-v1-s3.mp4",
-              "poster": "./assets/media/heartsteel-v1-s3-poster.webp",
-              "durationSec": 2.78,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s3"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/heartsteel-v1-s3.mp4",
+                  "poster": "./assets/media/heartsteel-v1-s3-poster.webp",
+                  "durationSec": 2.78,
+                  "fps": 60,
+                  "frames": 167,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s3"
+                }
+              }
             }
           ]
         }
@@ -398,19 +551,28 @@
           "category": "Active",
           "updatedAt": "2026-12-18",
           "version": "v2-s2",
+          "trigger": {
+            "key": "X / A·A / D·D",
+            "label": "Cloudburst Dash"
+          },
           "clips": [
             {
               "id": "cloudburst",
               "label": "Cloudburst Dash",
-              "mp4": "./assets/media/galeforce-v1-s2.mp4",
-              "poster": "./assets/media/galeforce-v1-s2-poster.webp",
-              "durationSec": 3.6,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s2"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/galeforce-v1-s2.mp4",
+                  "poster": "./assets/media/galeforce-v1-s2-poster.webp",
+                  "durationSec": 3.6,
+                  "fps": 60,
+                  "frames": 216,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s2"
+                }
+              }
             }
           ]
         },
@@ -427,19 +589,28 @@
           "category": "Active",
           "updatedAt": "2026-12-18",
           "version": "v2-s2",
+          "trigger": {
+            "key": "Z",
+            "label": "Sandswipe Dash"
+          },
           "clips": [
             {
               "id": "sandswipe",
               "label": "Prowler Dash",
-              "mp4": "./assets/media/prowlers_claw-v1-s2.mp4",
-              "poster": "./assets/media/prowlers_claw-v1-s2-poster.webp",
-              "durationSec": 3.2,
-              "fps": 60,
-              "fancyLighting": true,
-              "lighting": "Night · Glass sky",
-              "width": 854,
-              "height": 480,
-              "tag": "v1-s2"
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/prowlers_claw-v1-s2.mp4",
+                  "poster": "./assets/media/prowlers_claw-v1-s2-poster.webp",
+                  "durationSec": 3.2,
+                  "fps": 60,
+                  "frames": 192,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v1-s2"
+                }
+              }
             }
           ]
         }

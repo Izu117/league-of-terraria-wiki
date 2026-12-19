@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -17,13 +18,15 @@ MUTED = (200, 194, 181)
 VERDIGRIS = (99, 201, 185)
 OXBLOOD = (232, 130, 132)
 
+FONT_DIR = Path(os.environ.get("WINDIR", ".")) / "Fonts"
+
 DEFAULT_SLOTS = [
-    ("desktop-devlog-hero.png", "1. Desktop 1440×900 — Devlog Hero (12/12 Animated)"),
-    ("desktop-spotlight.png", "2. Desktop 1440×900 — Black Hole Gauntlet · Live Video"),
-    ("desktop-animations-multi.png", "3. Desktop 1440×900 — Animations (12/12 · Live Multi-Clip Gallery)"),
+    ("desktop-devlog-hero.png", "1. Desktop 1440×900 — Devlog Hero"),
+    ("desktop-spotlight.png", "2. Desktop 1440×900 — Aatrox · Dark Spotlight"),
+    ("desktop-animations-multi.png", "3. Desktop 1440×900 — Animations · Filters & Stacked Player"),
     ("desktop-wiki.png", "4. Desktop 1440×900 — Wiki Index (172 Entries · MP4 Badges)"),
-    ("desktop-infobox.png", "5. Desktop 1440×900 — Aatrox Infobox · Live Multi-Clip"),
-    ("desktop-animations-empty.png", "6. Desktop 1440×900 — Broken Video Fallback & Empty Filter State"),
+    ("desktop-infobox.png", "5. Desktop 1440×900 — Aatrox Infobox · Controls & Recipe"),
+    ("desktop-animations-empty.png", "6. Desktop 1440×900 — 404 · Retry & Empty Filter State"),
     ("mobile-devlog-hero.png", "7. Mobile 390×844 — Devlog Hero (Title First)"),
     ("mobile-infobox.png", "8. Mobile 390×844 — Animations & Aatrox Infobox"),
     ("crop-2x-type.png", "9. 2× Crop — Typography, Header & Specimens"),
@@ -32,9 +35,9 @@ DEFAULT_SLOTS = [
 
 def load_font(size: int):
     for candidate in (
-        "C:/Windows/Fonts/georgiab.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "C:/Windows/Fonts/arial.ttf",
+        FONT_DIR / "georgiab.ttf",
+        FONT_DIR / "arialbd.ttf",
+        FONT_DIR / "arial.ttf",
     ):
         p = Path(candidate)
         if p.is_file():
@@ -46,7 +49,7 @@ def load_font(size: int):
 
 
 def load_body_font(size: int):
-    for candidate in ("C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/arial.ttf"):
+    for candidate in (FONT_DIR / "arialbd.ttf", FONT_DIR / "arial.ttf"):
         p = Path(candidate)
         if p.is_file():
             try:
@@ -72,7 +75,7 @@ def build_sheet(shots_dir: Path, out_path: Path, summary_text: str | None = None
     sub_font = load_body_font(15)
     label_font = load_body_font(14)
 
-    draw.text((pad, 14), "League of Terraria v2 — Archival Forge QA Contact Sheet", fill=BRASS, font=title_font)
+    draw.text((pad, 14), "League of Terraria · Schema v3 — Archival Forge QA Contact Sheet", fill=BRASS, font=title_font)
     if summary_text:
         draw.text((pad, 44), summary_text, fill=VERDIGRIS if ok else OXBLOOD, font=sub_font)
     else:
@@ -100,21 +103,25 @@ def build_sheet(shots_dir: Path, out_path: Path, summary_text: str | None = None
         for i, name in enumerate(panels):
             img_path = shots_dir / name
             left = box[0] + i * bw
-            if not img_path.is_file():
-                draw.text((left + 8, box[1] + 16), f"MISSING: {name}", fill=(143, 32, 36), font=label_font)
-                continue
             with Image.open(img_path) as raw:
                 fitted = ImageOps.contain(raw.convert("RGB"), (bw, bh), Image.Resampling.LANCZOS)
                 ox = left + (bw - fitted.width) // 2
                 oy = box[1] + (bh - fitted.height) // 2
                 sheet.paste(fitted, (ox, oy))
+            if name == "desktop-infobox.png":
+                # The recipe sits below the fold. Inset its actual DOM crop.
+                with Image.open(shots_dir / "desktop-recipe.png") as raw:
+                    recipe = ImageOps.contain(raw.convert("RGB"), (240, 88), Image.Resampling.LANCZOS)
+                    rx, ry = box[2] - recipe.width - 8, box[3] - recipe.height - 8
+                    draw.rectangle((rx - 2, ry - 2, box[2] - 6, box[3] - 6), fill=FRAME_BORDER)
+                    sheet.paste(recipe, (rx, ry))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out_path, format="PNG", optimize=True)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate v2 9-panel QA contact sheet PNG.")
+    parser = argparse.ArgumentParser(description="Generate v3 9-panel QA contact sheet PNG.")
     parser.add_argument("--shots", type=Path, default=Path("qa/shots"))
     parser.add_argument("--out", type=Path, default=Path("qa/contact-sheet.png"))
     parser.add_argument("--report", type=Path, default=None)

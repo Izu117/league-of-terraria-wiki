@@ -56,6 +56,18 @@
     shootSpeed: 'Shot Speed',
   };
 
+  const SCENES = ['night', 'day'];
+  const SCENE_LABELS = { night: 'Night', day: 'Day' };
+  const SPEEDS = [0.25, 0.5, 1];
+  const BLOB_CACHE_MAX = 6;
+  const LOAD_WATCHDOG_MS = 9000;
+
+  const MATERIAL_NAMES = {
+    LunarBar: 'Luminite Bar',
+    EoCShield: 'Shield of Cthulhu',
+    PaladinsShield: "Paladin's Shield",
+  };
+
   const state = {
     meta: null,
     catalog: null,
@@ -76,7 +88,14 @@
       v2Only: false,
       clipOnly: false,
     },
-    videoObserver: null,
+    scene: 'night',
+    hasDay: false,
+    dialogOpen: false,
+    players: new Set(),
+    playerByEl: new WeakMap(),
+    blobUrlCache: new Map(),
+    mountObserver: null,
+    playObserver: null,
     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)'),
   };
 
@@ -235,6 +254,15 @@
     return `T${tierNum}`;
   }
 
+  function humanizeItemId(id) {
+    if (MATERIAL_NAMES[id]) return MATERIAL_NAMES[id];
+    const fragment = /^Fragment([A-Z][A-Za-z]*)$/.exec(id);
+    if (fragment) return `${fragment[1]} Fragment`;
+    const soul = /^Soulof([A-Z][A-Za-z]*)$/.exec(id);
+    if (soul) return `Soul of ${soul[1]}`;
+    return id.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+  }
+
   function humanizeStation(raw) {
     if (!raw) return '';
     return raw.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
@@ -284,188 +312,845 @@
     return true;
   }
 
-  function setupVideoObserver() {
-    if (state.videoObserver) state.videoObserver.disconnect();
+  /* ---------------------------------------------------------------------
+   * Scene preference (Night / Day). localStorage is optional: private
+   * contexts may throw, so every access is wrapped.
+   * ------------------------------------------------------------------- */
+  function readStoredScene() {
+    try {
+      const value = window.localStorage.getItem('lot-scene');
+      return SCENES.includes(value) ? value : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function storeScene(scene) {
+    try {
+      window.localStorage.setItem('lot-scene', scene);
+    } catch {
+      /* in-memory only */
+    }
+  }
+
+  /* ---------------------------------------------------------------------
+   * Plain HTTP 200 fetch -> Blob URL fallback. Bypasses flaky 206 Range
+   * requests (proxies, antivirus, HTTP/2 multiplexing) for one clip at a time.
+   * ------------------------------------------------------------------- */
+  function blobUrlsInUse() {
+    const used = new Set();
+    for (const player of state.players) {
+      for (const url of player.blobUrls()) used.add(url);
+    }
+    return used;
+  }
+
+  function trimBlobCache() {
+    if (state.blobUrlCache.size <= BLOB_CACHE_MAX) return;
+    const used = blobUrlsInUse();
+    for (const [key, blobUrl] of state.blobUrlCache) {
+      if (state.blobUrlCache.size <= BLOB_CACHE_MAX) break;
+      if (used.has(blobUrl)) continue;
+      URL.revokeObjectURL(blobUrl);
+      state.blobUrlCache.delete(key);
+    }
+  }
+
+  function forgetBlobUrl(url) {
+    const blobUrl = state.blobUrlCache.get(url);
+    if (!blobUrl || blobUrlsInUse().has(blobUrl)) return;
+    URL.revokeObjectURL(blobUrl);
+    state.blobUrlCache.delete(url);
+  }
+
+  async function getBlobUrl(url) {
+    const cached = state.blobUrlCache.get(url);
+    if (cached) return cached;
+    const res = await fetch(url, { cache: 'default' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blobUrl = URL.createObjectURL(await res.blob());
+    state.blobUrlCache.set(url, blobUrl);
+    trimBlobCache();
+    return blobUrl;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Viewport lifecycle: one observer decides who may hold a decoder
+   * (near the viewport), another who may play (>= 35% visible).
+   * ------------------------------------------------------------------- */
+  function setupVideoObservers() {
+    state.mountObserver?.disconnect();
+    state.playObserver?.disconnect();
+    state.mountObserver = state.playObserver = null;
     if (!('IntersectionObserver' in window)) return;
-    state.videoObserver = new IntersectionObserver(
+    state.mountObserver = new IntersectionObserver(
+      (entries) => {
+        // Release departing decoders before mounting the new viewport.
+        for (const entry of entries.sort((a, b) => Number(a.isIntersecting) - Number(b.isIntersecting))) {
+          const player = state.playerByEl.get(entry.target);
+          if (!player) continue;
+          player.near = entry.isIntersecting;
+          player.sync();
+        }
+      },
+      { rootMargin: '160px 0px' }
+    );
+    state.playObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const video = entry.target;
-          if (!video.isConnected || video.dataset.broken === 'true') continue;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
-            if (canAutoplay() && video.dataset.userPaused !== 'true') {
-              video.play().catch(() => {});
-            }
-          } else if (!video.paused) {
-            video.pause();
-          }
+          const player = state.playerByEl.get(entry.target);
+          if (!player) continue;
+          player.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+          player.sync();
         }
       },
       { threshold: [0, 0.35, 0.6] }
     );
   }
 
+  function disposePlayersIn(root) {
+    for (const player of Array.from(state.players)) {
+      if (root.contains(player.wrap)) player.dispose();
+    }
+  }
+
+  function syncAllPlayers() {
+    for (const player of state.players) player.sync();
+  }
+
+  function setDialogOpen(open) {
+    state.dialogOpen = open;
+    syncAllPlayers();
+  }
+
+  function setGlobalScene(scene, persist = true) {
+    if (!SCENES.includes(scene)) return;
+    state.scene = scene;
+    if (persist) storeScene(scene);
+    for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+      button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
+    }
+    for (const player of state.players) player.setScene(scene);
+  }
+
+  /* ---------------------------------------------------------------------
+   * Trigger callout chip
+   * ------------------------------------------------------------------- */
+  function triggerParts(trigger) {
+    if (!trigger) return null;
+    if (typeof trigger === 'string') return { key: trigger, label: '' };
+    return { key: trigger.key || '', label: trigger.label || '' };
+  }
+
+  function buildTriggerChip(trigger) {
+    const chip = makeEl('p', 'trigger-chip');
+    updateTriggerChip(chip, trigger);
+    return chip;
+  }
+
+  function updateTriggerChip(chip, trigger) {
+    const parts = triggerParts(trigger);
+    chip.replaceChildren();
+    chip.hidden = !parts;
+    if (!parts) return;
+    chip.appendChild(makeEl('span', 'trigger-key', parts.key));
+    if (parts.label) chip.appendChild(makeEl('span', 'trigger-label', parts.label));
+  }
+
+  /* ---------------------------------------------------------------------
+   * Media plate helpers
+   * ------------------------------------------------------------------- */
+  function variantFrames(variant) {
+    return variant.frames || Math.max(1, Math.round(variant.durationSec * (variant.fps || 60)));
+  }
+
+  function formatTimecode(sec) {
+    const safe = Math.max(0, Number.isFinite(sec) ? sec : 0);
+    const whole = Math.floor(safe);
+    const tenth = Math.floor((safe - whole) * 10);
+    return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}.${tenth}`;
+  }
+
+  function makeSeg(label, extraClass) {
+    const seg = makeEl('div', extraClass ? `seg ${extraClass}` : 'seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', label);
+    return seg;
+  }
+
+  function makeSegButton(text, pressed) {
+    const button = makeEl('button', 'seg-btn', text);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(Boolean(pressed)));
+    return button;
+  }
+
+  function afterVideoFrame(video, fallbackMs) {
+    return new Promise((resolve) => {
+      const timer = window.setTimeout(resolve, fallbackMs);
+      if ('requestVideoFrameCallback' in video) {
+        video.requestVideoFrameCallback(() => {
+          window.clearTimeout(timer);
+          resolve();
+        });
+      }
+    });
+  }
+
+  function buildSpecimenStage(item, entry, frame, bar, opts) {
+    const stage = makeEl('div', 'specimen-stage');
+    const maxPx = opts.wide ? 204 : opts.inDialog ? 128 : 168;
+    const sprite = makeSprite(item, maxPx, 2, opts.wide ? 6 : 4);
+    sprite.loading = 'eager';
+    stage.appendChild(sprite);
+
+    const ruler = makeEl('div', 'ground-ruler');
+    ruler.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i++) ruler.appendChild(document.createElement('span'));
+    stage.appendChild(ruler);
+    frame.appendChild(stage);
+
+    bar.appendChild(makeEl('span', 'media-note', 'Arena clip pending · 60 fps MP4'));
+    if (entry?.clipScript) {
+      bar.appendChild(makeEl('span', 'media-script', entry.clipScript.split('/').pop()));
+    }
+  }
+
   function buildMediaPlate(item, entry, opts = {}) {
     const wrap = makeEl('div', 'media-plate');
     const frame = makeEl('div', 'media-frame');
-    const bar = makeEl('div', 'media-bar');
-    const clips = entry.clips;
     wrap.appendChild(frame);
+    if (!entry.clips.length) {
+      const bar = makeEl('div', 'media-bar');
+      buildSpecimenStage(item, entry, frame, bar, opts);
+      wrap.appendChild(bar);
+      return wrap;
+    }
+    createPlayer(wrap, frame, item, entry, opts);
+    return wrap;
+  }
 
-    if (clips.length) {
+  function createPlayer(wrap, frame, item, entry, opts) {
+    const clips = entry.clips;
+    const p = {
+      wrap,
+      inDialog: Boolean(opts.inDialog),
+      clipIndex: 0,
+      scene: state.scene,
+      rate: 1,
+      wantPlay: !opts.inDialog && canAutoplay(),
+      scrubbing: false,
+      near: !state.mountObserver || Boolean(opts.inDialog),
+      ratio: !state.playObserver || opts.inDialog ? 1 : 0,
+      broken: false,
+      savedTime: 0,
+      layer: null,
+      staging: null,
+      sceneError: '',
+    };
+
+    /* ---- DOM ---- */
+    const fallback = makeEl('div', 'media-fallback');
+    function hideFallback() {
+      if (!fallback.hidden) fallback.hidden = true;
+    }
+    hideFallback();
+    fallback.setAttribute('role', 'alert');
+    fallback.appendChild(makeIcon('alert', 'ic-lg'));
+    const fallbackText = makeEl('div', 'media-fallback-text');
+    fallbackText.appendChild(makeEl('p', 'media-fallback-title', 'Clip failed to load'));
+    fallbackText.appendChild(
+      makeEl('p', 'media-fallback-msg', 'The MP4 could not be fetched. Retry, or open it directly.')
+    );
+    fallback.appendChild(fallbackText);
+    const retryBtn = makeEl('button', 'btn btn-primary media-retry-btn', 'Retry');
+    retryBtn.type = 'button';
+    fallback.appendChild(retryBtn);
+    frame.appendChild(fallback);
+
+    const takesRow = makeSeg('Choose take', 'media-takes');
+    const takeButtons = clips.map((clip, i) => {
+      const button = makeSegButton(clip.label, i === 0);
+      takesRow.appendChild(button);
+      return button;
+    });
+    if (clips.length > 1) wrap.appendChild(takesRow);
+
+    const sceneRow = makeEl('div', 'media-scene-row');
+    const sceneGroup = makeEl('div', 'media-scene');
+    sceneGroup.appendChild(makeEl('span', 'media-row-label', 'Scene'));
+    const sceneSeg = makeSeg('Lighting scene');
+    const sceneButtons = {};
+    for (const scene of SCENES) {
+      sceneButtons[scene] = makeSegButton(SCENE_LABELS[scene], scene === 'night');
+      sceneSeg.appendChild(sceneButtons[scene]);
+    }
+    sceneGroup.appendChild(sceneSeg);
+    sceneRow.appendChild(sceneGroup);
+    const spec = makeEl('p', 'media-spec');
+    spec.setAttribute('aria-live', 'polite');
+    const specText = makeEl('span', 'media-spec-text');
+    const specStatus = makeEl('span', 'media-spec-status');
+    spec.appendChild(specText);
+    spec.appendChild(specStatus);
+    sceneRow.appendChild(spec);
+    wrap.appendChild(sceneRow);
+
+    const timeline = makeEl('div', 'media-timeline');
+    const scrub = document.createElement('input');
+    scrub.type = 'range';
+    scrub.className = 'media-scrub';
+    scrub.min = '0';
+    scrub.step = '1';
+    scrub.value = '0';
+    scrub.setAttribute('aria-label', 'Scrub frames');
+    const timeText = makeEl('span', 'media-time meta-num');
+    timeline.appendChild(scrub);
+    timeline.appendChild(timeText);
+    wrap.appendChild(timeline);
+
+    const controls = makeEl('div', 'media-controls');
+    const controlsMain = makeEl('div', 'media-controls-main');
+    const playBtn = makeEl('button', 'btn btn-primary media-play-btn');
+    playBtn.type = 'button';
+    playBtn.dataset.role = 'video-play';
+    const stepBack = makeEl('button', 'btn btn-secondary media-step-btn', '−1f');
+    stepBack.type = 'button';
+    stepBack.setAttribute('aria-label', 'Step back one frame');
+    const stepFwd = makeEl('button', 'btn btn-secondary media-step-btn', '+1f');
+    stepFwd.type = 'button';
+    stepFwd.setAttribute('aria-label', 'Step forward one frame');
+    const speedSeg = makeSeg('Playback speed', 'media-speed');
+    const speedButtons = SPEEDS.map((rate) => {
+      const button = makeSegButton(`${rate}×`, rate === p.rate);
+      button.dataset.rate = String(rate);
+      speedSeg.appendChild(button);
+      return button;
+    });
+    controlsMain.append(playBtn, stepBack, stepFwd, speedSeg);
+    const openLink = makeEl('a', 'btn btn-ghost media-link');
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.appendChild(makeEl('span', '', 'Open MP4'));
+    openLink.appendChild(makeIcon('external', 'ic-sm'));
+    controls.append(controlsMain, openLink);
+    wrap.appendChild(controls);
+
+    /* ---- Current take / variant ---- */
+    const clip = () => clips[p.clipIndex];
+    const resolvedScene = () => (clip().variants[p.scene] ? p.scene : 'night');
+    const variant = () => clip().variants[resolvedScene()] || Object.values(clip().variants)[0];
+
+    /* ---- Layer (one <video>) ---- */
+    function settle(layer, ok) {
+      window.clearTimeout(layer.timer);
+      if (ok) layer.ready = true;
+      for (const resolve of layer.waiters.splice(0)) resolve(ok);
+    }
+
+    function attach(layer, src) {
+      const video = layer.video;
+      layer.detaching = false;
+      layer.ready = false;
+      layer.src = src;
+      video.preload = 'auto';
+      video.src = src;
+      video.defaultPlaybackRate = p.rate;
+      video.playbackRate = p.rate;
+      video.load();
+      window.clearTimeout(layer.timer);
+      layer.timer = window.setTimeout(() => {
+        if (!layer.ready && layer.url && !layer.detaching) onLayerError(layer);
+      }, LOAD_WATCHDOG_MS);
+    }
+
+    function open(layer, url, startTime) {
+      settle(layer, false);
+      layer.token += 1;
+      layer.lastTime = startTime;
+      layer.url = url;
+      layer.blobTried = false;
+      layer.recovering = false;
+      layer.startTime = startTime;
+      return new Promise((resolve) => {
+        layer.waiters.push(resolve);
+        attach(layer, url);
+      });
+    }
+
+    function detach(layer) {
+      layer.token += 1;
+      layer.detaching = true;
+      layer.url = '';
+      layer.src = '';
+      layer.ready = false;
+      layer.recovering = false;
+      window.clearTimeout(layer.timer);
+      layer.video.pause();
+      layer.video.removeAttribute('src');
+      layer.video.load();
+      settle(layer, false);
+    }
+
+    function startTick(layer) {
+      const video = layer.video;
+      if (layer.ticking || !('requestVideoFrameCallback' in video)) return;
+      layer.ticking = true;
+      const step = () => {
+        if (video.paused || layer !== p.layer || !video.isConnected) {
+          layer.ticking = false;
+          return;
+        }
+        syncTime();
+        video.requestVideoFrameCallback(step);
+      };
+      video.requestVideoFrameCallback(step);
+    }
+
+    function makeLayer(staging) {
       const video = document.createElement('video');
+      video.className = staging ? 'media-video is-staging' : 'media-video';
       video.muted = true;
+      video.defaultMuted = true;
       video.loop = true;
       video.playsInline = true;
       video.preload = 'none';
-      frame.appendChild(video);
-
-      const fallback = makeEl('div', 'media-fallback');
-      fallback.hidden = true;
-      fallback.appendChild(makeIcon('alert', 'ic-lg'));
-      fallback.appendChild(makeEl('p', 'media-fallback-title', 'Clip failed to load'));
-      fallback.appendChild(
-        makeEl('p', 'media-fallback-msg', 'Clip failed to load — open the direct MP4 or check the arena export.')
-      );
-      frame.appendChild(fallback);
-
-      const controlsLeft = makeEl('div', 'media-controls-left');
-      const playBtn = makeEl('button', 'media-play-btn');
-      playBtn.type = 'button';
-      playBtn.dataset.role = 'video-play';
-      playBtn.setAttribute('aria-pressed', 'false');
-      setButtonIconLabel(playBtn, 'play', 'Play');
-
-      const speedBtn = makeEl('button', 'media-speed-btn', '1×');
-      speedBtn.type = 'button';
-      speedBtn.dataset.role = 'video-speed';
-      speedBtn.setAttribute('aria-label', 'Toggle playback speed');
-      speedBtn.setAttribute('aria-pressed', 'false');
-
-      const note = makeEl('span', 'media-note', 'Auto-loop · muted');
-
-      controlsLeft.appendChild(playBtn);
-      controlsLeft.appendChild(speedBtn);
-      controlsLeft.appendChild(note);
-      bar.appendChild(controlsLeft);
-
-      const metadata = makeEl('span', 'media-meta');
-      metadata.setAttribute('aria-live', 'polite');
-      bar.appendChild(metadata);
-
-      const openLink = makeEl('a', 'media-link');
-      openLink.target = '_blank';
-      openLink.rel = 'noopener noreferrer';
-      openLink.appendChild(makeEl('span', '', 'Open clip'));
-      openLink.appendChild(makeIcon('external', 'ic-sm'));
-      bar.appendChild(openLink);
-
-      const syncPlayButton = () => {
-        const playing = !video.paused && !video.ended;
-        playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        setButtonIconLabel(playBtn, playing ? 'pause' : 'play', playing ? 'Pause' : 'Play');
+      video.disablePictureInPicture = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('loop', '');
+      const layer = {
+        video,
+        url: '',
+        src: '',
+        token: 0,
+        blobTried: false,
+        recovering: false,
+        detaching: false,
+        ready: false,
+        startTime: 0,
+        lastTime: 0,
+        timer: 0,
+        ticking: false,
+        waiters: [],
       };
-
-      const revealFallback = () => {
-        video.pause();
-        syncPlayButton();
-        video.dataset.broken = 'true';
-        video.hidden = true;
-        fallback.hidden = false;
-        playBtn.disabled = true;
-        speedBtn.disabled = true;
-        note.textContent = 'Unavailable';
-      };
-
-      video.addEventListener('play', syncPlayButton);
-      video.addEventListener('pause', syncPlayButton);
-      video.addEventListener('error', revealFallback);
-
-      const switcher = makeEl('div', 'clip-switcher');
-      switcher.setAttribute('role', 'group');
-      switcher.setAttribute('aria-label', 'Choose clip');
-
-      function selectClip(clip) {
-        const resume = !video.paused && canAutoplay();
-        video.defaultPlaybackRate = video.playbackRate;
-        delete video.dataset.broken;
-        video.hidden = false;
-        fallback.hidden = true;
-        playBtn.disabled = speedBtn.disabled = false;
-        note.textContent = 'Auto-loop · muted';
-        if (clip.poster) video.poster = relPath(clip.poster);
-        else video.removeAttribute('poster');
-        video.src = openLink.href = relPath(clip.mp4);
-        video.setAttribute('aria-label', clip.label || item.text[0]);
-        metadata.textContent = [
-          `${clip.fps || 60} fps`, clip.fancyLighting ? 'FL ON' : 'FL OFF',
-          clip.lighting, clip.tag || clip.version,
-        ].filter(Boolean).join(' · ');
-        Array.from(switcher.children).forEach((button, i) => {
-          button.setAttribute('aria-pressed', String(clips[i] === clip));
-        });
-        video.load();
-        syncPlayButton();
-        if (resume) video.play().catch(() => {});
-      }
-
-      if (clips.length > 1) {
-        for (const clip of clips) {
-          const button = makeEl('button', '', clip.label);
-          button.type = 'button';
-          button.addEventListener('click', () => {
-            if (button.getAttribute('aria-pressed') !== 'true') selectClip(clip);
-          });
-          switcher.appendChild(button);
-        }
-        wrap.appendChild(switcher);
-      }
-      selectClip(clips[0]);
-
-      playBtn.addEventListener('click', () => {
-        if (video.dataset.broken === 'true') return;
-        if (video.paused) {
-          delete video.dataset.userPaused;
-          video.play().catch(() => {});
-        } else {
-          video.dataset.userPaused = 'true';
-          video.pause();
+      video.addEventListener('loadedmetadata', () => {
+        if (layer.startTime > 0 && Number.isFinite(video.duration)) {
+          video.currentTime = Math.min(layer.startTime, Math.max(0, video.duration - 0.02));
         }
       });
-
-      speedBtn.addEventListener('click', () => {
-        const slow = video.playbackRate !== 0.5;
-        video.playbackRate = slow ? 0.5 : 1.0;
-        speedBtn.textContent = slow ? '0.5×' : '1×';
-        speedBtn.setAttribute('aria-pressed', slow ? 'true' : 'false');
+      video.addEventListener('loadeddata', () => {
+        if (!(layer.startTime > 0)) settle(layer, true);
       });
+      video.addEventListener('seeked', () => {
+        settle(layer, true);
+        if (layer === p.layer) syncTime();
+      });
+      video.addEventListener('timeupdate', () => {
+        if (!video.seeking) layer.lastTime = video.currentTime;
+        if (layer === p.layer) syncTime();
+      });
+      video.addEventListener('play', () => {
+        if (layer === p.layer) startTick(layer);
+      });
+      video.addEventListener('error', () => onLayerError(layer));
+      return layer;
+    }
 
-      if (state.videoObserver && !opts.inDialog) {
-        state.videoObserver.observe(video);
+    async function onLayerError(layer) {
+      // Ignore events from unloading (empty src) and from a recovery already in flight.
+      if (layer.detaching || !layer.url || !layer.video.getAttribute('src') || layer.recovering) return;
+      if (layer.blobTried) {
+        failLayer(layer);
+        return;
       }
-    } else {
-      const stage = makeEl('div', 'specimen-stage');
-      const maxPx = opts.wide ? 204 : opts.inDialog ? 128 : 168;
-      const sprite = makeSprite(item, maxPx, 2, opts.wide ? 6 : 4);
-      sprite.loading = 'eager';
-      stage.appendChild(sprite);
-
-      const ruler = makeEl('div', 'ground-ruler');
-      ruler.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 10; i++) {
-        ruler.appendChild(document.createElement('span'));
-      }
-      stage.appendChild(ruler);
-      frame.appendChild(stage);
-
-      bar.appendChild(makeEl('span', 'media-note', 'Arena clip pending · 60 fps MP4'));
-      if (entry?.clipScript) {
-        bar.appendChild(makeEl('span', 'media-script', entry.clipScript.split('/').pop()));
+      layer.blobTried = true;
+      layer.recovering = true;
+      const token = layer.token;
+      const resume = Math.max(layer.lastTime, layer.startTime || 0);
+      try {
+        const blobUrl = await getBlobUrl(layer.url);
+        if (layer.token !== token || layer.detaching) return;
+        layer.recovering = false;
+        layer.startTime = resume;
+        attach(layer, blobUrl);
+      } catch {
+        if (layer.token !== token || layer.detaching) return;
+        layer.recovering = false;
+        failLayer(layer);
       }
     }
 
-    wrap.appendChild(bar);
-    return wrap;
+    function failLayer(layer) {
+      settle(layer, false);
+      if (layer !== p.layer) {
+        discardStaging(layer);
+        return;
+      }
+      p.broken = true;
+      // Reset the failed resource so the poster is visible even after a mid-stream error.
+      detach(layer);
+      fallback.hidden = false;
+      updateControls();
+    }
+
+    function discardStaging(layer) {
+      if (p.staging !== layer) return;
+      p.staging = null;
+      detach(layer);
+      layer.video.remove();
+      p.sceneError = `${SCENE_LABELS[p.scene]} clip failed to load`;
+      p.scene = p.layer.scene;
+      renderTakeUI();
+    }
+
+    function cancelStaging() {
+      const layer = p.staging;
+      if (!layer) return;
+      p.staging = null;
+      detach(layer);
+      layer.video.remove();
+    }
+
+    p.layer = makeLayer(false);
+    frame.insertBefore(p.layer.video, fallback);
+
+    p.blobUrls = () => {
+      const urls = [];
+      for (const layer of [p.layer, p.staging]) {
+        if (layer && layer.src.startsWith('blob:')) urls.push(layer.src);
+      }
+      return urls;
+    };
+
+    /* ---- UI sync ---- */
+    function setPoster(video, v) {
+      if (v.poster) video.poster = relPath(v.poster);
+      else video.removeAttribute('poster');
+    }
+
+    function currentFrame() {
+      const v = variant();
+      const total = variantFrames(v);
+      const t = p.layer.ready ? p.layer.video.currentTime : p.savedTime;
+      return Math.min(total - 1, Math.max(0, Math.round(t * (v.fps || 60))));
+    }
+
+    function syncTime() {
+      if (p.scrubbing) return;
+      const v = variant();
+      const t = p.layer.ready ? p.layer.video.currentTime : p.savedTime;
+      const n = currentFrame();
+      scrub.value = String(n);
+      scrub.setAttribute('aria-valuetext', `Frame ${n + 1} of ${variantFrames(v)}`);
+      timeText.textContent = `${formatTimecode(t)} / ${formatTimecode(v.durationSec)}`;
+    }
+
+    function renderTimeline() {
+      const v = variant();
+      scrub.max = String(Math.max(0, variantFrames(v) - 1));
+      syncTime();
+    }
+
+    function renderSpec() {
+      const v = variant();
+      specText.textContent = [
+        `${v.fps || 60} fps`,
+        `Fancy Lighting ${v.fancyLighting ? 'ON' : 'OFF'}`,
+        v.lighting,
+      ].filter(Boolean).join(' · ');
+      if (p.sceneError) specStatus.textContent = p.sceneError;
+      else specStatus.textContent = p.scene === 'day' && !clip().variants.day ? 'Night only' : '';
+    }
+
+    function renderSceneUI() {
+      const shown = resolvedScene();
+      for (const scene of SCENES) {
+        const button = sceneButtons[scene];
+        const available = Boolean(clip().variants[scene]);
+        button.disabled = !available;
+        button.setAttribute('aria-pressed', String(scene === shown));
+        if (available) button.removeAttribute('title');
+        else button.title = `${SCENE_LABELS[scene]} clip pending`;
+      }
+      renderSpec();
+    }
+
+    function renderTakeUI() {
+      takeButtons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === p.clipIndex));
+      });
+      const v = variant();
+      openLink.href = relPath(v.mp4);
+      p.layer.video.setAttribute('aria-label', `${clip().label || item.text[0]} · ${SCENE_LABELS[resolvedScene()]}`);
+      renderSceneUI();
+      renderTimeline();
+    }
+
+    function updateControls() {
+      const playing = p.wantPlay && !p.broken;
+      if (p.lastPlaying !== playing) {
+        p.lastPlaying = playing;
+        playBtn.replaceChildren(makeIcon(playing ? 'pause' : 'play', 'ic-sm'), makeEl('span', '', playing ? 'Pause' : 'Play'));
+        playBtn.setAttribute('aria-label', playing ? 'Pause clip' : 'Play clip');
+      }
+      for (const control of [playBtn, stepBack, stepFwd, scrub]) control.disabled = p.broken;
+      for (const button of speedButtons) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.rate) === p.rate));
+      }
+    }
+
+    /* ---- Lifecycle ---- */
+    function mount() {
+      const layer = p.layer;
+      if (layer.url || p.broken) return;
+      const v = variant();
+      layer.scene = resolvedScene();
+      setPoster(layer.video, v);
+      open(layer, relPath(v.mp4), p.savedTime).then((ok) => {
+        if (ok && layer === p.layer) p.sync();
+      });
+    }
+
+    function unmount() {
+      const layer = p.layer;
+      if (p.staging) cancelStaging();
+      if (!layer.url) return;
+      if (layer.ready) p.savedTime = layer.video.currentTime;
+      detach(layer);
+      setPoster(layer.video, variant());
+    }
+
+    function playVideo(video) {
+      const result = video.play();
+      if (result && typeof result.catch === 'function') {
+        result.catch((err) => {
+          if (err && err.name === 'NotAllowedError') {
+            p.wantPlay = false;
+            updateControls();
+          }
+        });
+      }
+    }
+
+    p.sync = () => {
+      const suspended = state.dialogOpen && !p.inDialog;
+      if (p.near && !suspended && !wrap.closest('[hidden]')) mount();
+      else unmount();
+      const layer = p.layer;
+      if (layer.url) {
+        const shouldPlay = p.ratio >= 0.35 && p.wantPlay && !p.scrubbing && !p.broken;
+        if (shouldPlay) {
+          if (layer.video.paused) playVideo(layer.video);
+        } else {
+          layer.video.pause();
+          p.staging?.video.pause();
+        }
+      }
+      updateControls();
+    };
+
+    p.dispose = () => {
+      state.mountObserver?.unobserve(wrap);
+      state.playObserver?.unobserve(wrap);
+      state.players.delete(p);
+      state.playerByEl.delete(wrap);
+      cancelStaging();
+      detach(p.layer);
+      p.layer.video.remove();
+    };
+
+    /* ---- Take switching ---- */
+    function retry() {
+      forgetBlobUrl(relPath(variant().mp4));
+      p.broken = false;
+      hideFallback();
+      p.wantPlay = !state.reducedMotion.matches;
+      p.ratio = Math.max(p.ratio, 0.35);
+      p.sync();
+    }
+
+    function selectClip(index, byUser) {
+      if (index === p.clipIndex) {
+        if (!byUser) return;
+        if (p.broken) {
+          retry();
+          return;
+        }
+        const video = p.layer.video;
+        if (!p.wantPlay || video.paused || video.ended) {
+          p.savedTime = 0;
+          if (p.layer.ready) video.currentTime = 0;
+          p.wantPlay = !state.reducedMotion.matches;
+          p.ratio = Math.max(p.ratio, 0.35);
+          p.sync();
+        }
+        return;
+      }
+      cancelStaging();
+      p.clipIndex = index;
+      p.savedTime = 0;
+      p.broken = false;
+      p.sceneError = '';
+      hideFallback();
+      if (byUser) {
+        p.wantPlay = !state.reducedMotion.matches;
+        p.ratio = Math.max(p.ratio, 0.35);
+      }
+      const layer = p.layer;
+      const v = variant();
+      layer.scene = resolvedScene();
+      setPoster(layer.video, v);
+      renderTakeUI();
+      if (layer.url) {
+        layer.video.pause();
+        open(layer, relPath(v.mp4), 0).then((ok) => {
+          if (ok && layer === p.layer) p.sync();
+        });
+      }
+      p.sync();
+      if (opts.onTake) opts.onTake(clip());
+    }
+
+    /* ---- Scene switching (second buffer keeps the old frame on screen) ---- */
+    function mapTime(t, from, to) {
+      let mapped = t;
+      if (Number.isInteger(from.anchorFrame) && Number.isInteger(to.anchorFrame)) {
+        mapped = t - from.anchorFrame / (from.fps || 60) + to.anchorFrame / (to.fps || 60);
+      }
+      return Math.min(Math.max(0, mapped), Math.max(0, to.durationSec - 1 / (to.fps || 60)));
+    }
+
+    async function crossfadeTo(toV, start) {
+      const old = p.layer;
+      const next = makeLayer(true);
+      next.scene = resolvedScene();
+      p.staging = next;
+      setPoster(next.video, toV);
+      frame.insertBefore(next.video, fallback);
+      const ok = await open(next, relPath(toV.mp4), start);
+      if (p.staging !== next || !ok) return;
+      if (!old.video.paused) playVideo(next.video);
+      await afterVideoFrame(next.video, 450);
+      if (p.staging !== next) return;
+      p.staging = null;
+      next.video.classList.remove('is-staging');
+      p.layer = next;
+      p.savedTime = start;
+      p.broken = false;
+      hideFallback();
+      detach(old);
+      old.video.remove();
+      renderTakeUI();
+      p.sync();
+    }
+
+    p.setScene = (scene) => {
+      if (p.scene === scene && !p.sceneError) return;
+      // A second click during staging must use the still-visible source.
+      const fromV = p.staging ? clip().variants[p.layer.scene] : variant();
+      cancelStaging();
+      p.scene = scene;
+      p.sceneError = '';
+      const toV = variant();
+      renderTakeUI();
+      if (toV === fromV) return;
+      p.savedTime = mapTime(p.layer.ready ? p.layer.video.currentTime : p.savedTime, fromV, toV);
+      if (!p.layer.url) {
+        p.broken = false;
+        hideFallback();
+        setPoster(p.layer.video, toV);
+        syncTime();
+        p.sync();
+        return;
+      }
+      crossfadeTo(toV, p.savedTime);
+    };
+
+    /* ---- Controls ---- */
+    function seekFrame(n) {
+      const v = variant();
+      const frame = Math.min(Math.max(0, Math.round(n)), variantFrames(v) - 1);
+      const t = frame / (v.fps || 60);
+      p.savedTime = t;
+      if (p.layer.ready) p.layer.video.currentTime = t;
+      else p.layer.startTime = t;
+      timeText.textContent = `${formatTimecode(t)} / ${formatTimecode(v.durationSec)}`;
+      scrub.value = String(frame);
+      scrub.setAttribute('aria-valuetext', `Frame ${frame + 1} of ${variantFrames(v)}`);
+    }
+
+    function togglePlay() {
+      if (p.broken) {
+        retry();
+        return;
+      }
+      p.wantPlay = !p.wantPlay;
+      if (p.wantPlay) p.ratio = Math.max(p.ratio, 0.35);
+      p.sync();
+    }
+
+    function endScrub() {
+      if (!p.scrubbing) return;
+      p.scrubbing = false;
+      p.sync();
+    }
+
+    function stepFrames(delta) {
+      p.wantPlay = false;
+      p.scrubbing = false;
+      p.sync();
+      seekFrame(currentFrame() + delta);
+    }
+
+    takeButtons.forEach((button, i) => button.addEventListener('click', () => selectClip(i, true)));
+    for (const scene of SCENES) {
+      sceneButtons[scene].addEventListener('click', () => p.setScene(scene));
+    }
+    speedButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        p.rate = Number(button.dataset.rate);
+        for (const layer of [p.layer, p.staging]) {
+          if (!layer) continue;
+          layer.video.defaultPlaybackRate = p.rate;
+          layer.video.playbackRate = p.rate;
+        }
+        updateControls();
+      });
+    });
+    playBtn.addEventListener('click', togglePlay);
+    stepBack.addEventListener('click', () => stepFrames(-1));
+    stepFwd.addEventListener('click', () => stepFrames(1));
+    retryBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      retry();
+    });
+    fallback.addEventListener('click', (ev) => ev.stopPropagation());
+    scrub.addEventListener('input', () => {
+      p.scrubbing = true;
+      p.sync();
+      seekFrame(Number(scrub.value));
+    });
+    scrub.addEventListener('change', endScrub);
+    scrub.addEventListener('pointerup', endScrub);
+    scrub.addEventListener('pointercancel', endScrub);
+    scrub.addEventListener('blur', endScrub);
+    frame.addEventListener('click', (ev) => {
+      if (ev.target.closest('.media-fallback')) return;
+      togglePlay();
+    });
+
+    /* ---- Boot ---- */
+    setPoster(p.layer.video, variant());
+    renderTakeUI();
+    updateControls();
+    state.players.add(p);
+    state.playerByEl.set(wrap, p);
+    if (!p.inDialog && state.mountObserver) {
+      state.mountObserver.observe(wrap);
+      state.playObserver.observe(wrap);
+    }
+    if (p.near) window.queueMicrotask(p.sync);
   }
 
   function renderMetaAndHero() {
@@ -491,6 +1176,11 @@
       ? `${count} items · ${totalClips} live ${fps} fps arena clips`
       : `${fps} fps arena clips pending`;
     el.trayCaption.textContent = `${showcase.hero.caption} · ${status}`;
+
+    const heroAnim = document.getElementById('hero-animations-link');
+    heroAnim.replaceChildren(makeEl('span', '', `Watch ${totalClips} animations`), makeIcon('arrow', 'ic-sm'));
+    const heroWiki = document.getElementById('hero-wiki-link');
+    heroWiki.replaceChildren(makeEl('span', '', `Browse all ${catalog.items.length} items`), makeIcon('arrow', 'ic-sm'));
 
     el.trayBrowseLink.replaceChildren();
     el.trayBrowseLink.appendChild(makeEl('span', '', `Browse all ${catalog.items.length} items`));
@@ -551,9 +1241,16 @@
     article.dataset.itemId = entry.id;
     article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
 
+    const triggerChip = buildTriggerChip(entry.trigger);
     const mediaCol = makeEl('div', 'hl-media');
-    mediaCol.appendChild(buildMediaPlate(item, entry, { wide: isWide, eager: isWide }));
+    mediaCol.appendChild(
+      buildMediaPlate(item, entry, {
+        wide: isWide,
+        onTake: (clip) => updateTriggerChip(triggerChip, clip.trigger || entry.trigger),
+      })
+    );
     article.appendChild(mediaCol);
+    updateTriggerChip(triggerChip, entry.clips[0]?.trigger || entry.trigger);
 
     const copyCol = makeEl('div', 'hl-copy');
     const metaRow = makeEl('div', 'hl-meta');
@@ -581,6 +1278,8 @@
     titleRow.appendChild(titleText);
     copyCol.appendChild(titleRow);
 
+    copyCol.appendChild(triggerChip);
+
     const bullets = makeEl('ul', 'hl-bullets');
     for (const b of entry.bullets || []) {
       bullets.appendChild(makeEl('li', '', b));
@@ -588,13 +1287,13 @@
     copyCol.appendChild(bullets);
 
     const actions = makeEl('div', 'hl-actions');
-    const openBtn = makeEl('a', isWide ? 'btn btn-solid' : 'btn btn-outline');
+    const openBtn = makeEl('a', isWide ? 'btn btn-primary' : 'btn btn-secondary');
     openBtn.href = `./#item/${entry.id}`;
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
     openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
     actions.appendChild(openBtn);
 
-    const copyBtn = makeEl('button', 'btn btn-outline');
+    const copyBtn = makeEl('button', 'btn btn-secondary');
     copyBtn.type = 'button';
     setButtonIconLabel(copyBtn, 'copy', 'Copy link');
     const statusLine = makeEl('p', 'copy-status');
@@ -612,13 +1311,14 @@
   }
 
   function renderAnimations() {
-    const { slice, category, lighting, sort } = el.animationForm.elements;
+    const { slice, category, sort } = el.animationForm.elements;
+    const activeFilters = [slice.value, category.value, sort.value !== 'newest' ? sort.value : ''].filter(Boolean).length;
+    document.getElementById('animation-reset').disabled = activeFilters === 0;
     const entries = [];
     for (const entry of state.recorded) {
       if (slice.value && slice.value !== entry.version) continue;
       if (category.value && category.value !== entry.category) continue;
-      const clips = entry.clips.filter(clip => !lighting.value || clip.fancyLighting === (lighting.value === 'on'));
-      if (clips.length) entries.push({ ...entry, clips });
+      entries.push(entry);
     }
     entries.sort((a, b) => {
       const left = state.itemById.get(a.id);
@@ -628,12 +1328,11 @@
       // Stable sort retains release and item order for matching dates.
       return b.updatedAt.localeCompare(a.updatedAt);
     });
-    for (const video of el.animationList.querySelectorAll('video')) {
-      video.pause();
-      state.videoObserver?.unobserve(video);
-    }
+    disposePlayersIn(el.animationList);
     el.animationList.replaceChildren(...entries.map((entry, i) => buildEntry(entry, i, true)));
-    document.getElementById('animation-count').textContent = `${entries.length} of ${state.recorded.length} recorded`;
+    document.getElementById('animation-count').textContent =
+      `${entries.length} of ${state.recorded.length} recorded` +
+      (activeFilters ? ` · ${activeFilters} ${activeFilters === 1 ? 'filter' : 'filters'} active` : '');
     const empty = document.getElementById('animation-empty');
     empty.hidden = entries.length > 0;
     if (state.recorded.length) {
@@ -643,7 +1342,7 @@
   }
 
   function renderSlices() {
-    setupVideoObserver();
+    disposePlayersIn(el.devlogSlices);
     el.devlogSlices.replaceChildren();
 
     for (const sl of state.showcase.slices) {
@@ -789,12 +1488,18 @@
   function renderWikiGrid() {
     const items = getFilteredItems();
     const total = state.catalog.items.length;
-    el.wikiCount.textContent = `${items.length} of ${total} entries`;
+    const f = state.filters;
+    const activeCount = [f.q.trim(), f.tier, f.slot, f.method, f.v2Only, f.clipOnly].filter(Boolean).length;
+    el.wikiCount.textContent =
+      `${items.length} of ${total} entries` +
+      (activeCount ? ` · ${activeCount} ${activeCount === 1 ? 'filter' : 'filters'} active` : '');
+    el.resetFilters.disabled = activeCount === 0 && f.sort === 'tier-desc';
 
     if (items.length === 0) {
       el.wikiGrid.replaceChildren();
       el.wikiGrid.hidden = true;
       el.wikiEmpty.hidden = false;
+      el.emptyReset.disabled = false;
       if (state.filters.clipOnly && !state.recorded.length) {
         el.emptyTitle.textContent = 'No arena clips published yet';
         el.emptyBody.textContent =
@@ -928,6 +1633,7 @@
     el.dialogCopy.onclick = () => copyCanonicalLink(`#item/${item.id}`, el.dialogCopy, el.dialogCopyStatus, 'Copy link');
     el.dialogClose.replaceChildren(makeIcon('close'));
 
+    disposePlayersIn(el.dialogBody);
     el.dialogBody.replaceChildren();
     const sc = state.showcaseById.get(item.id);
 
@@ -942,7 +1648,14 @@
     if (sc) {
       const mediaBlock = makeEl('div', 'dialog-main-block');
       mediaBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Showcase Preview'));
-      mediaBlock.appendChild(buildMediaPlate(item, sc.entry, { inDialog: true, eager: true }));
+      const dialogChip = buildTriggerChip(sc.entry.clips[0]?.trigger || sc.entry.trigger);
+      mediaBlock.appendChild(dialogChip);
+      mediaBlock.appendChild(
+        buildMediaPlate(item, sc.entry, {
+          inDialog: true,
+          onTake: (clip) => updateTriggerChip(dialogChip, clip.trigger || sc.entry.trigger),
+        })
+      );
       mainCol.appendChild(mediaBlock);
     }
 
@@ -981,9 +1694,9 @@
         const ul = makeEl('ul', 'mats-list');
         for (const m of mats) {
           if (typeof m === 'string') {
-            ul.appendChild(makeEl('li', '', m));
+            ul.appendChild(makeEl('li', '', humanizeItemId(m)));
           } else if (m && m.item) {
-            ul.appendChild(makeEl('li', '', `${m.count || 1}× ${m.item}`));
+            ul.appendChild(makeEl('li', '', `${m.count || 1}× ${humanizeItemId(m.item)}`));
           }
         }
         recipeBlock.appendChild(ul);
@@ -1064,14 +1777,18 @@
     if (!el.dialog.open) {
       el.dialog.showModal();
     }
+    setDialogOpen(true);
     el.dialog.scrollTop = 0;
   }
 
+  function teardownDialog() {
+    disposePlayersIn(el.dialogBody);
+    if (el.dialog.open) el.dialog.close();
+    setDialogOpen(false);
+  }
+
   function closeItemDialog(updateHash = true) {
-    if (el.dialog.open) {
-      el.dialog.querySelector('video')?.pause();
-      el.dialog.close();
-    }
+    teardownDialog();
     state.openItemId = null;
     if (updateHash && window.location.hash.startsWith('#item/')) {
       const target = `#${state.activeTab}`;
@@ -1101,6 +1818,7 @@
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+    syncAllPlayers();
   }
 
   function applyRoute() {
@@ -1115,8 +1833,7 @@
     }
 
     if (el.dialog.open) {
-      el.dialog.querySelector('video')?.pause();
-      el.dialog.close();
+      teardownDialog();
       state.openItemId = null;
     }
 
@@ -1164,6 +1881,9 @@
       el.animationForm.reset();
       renderAnimations();
     });
+    for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+      button.addEventListener('click', () => setGlobalScene(button.dataset.scene));
+    }
 
     el.wikiSearch.addEventListener('input', () => {
       state.filters.q = el.wikiSearch.value;
@@ -1237,6 +1957,11 @@
         el.animationForm.elements.slice.add(new Option(sl.code, sl.id));
         for (const entry of sl.items) {
           entry.clips ??= entry.media?.mp4 ? [entry.media] : [];
+          for (const clip of entry.clips) {
+            // Accept legacy flat v2 clips by wrapping them as a Night variant.
+            if (!clip.variants) clip.variants = { night: clip };
+            if (clip.variants.day) state.hasDay = true;
+          }
           if (entry.clips.length) state.recorded.push(entry);
           state.showcaseById.set(entry.id, { slice: sl, entry });
         }
@@ -1244,6 +1969,15 @@
 
       el.footerLegal.textContent = meta.legalLine;
       el.footerMeta.textContent = `${meta.displayName} v${meta.version} · ${meta.totalItems} items + Prismatic Anvil · Synced ${meta.syncDate}`;
+
+      const defaultScene = SCENES.includes(showcase.mediaStandard?.defaultScene)
+        ? showcase.mediaStandard.defaultScene
+        : 'night';
+      state.scene = state.hasDay && readStoredScene() ? readStoredScene() : defaultScene;
+      for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+        button.setAttribute('aria-pressed', String(button.dataset.scene === state.scene));
+      }
+      setupVideoObservers();
 
       renderMetaAndHero();
       renderSlices();

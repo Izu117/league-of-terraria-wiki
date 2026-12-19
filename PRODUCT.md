@@ -24,7 +24,7 @@ Provide a fast, truthful, self-contained English devlog and searchable item wiki
 
 ## Positioning
 
-The catalog uses compiled stats, recipes, sprites and English tooltips. Each featured item has a `clips[]` list of labeled MP4 takes with WebP posters and per-take lighting metadata. The arena standard is 60 fps with FancyLighting ON at night.
+The catalog uses compiled stats, recipes, sprites and English tooltips. Each featured item has a `clips[]` list of labeled takes (schema v3). A take has a `night` variant (live) and a `day` variant (planned) with MP4, WebP poster, exact frame count and lighting metadata, plus a trigger callout (`RMB · World Ender`) that says which input produces the effect. The arena standard is 60 fps with FancyLighting ON, Night by default.
 
 ## Operating Context
 
@@ -36,7 +36,9 @@ The catalog uses compiled stats, recipes, sprites and English tooltips. Each fea
 
 - **100% English UI and catalog** (`<html lang="en">`, `en-US` localization only; no language switcher).
 - **Three tabs** group milestones in Devlog (`#devlog`, `#release/<slice-id>`), recorded items in Animations (`#animations`, `#animations/<id>`) and the catalog in Wiki (`#wiki`, `#item/<id>`).
-- V2-S4 is ready. All 12 featured items await capture. Only Devlog and the Wiki infobox show pending plates.
+- V2-S4, V2-S3 and V2-S2 are ready. Wave 1 is live: all 12 featured items have Night clips (15 takes). Day clips are the next recording pass; until each exists its Day button is disabled (`Day clip pending`).
+- **Reliable playback:** clips load on demand, retry automatically through a plain HTTP fetch to a Blob URL, and show `Clip failed to load` with a `Retry` button only when the file is truly unreachable.
+- **Readable controls:** a stacked media plate (takes, Night/Day scene, frame scrubber, play, ±1 frame, 0.25×/0.5×/1× speed), a four-tier button system and labeled filter bars.
 - **Pixel-art integrity:** All 172 item sprites render pixelated/crisp-edges at exact integer multiples preserving native aspect ratio (including non-square `rapid_firecannon` at `44×32`).
 - **GitHub Pages subpath parity:** Every internal link/asset is strictly relative (`./...`), and canonical copy-link URLs preserve the directory pathname while omitting `index.html` and query parameters.
 - **Writable scope:** Strictly contained to the `league-of-terraria-wiki` repository.
@@ -54,7 +56,8 @@ The catalog uses compiled stats, recipes, sprites and English tooltips. Each fea
 - `public/assets/brand/icon.png`, `public/assets/brand/icon_small.png` — mod emblem icons.
 - `public/data/catalog.json`, `public/data/meta.json`, `public/data/showcase.json` — synced SSOT JSON (v1.1.0, `171` items + `prismatic_anvil`, `32` weapons, `12` showcase entries).
 - `qa/tmp/out/test_fx-v1.mp4` & poster — synthetic test clip for Playwright video smoke testing only (never shipped in `public/`).
-- **Absent (must not be fabricated):** Live Wave 1 arena MP4 captures (`0 / 12` recorded).
+- `public/assets/media/*.mp4` and posters — 15 live Wave 1 Night takes across 12 items (`12 / 12` recorded).
+- **Absent (must not be fabricated):** Day-scene clips. They are not declared in `data/showcase.json` until the files exist.
 
 ## Product Principles
 
@@ -65,6 +68,6 @@ The catalog uses compiled stats, recipes, sprites and English tooltips. Each fea
 
 ## Accessibility & Inclusion
 
-- Semantic HTML5 landmarks, skip link, keyboard navigation (`Esc` closes native `<dialog>` and restores focus), `aria-pressed` on toggle controls, `aria-live="polite"` on dynamic status counts.
+- Semantic HTML5 landmarks, skip link, keyboard navigation (`Esc` closes native `<dialog>` and restores focus), `aria-pressed` on segmented controls (Play / Pause is a plain labeled button), a keyboard-operable frame scrubber with `aria-valuetext`, `aria-live="polite"` on dynamic status counts.
 - WCAG AA contrast floor (≥ 4.5:1 body/secondary text, ≥ 3:1 large text) across both warm parchment and obsidian contrast bands.
 - Respect `prefers-reduced-motion: reduce` (disable transitions/smooth-scroll and prevent video autoplay) and `navigator.connection.saveData === true`.

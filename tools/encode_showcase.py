@@ -2,12 +2,16 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import json
 import math
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess as sp
 import sys
+import tempfile
 
 
 def parse_crop(raw: str) -> tuple[int, int, int, int]:
@@ -15,8 +19,8 @@ def parse_crop(raw: str) -> tuple[int, int, int, int]:
     if not m:
         raise ValueError(f"Invalid --crop '{raw}' (expected W:H:X:Y)")
     w, h, x, y = (int(v) for v in m.groups())
-    w &= ~1
-    h &= ~1
+    if w % 2 or h % 2:
+        raise ValueError("Crop width and height must be even")
     if w < 2 or h < 2:
         raise ValueError(f"Crop dimensions must be >= 2x2: {raw}")
     return w, h, x, y
@@ -31,27 +35,53 @@ def parse_fps(raw: str) -> float:
     return round(float(raw), 3)
 
 
-def probe_video(path: Path) -> dict:
-    cmd = [
-        "ffprobe",
-        "-v",
-        "error",
-        "-show_format",
-        "-show_streams",
-        "-of",
-        "json",
-        str(path),
-    ]
-    out = sp.check_output(cmd, text=True, encoding="utf-8")
-    data = json.loads(out)
+def moov_before_mdat(path: Path) -> bool:
+    """Walk top-level boxes only, skipping payloads including extended-size boxes."""
+    end = path.stat().st_size
+    seen_moov = False
+    with path.open("rb") as stream:
+        while stream.tell() + 8 <= end:
+            start = stream.tell()
+            size = int.from_bytes(stream.read(4), "big")
+            kind = stream.read(4)
+            if size == 1:
+                size = int.from_bytes(stream.read(8), "big")
+            elif size == 0:
+                size = end - start
+            if size < stream.tell() - start or start + size > end:
+                return False
+            if kind == b"mdat":
+                return seen_moov
+            if kind == b"moov":
+                seen_moov = True
+            stream.seek(start + size)
+    return False
+
+
+def ffprobe(path: Path, *options: str) -> dict:
+    cmd = ["ffprobe", "-v", "error", *options, "-of", "json", str(path)]
+    try:
+        return json.loads(sp.check_output(cmd, stderr=sp.PIPE))
+    except sp.CalledProcessError as exc:
+        raise ValueError(f"ffprobe failed for {path.name}") from exc
+
+
+def probe_video(path: Path, *, count_keyframes: bool = True) -> dict:
+    data = ffprobe(path, "-show_format", "-show_streams")
     v_streams = [s for s in data.get("streams", []) if s.get("codec_type") == "video"]
     a_streams = [s for s in data.get("streams", []) if s.get("codec_type") == "audio"]
     if not v_streams:
-        raise ValueError(f"No video stream in {path}")
+        raise ValueError(f"No video stream in {path.name}")
     vs = v_streams[0]
     dur_raw = vs.get("duration") or data.get("format", {}).get("duration") or "0"
     fps_raw = vs.get("avg_frame_rate") or vs.get("r_frame_rate") or "0/1"
-    return {
+    info = {
+        "profile": vs.get("profile"),
+        "color_space": vs.get("color_space"),
+        "color_primaries": vs.get("color_primaries"),
+        "color_transfer": vs.get("color_transfer"),
+        "frames": int(vs.get("nb_frames", 0)),
+        "moov_before_mdat": moov_before_mdat(path),
         "codec": vs.get("codec_name"),
         "pix_fmt": vs.get("pix_fmt"),
         "width": int(vs.get("width", 0)),
@@ -61,6 +91,39 @@ def probe_video(path: Path) -> dict:
         "audio_streams": len(a_streams),
         "bytes": path.stat().st_size,
     }
+    if count_keyframes:
+        keys = ffprobe(path, "-select_streams", "v:0", "-skip_frame", "nokey",
+                       "-show_frames", "-show_entries", "frame=pict_type")
+        info["keyframes"] = sum(f.get("pict_type") == "I" for f in keys["frames"])
+    return info
+
+
+@contextmanager
+def staged_file(target: Path):
+    with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".tmp-", suffix=target.suffix,
+                                     delete=False) as tmp:
+        path = Path(tmp.name)
+    try:
+        yield path
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def publish_pair(video: Path, poster: Path, mp4_path: Path, poster_path: Path) -> None:
+    # Each rename is atomic. Restore the first target if the second rename fails.
+    with staged_file(mp4_path) as backup:
+        had_video = mp4_path.is_file()
+        if had_video:
+            shutil.copyfile(mp4_path, backup)
+        os.replace(video, mp4_path)
+        try:
+            os.replace(poster, poster_path)
+        except OSError:
+            if had_video:
+                os.replace(backup, mp4_path)
+            else:
+                mp4_path.unlink(missing_ok=True)
+            raise
 
 
 def safe_slug(val: str, flag: str) -> str:
@@ -81,6 +144,8 @@ def main() -> int:
     parser.add_argument("--width", type=int, default=854)
     parser.add_argument("--fps", type=int, default=60)
     parser.add_argument("--scaler", choices=("neighbor", "lanczos"), default="neighbor")
+    parser.add_argument("--gop", type=int, default=30)
+    parser.add_argument("--profile", choices=("main", "high"), default="high")
     parser.add_argument("--crf", type=int, default=21)
     parser.add_argument("--preset", default="slow")
     parser.add_argument("--poster-time", type=float, default=None)
@@ -92,9 +157,13 @@ def main() -> int:
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
+    if args.gop < 1:
+        raise ValueError("--gop must be >= 1")
+    if args.also_gif and any(part.lower() == "public" for part in args.also_gif.resolve().parent.parts):
+        raise ValueError("--also-gif is forbidden inside public/")
     src = args.input.resolve()
     if not src.is_file():
-        print(f"error: input not found: {src}", file=sys.stderr)
+        print("error: input not found", file=sys.stderr)
         return 1
 
     item_id = safe_slug(args.id, "--id")
@@ -118,18 +187,38 @@ def main() -> int:
         )
         return 1
 
+    for extra in (args.strip, args.also_gif):
+        if extra and extra.resolve() in (mp4_path, poster_path):
+            raise ValueError("Optional export conflicts with a showcase output")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     filters: list[str] = []
     if args.crop:
         cw, ch, cx, cy = parse_crop(args.crop)
+        source = ffprobe(src, "-select_streams", "v:0", "-show_entries", "stream=width,height")
+        streams = source.get("streams", [])
+        if not streams or cx + cw > streams[0]["width"] or cy + ch > streams[0]["height"]:
+            raise ValueError("--crop exceeds source video dimensions")
         filters.append(f"crop={cw}:{ch}:{cx}:{cy}:exact=1")
     filters.append(f"fps={args.fps}")
     filters.append(f"scale={width}:-2:flags={args.scaler}")
-    # Ensure both axes are even for yuv420p after auto aspect scaling.
-    filters.append("scale=trunc(iw/2)*2:trunc(ih/2)*2")
+    filters.extend(("setsar=1", "format=yuv420p",
+                    "setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709"))
     vf = ",".join(filters)
 
+    with staged_file(mp4_path) as video, staged_file(poster_path) as poster:
+        receipt = encode(args, src, width, vf, video, poster)
+        receipt.update(mp4=mp4_path.name, poster=poster_path.name)
+        if args.strict_budget and not receipt["budget_ok"]:
+            print(json.dumps(receipt))
+            raise ValueError(f"encoded MP4 exceeds budget ({receipt['bytes']} > {receipt['max_bytes']})")
+        publish_pair(video, poster, mp4_path, poster_path)
+    print(json.dumps(receipt))
+    return 0
+
+
+def encode(args: argparse.Namespace, src: Path, width: int, vf: str,
+           mp4_path: Path, poster_path: Path) -> dict:
     encode_cmd = [
         "ffmpeg",
         "-y",
@@ -151,6 +240,10 @@ def main() -> int:
         args.preset,
         "-crf",
         str(args.crf),
+        "-profile:v",
+        args.profile,
+        "-g",
+        str(args.gop),
         "-pix_fmt",
         "yuv420p",
         "-movflags",
@@ -164,7 +257,7 @@ def main() -> int:
         "bt709",
         str(mp4_path),
     ]
-    sp.run(encode_cmd, check=True)
+    sp.run(encode_cmd, check=True, stderr=sp.PIPE)
 
     info = probe_video(mp4_path)
 
@@ -192,7 +285,9 @@ def main() -> int:
         str(args.poster_quality),
         str(poster_path),
     ]
-    sp.run(poster_cmd, check=True)
+    sp.run(poster_cmd, check=True, stderr=sp.PIPE)
+    if not poster_path.is_file() or not poster_path.stat().st_size:
+        raise ValueError("Poster was not generated")
 
     strip_out = None
     if args.strip is not None:
@@ -216,14 +311,12 @@ def main() -> int:
             "1",
             str(strip_path),
         ]
-        sp.run(strip_cmd, check=True)
+        sp.run(strip_cmd, check=True, stderr=sp.PIPE)
         strip_out = strip_path.name
 
     gif_bytes = None
     if args.also_gif is not None:
         gif_path = args.also_gif.resolve()
-        if any(p.lower() == "public" for p in gif_path.parts):
-            print("warning: --also-gif points inside public/; GIF is intended for local/Discord use only", file=sys.stderr)
         gif_path.parent.mkdir(parents=True, exist_ok=True)
         gif_fps = min(20, max(10, math.floor(args.fps / 3)))
         gif_w = min(640, width)
@@ -244,15 +337,13 @@ def main() -> int:
             "0",
             str(gif_path),
         ]
-        sp.run(gif_cmd, check=True)
+        sp.run(gif_cmd, check=True, stderr=sp.PIPE)
         gif_bytes = gif_path.stat().st_size
 
     max_bytes = int(args.max_mb * 1024 * 1024)
     budget_ok = info["bytes"] <= max_bytes
 
     receipt = {
-        "mp4": mp4_path.name,
-        "poster": poster_path.name,
         "poster_bytes": poster_path.stat().st_size,
         "poster_time": poster_t,
         **info,
@@ -264,16 +355,18 @@ def main() -> int:
     if gif_bytes is not None:
         receipt["gif_bytes"] = gif_bytes
 
-    print(json.dumps(receipt, ensure_ascii=False))
-    if args.strict_budget and not budget_ok:
-        print(f"error: encoded MP4 exceeds budget ({info['bytes']} > {max_bytes})", file=sys.stderr)
-        return 1
-    return 0
+    return receipt
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, sp.CalledProcessError) as exc:
+    except sp.CalledProcessError as exc:
+        print(f"error: FFmpeg failed (exit {exc.returncode})", file=sys.stderr)
+        sys.exit(1)
+    except OSError as exc:
+        print(f"error: {exc.strerror}", file=sys.stderr)
+        sys.exit(1)
+    except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         sys.exit(1)

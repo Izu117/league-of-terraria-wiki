@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import date
 import getpass
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -131,15 +132,15 @@ def _build_privacy_terms() -> tuple[str, ...]:
 def scan_text_for_leaks(text: str, label: str) -> None:
     drive_match = WIN_DRIVE_PATH_RE.search(text)
     if drive_match:
-        raise ValueError(f"Forbidden Windows path '{drive_match.group(0)}' found in {label}")
+        raise ValueError(f"Forbidden Windows path found in {label}")
     lower = text.lower()
     for marker in _build_privacy_terms():
         if marker.lower() in lower:
-            raise ValueError(f"Forbidden path/marker '{marker}' found in {label}")
+            raise ValueError(f"Forbidden path/marker found in {label}")
     cleaned = text.replace("Bézier", "Bezier").replace("bézier", "bezier")
     match = VIET_DIACRITIC_RE.search(cleaned)
     if match:
-        raise ValueError(f"Unexpected non-English Vietnamese character '{match.group(0)}' in {label}")
+        raise ValueError(f"Unexpected non-English character in {label}")
 
 
 def build_catalog(mod_root: Path) -> tuple[dict, list[tuple[str, bytes]], int]:
@@ -250,7 +251,82 @@ def build_catalog(mod_root: Path) -> tuple[dict, list[tuple[str, bytes]], int]:
     return catalog, icon_blobs, weapon_count
 
 
-def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tuple[int, int, int]:
+def validate_trigger(owner: dict, label: str) -> None:
+    if "trigger" not in owner:
+        return
+    trigger = owner["trigger"]
+    if isinstance(trigger, dict) and set(trigger) == {"key", "label"}:
+        values = trigger.values()
+    else:
+        values = (trigger,)
+    for value in values:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Invalid trigger for {label}")
+        scan_text_for_leaks(value, "showcase trigger")
+
+
+def validate_variant(variant: dict, label: str) -> None:
+    if not isinstance(variant, dict):
+        raise ValueError(f"Invalid variant for {label}")
+    for key in ("fps", "width", "height", "frames"):
+        if key == "frames" and key not in variant:
+            continue
+        value = variant.get(key)
+        if type(value) is not int or value <= 0 or (key in ("width", "height") and value % 2):
+            raise ValueError(f"Invalid {key} for {label}")
+    duration = variant.get("durationSec")
+    if type(duration) not in (int, float) or not math.isfinite(duration) or duration <= 0:
+        raise ValueError(f"Invalid durationSec for {label}")
+    frames = variant.get("frames")
+    if frames is not None and abs(duration * variant["fps"] - frames) > 2 + 1e-9:
+        raise ValueError(f"Frame count disagrees with durationSec for {label}")
+    if not isinstance(variant.get("fancyLighting"), bool):
+        raise ValueError(f"Invalid fancyLighting for {label}")
+    if "anchorFrame" in variant:
+        anchor = variant["anchorFrame"]
+        if type(anchor) is not int or anchor < 0 or (frames is not None and anchor >= frames):
+            raise ValueError(f"Invalid anchorFrame for {label}")
+    for key in ("lighting", "tag"):
+        if key in variant and not isinstance(variant[key], str):
+            raise ValueError(f"Invalid {key} for {label}")
+
+
+def validate_media(media: dict, root: Path, version: int, label: str) -> Path:
+    for key, extension in (("mp4", ".mp4"), ("poster", ".webp")):
+        rel = media.get(key)
+        if (not isinstance(rel, str) or rel.startswith("/") or ".." in rel.split("/")
+                or re.search(r"[:\\%?#\x00-\x1f]", rel) or Path(rel).suffix.lower() != extension
+                or (version == 3 and (not rel.startswith("./assets/media/") or ".." in rel
+                                      or "//" in rel or "/./" in rel))):
+            raise ValueError(f"Invalid relative {key} path for {label}")
+        target = (root / rel).resolve()
+        if not target.is_relative_to(root) or (version == 3 and not target.is_relative_to(root / "assets/media")):
+            raise ValueError(f"Unsafe {key} path for {label}")
+        if not target.is_file():
+            raise FileNotFoundError(f"Missing {key} for {label}")
+        if key == "mp4":
+            video = target
+    return video
+
+
+def audit_video(path: Path) -> None:
+    if __package__:
+        from .encode_showcase import probe_video
+    else:
+        from encode_showcase import probe_video
+    info = probe_video(path, count_keyframes=False)
+    expected = {"codec": "h264", "pix_fmt": "yuv420p", "audio_streams": 0, "moov_before_mdat": True}
+    for key, value in expected.items():
+        if info[key] != value:
+            raise ValueError(f"Media audit failed for {path.name}: expected {key}={value}")
+
+
+def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path,
+                      audit_media: bool = False) -> dict[str, int]:
+    version = showcase.get("schemaVersion")
+    if type(version) is not int or version not in (2, 3):
+        raise ValueError("Expected showcase schemaVersion 2 or 3")
+    variant_count = paired_count = 0
     entries = 0
     clips_present = 0
     items_with_clips = 0
@@ -276,6 +352,7 @@ def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tup
                 raise ValueError(f"Duplicate showcase item '{item_id}'")
             seen_ids.add(item_id)
             entries += 1
+            validate_trigger(entry, item_id)
             clips = entry.get("clips")
             if not isinstance(clips, list):
                 raise ValueError(f"Showcase item '{item_id}' requires a clips array")
@@ -284,7 +361,7 @@ def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tup
             for clip in clips:
                 if not isinstance(clip, dict):
                     raise ValueError(f"Invalid clip for '{item_id}'")
-                for field in ("id", "label", "mp4", "poster"):
+                for field in ("id", "label"):
                     value = clip.get(field)
                     if not isinstance(value, str) or not value.strip():
                         raise ValueError(f"Invalid clip {field} for '{item_id}'")
@@ -292,18 +369,37 @@ def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path) -> tup
                 if clip_id in clip_ids:
                     raise ValueError(f"Duplicate clip '{clip_id}' for '{item_id}'")
                 clip_ids.add(clip_id)
-                for field, extension in (("mp4", ".mp4"), ("poster", ".webp")):
-                    rel = clip[field]
-                    if (rel.startswith("/") or ".." in Path(rel).parts
-                            or re.search(r"[:\\%?#]", rel) or Path(rel).suffix.lower() != extension):
-                        raise ValueError(f"Invalid relative {field} path for '{item_id}': {rel}")
-                    target = (out_dir / rel).resolve()
-                    if not target.is_relative_to(out_resolved):
-                        raise ValueError(f"Unsafe media path outside public/: {rel}")
-                    if not target.is_file():
-                        raise FileNotFoundError(f"Missing media asset for '{item_id}': {rel}")
+                label = f"{item_id}/{clip_id}"
+                validate_trigger(clip, label)
+                if version == 2:
+                    variants = {"flat": clip}
+                else:
+                    variants = clip.get("variants")
+                    if not isinstance(variants, dict) or not variants or variants.keys() - {"night", "day"}:
+                        raise ValueError(f"Invalid variants for {label}")
+                for name, media in variants.items():
+                    if version == 3:
+                        validate_variant(media, f"{label}/{name}")
+                    video = validate_media(media, out_resolved, version, f"{label}/{name}")
+                    if audit_media:
+                        audit_video(video)
+                if len(variants) == 2:
+                    for key in ("fps", "width", "height", "fancyLighting"):
+                        if variants["night"][key] != variants["day"][key]:
+                            raise ValueError(f"Mismatched {key} for {label}")
+                    paired_count += 1
+                variant_count += len(variants)
                 clips_present += 1
-    return entries, clips_present, items_with_clips
+    return {
+        "showcaseCount": entries,
+        "clipsPresent": clips_present,
+        "clipsPending": entries - items_with_clips,
+        "clips_present": clips_present,
+        "items_with_clips": items_with_clips,
+        "takeCount": clips_present,
+        "variantCount": variant_count,
+        "pairedTakeCount": paired_count,
+    }
 
 
 def main() -> int:
@@ -317,6 +413,7 @@ def main() -> int:
     parser.add_argument("--showcase", type=Path, default=Path("data/showcase.json"))
     parser.add_argument("--build-date", default=date.today().isoformat())
     parser.add_argument("--check", action="store_true", help="Verify public/ matches inputs without writing")
+    parser.add_argument("--audit-media", action="store_true", help="Probe all showcase MP4s and check faststart")
     args = parser.parse_args()
 
     mod_root = args.mod_root.resolve()
@@ -327,10 +424,10 @@ def main() -> int:
         print(f"error: invalid --build-date '{args.build_date}' (expected YYYY-MM-DD)", file=sys.stderr)
         return 1
     if not mod_root.is_dir():
-        print(f"error: --mod-root not found: {mod_root}", file=sys.stderr)
+        print("error: --mod-root not found", file=sys.stderr)
         return 1
     if not showcase_path.is_file():
-        print(f"error: --showcase not found: {showcase_path}", file=sys.stderr)
+        print("error: --showcase not found", file=sys.stderr)
         return 1
 
     build_info = parse_build_txt(mod_root / "build.txt")
@@ -344,7 +441,7 @@ def main() -> int:
         brand_blobs.append((f"assets/brand/{name}", blob))
 
     showcase = read_json(showcase_path)
-    showcase_entries, clips_present, items_with_clips = validate_showcase(showcase, valid_ids, out_dir)
+    counts = validate_showcase(showcase, valid_ids, out_dir, args.audit_media)
 
     meta = {
         "displayName": build_info.get("displayName", "League of Terraria"),
@@ -356,16 +453,19 @@ def main() -> int:
         "totalItems": len(catalog["items"]) - 1,
         "catalogCount": len(catalog["items"]),
         "weapons": weapon_count,
-        "showcaseCount": showcase_entries,
-        "clipsPresent": clips_present,
-        "clipsPending": showcase_entries - items_with_clips,
-        "clips_present": clips_present,
-        "items_with_clips": items_with_clips,
+        **counts,
     }
 
     catalog_bytes = dump_json_bytes(catalog)
     showcase_bytes = dump_json_bytes(showcase)
+    meta_path = out_dir / "data/meta.json"
     meta_bytes = dump_json_bytes(meta)
+    # Only accept a byte-exact legacy v2 snapshot. All writes include the new counters.
+    if args.check and showcase["schemaVersion"] == 2 and meta_path.is_file():
+        legacy = {k: v for k, v in meta.items() if k not in ("takeCount", "variantCount", "pairedTakeCount")}
+        legacy_bytes = dump_json_bytes(legacy)
+        if meta_path.read_bytes() == legacy_bytes:
+            meta_bytes = legacy_bytes
 
     for label, blob in (
         ("public/data/catalog.json", catalog_bytes),
@@ -383,9 +483,11 @@ def main() -> int:
 
     write_bytes_idempotent(out_dir / "data/catalog.json", catalog_bytes, args.check, drifts)
     write_bytes_idempotent(out_dir / "data/showcase.json", showcase_bytes, args.check, drifts)
-    write_bytes_idempotent(out_dir / "data/meta.json", meta_bytes, args.check, drifts)
+    write_bytes_idempotent(meta_path, meta_bytes, args.check, drifts)
     write_bytes_idempotent(out_dir / ".nojekyll", b"", args.check, drifts)
 
+    if args.audit_media:
+        print(f"Media audit passed: {counts['variantCount']} MP4s", file=sys.stderr)
     if args.check and drifts:
         print(
             json.dumps(
@@ -407,9 +509,9 @@ def main() -> int:
         "items": len(catalog["items"]) - 1,
         "catalog_total": len(catalog["items"]),
         "weapons": weapon_count,
-        "showcase_entries": showcase_entries,
-        "clips_present": clips_present,
-        "items_with_clips": items_with_clips,
+        "showcase_entries": counts["showcaseCount"],
+        "clips_present": counts["clips_present"],
+        "items_with_clips": counts["items_with_clips"],
         "icons_total": len(icon_blobs),
         "icons_updated": icons_updated,
         "version": meta["version"],
@@ -422,6 +524,9 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except OSError as exc:
+        print(f"error: {exc.strerror or exc}", file=sys.stderr)
+        sys.exit(1)
+    except (ValueError, KeyError, OverflowError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         sys.exit(1)

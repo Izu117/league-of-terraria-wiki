@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
   <meta name="color-scheme" content="light">
   <meta name="description" content="League of Terraria — English devlog and synced item wiki covering all 171 compiled items and the Prismatic Anvil for tModLoader.">
   <title>League of Terraria — Devlog, Animations &amp; Wiki</title>
@@ -68,6 +68,10 @@
           <div class="hero-copy">
             <h1 id="hero-title" tabindex="-1">Combat VFX &amp; Item Forge Log</h1>
             <p class="hero-summary" id="hero-summary"></p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="./#animations" id="hero-animations-link"></a>
+              <a class="btn btn-secondary" href="./#wiki" id="hero-wiki-link"></a>
+            </div>
             <nav class="jump-nav" id="hero-jumps" aria-label="Section index"></nav>
           </div>
         </div>
@@ -93,27 +97,41 @@
           <h1>Animations</h1>
           <p class="wiki-count meta-num" id="animation-count" aria-live="polite"></p>
         </div>
-        <form class="filter-ledger animation-filters" id="animation-filters" aria-label="Animation filters">
-          <strong>All Recorded</strong>
-          <label>Slice<select class="filter-select" name="slice"><option value="">All</option></select></label>
-          <label>Category<select class="filter-select" name="category">
-            <option value="">All</option><option>Weapon</option><option>Active</option><option>Aura</option>
-          </select></label>
-          <label>Lighting<select class="filter-select" name="lighting">
-            <option value="">All</option><option value="on">FL ON</option><option value="off">FL OFF</option>
-          </select></label>
-          <label>Sort<select class="filter-select" name="sort">
-            <option value="newest">Newest Updated</option><option value="tier">Tier High → Low</option><option value="name">Name</option>
-          </select></label>
-          <button class="btn-reset" type="button" id="animation-reset">Reset</button>
+        <form class="filter-ledger filter-bar animation-filters" id="animation-filters" aria-label="Animation filters">
+          <div class="filter-field">
+            <label class="filter-label" for="af-slice">Slice</label>
+            <select class="filter-select" id="af-slice" name="slice"><option value="">All slices</option></select>
+          </div>
+          <div class="filter-field">
+            <label class="filter-label" for="af-category">Category</label>
+            <select class="filter-select" id="af-category" name="category">
+              <option value="">All categories</option><option>Weapon</option><option>Active</option><option>Aura</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label class="filter-label" for="af-sort">Sort</label>
+            <select class="filter-select" id="af-sort" name="sort">
+              <option value="newest">Newest Updated</option><option value="tier">Tier High → Low</option><option value="name">Name</option>
+            </select>
+          </div>
+          <div class="filter-field filter-field-seg">
+            <span class="filter-label" id="af-scene-label">Default Scene</span>
+            <div class="seg" role="group" aria-labelledby="af-scene-label" id="animation-scene">
+              <button type="button" class="seg-btn" data-scene="night" aria-pressed="true">Night</button>
+              <button type="button" class="seg-btn" data-scene="day" aria-pressed="false">Day</button>
+            </div>
+          </div>
+          <div class="filter-field filter-field-action">
+            <button class="btn btn-ghost" type="button" id="animation-reset" disabled>Reset</button>
+          </div>
         </form>
         <div id="animation-list" class="hl-list"></div>
         <div id="animation-empty" hidden>
           <h2>No arena recordings yet</h2>
           <p>All 12 V2 items are ready. Clean HUD-less 60 fps arena captures are queued.</p>
           <div class="hl-actions">
-            <a class="btn btn-outline" href="./#devlog">View Devlog</a>
-            <a class="btn btn-outline" href="./#wiki">Browse Wiki</a>
+            <a class="btn btn-secondary" href="./#devlog">View Devlog</a>
+            <a class="btn btn-secondary" href="./#wiki">Browse Wiki</a>
           </div>
         </div>
       </div>
@@ -133,13 +151,29 @@
             <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Search name, ID, tooltip, passive, or material...">
             <select id="filter-sort" class="filter-select" aria-label="Sort entries"></select>
           </div>
-          <div class="filter-controls-row">
-            <select id="filter-tier" class="filter-select" aria-label="Filter by tier"></select>
-            <select id="filter-slot" class="filter-select" aria-label="Filter by slot"></select>
-            <select id="filter-method" class="filter-select" aria-label="Filter by source"></select>
-            <button type="button" class="toggle-btn" id="toggle-v2" aria-pressed="false">V2 Featured</button>
-            <button type="button" class="toggle-btn" id="toggle-clip" aria-pressed="false">Has Clip</button>
-            <button type="button" class="btn-reset" id="reset-filters">Reset</button>
+          <div class="filter-controls-row filter-bar">
+            <div class="filter-field">
+              <label class="filter-label" for="filter-tier">Tier</label>
+              <select id="filter-tier" class="filter-select"></select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="filter-slot">Slot</label>
+              <select id="filter-slot" class="filter-select"></select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label" for="filter-method">Source</label>
+              <select id="filter-method" class="filter-select"></select>
+            </div>
+            <div class="filter-field filter-field-seg">
+              <span class="filter-label" id="wf-show-label">Show only</span>
+              <div class="seg" role="group" aria-labelledby="wf-show-label">
+                <button type="button" class="seg-btn" id="toggle-v2" aria-pressed="false">V2 Featured</button>
+                <button type="button" class="seg-btn" id="toggle-clip" aria-pressed="false">Has Clip</button>
+              </div>
+            </div>
+            <div class="filter-field filter-field-action">
+              <button type="button" class="btn btn-ghost" id="reset-filters" disabled>Reset</button>
+            </div>
           </div>
         </div>
 
