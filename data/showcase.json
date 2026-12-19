@@ -148,16 +148,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-v1-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-v1-s4-poster.webp",
-                  "durationSec": 4.38,
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-s4-poster.webp",
+                  "durationSec": 4.1,
                   "fps": 60,
-                  "frames": 263,
+                  "frames": 246,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s4"
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-s4-poster.webp",
+                  "durationSec": 4.1,
+                  "fps": 60,
+                  "frames": 246,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
                 }
               }
             },
@@ -170,16 +182,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-v1-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-v1-s4-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-s4-poster.webp",
+                  "durationSec": 3.7,
                   "fps": 60,
-                  "frames": 228,
+                  "frames": 222,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s4"
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-s4.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-s4-poster.webp",
+                  "durationSec": 3.7,
+                  "fps": 60,
+                  "frames": 222,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
                 }
               }
             }
@@ -212,16 +236,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-v1-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-v1-s4-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-s4-poster.webp",
+                  "durationSec": 3.7,
                   "fps": 60,
-                  "frames": 228,
+                  "frames": 222,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s4"
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-s4-poster.webp",
+                  "durationSec": 3.7,
+                  "fps": 60,
+                  "frames": 222,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
                 }
               }
             },
@@ -234,16 +270,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-v1-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-v1-s4-poster.webp",
-                  "durationSec": 3.98,
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-s4-poster.webp",
+                  "durationSec": 3.9,
                   "fps": 60,
-                  "frames": 239,
+                  "frames": 234,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s4"
+                  "tag": "v2-s4"
+                },
+                "day": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-s4.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-s4-poster.webp",
+                  "durationSec": 3.9,
+                  "fps": 60,
+                  "frames": 234,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s4"
                 }
               }
             }
@@ -284,16 +332,28 @@
               "label": "Event Horizon",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/black_hole_gauntlet-v1-s3.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-v1-s3-poster.webp",
-                  "durationSec": 4.88,
+                  "mp4": "./assets/media/black_hole_gauntlet-night-v2-s3.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-night-v2-s3-poster.webp",
+                  "durationSec": 4.7,
                   "fps": 60,
-                  "frames": 293,
+                  "frames": 282,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/black_hole_gauntlet-day-v2-s3.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-day-v2-s3-poster.webp",
+                  "durationSec": 4.7,
+                  "fps": 60,
+                  "frames": 282,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -322,16 +382,28 @@
               "label": "Immolate Aura",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/sunfire_aegis-v1-s3.mp4",
-                  "poster": "./assets/media/sunfire_aegis-v1-s3-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/sunfire_aegis-night-v2-s3.mp4",
+                  "poster": "./assets/media/sunfire_aegis-night-v2-s3-poster.webp",
+                  "durationSec": 3.4,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 204,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/sunfire_aegis-day-v2-s3.mp4",
+                  "poster": "./assets/media/sunfire_aegis-day-v2-s3-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -360,16 +432,28 @@
               "label": "Desolate Aura",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/hollow_radiance-v1-s3.mp4",
-                  "poster": "./assets/media/hollow_radiance-v1-s3-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/hollow_radiance-night-v2-s3.mp4",
+                  "poster": "./assets/media/hollow_radiance-night-v2-s3-poster.webp",
+                  "durationSec": 3.4,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 204,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/hollow_radiance-day-v2-s3.mp4",
+                  "poster": "./assets/media/hollow_radiance-day-v2-s3-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -398,8 +482,8 @@
               "label": "Void Aura & Wisps",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/void_immolation-v1-s3.mp4",
-                  "poster": "./assets/media/void_immolation-v1-s3-poster.webp",
+                  "mp4": "./assets/media/void_immolation-night-v2-s3.mp4",
+                  "poster": "./assets/media/void_immolation-night-v2-s3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
@@ -407,7 +491,19 @@
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/void_immolation-day-v2-s3.mp4",
+                  "poster": "./assets/media/void_immolation-day-v2-s3-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -436,16 +532,28 @@
               "label": "Anguish Pulse",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/unending_despair-v1-s3.mp4",
-                  "poster": "./assets/media/unending_despair-v1-s3-poster.webp",
-                  "durationSec": 4.58,
+                  "mp4": "./assets/media/unending_despair-night-v2-s3.mp4",
+                  "poster": "./assets/media/unending_despair-night-v2-s3-poster.webp",
+                  "durationSec": 4.4,
                   "fps": 60,
-                  "frames": 275,
+                  "frames": 264,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/unending_despair-day-v2-s3.mp4",
+                  "poster": "./assets/media/unending_despair-day-v2-s3-poster.webp",
+                  "durationSec": 4.4,
+                  "fps": 60,
+                  "frames": 264,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -474,16 +582,28 @@
               "label": "Winter's Caress",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/frozen_heart-v1-s3.mp4",
-                  "poster": "./assets/media/frozen_heart-v1-s3-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/frozen_heart-night-v2-s3.mp4",
+                  "poster": "./assets/media/frozen_heart-night-v2-s3-poster.webp",
+                  "durationSec": 3.4,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 204,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/frozen_heart-day-v2-s3.mp4",
+                  "poster": "./assets/media/frozen_heart-day-v2-s3-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -512,16 +632,28 @@
               "label": "Colossal CLANG!",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/heartsteel-v1-s3.mp4",
-                  "poster": "./assets/media/heartsteel-v1-s3-poster.webp",
-                  "durationSec": 2.78,
+                  "mp4": "./assets/media/heartsteel-night-v2-s3.mp4",
+                  "poster": "./assets/media/heartsteel-night-v2-s3-poster.webp",
+                  "durationSec": 3.1,
                   "fps": 60,
-                  "frames": 167,
+                  "frames": 186,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s3"
+                  "tag": "v2-s3"
+                },
+                "day": {
+                  "mp4": "./assets/media/heartsteel-day-v2-s3.mp4",
+                  "poster": "./assets/media/heartsteel-day-v2-s3-poster.webp",
+                  "durationSec": 3.1,
+                  "fps": 60,
+                  "frames": 186,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s3"
                 }
               }
             }
@@ -561,16 +693,28 @@
               "label": "Cloudburst Dash",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/galeforce-v1-s2.mp4",
-                  "poster": "./assets/media/galeforce-v1-s2-poster.webp",
-                  "durationSec": 3.6,
+                  "mp4": "./assets/media/galeforce-night-v2-s2.mp4",
+                  "poster": "./assets/media/galeforce-night-v2-s2-poster.webp",
+                  "durationSec": 3.5,
                   "fps": 60,
-                  "frames": 216,
+                  "frames": 210,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s2"
+                  "tag": "v2-s2"
+                },
+                "day": {
+                  "mp4": "./assets/media/galeforce-day-v2-s2.mp4",
+                  "poster": "./assets/media/galeforce-day-v2-s2-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s2"
                 }
               }
             }
@@ -599,16 +743,28 @@
               "label": "Prowler Dash",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/prowlers_claw-v1-s2.mp4",
-                  "poster": "./assets/media/prowlers_claw-v1-s2-poster.webp",
-                  "durationSec": 3.2,
+                  "mp4": "./assets/media/prowlers_claw-night-v2-s2.mp4",
+                  "poster": "./assets/media/prowlers_claw-night-v2-s2-poster.webp",
+                  "durationSec": 3.4,
                   "fps": 60,
-                  "frames": 192,
+                  "frames": 204,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v1-s2"
+                  "tag": "v2-s2"
+                },
+                "day": {
+                  "mp4": "./assets/media/prowlers_claw-day-v2-s2.mp4",
+                  "poster": "./assets/media/prowlers_claw-day-v2-s2-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s2"
                 }
               }
             }

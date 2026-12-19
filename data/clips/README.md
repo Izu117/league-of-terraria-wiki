@@ -6,6 +6,8 @@ Every take is recorded twice when possible: **Night** (the default scene, glass 
 
 ## Arena presets (Terraria-Wiki-style stationary Target Dummy)
 
+- Record in Borderless Fullscreen at `2560×1440` with `MapEnabled = false`. Press `F11` to hide the HUD, set `/lolqa zoom <1.0..2.0>`, and use `/lolqa arena [preset]` for stationary, chaseable `Static` dummies.
+
 Frame every take like a Terraria Wiki damage test: the player stands still on the arena floor and a **stationary Target Dummy** sits at hit distance to the right (or the sides for aura and radial effects). Moving targets make damage text and VFX unreadable.
 
 | Preset | Use for | Setup |
