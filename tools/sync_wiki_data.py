@@ -65,7 +65,7 @@ def parse_localization_en(mod_root: Path) -> dict[str, list[str]]:
         if name_m:
             val = name_m.group(1).strip().rstrip(",")
             fields["DisplayName"] = json.loads(val) if val.startswith('"') else val
-        tip_block = re.search(r"Tooltip:\s*'''\s*\n(.*?)\n\s*'''", body, re.S)
+        tip_block = re.search(r"(?m)^[ \t]*Tooltip:\s*'''[ \t]*\r?\n(.*?)\r?\n[ \t]*'''", body, re.S)
         if tip_block:
             fields["Tooltip"] = "\n".join(line.strip() for line in tip_block.group(1).splitlines())
         else:
@@ -73,7 +73,7 @@ def parse_localization_en(mod_root: Path) -> dict[str, list[str]]:
             if tip_line:
                 val = tip_line.group(1).strip().rstrip(",")
                 fields["Tooltip"] = json.loads(val) if val.startswith('"') else val
-        shift = re.search(r"ShiftTooltip:\s*'''\s*\n(.*?)\n\s*'''", body, re.S)
+        shift = re.search(r"(?m)^[ \t]*ShiftTooltip:\s*'''[ \t]*\r?\n(.*?)\r?\n[ \t]*'''", body, re.S)
         detail = "\n".join(line.strip() for line in shift[1].splitlines()) if shift else ""
         tip = fields.get("Tooltip", "")
         if detail and tip:

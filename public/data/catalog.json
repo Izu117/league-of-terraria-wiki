@@ -5400,7 +5400,7 @@
       "text": [
         "Steel Tempest",
         "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate. Two hits ready Q3.\nRight-click to dash. Attack mid-dash to spin.\n[c/9AA0A6:Scales with Melee damage]",
-        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate even on a miss. Their waves\ntravel 22 and 26 tiles. Each cast that hits grants\none stack for 6s. At two stacks, Q3 sends a\ntornado through walls for 45 tiles. It knocks up\nmobs and hits bosses twice more for 12% each.\nRight-click for Sweeping Blade, a 10-tile dash\nwith a 1.4s cooldown. Attack during the dash for\nEQ, a spin that builds a stack. At two stacks, EQ3\nknocks up nearby mobs instead of firing a tornado."
+        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate even on a miss. Their waves\ntravel 22 and 26 tiles. Each cast that hits grants\none stack for 6s. At two stacks, Q3 sends a\ntornado through walls for 45 tiles. It knocks up\nmobs and hits bosses twice more for 12% each.\nRight-click for Sweeping Blade. Dash 6.5 tiles\ntoward an enemy within 8 tiles (0.47s cooldown, 4s\nper target). Without a target, dash 4.5 tiles\ntoward the cursor (1.4s cooldown). Attack during\nthe dash for EQ, a spin that builds a stack. At\ntwo stacks, EQ3 knocks up nearby mobs instead of\nfiring a tornado."
       ],
       "stats": {},
       "passive": [
