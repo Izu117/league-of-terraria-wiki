@@ -56,8 +56,8 @@
     shootSpeed: 'Shot Speed',
   };
 
-  const SCENES = ['night', 'day'];
-  const SCENE_LABELS = { night: 'Night', day: 'Day' };
+  const SCENES = ['day', 'night'];
+  const SCENE_LABELS = { day: 'Day', night: 'Night' };
   const SPEEDS = [0.25, 0.5, 1];
   const BLOB_CACHE_MAX = 6;
   const LOAD_WATCHDOG_MS = 9000;
@@ -88,9 +88,11 @@
       v2Only: false,
       clipOnly: false,
     },
-    scene: 'night',
+    scene: 'day',
     hasDay: false,
+    hasNight: false,
     dialogOpen: false,
+    lastActivePlayer: null,
     players: new Set(),
     playerByEl: new WeakMap(),
     blobUrlCache: new Map(),
@@ -117,6 +119,7 @@
     heroTitle: document.getElementById('hero-title'),
     heroSummary: document.getElementById('hero-summary'),
     heroJumps: document.getElementById('hero-jumps'),
+    devlogSceneNote: document.getElementById('devlog-scene-note'),
     devlogSlices: document.getElementById('devlog-slices'),
     foundationTitle: document.getElementById('foundation-title'),
     foundationCount: document.getElementById('foundation-count'),
@@ -170,6 +173,8 @@
       close: ['M6 6l12 12', 'M18 6L6 18'],
       chevron: ['M6 9l6 6 6-6'],
       alert: ['M12 4l9 16H3z', 'M12 10v4', 'M12 17h0.01'],
+      sun: ['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'M12 2v3', 'M12 19v3', 'M4.93 4.93l2.12 2.12', 'M16.95 16.95l2.12 2.12', 'M2 12h3', 'M19 12h3', 'M4.93 19.07l2.12-2.12', 'M16.95 7.05l2.12-2.12'],
+      moon: ['M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11z'],
     };
     for (const d of paths[name] || []) {
       const p = document.createElementNS(SVG_NS, 'path');
@@ -252,6 +257,11 @@
 
   function shortTier(tierNum) {
     return `T${tierNum}`;
+  }
+
+  function tierClass(tierNum) {
+    const n = Math.max(0, Math.min(10, Math.round(Number(tierNum) || 0)));
+    return `tier-${n}`;
   }
 
   function humanizeItemId(id) {
@@ -427,8 +437,13 @@
     if (!SCENES.includes(scene)) return;
     state.scene = scene;
     if (persist) storeScene(scene);
-    for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+    for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
       button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
+    }
+    if (el.devlogSceneNote) {
+      const fps = state.showcase?.mediaStandard?.fps || 60;
+      const lighting = state.showcase?.mediaStandard?.fancyLighting || 'ON';
+      el.devlogSceneNote.textContent = `Active: ${SCENE_LABELS[scene]} · ${fps} fps Fancy Lighting ${lighting}`;
     }
     for (const player of state.players) player.setScene(scene);
   }
@@ -579,11 +594,17 @@
     const sceneRow = makeEl('div', 'media-scene-row');
     const sceneGroup = makeEl('div', 'media-scene');
     sceneGroup.appendChild(makeEl('span', 'media-row-label', 'Scene'));
-    const sceneSeg = makeSeg('Lighting scene');
+    const sceneSeg = makeSeg('Lighting scene', 'seg-scene');
     const sceneButtons = {};
     for (const scene of SCENES) {
-      sceneButtons[scene] = makeSegButton(SCENE_LABELS[scene], scene === 'night');
-      sceneSeg.appendChild(sceneButtons[scene]);
+      const btn = makeEl('button', 'seg-btn seg-scene-btn');
+      btn.type = 'button';
+      btn.dataset.scene = scene;
+      btn.setAttribute('aria-pressed', String(scene === p.scene));
+      btn.appendChild(makeIcon(scene === 'day' ? 'sun' : 'moon', 'ic-sm'));
+      btn.appendChild(makeEl('span', '', SCENE_LABELS[scene]));
+      sceneButtons[scene] = btn;
+      sceneSeg.appendChild(btn);
     }
     sceneGroup.appendChild(sceneSeg);
     sceneRow.appendChild(sceneGroup);
@@ -638,8 +659,17 @@
 
     /* ---- Current take / variant ---- */
     const clip = () => clips[p.clipIndex];
-    const resolvedScene = () => (clip().variants[p.scene] ? p.scene : 'night');
-    const variant = () => clip().variants[resolvedScene()] || Object.values(clip().variants)[0];
+    const resolvedScene = () => {
+      const variants = clip().variants || {};
+      if (variants[p.scene]) return p.scene;
+      if (variants.day) return 'day';
+      if (variants.night) return 'night';
+      return Object.keys(variants)[0] || 'day';
+    };
+    const variant = () => {
+      const variants = clip().variants || {};
+      return variants[resolvedScene()] || Object.values(variants)[0];
+    };
 
     /* ---- Layer (one <video>) ---- */
     function settle(layer, ok) {
@@ -860,7 +890,9 @@
         v.lighting,
       ].filter(Boolean).join(' · ');
       if (p.sceneError) specStatus.textContent = p.sceneError;
-      else specStatus.textContent = p.scene === 'day' && !clip().variants.day ? 'Night only' : '';
+      else if (p.scene === 'day' && !clip().variants.day) specStatus.textContent = 'Night only';
+      else if (p.scene === 'night' && !clip().variants.night) specStatus.textContent = 'Day only';
+      else specStatus.textContent = '';
     }
 
     function renderSceneUI() {
@@ -1081,6 +1113,7 @@
     }
 
     function togglePlay() {
+      state.lastActivePlayer = p;
       if (p.broken) {
         retry();
         return;
@@ -1089,6 +1122,8 @@
       if (p.wantPlay) p.ratio = Math.max(p.ratio, 0.35);
       p.sync();
     }
+    p.togglePlay = togglePlay;
+    p.stepFrames = stepFrames;
 
     function endScrub() {
       if (!p.scrubbing) return;
@@ -1139,6 +1174,20 @@
       if (ev.target.closest('.media-fallback')) return;
       togglePlay();
     });
+    wrap.tabIndex = -1;
+    wrap.addEventListener('pointerdown', () => {
+      state.lastActivePlayer = p;
+    });
+    wrap.addEventListener('keydown', (ev) => {
+      if (ev.target.tagName === 'INPUT') return;
+      if (ev.key === '[') {
+        ev.preventDefault();
+        stepFrames(-1);
+      } else if (ev.key === ']') {
+        ev.preventDefault();
+        stepFrames(1);
+      }
+    });
 
     /* ---- Boot ---- */
     setPoster(p.layer.video, variant());
@@ -1175,7 +1224,7 @@
     const status = count
       ? `${count} items · ${totalClips} live ${fps} fps arena clips`
       : `${fps} fps arena clips pending`;
-    el.trayCaption.textContent = `${showcase.hero.caption} · ${status}`;
+    el.trayCaption.textContent = `${showcase.hero.caption || 'Flagship specimens'} · ${status}`;
 
     const heroAnim = document.getElementById('hero-animations-link');
     heroAnim.replaceChildren(makeEl('span', '', `Watch ${totalClips} animations`), makeIcon('arrow', 'ic-sm'));
@@ -1186,16 +1235,17 @@
     el.trayBrowseLink.appendChild(makeEl('span', '', `Browse all ${catalog.items.length} items`));
     el.trayBrowseLink.appendChild(makeIcon('arrow', 'ic-sm'));
 
-    // 4x2 Wave 1 specimen tray
+    // 4x2 flagship specimen pedestals
     el.specimenTray.replaceChildren();
     const specimens = showcase.hero.specimens || [];
-    specimens.forEach((id, idx) => {
+    specimens.forEach((id) => {
       const item = state.itemById.get(id);
       if (!item) return;
-      const cell = makeEl('a', 'specimen-cell');
+      const cell = makeEl('a', `specimen-cell ${tierClass(item.tier)}`);
       cell.href = `./#item/${id}`;
-      cell.setAttribute('aria-label', `Inspect ${item.text[0]}`);
-      cell.appendChild(makeEl('span', 'specimen-tick', String(idx + 1).padStart(2, '0')));
+      cell.setAttribute('aria-label', `Inspect ${item.text[0]} (${shortTier(item.tier)})`);
+      cell.title = `${item.text[0]} · ${shortTier(item.tier)}`;
+      cell.appendChild(makeEl('span', 'specimen-tick', shortTier(item.tier)));
       const img = makeSprite(item, 132, 2, 3);
       img.loading = 'eager';
       cell.appendChild(img);
@@ -1206,7 +1256,7 @@
     el.heroJumps.replaceChildren();
     const jumpEntries = showcase.slices.map((sl) => ({
       href: `./#release/${sl.id}`,
-      label: sl.title,
+      label: sl.title || sl.code || sl.id,
       meta: `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`,
     }));
     jumpEntries.unshift({
@@ -1235,9 +1285,11 @@
 
   function buildEntry(entry, idx, gallery, isWip = false) {
     const item = state.itemById.get(entry.id);
+    if (!item) return document.createDocumentFragment();
 
     const isWide = !gallery && Boolean(entry.wide);
-    const article = makeEl('article', isWide ? 'hl-row spotlight-band' : 'hl-row');
+    const cls = `${isWide ? 'hl-row spotlight-band' : 'hl-row'} ${tierClass(item.tier)}`;
+    const article = makeEl('article', cls);
     article.dataset.itemId = entry.id;
     article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
 
@@ -1353,7 +1405,7 @@
       const headerWrap = makeEl('div', 'wrap');
       const head = makeEl('div', 'slice-head');
       const titleGroup = makeEl('div', 'slice-title-group');
-      const h2 = makeEl('h2', '', sl.title);
+      const h2 = makeEl('h2', '', sl.title || sl.code || sl.id);
       h2.id = `heading-${sl.id}`;
       h2.tabIndex = -1;
       titleGroup.appendChild(h2);
@@ -1503,7 +1555,7 @@
       if (state.filters.clipOnly && !state.recorded.length) {
         el.emptyTitle.textContent = 'No arena clips published yet';
         el.emptyBody.textContent =
-          'Wave 1 60 fps MP4 clips (FancyLighting ON at night) will appear here once recorded in the arena. Reset filters to browse all 172 catalog entries or view the 12 V2 Featured entries.';
+          `60 fps MP4 arena clips will appear here once recorded. Reset filters to browse all ${total} catalog entries or view the ${state.showcaseById.size} V2 Featured entries.`;
       } else {
         el.emptyTitle.textContent = 'No matching items';
         el.emptyBody.textContent =
@@ -1518,7 +1570,7 @@
 
     const frag = document.createDocumentFragment();
     for (const item of items) {
-      const btn = makeEl('button', 'wiki-cell');
+      const btn = makeEl('button', `wiki-cell ${tierClass(item.tier)}`);
       btn.type = 'button';
       btn.setAttribute('role', 'listitem');
       btn.dataset.itemId = item.id;
@@ -1600,7 +1652,7 @@
   function makeRecipeChip(targetId, qty) {
     const target = state.itemById.get(targetId);
     if (!target) return null;
-    const chip = makeEl('button', 'recipe-chip');
+    const chip = makeEl('button', `recipe-chip ${tierClass(target.tier)}`);
     chip.type = 'button';
     chip.dataset.navItem = targetId;
     const well = makeEl('span', 'recipe-chip-well');
@@ -1628,6 +1680,8 @@
     state.openItemId = itemId;
 
     el.dialogId.textContent = item.id;
+    for (let t = 0; t <= 10; t++) el.dialog.classList.remove(`tier-${t}`);
+    el.dialog.classList.add(tierClass(item.tier));
     el.dialogCopyStatus.textContent = '';
     setButtonIconLabel(el.dialogCopy, 'copy', 'Copy link');
     el.dialogCopy.onclick = () => copyCanonicalLink(`#item/${item.id}`, el.dialogCopy, el.dialogCopyStatus, 'Copy link');
@@ -1643,6 +1697,11 @@
     const h2 = makeEl('h2', 'dialog-item-title', item.text[0]);
     h2.id = 'dialog-title';
     titleBlock.appendChild(h2);
+    const rarityLine = makeEl('div', 'dialog-rarity-line');
+    rarityLine.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
+    rarityLine.appendChild(makeEl('span', 'stamp stamp-v2', SLOT_LABELS[item.slot] || item.slot));
+    if (item.rarity) rarityLine.appendChild(makeEl('span', 'hl-tag', `${item.rarity} rarity`));
+    titleBlock.appendChild(rarityLine);
     mainCol.appendChild(titleBlock);
 
     if (sc) {
@@ -1662,18 +1721,32 @@
     if (item.text[1] && item.text[1].trim()) {
       const tipBlock = makeEl('div', 'dialog-main-block');
       tipBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Tooltip'));
+      const tipBox = makeEl('div', 'terraria-tooltip-box');
       const tipP = makeEl('p', 'tooltip-text');
       tipP.appendChild(parseTooltipFragment(item.text[1]));
-      tipBlock.appendChild(tipP);
+      tipBox.appendChild(tipP);
+      tipBlock.appendChild(tipBox);
       mainCol.appendChild(tipBlock);
     }
 
     if (item.text[2]) {
       const shiftBlock = makeEl('div', 'dialog-main-block');
-      shiftBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Detailed Notes (Shift)'));
+      const details = makeEl('details', 'shift-details');
+      details.open = true;
+      const summary = makeEl('summary', 'shift-summary');
+      summary.appendChild(makeEl('kbd', '', 'Shift'));
+      summary.appendChild(makeEl('span', '', 'Detailed Notes'));
+      const chev = makeEl('span', 'shift-chevron');
+      chev.setAttribute('aria-hidden', 'true');
+      chev.appendChild(makeIcon('chevron', 'ic-sm'));
+      summary.appendChild(chev);
+      details.appendChild(summary);
+      const body = makeEl('div', 'shift-body');
       const shiftP = makeEl('p', 'tooltip-text');
       shiftP.appendChild(parseTooltipFragment(item.text[2]));
-      shiftBlock.appendChild(shiftP);
+      body.appendChild(shiftP);
+      details.appendChild(body);
+      shiftBlock.appendChild(details);
       mainCol.appendChild(shiftBlock);
     }
 
@@ -1881,9 +1954,51 @@
       el.animationForm.reset();
       renderAnimations();
     });
-    for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+    for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
       button.addEventListener('click', () => setGlobalScene(button.dataset.scene));
     }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const t = ev.target;
+      const isField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (isField) return;
+      const key = ev.key.toLowerCase();
+      if (key === 'd') {
+        setGlobalScene('day');
+      } else if (key === 'n') {
+        setGlobalScene('night');
+      } else if (ev.key === '/') {
+        ev.preventDefault();
+        if (el.dialog.open) closeItemDialog(true);
+        if (state.activeTab !== 'wiki') window.location.hash = '#wiki';
+        window.requestAnimationFrame(() => el.wikiSearch.focus());
+      } else if (ev.key === ' ' && t.tagName !== 'BUTTON' && t.tagName !== 'A' && t.tagName !== 'SUMMARY') {
+        let targetPlayer = null;
+        if (state.dialogOpen) {
+          for (const pl of state.players) {
+            if (pl.inDialog) {
+              targetPlayer = pl;
+              break;
+            }
+          }
+        } else if (state.lastActivePlayer && state.players.has(state.lastActivePlayer) && state.lastActivePlayer.near) {
+          targetPlayer = state.lastActivePlayer;
+        } else {
+          let bestRatio = 0;
+          for (const pl of state.players) {
+            if (!pl.inDialog && pl.ratio > bestRatio && !pl.wrap.closest('[hidden]')) {
+              bestRatio = pl.ratio;
+              targetPlayer = pl;
+            }
+          }
+        }
+        if (targetPlayer && typeof targetPlayer.togglePlay === 'function') {
+          ev.preventDefault();
+          targetPlayer.togglePlay();
+        }
+      }
+    });
 
     el.wikiSearch.addEventListener('input', () => {
       state.filters.q = el.wikiSearch.value;
@@ -1958,9 +2073,10 @@
         for (const entry of sl.items) {
           entry.clips ??= entry.media?.mp4 ? [entry.media] : [];
           for (const clip of entry.clips) {
-            // Accept legacy flat v2 clips by wrapping them as a Night variant.
+            // Accept legacy flat v2 clips by wrapping them as a Day or Night variant.
             if (!clip.variants) clip.variants = { night: clip };
             if (clip.variants.day) state.hasDay = true;
+            if (clip.variants.night) state.hasNight = true;
           }
           if (entry.clips.length) state.recorded.push(entry);
           state.showcaseById.set(entry.id, { slice: sl, entry });
@@ -1972,10 +2088,15 @@
 
       const defaultScene = SCENES.includes(showcase.mediaStandard?.defaultScene)
         ? showcase.mediaStandard.defaultScene
-        : 'night';
-      state.scene = state.hasDay && readStoredScene() ? readStoredScene() : defaultScene;
-      for (const button of document.querySelectorAll('#animation-scene .seg-btn')) {
+        : 'day';
+      state.scene = (state.hasDay || state.hasNight) && readStoredScene() ? readStoredScene() : defaultScene;
+      for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
         button.setAttribute('aria-pressed', String(button.dataset.scene === state.scene));
+      }
+      if (el.devlogSceneNote) {
+        const fps = showcase.mediaStandard?.fps || 60;
+        const lighting = showcase.mediaStandard?.fancyLighting || 'ON';
+        el.devlogSceneNote.textContent = `Default: ${SCENE_LABELS[state.scene]} · ${fps} fps Fancy Lighting ${lighting}`;
       }
       setupVideoObservers();
 

@@ -1,5 +1,6 @@
-/* League of Terraria v2 — Archival Forge Broadsheet & Field Codex.
- * Strictly zero external requests, zero radius, flat ink hairlines, pixel-crisp sprites.
+/* League of Terraria — Runeterra Hextech Forge x Terraria Pixel Craft.
+ * Zero external requests, dark obsidian/navy surfaces, forged antique brass,
+ * arcane Hextech teal, Terraria T0-T10 rarity accents, pixel-crisp sprites.
  */
 
 @font-face {
@@ -67,31 +68,63 @@
 }
 
 :root {
-  --vellum: #F2EDE2;
-  --vellum-alt: #E8E1D2;
-  --obsidian: #0B0E14;
-  --iron: #13171E;
-  --iron-plate: #07090D;
-  --ink-2: #2C333F;
-  --ink-3: #4A515E;
-  --rule: #13171E;
-  --hair: rgba(19, 23, 30, 0.20);
-  --hair-strong: rgba(19, 23, 30, 0.42);
-  --on-dark: #F2EDE2;
-  --on-dark-2: #C8C2B5;
-  --on-dark-hair: rgba(242, 237, 226, 0.22);
-  --on-dark-rule: rgba(242, 237, 226, 0.56);
-  --bronze: #7D5410;
-  --brass: #D9B25F;
-  --gold-ink: #6E480A;
-  --oxblood: #8F2024;
-  --oxblood-dark: #E88284;
-  --verdigris: #155B51;
-  --verdigris-dark: #63C9B9;
+  /* Core Hextech obsidian / midnight-navy surfaces */
+  --bg-void: #060A10;
+  --bg-abyss: #090E16;
+  --bg-plate: #0F1724;
+  --bg-plate-alt: #141F30;
+  --bg-plate-high: #1B2940;
+
+  /* Forged antique Hextech brass & gold */
+  --gold-deep: #6E5428;
+  --gold-border: #8B6B35;
+  --gold: #C8AA6E;
+  --gold-bright: #E6C884;
+  --gold-wash: rgba(200, 170, 110, 0.14);
+
+  /* Arcane Hextech teal */
+  --teal: #0AC8B9;
+  --teal-bright: #5CE5D8;
+  --teal-deep: #0A323C;
+  --teal-wash: rgba(10, 200, 185, 0.14);
+
+  /* Warm Runeterra parchment ink on dark */
+  --ink: #F0E6D2;
+  --ink-2: #C8C0AE;
+  --ink-3: #93A1B5;
+
+  /* Structural borders */
+  --rule: #3B495E;
+  --hair: rgba(200, 170, 110, 0.22);
+  --hair-slate: rgba(147, 161, 181, 0.18);
+  --hair-strong: rgba(200, 170, 110, 0.48);
+
+  /* Semantic accents */
+  --crimson: #C83E4D;
+  --crimson-bright: #FF8A95;
+  --emerald: #1FA37A;
+  --emerald-bright: #6EE7B7;
+
+  /* Day / Night scene indicator tones */
+  --day-accent: #E8B857;
+  --day-glow: rgba(232, 184, 87, 0.18);
+  --day-fg: #120E06;
+  --night-accent: #22B8CF;
+  --night-glow: rgba(34, 184, 207, 0.18);
+  --night-fg: #041319;
+
+  /* Layout & typography */
   --pad: 14px;
   --font-display: "Spectral", Georgia, serif;
   --font-body: "Source Sans 3", "Helvetica Neue", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Shared ease */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Default rarity token (overridden by .tier-N) */
+  --rarity: var(--gold);
+  --rarity-wash: rgba(200, 170, 110, 0.14);
 }
 
 @media (min-width: 400px) {
@@ -101,9 +134,21 @@
   :root { --pad: clamp(24px, 3vw, 40px); }
 }
 
+/* Terraria T0-T10 Rarity-Tier Accent System */
+.tier-0  { --rarity: #EAE6DC; --rarity-wash: rgba(234, 230, 220, 0.11); }
+.tier-1  { --rarity: #8BA8FF; --rarity-wash: rgba(139, 168, 255, 0.14); }
+.tier-2  { --rarity: #7EE88E; --rarity-wash: rgba(126, 232, 142, 0.13); }
+.tier-3  { --rarity: #FFB969; --rarity-wash: rgba(255, 185, 105, 0.14); }
+.tier-4  { --rarity: #FFA152; --rarity-wash: rgba(255, 161, 82, 0.15); }
+.tier-5  { --rarity: #FF8282; --rarity-wash: rgba(255, 130, 130, 0.15); }
+.tier-6  { --rarity: #FF85DF; --rarity-wash: rgba(255, 133, 223, 0.14); }
+.tier-7  { --rarity: #B6F556; --rarity-wash: rgba(182, 245, 86, 0.14); }
+.tier-8  { --rarity: #FFE866; --rarity-wash: rgba(255, 232, 102, 0.14); }
+.tier-9  { --rarity: #3DE8FF; --rarity-wash: rgba(61, 232, 255, 0.16); }
+.tier-10 { --rarity: #FF6B6B; --rarity-wash: rgba(255, 107, 107, 0.17); }
+
 *, *::before, *::after {
   box-sizing: border-box;
-  border-radius: 0;
 }
 
 [hidden] {
@@ -115,9 +160,10 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scrollbar-width: thin;
-  scrollbar-color: var(--iron) var(--vellum-alt);
-  accent-color: var(--bronze);
-  caret-color: var(--bronze);
+  scrollbar-color: var(--gold-deep) var(--bg-abyss);
+  accent-color: var(--gold);
+  caret-color: var(--gold-bright);
+  background-color: var(--bg-abyss);
 }
 
 body {
@@ -126,8 +172,12 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  background-color: var(--vellum);
-  color: var(--iron);
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(ellipse 90% 420px at 50% 0%, rgba(10, 50, 60, 0.34), transparent 70%),
+    radial-gradient(ellipse 60% 340px at 14% 0%, rgba(120, 90, 40, 0.16), transparent 65%);
+  background-repeat: no-repeat;
+  color: var(--ink);
   font: 400 1rem/1.6 var(--font-body);
   font-kerning: normal;
   font-synthesis-weight: none;
@@ -137,12 +187,12 @@ body {
 }
 
 ::selection {
-  background: var(--brass);
-  color: var(--obsidian);
+  background: var(--gold);
+  color: var(--bg-void);
 }
 
 a {
-  color: var(--bronze);
+  color: var(--gold-bright);
   text-underline-offset: 3px;
 }
 
@@ -161,6 +211,17 @@ img {
   display: block;
 }
 
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font: 500 0.72rem/1.4 var(--font-mono);
+  color: var(--gold-bright);
+  background: var(--bg-plate-alt);
+  border: 1px solid var(--gold-deep);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -174,7 +235,7 @@ img {
 }
 
 .wrap {
-  width: min(1240px, 100% - 2 * var(--pad));
+  width: min(1280px, 100% - 2 * var(--pad));
   margin-inline: auto;
 }
 
@@ -199,7 +260,7 @@ img {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.75;
+  stroke-width: 1.8;
   stroke-linecap: square;
   stroke-linejoin: miter;
 }
@@ -215,16 +276,8 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--bronze);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
-}
-
-.site-header :focus-visible,
-.spotlight-band :focus-visible,
-.site-footer :focus-visible,
-.dialog-toolbar :focus-visible,
-.specimen-cell:focus-visible {
-  outline-color: var(--brass);
 }
 
 h1:focus, h2:focus, h3:focus {
@@ -232,7 +285,7 @@ h1:focus, h2:focus, h3:focus {
 }
 
 h1:focus-visible, h2:focus-visible, h3:focus-visible {
-  outline: 3px solid var(--bronze);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 4px;
 }
 
@@ -240,15 +293,15 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   position: absolute;
   left: 12px;
   top: -80px;
-  z-index: 50;
+  z-index: 60;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
-  background: var(--obsidian);
-  color: var(--on-dark);
-  border: 1.5px solid var(--brass);
-  font-weight: 600;
+  padding: 0 16px;
+  background: var(--bg-plate);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold);
+  font-weight: 700;
   font-size: 0.875rem;
   text-decoration: none;
 }
@@ -257,53 +310,113 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   top: 12px;
 }
 
-/* Header masthead */
+/* ================================================================
+   Header Masthead — Hextech Brass & Obsidian Bar
+   ================================================================ */
 .site-header {
-  background-color: var(--obsidian);
-  color: var(--on-dark);
-  border-bottom: 2px solid var(--brass);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(6, 10, 16, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border: 1px solid var(--bg-void);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
 }
 
 .header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 60px;
+  gap: 16px;
+  min-height: 64px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 44px;
-  color: var(--on-dark);
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
   min-width: 0;
+}
+
+.brand-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(145deg, #162235, #090E16);
+  border: 1.5px solid var(--gold);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  flex: none;
 }
 
 .brand-mark {
   flex: none;
 }
 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.05;
+}
+
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.2rem;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  color: var(--gold-bright);
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 @media (min-width: 640px) {
-  .header-row { min-height: 64px; }
-  .brand-name { font-size: 1.35rem; }
+  .header-row { min-height: 68px; }
+  .brand-name { font-size: 1.38rem; }
 }
 
 @media (max-width: 640px) {
-  .header-row { flex-direction: column; gap: 0; }
-  .main-nav { border-top: 1px solid var(--on-dark-hair); }
-  .main-nav .nav-tab { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
+  .header-row {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 6px;
+  }
+  .site-header::after { display: none; }
+  .main-nav {
+    width: 100%;
+    border-top: 1px solid var(--hair-slate);
+    margin-top: 6px;
+  }
+  .main-nav .nav-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 8px;
+  }
 }
 
 .main-nav {
@@ -314,49 +427,73 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .nav-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 14px;
-  color: var(--on-dark-2);
+  padding: 0 18px;
+  color: var(--ink-2);
   text-decoration: none;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9375rem;
-  border-left: 1px solid var(--on-dark-hair);
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-left: 1px solid rgba(147, 161, 181, 0.12);
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .nav-tab:last-child {
-  border-right: 1px solid var(--on-dark-hair);
+  border-right: 1px solid rgba(147, 161, 181, 0.12);
+}
+
+.nav-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: transparent;
+  transition: background-color 140ms var(--ease);
 }
 
 .nav-tab:hover {
-  color: var(--on-dark);
-  background-color: rgba(242, 237, 226, 0.08);
+  color: var(--gold-bright);
+  background-color: rgba(200, 170, 110, 0.08);
 }
 
 .nav-tab[aria-current="page"] {
-  color: var(--on-dark);
-  background-color: rgba(217, 178, 95, 0.14);
-  border-bottom-color: var(--brass);
+  color: var(--ink);
+  background-color: rgba(200, 170, 110, 0.12);
+}
+
+.nav-tab[aria-current="page"]::after {
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--teal));
 }
 
 .nav-count {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--brass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 6px;
+  font: 500 0.72rem/1.3 var(--font-mono);
+  color: var(--teal-bright);
+  background: var(--teal-deep);
+  border: 1px solid rgba(10, 200, 185, 0.35);
+  border-radius: 2px;
   font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 640px) {
-  .nav-tab { padding: 0 20px; }
+  .nav-tab { padding: 0 22px; }
 }
 
-/* Main shell & status banner */
+/* ================================================================
+   Main shell & status banner
+   ================================================================ */
 .main-shell {
   flex: 1 0 auto;
 }
@@ -364,16 +501,22 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 .state-banner {
   margin-top: 16px;
   padding: 12px 16px;
-  background-color: var(--vellum-alt);
-  border: 1.5px solid var(--oxblood);
-  color: var(--oxblood);
+  background-color: rgba(200, 62, 77, 0.14);
+  border: 1px solid var(--crimson);
+  color: var(--crimson-bright);
   font-weight: 600;
   font-size: 0.9375rem;
 }
 
-/* Metadata ledger bar */
+/* ================================================================
+   Release Metadata Strip
+   ================================================================ */
+.meta-strip {
+  background-color: rgba(15, 23, 36, 0.78);
+  border-bottom: 1px solid var(--hair);
+}
+
 .meta-bar {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
@@ -382,57 +525,33 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   line-height: 1.2;
 }
 
-@media (max-width: 640px) {
-  .meta-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.2fr;
-    row-gap: 1px;
-    background: var(--hair);
-  }
-  .meta-bar .meta-cell,
-  .meta-bar .meta-actions { background: var(--vellum); justify-content: center; border-top: 0; }
-  .meta-bar .meta-stamp { justify-content: center; }
-  #ledger-items { grid-column: span 2; }
-  .meta-bar #ledger-clips { padding: 0 3px; }
-  .meta-bar .meta-actions { grid-column: 1 / -1; }
-}
-
-.meta-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0 -100vmax;
-  border-bottom: 1.5px solid var(--rule);
-  pointer-events: none;
-}
-
 .meta-stamp {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 16px;
-  background-color: var(--brass);
-  color: var(--obsidian);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.07em;
+  background: linear-gradient(135deg, #D9BA7B, #A88444);
+  color: var(--bg-void);
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-right: 1.5px solid var(--rule);
+  border-right: 1px solid var(--gold-deep);
 }
 
 .meta-cell {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 14px;
   color: var(--ink-2);
-  border-right: 1px solid var(--hair);
+  border-right: 1px solid var(--hair-slate);
 }
 
 .meta-actions {
   display: flex;
   align-items: stretch;
   margin-left: auto;
-  border-left: 1.5px solid var(--rule);
+  border-left: 1px solid var(--hair-slate);
 }
 
 .meta-copy-btn {
@@ -440,42 +559,46 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  min-width: 10rem;
+  min-height: 42px;
+  min-width: 9.5rem;
   padding: 0 16px;
   background: transparent;
-  color: var(--iron);
+  color: var(--gold-bright);
   border: 0;
-  font: 600 0.875rem/1.2 var(--font-body);
+  font: 600 0.84rem/1.2 var(--font-body);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
 }
 
 .meta-copy-btn:hover {
-  background-color: var(--iron);
-  color: var(--on-dark);
+  background-color: var(--gold-wash);
+  color: var(--ink);
 }
 
 .meta-copy-btn[data-copied="true"] {
-  background-color: var(--verdigris);
-  color: var(--on-dark);
+  background-color: var(--emerald);
+  color: var(--bg-void);
 }
 
 @media (max-width: 780px) {
-  .meta-cell {
-    padding: 0 10px;
-    font-size: 0.8125rem;
+  .meta-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .meta-stamp {
-    padding: 0 12px;
-    font-size: 0.75rem;
+  .meta-stamp, .meta-cell {
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 0.78rem;
+    border-bottom: 1px solid var(--hair-slate);
+  }
+  #ledger-items {
+    grid-column: span 2;
   }
   .meta-actions {
-    flex: 1 0 100%;
+    grid-column: 1 / -1;
     margin-left: 0;
     border-left: 0;
-    border-top: 1px solid var(--hair);
   }
   .meta-copy-btn {
     flex: 1 1 auto;
@@ -486,7 +609,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 .copy-status,
 .dialog-copy-status {
   font-size: 0.8125rem;
-  color: var(--verdigris);
+  color: var(--emerald-bright);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -498,22 +621,29 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .copy-status {
   padding: 6px 0;
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair-slate);
 }
 
 .dialog-copy-status {
-  padding: 6px 16px;
-  background-color: var(--vellum-alt);
+  padding: 6px 18px;
+  background-color: var(--bg-plate-alt);
   border-bottom: 1px solid var(--hair);
 }
 
-/* Editorial Hero */
+/* ================================================================
+   Devlog Hero — Armory Specimen Vault & Forge Title
+   ================================================================ */
+.hero-backdrop {
+  position: relative;
+  padding-top: clamp(22px, 3vw, 34px);
+  padding-bottom: clamp(20px, 2.6vw, 28px);
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 24px;
   align-items: start;
-  padding-top: 22px;
 }
 
 .hero-copy,
@@ -521,7 +651,6 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   min-width: 0;
 }
 
-/* Mobile stacks title + summary + quick-jump BEFORE specimen plate */
 @media (max-width: 1039px) {
   .hero-copy { order: 1; }
   .hero-media { order: 2; }
@@ -530,32 +659,56 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 @media (min-width: 1040px) {
   .hero {
     grid-template-areas: "media copy";
-    grid-template-columns: minmax(0, 1.52fr) minmax(320px, 430px);
-    gap: clamp(28px, 3vw, 44px);
-    padding-top: 28px;
+    grid-template-columns: minmax(0, 1.48fr) minmax(340px, 440px);
+    gap: clamp(28px, 3.2vw, 48px);
   }
   .hero-media { grid-area: media; }
   .hero-copy { grid-area: copy; }
 }
 
 .hero-copy h1 {
-  font-size: clamp(1.95rem, 1.4rem + 1.8vw, 2.95rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 1.4rem + 1.9vw, 3.1rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  color: var(--iron);
+  color: var(--ink);
+}
+
+.hex-rule {
+  position: relative;
+  height: 1px;
+  margin: 14px 0 16px;
+  background: linear-gradient(90deg, var(--gold), rgba(200, 170, 110, 0.35), transparent);
+}
+
+.hex-rule-diamond {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--gold-bright);
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .hero-summary {
-  margin-top: 14px;
   max-width: 56ch;
-  font-size: 1rem;
+  font-size: 1.02rem;
   line-height: 1.62;
   color: var(--ink-2);
 }
 
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Quick-jump ledger index */
 .jump-nav {
   margin-top: 22px;
-  border-top: 1.5px solid var(--rule);
+  border-top: 1px solid var(--gold-border);
+  background: rgba(15, 23, 36, 0.55);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -565,24 +718,24 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 12px;
   min-height: 46px;
-  padding: 6px 4px;
-  color: var(--iron);
+  padding: 6px 12px;
+  color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair-slate);
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: background-color 120ms ease-out;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .jump-row:hover {
-  background-color: var(--vellum-alt);
+  background-color: var(--bg-plate-alt);
+  color: var(--gold-bright);
 }
 
 .jump-idx {
   min-width: 24px;
-  color: var(--bronze);
-  font-weight: 700;
-  font-size: 0.8125rem;
+  color: var(--teal-bright);
+  font: 500 0.78rem/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -592,7 +745,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .jump-meta {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
@@ -600,36 +753,67 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .jump-arrow {
-  color: var(--bronze);
+  color: var(--gold);
   display: inline-flex;
   align-items: center;
 }
 
-/* Wave 1 4x2 Specimen Tray */
+/* Vault Frame & 4x2 Specimen Pedestal Grid */
+.vault-frame {
+  position: relative;
+  border: 1.5px solid var(--gold-border);
+  background: var(--bg-void);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+}
+
+.vault-frame::before,
+.vault-frame::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border: 1px solid var(--bg-void);
+  transform: rotate(45deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vault-frame::before {
+  top: -5px;
+  left: -5px;
+}
+
+.vault-frame::after {
+  top: -5px;
+  right: -5px;
+}
+
 .specimen-tray {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   aspect-ratio: 16 / 9;
-  background-color: var(--obsidian);
-  border: 1.5px solid var(--rule);
+  background: var(--bg-void);
 }
 
 .specimen-cell {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  background: transparent;
+  padding: 18px 10px 14px;
+  background-color: #080D15;
+  background-image: radial-gradient(circle at 50% 62%, var(--rarity-wash), transparent 68%);
   border: 0;
-  border-right: 1px solid var(--on-dark-hair);
-  border-bottom: 1px solid var(--on-dark-hair);
-  color: var(--on-dark-2);
+  border-right: 1px solid var(--hair-slate);
+  border-bottom: 1px solid var(--hair-slate);
+  color: var(--ink-2);
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
-  transition: background-color 120ms ease-out;
+  transition: background-color 160ms var(--ease);
 }
 
 .specimen-cell:nth-child(4n) {
@@ -640,39 +824,56 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   border-bottom: 0;
 }
 
+.specimen-cell::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 2px;
+  background: var(--rarity);
+  opacity: 0.48;
+  transition: opacity 160ms var(--ease), left 160ms var(--ease), right 160ms var(--ease);
+}
+
 .specimen-cell:hover {
-  background-color: #161C26;
+  background-color: var(--bg-plate);
+}
+
+.specimen-cell:hover::after {
+  opacity: 1;
+  left: 0;
+  right: 0;
 }
 
 .specimen-tick {
   position: absolute;
   top: 7px;
   left: 9px;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font: 500 0.68rem/1 var(--font-mono);
   letter-spacing: 0.04em;
-  color: rgba(200, 194, 181, 0.72);
-  font-variant-numeric: tabular-nums;
+  color: var(--rarity);
+  opacity: 0.88;
   pointer-events: none;
 }
 
 .specimen-cell img {
   max-width: 78%;
-  max-height: 78%;
+  max-height: 76%;
   object-fit: contain;
 }
 
 @media (max-width: 520px) {
   .specimen-tray {
     aspect-ratio: auto;
-    min-height: 176px;
+    min-height: 184px;
   }
   .specimen-cell {
-    min-height: 88px;
-    padding: 18px 8px 10px;
+    min-height: 92px;
+    padding: 20px 6px 12px;
   }
   .specimen-tick {
-    top: 4px;
+    top: 5px;
     left: 6px;
     font-size: 0.625rem;
   }
@@ -692,14 +893,13 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   gap: 8px 16px;
   min-height: 44px;
   padding: 0 0 0 14px;
-  background-color: var(--vellum);
-  border: 1.5px solid var(--rule);
-  border-top: 0;
-  font-size: 0.8125rem;
+  background-color: var(--bg-plate);
+  border-top: 1px solid var(--gold-deep);
+  font-size: 0.84rem;
 }
 
 .tray-caption {
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-weight: 600;
   padding: 8px 0;
 }
@@ -709,29 +909,25 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 14px;
-  color: var(--bronze);
+  padding: 0 16px;
+  color: var(--gold-bright);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  border-left: 1.5px solid var(--rule);
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  text-decoration: none;
+  border-left: 1px solid var(--gold-deep);
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .tray-link:hover {
-  background-color: var(--iron);
-  color: var(--on-dark);
-  text-decoration: none;
+  background-color: var(--gold);
+  color: var(--bg-void);
 }
 
 @media (max-width: 540px) {
-  .tray-bar {
-    padding: 0;
-  }
+  .tray-bar { padding: 0; }
   .tray-caption {
     padding: 10px 12px;
     flex: 1 0 100%;
-    border-bottom: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair-slate);
   }
   .tray-link {
     border-left: 0;
@@ -740,17 +936,83 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   }
 }
 
-/* Slice sections */
+/* ================================================================
+   Global Day / Night Preview Ribbon (Unmistakable & Instant)
+   ================================================================ */
+.scene-ribbon-wrap {
+  margin-top: 8px;
+}
+
+.scene-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(15, 23, 36, 0.96), rgba(10, 50, 60, 0.35), rgba(15, 23, 36, 0.96));
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.scene-ribbon-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.scene-ribbon-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+}
+
+.scene-ribbon-note {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Distinct Day (Sun) / Night (Moon) segmented pill */
+.seg-scene {
+  border-color: var(--gold-border);
+  background: var(--bg-void);
+}
+
+.seg-scene-btn {
+  gap: 7px;
+  padding: 0 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.seg-scene-btn[data-scene="day"][aria-pressed="true"] {
+  background: linear-gradient(180deg, #F0CA6C, #D4A143);
+  color: var(--day-fg);
+  box-shadow: inset 0 -2px 0 #785012;
+}
+
+.seg-scene-btn[data-scene="night"][aria-pressed="true"] {
+  background: linear-gradient(180deg, #32D0DF, #0E8FA3);
+  color: var(--night-fg);
+  box-shadow: inset 0 -2px 0 #074452;
+}
+
+/* ================================================================
+   Release Slice Sections
+   ================================================================ */
 .slices-stack {
-  margin-top: clamp(36px, 5vw, 60px);
+  margin-top: clamp(32px, 4.5vw, 52px);
 }
 
 .slice-section {
-  scroll-margin-top: 16px;
+  scroll-margin-top: 84px;
 }
 
 .slice-section + .slice-section {
-  margin-top: clamp(40px, 5vw, 64px);
+  margin-top: clamp(44px, 5.5vw, 68px);
 }
 
 .slice-head {
@@ -759,98 +1021,98 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--rule);
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--gold-border);
 }
 
 .slice-title-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 12px;
+  gap: 10px 14px;
 }
 
 .slice-head h2 {
-  font-size: clamp(1.35rem, 1.12rem + 0.7vw, 1.8rem);
-  line-height: 1.2;
+  font-size: clamp(1.4rem, 1.15rem + 0.75vw, 1.9rem);
+  line-height: 1.18;
   letter-spacing: -0.015em;
-  color: var(--iron);
+  color: var(--gold-bright);
 }
 
 .slice-count {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: 500 0.84rem/1 var(--font-mono);
   color: var(--ink-3);
 }
 
 .slice-summary {
   margin-top: 10px;
-  margin-bottom: 18px;
-  max-width: 72ch;
-  font-size: 0.96875rem;
-  line-height: 1.58;
+  margin-bottom: 20px;
+  max-width: 74ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
-/* Stamps (sharp 0px inline tags) */
+/* Forged Inline Stamps */
 .stamp {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  font: 600 0.72rem/1.35 var(--font-mono);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   border: 1px solid currentColor;
   white-space: nowrap;
 }
 
 .stamp-ready {
-  color: var(--verdigris);
-  border-color: var(--verdigris);
+  color: var(--teal-bright);
+  background: var(--teal-deep);
+  border-color: rgba(10, 200, 185, 0.55);
 }
 
 .stamp-wip {
-  background-color: var(--oxblood);
-  color: var(--on-dark);
-  border-color: var(--oxblood);
+  background-color: rgba(200, 62, 77, 0.22);
+  color: var(--crimson-bright);
+  border-color: var(--crimson);
 }
 
 .stamp-tier {
-  color: var(--bronze);
-  border-color: var(--bronze);
+  color: var(--rarity);
+  background: var(--rarity-wash);
+  border-color: var(--rarity);
 }
 
 .stamp-v2 {
-  background-color: var(--iron);
-  color: var(--brass);
-  border-color: var(--iron);
+  background-color: var(--gold-wash);
+  color: var(--gold-bright);
+  border-color: var(--gold-border);
 }
 
 .stamp-mp4 {
-  background-color: var(--verdigris);
-  color: var(--on-dark);
-  border-color: var(--verdigris);
+  background-color: var(--teal-deep);
+  color: var(--teal-bright);
+  border-color: rgba(10, 200, 185, 0.55);
 }
 
-/* Highlight entries */
+/* ================================================================
+   Highlight Entry Plates & Full-Bleed Hextech Sanctum Spotlight
+   ================================================================ */
 .hl-list {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
 .hl-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-  padding: clamp(24px, 3vw, 36px) 0;
-  border-bottom: 1.5px solid var(--rule);
+  padding: clamp(18px, 2.4vw, 26px);
+  background: var(--bg-plate);
+  border: 1px solid var(--hair);
   align-items: start;
-}
-
-.hl-row:last-child {
-  border-bottom: 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
 }
 
 .hl-media,
@@ -865,40 +1127,40 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 @media (min-width: 980px) {
   .hl-row {
-    grid-template-columns: minmax(0, 1.36fr) minmax(320px, 1fr);
-    gap: clamp(28px, 3.2vw, 44px);
+    grid-template-columns: minmax(0, 1.38fr) minmax(330px, 1fr);
+    gap: clamp(24px, 3vw, 38px);
     align-items: stretch;
   }
 }
 
-/* Full-bleed dark Spotlight band (wide: true) */
-.hl-row:has(+ .spotlight-band) {
-  border-bottom: 0;
-}
-
+/* Full-width Hextech Sanctum Spotlight (wide: true) */
 .spotlight-band {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  margin-top: 6px;
-  margin-bottom: 10px;
-  padding: clamp(28px, 4vw, 48px) 0;
-  color: var(--on-dark);
-  border-bottom: 0;
+  padding: clamp(24px, 3.2vw, 38px);
+  background:
+    radial-gradient(ellipse 75% 240px at 50% 0%, rgba(200, 170, 110, 0.14), transparent 72%),
+    linear-gradient(180deg, #131E30, #0C1320);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
 }
 
-.spotlight-band::before {
+.spotlight-band::before,
+.spotlight-band::after {
   content: "";
   position: absolute;
-  inset: 0 -100vmax;
-  background-color: var(--iron);
-  border-top: 3px solid var(--brass);
-  border-bottom: 3px solid var(--brass);
-  z-index: -1;
+  width: 10px;
+  height: 10px;
+  background: var(--gold-bright);
+  border: 1.5px solid var(--bg-void);
+  transform: rotate(45deg);
   pointer-events: none;
 }
+
+.spotlight-band::before { top: -6px; left: -6px; }
+.spotlight-band::after { top: -6px; right: -6px; }
 
 @media (min-width: 980px) {
   .spotlight-band {
@@ -913,104 +1175,30 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   }
   .spotlight-band .hl-meta,
   .spotlight-band .hl-title-row,
+  .spotlight-band .trigger-chip,
   .spotlight-band .hl-bullets {
     grid-column: 1;
   }
   .spotlight-band .hl-actions {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
     align-self: end;
     margin-top: 0;
     padding-top: 0;
   }
+  .spotlight-band .copy-status {
+    grid-column: 2;
+  }
 }
 
 .spotlight-band .hl-media {
-  width: min(860px, 100%);
+  width: min(900px, 100%);
   margin-inline: auto;
 }
 
-/* Spotlight theme: only the media-plate variables change; every
-   button, switcher, scrubber and badge inherits the dark palette. */
-.spotlight-band,
-.spotlight-band .media-plate {
-  --mp-bg: var(--iron);
-  --mp-surface: var(--obsidian);
-  --mp-surface-alt: #1D232D;
-  --mp-fg: var(--on-dark);
-  --mp-fg-muted: var(--on-dark-2);
-  --mp-rule: var(--on-dark-rule);
-  --mp-hair: var(--on-dark-hair);
-  --mp-accent: var(--brass);
-  --mp-accent-fg: var(--obsidian);
-  --mp-link: var(--brass);
-  --mp-alert: var(--oxblood-dark);
-  --mp-ok: var(--verdigris-dark);
-  --mp-ok-fg: var(--obsidian);
-}
-
-.spotlight-band .hl-media .media-frame {
-  background-color: var(--iron-plate);
-}
-
-.spotlight-band .hl-meta {
-  border-bottom-color: var(--on-dark-hair);
-}
-
-.spotlight-band .hl-index {
-  background-color: var(--brass);
-  color: var(--obsidian);
-}
-
-.spotlight-band .stamp-tier {
-  color: var(--brass);
-  border-color: var(--brass);
-}
-
-.spotlight-band .hl-tag {
-  color: var(--on-dark-2);
-}
-
 .spotlight-band .hl-title-row h3 {
-  color: var(--on-dark);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
-}
-
-.spotlight-band .hl-item-sub {
-  color: var(--brass);
-}
-
-.spotlight-band .hl-bullets {
-  max-width: 72ch;
-}
-
-.spotlight-band .hl-bullets li {
-  color: var(--on-dark);
-  line-height: 1.62;
-  letter-spacing: 0.004em;
-}
-
-.spotlight-band .hl-bullets li::before {
-  background-color: var(--brass);
-}
-
-.spotlight-band .trigger-chip {
-  border-color: var(--on-dark-rule);
-}
-
-.spotlight-band .trigger-key {
-  background-color: var(--brass);
-  color: var(--obsidian);
-}
-
-.spotlight-band .trigger-label {
-  background-color: var(--obsidian);
-  color: var(--on-dark);
-}
-
-.spotlight-band .copy-status {
-  color: var(--verdigris-dark);
-  border-bottom: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.15rem);
+  color: var(--ink);
 }
 
 /* Highlight copy anatomy */
@@ -1020,7 +1208,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 8px 10px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair-slate);
 }
 
 .hl-index {
@@ -1028,16 +1216,16 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   justify-content: center;
   min-width: 34px;
-  height: 28px;
-  background-color: var(--iron);
-  color: var(--on-dark);
-  font-weight: 700;
-  font-size: 0.8125rem;
+  height: 26px;
+  background-color: var(--gold-wash);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  font: 600 0.78rem/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .hl-tag {
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -1045,7 +1233,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 .hl-title-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin-top: 14px;
 }
 
@@ -1054,10 +1242,11 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
-  background-color: var(--obsidian);
-  border: 1px solid var(--rule);
+  width: 68px;
+  height: 68px;
+  background-color: var(--bg-void);
+  background-image: radial-gradient(circle at 50% 60%, var(--rarity-wash), transparent 72%);
+  border: 1px solid var(--rarity);
 }
 
 .hl-title-text {
@@ -1065,149 +1254,153 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .hl-title-row h3 {
-  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.5rem);
-  line-height: 1.24;
-  color: var(--iron);
+  font-size: clamp(1.22rem, 1.05rem + 0.48vw, 1.52rem);
+  line-height: 1.22;
+  color: var(--ink);
 }
 
 .hl-item-sub {
   display: block;
   margin-top: 2px;
-  font-size: 0.8125rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--bronze);
+  color: var(--rarity);
 }
 
 .hl-bullets {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 7px;
-  max-width: 60ch;
+  gap: 8px;
+  max-width: 64ch;
 }
 
 .hl-bullets li {
   position: relative;
-  padding-left: 16px;
-  font-size: 0.96875rem;
-  line-height: 1.55;
+  padding-left: 18px;
+  font-size: 0.96rem;
+  line-height: 1.58;
   color: var(--ink-2);
 }
 
 .hl-bullets li::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 2px;
   top: 0.62em;
   width: 6px;
   height: 6px;
-  background-color: var(--bronze);
+  background-color: var(--gold);
+  transform: rotate(45deg);
 }
 
 .hl-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 18px;
 }
 
-/* ---------------------------------------------------------------
-   Plate / button theme variables (light default; the spotlight band
-   overrides only these custom properties).
-   --------------------------------------------------------------- */
+/* ================================================================
+   Media Plate Theme Tokens (Dark Hextech Unified)
+   ================================================================ */
 :root,
 .media-plate {
-  --mp-bg: var(--vellum);
-  --mp-surface: var(--vellum-alt);
-  --mp-surface-alt: #DDD5C3;
-  --mp-fg: var(--iron);
+  --mp-bg: var(--bg-plate-alt);
+  --mp-surface: var(--bg-void);
+  --mp-surface-alt: var(--bg-plate-high);
+  --mp-fg: var(--ink);
   --mp-fg-muted: var(--ink-3);
-  --mp-rule: var(--rule);
-  --mp-hair: var(--hair-strong);
-  --mp-accent: var(--brass);
-  --mp-accent-fg: var(--obsidian);
-  --mp-link: var(--bronze);
-  --mp-alert: var(--oxblood);
-  --mp-ok: var(--verdigris);
-  --mp-ok-fg: var(--on-dark);
+  --mp-rule: var(--gold-deep);
+  --mp-hair: var(--hair-slate);
+  --mp-accent: var(--gold);
+  --mp-accent-fg: var(--bg-void);
+  --mp-link: var(--teal-bright);
+  --mp-alert: var(--crimson-bright);
+  --mp-ok: var(--emerald-bright);
+  --mp-ok-fg: var(--bg-void);
 }
 
-/* ---------------------------------------------------------------
-   Four-tier button system. Square corners, 44px targets, color-only
-   hover (no movement).
-   Primary   .btn-primary  : the one action to take
-   Secondary .btn-secondary: supporting actions
-   Segmented .seg/.seg-btn : mutually exclusive or toggled choices
-   Ghost     .btn-ghost    : low-emphasis utility
-   --------------------------------------------------------------- */
+/* ================================================================
+   Four-tier Forged Button System
+   ================================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 18px;
   font: 700 0.875rem/1.2 var(--font-body);
-  border: 1.5px solid var(--mp-fg);
+  letter-spacing: 0.025em;
+  border: 1.5px solid var(--gold-border);
   background: transparent;
-  color: var(--mp-fg);
+  color: var(--ink);
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
 }
 
 .btn-primary {
-  background-color: var(--mp-fg);
-  color: var(--mp-bg);
+  background: linear-gradient(180deg, #D9BA7B, #B38E4B);
+  border-color: var(--gold-bright);
+  color: var(--bg-void);
 }
 
 .btn-primary:hover {
-  background-color: var(--mp-accent);
-  border-color: var(--mp-accent);
-  color: var(--mp-accent-fg);
+  background: linear-gradient(180deg, #EED59B, #C8AA6E);
+  border-color: #F4E0B0;
+  color: var(--bg-void);
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 36, 0.72);
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
 }
 
 .btn-secondary:hover {
-  background-color: var(--mp-fg);
-  color: var(--mp-bg);
+  background: var(--gold-wash);
+  border-color: var(--gold-bright);
+  color: var(--ink);
 }
 
 .btn-ghost {
   border-color: transparent;
-  color: var(--mp-link);
+  color: var(--teal-bright);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .btn-ghost:hover {
-  background-color: var(--mp-surface-alt);
-  color: var(--mp-fg);
+  background-color: var(--teal-wash);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .btn:disabled,
 .seg-btn:disabled {
   cursor: not-allowed;
-  background-color: transparent;
-  border-color: var(--mp-hair);
-  color: var(--mp-fg-muted);
+  background: transparent;
+  border-color: var(--hair-slate);
+  color: var(--ink-3);
   text-decoration: none;
-  opacity: 0.62;
+  opacity: 0.52;
 }
 
 .btn[data-copied="true"] {
-  background-color: var(--mp-ok);
-  border-color: var(--mp-ok);
-  color: var(--mp-ok-fg);
+  background: var(--emerald);
+  border-color: var(--emerald-bright);
+  color: var(--bg-void);
 }
 
 .seg {
   display: inline-flex;
   align-items: stretch;
-  border: 1.5px solid var(--mp-rule);
+  border: 1px solid var(--mp-rule);
   background-color: var(--mp-surface);
 }
 
@@ -1219,13 +1412,13 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   min-width: 44px;
   padding: 4px 14px;
   background-color: var(--mp-surface);
-  color: var(--mp-fg);
+  color: var(--ink-2);
   border: 0;
-  font: 600 0.875rem/1.2 var(--font-body);
+  font: 600 0.85rem/1.2 var(--font-body);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   overflow-wrap: anywhere;
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .seg-btn + .seg-btn {
@@ -1234,22 +1427,23 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .seg-btn:hover {
   background-color: var(--mp-surface-alt);
+  color: var(--ink);
 }
 
 .seg-btn[aria-pressed="true"] {
-  background-color: var(--mp-accent);
-  color: var(--mp-accent-fg);
+  background-color: var(--gold);
+  color: var(--bg-void);
   font-weight: 700;
-  box-shadow: inset 0 -3px 0 var(--mp-accent-fg);
+  box-shadow: inset 0 -2px 0 var(--bg-void);
 }
 
 .seg-btn:disabled {
   box-shadow: none;
 }
 
-/* ---------------------------------------------------------------
-   Media Plate: 16:9 frame, then Takes / Scene / Timeline / Controls
-   --------------------------------------------------------------- */
+/* ================================================================
+   Stacked Media Plate (16:9 Arena + Takes / Day-Night / Timeline / Controls)
+   ================================================================ */
 .media-plate {
   container-type: inline-size;
   display: grid;
@@ -1262,8 +1456,8 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
-  background-color: var(--obsidian);
-  border: 1.5px solid var(--mp-rule);
+  background-color: var(--bg-void);
+  border: 1.5px solid var(--gold-deep);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1277,7 +1471,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background-color: var(--obsidian);
+  background-color: var(--bg-void);
 }
 
 .media-video.is-staging {
@@ -1294,7 +1488,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 .media-bar {
   background-color: var(--mp-bg);
   color: var(--mp-fg);
-  border: 1.5px solid var(--mp-rule);
+  border: 1.5px solid var(--gold-deep);
   border-top: 0;
 }
 
@@ -1302,18 +1496,25 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
+  background: var(--bg-void);
 }
 
 .media-takes .seg-btn {
-  min-height: 48px;
+  min-height: 46px;
   text-align: center;
+}
+
+.media-takes .seg-btn[aria-pressed="true"] {
+  background: var(--teal-deep);
+  color: var(--teal-bright);
+  box-shadow: inset 0 -2px 0 var(--teal);
 }
 
 .media-scene-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 8px 16px;
+  gap: 8px 14px;
   padding: 8px 10px;
 }
 
@@ -1324,10 +1525,10 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .media-row-label {
-  font: 700 0.75rem/1.2 var(--font-body);
+  font: 700 0.72rem/1.2 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mp-fg-muted);
+  color: var(--ink-3);
 }
 
 .media-spec {
@@ -1336,16 +1537,17 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--mp-fg-muted);
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 
 .media-spec-status {
   margin-left: 8px;
-  padding: 1px 6px;
-  border: 1px solid var(--mp-link);
-  color: var(--mp-link);
-  font-weight: 700;
+  padding: 1px 7px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-wash);
+  color: var(--gold-bright);
+  font: 600 0.72rem/1.3 var(--font-mono);
   white-space: nowrap;
 }
 
@@ -1359,6 +1561,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 14px;
   padding: 0 12px;
+  background: var(--bg-plate);
 }
 
 .media-scrub {
@@ -1372,8 +1575,8 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .media-scrub::-webkit-slider-runnable-track {
-  height: 3px;
-  background: var(--mp-hair);
+  height: 4px;
+  background: #22324A;
   border: 0;
 }
 
@@ -1381,31 +1584,31 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   -webkit-appearance: none;
   appearance: none;
   width: 14px;
-  height: 26px;
-  margin-top: -11.5px;
-  background: var(--mp-accent);
-  border: 2px solid var(--mp-fg);
-  border-radius: 0;
+  height: 24px;
+  margin-top: -10px;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-void);
+  border-radius: 1px;
 }
 
 .media-scrub::-moz-range-track {
-  height: 3px;
-  background: var(--mp-hair);
+  height: 4px;
+  background: #22324A;
   border: 0;
 }
 
 .media-scrub::-moz-range-progress {
-  height: 3px;
-  background: var(--mp-accent);
+  height: 4px;
+  background: var(--teal);
 }
 
 .media-scrub::-moz-range-thumb {
   box-sizing: border-box;
   width: 14px;
-  height: 26px;
-  background: var(--mp-accent);
-  border: 2px solid var(--mp-fg);
-  border-radius: 0;
+  height: 24px;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-void);
+  border-radius: 1px;
 }
 
 .media-scrub:disabled {
@@ -1413,11 +1616,11 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .media-time {
-  min-width: 15ch;
+  min-width: 14ch;
   text-align: right;
-  font: 500 0.8125rem/1.2 var(--font-mono);
+  font: 500 0.8rem/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--mp-fg);
+  color: var(--ink-2);
 }
 
 .media-controls {
@@ -1427,7 +1630,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   justify-content: space-between;
   gap: 8px 12px;
   padding: 8px 10px;
-  border-top: 1px solid var(--mp-hair);
+  border-top: 1px solid var(--hair-slate);
 }
 
 .media-controls-main {
@@ -1439,13 +1642,14 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .media-play-btn {
-  min-width: 6.5rem;
+  min-width: 6.4rem;
 }
 
 .media-step-btn {
-  min-width: 52px;
+  min-width: 50px;
   padding: 0 10px;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 .media-link {
@@ -1475,7 +1679,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   }
   .media-link {
     justify-content: flex-start;
-    border-top: 1px solid var(--mp-hair);
+    border-top: 1px solid var(--hair-slate);
     padding: 0 4px;
   }
 }
@@ -1486,7 +1690,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   }
   .media-takes .seg-btn + .seg-btn {
     border-left: 0;
-    border-top: 1px solid var(--mp-hair);
+    border-top: 1px solid var(--hair-slate);
   }
   .media-timeline {
     grid-template-columns: minmax(0, 1fr);
@@ -1499,6 +1703,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   }
 }
 
+/* Pending specimen pedestal */
 .specimen-stage {
   position: relative;
   width: 100%;
@@ -1507,6 +1712,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   justify-content: center;
   padding-bottom: 18px;
+  background-image: radial-gradient(circle at 50% 56%, var(--rarity-wash), transparent 62%);
 }
 
 .ground-ruler {
@@ -1517,11 +1723,11 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   height: 14px;
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  border-top: 1px solid var(--on-dark-hair);
+  border-top: 1px solid var(--hair-slate);
 }
 
 .ground-ruler span {
-  border-right: 1px solid var(--on-dark-hair);
+  border-right: 1px solid var(--hair-slate);
 }
 
 .ground-ruler span:last-child {
@@ -1534,16 +1740,6 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   object-fit: contain;
 }
 
-@media (max-width: 520px) {
-  .specimen-stage img {
-    max-width: 64%;
-    max-height: 64%;
-    width: auto;
-    height: auto;
-  }
-}
-
-/* Failure overlay: a bottom strip, so the poster stays visible above it. */
 .media-fallback {
   position: absolute;
   left: 0;
@@ -1554,27 +1750,27 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background-color: var(--mp-bg);
-  color: var(--mp-fg);
-  border-top: 1.5px solid var(--mp-alert);
+  background-color: rgba(9, 14, 22, 0.94);
+  color: var(--ink);
+  border-top: 1.5px solid var(--crimson);
   cursor: default;
 }
 
 .media-fallback .ic {
-  color: var(--mp-alert);
+  color: var(--crimson-bright);
 }
 
 .media-fallback-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  color: var(--mp-fg);
+  color: var(--ink);
 }
 
 .media-fallback-msg {
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--mp-fg-muted);
+  color: var(--ink-2);
 }
 
 @container (max-width: 420px) {
@@ -1583,12 +1779,9 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
     justify-items: start;
     gap: 6px;
   }
-  .media-fallback .ic {
-    display: none;
-  }
+  .media-fallback .ic { display: none; }
 }
 
-/* Pending specimen bar */
 .media-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1604,27 +1797,28 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  color: var(--mp-fg-muted);
+  color: var(--ink-2);
   font-weight: 600;
 }
 
 .media-script {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 400;
+  color: var(--ink-3);
   margin-left: auto;
   overflow-wrap: anywhere;
 }
 
-/* Trigger callout */
+/* Trigger keycap callout */
 .trigger-chip {
   display: inline-flex;
   align-items: stretch;
   align-self: flex-start;
   max-width: 100%;
   margin: 14px 0 0;
-  border: 1.5px solid var(--rule);
-  font-size: 0.875rem;
+  border: 1px solid var(--gold-border);
+  font-size: 0.84rem;
   line-height: 1.3;
 }
 
@@ -1632,9 +1826,9 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   display: inline-flex;
   align-items: center;
   padding: 5px 10px;
-  background-color: var(--iron);
-  color: var(--brass);
-  font: 500 0.8125rem/1.3 var(--font-mono);
+  background-color: var(--gold);
+  color: var(--bg-void);
+  font: 600 0.78rem/1.3 var(--font-mono);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -1642,31 +1836,26 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 .trigger-label {
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  background-color: var(--vellum-alt);
-  color: var(--iron);
+  padding: 5px 11px;
+  background-color: var(--bg-plate-alt);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .dialog-main-block .trigger-chip {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-/* Foundation collapsed <details> ledger */
+/* ================================================================
+   Foundation Collapsible Ledger
+   ================================================================ */
 .foundation-wrap {
-  margin-top: clamp(32px, 4.5vw, 52px);
+  margin-top: clamp(36px, 5vw, 56px);
 }
 
 .ledger-details {
-  border-top: 2px solid var(--rule);
-  border-bottom: 2px solid var(--rule);
+  background: var(--bg-plate);
+  border: 1px solid var(--gold-border);
 }
 
 .ledger-summary {
@@ -1674,14 +1863,14 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   gap: 12px;
   min-height: 54px;
-  padding: 0 4px;
+  padding: 0 18px;
   list-style: none;
   cursor: pointer;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--iron);
-  transition: background-color 120ms ease-out;
+  color: var(--gold-bright);
+  transition: background-color 140ms var(--ease);
 }
 
 .ledger-summary::-webkit-details-marker {
@@ -1689,22 +1878,20 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .ledger-summary:hover {
-  background-color: var(--vellum-alt);
+  background-color: var(--bg-plate-alt);
 }
 
 .ledger-count {
   margin-left: auto;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font: 500 0.78rem/1 var(--font-mono);
   color: var(--ink-3);
 }
 
 .ledger-chevron {
   display: inline-flex;
   align-items: center;
-  color: var(--iron);
-  transition: transform 160ms ease-out;
+  color: var(--gold);
+  transition: transform 160ms var(--ease);
 }
 
 .ledger-details[open] .ledger-chevron {
@@ -1713,19 +1900,19 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .ledger-list {
   margin: 0;
-  padding: 0;
+  padding: 0 18px;
   list-style: none;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--hair);
 }
 
 .ledger-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
-  padding: 13px 4px;
-  border-bottom: 1px solid var(--hair);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hair-slate);
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 0.94rem;
   line-height: 1.55;
 }
 
@@ -1734,24 +1921,25 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .ledger-tag {
-  font-weight: 700;
-  font-size: 0.8125rem;
-  color: var(--bronze);
-  letter-spacing: 0.03em;
+  font: 600 0.74rem/1.4 var(--font-mono);
+  color: var(--teal-bright);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 @media (min-width: 720px) {
   .ledger-list li {
-    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 16px;
     align-items: baseline;
   }
 }
 
-/* Wiki view */
+/* ================================================================
+   Animations & Wiki Filter Forge
+   ================================================================ */
 .wiki-wrap {
-  padding-top: 26px;
+  padding-top: 28px;
 }
 
 .wiki-head {
@@ -1761,32 +1949,33 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   justify-content: space-between;
   gap: 8px 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 1.5px solid var(--gold-border);
 }
 
 .wiki-head h1 {
   font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  color: var(--iron);
+  color: var(--gold-bright);
 }
 
 .wiki-count {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font: 500 0.88rem/1.2 var(--font-mono);
   color: var(--ink-3);
 }
 
 .filter-ledger {
   margin-top: 18px;
-  background-color: var(--vellum-alt);
-  border: 1.5px solid var(--rule);
+  margin-bottom: 20px;
+  background-color: var(--bg-plate);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
 }
 
 .filter-search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  border-bottom: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair);
   position: relative;
 }
 
@@ -1795,20 +1984,20 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--ink-3);
+  color: var(--gold);
   pointer-events: none;
   display: inline-flex;
 }
 
 .search-input {
   width: 100%;
-  min-height: 46px;
-  padding: 0 14px 0 40px;
+  min-height: 48px;
+  padding: 0 14px 0 42px;
   border: 0;
-  border-right: 1px solid var(--hair-strong);
-  background: transparent;
-  color: var(--iron);
-  font: 400 0.9375rem/1.4 var(--font-body);
+  border-right: 1px solid var(--hair);
+  background: var(--bg-void);
+  color: var(--ink);
+  font: 400 0.95rem/1.4 var(--font-body);
 }
 
 .search-input::placeholder {
@@ -1817,44 +2006,49 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .filter-search-row .filter-select {
   width: auto;
-  min-height: 46px;
-  padding: 0 28px 0 12px;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--bg-plate-alt);
 }
 
-/* Filter bar: every control is a labeled cell on a hairline grid. */
 .filter-bar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
   gap: 1px;
-  background-color: var(--hair-strong);
+  background-color: var(--hair-slate);
 }
 
 .filter-field {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   padding: 8px 12px 6px;
-  background-color: var(--vellum-alt);
+  background-color: var(--bg-plate);
 }
 
 .filter-label {
-  font: 700 0.75rem/1.2 var(--font-body);
-  letter-spacing: 0.08em;
+  font: 700 0.7rem/1.2 var(--font-body);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--gold);
 }
 
 .filter-select {
   width: 100%;
-  min-height: 44px;
-  padding: 0 28px 0 0;
+  min-height: 40px;
+  padding: 0 24px 0 0;
   background-color: transparent;
-  color: var(--iron);
+  color: var(--ink);
   border: 0;
-  font: 600 0.9375rem/1.2 var(--font-body);
+  font: 600 0.92rem/1.2 var(--font-body);
   cursor: pointer;
+}
+
+.filter-select option {
+  background-color: var(--bg-plate);
+  color: var(--ink);
 }
 
 .filter-field-seg .seg {
@@ -1866,17 +2060,15 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   padding-block: 6px;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .filter-search-row {
     grid-template-columns: minmax(0, 1fr);
   }
   .search-input {
     border-right: 0;
-    border-bottom: 1px solid var(--hair-strong);
+    border-bottom: 1px solid var(--hair);
   }
-  .search-icon {
-    top: 23px;
-  }
+  .search-icon { top: 24px; }
   .filter-search-row .filter-select {
     width: 100%;
     padding: 0 12px;
@@ -1889,18 +2081,16 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   .filter-bar > .filter-field-action {
     grid-column: 1 / -1;
   }
-  .filter-field-action .btn {
-    width: 100%;
-  }
+  .filter-field-action .btn { width: 100%; }
 }
 
-/* Hairline-ruled Wiki Index Grid */
+/* ================================================================
+   Wiki Armory Slot Grid (Rarity-Lit Pedestal Cards)
+   ================================================================ */
 .wiki-grid {
-  margin-top: 20px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 1.5px solid var(--rule);
-  border-left: 1.5px solid var(--rule);
+  gap: 12px;
 }
 
 @media (min-width: 600px) {
@@ -1914,34 +2104,46 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .wiki-cell {
+  position: relative;
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   padding: 12px;
-  background-color: var(--vellum);
-  color: var(--iron);
-  border: 0;
-  border-right: 1px solid var(--hair-strong);
-  border-bottom: 1px solid var(--hair-strong);
+  background-color: var(--bg-plate);
+  color: var(--ink);
+  border: 1px solid var(--hair-slate);
   text-align: left;
   cursor: pointer;
   font-family: var(--font-body);
-  transition: background-color 120ms ease-out;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.wiki-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rarity);
+  opacity: 0.72;
 }
 
 .wiki-cell:hover {
-  background-color: var(--vellum-alt);
+  background-color: var(--bg-plate-alt);
+  border-color: var(--rarity);
 }
 
 .wiki-well {
-  width: 74px;
-  height: 74px;
+  width: 76px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--obsidian);
-  border: 1px solid var(--rule);
+  background-color: var(--bg-void);
+  background-image: radial-gradient(circle at 50% 60%, var(--rarity-wash), transparent 72%);
+  border: 1px solid rgba(147, 161, 181, 0.24);
   flex: none;
 }
 
@@ -1967,22 +2169,21 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 .wiki-cell-name {
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 0.94rem;
   line-height: 1.25;
-  color: var(--iron);
+  color: var(--rarity);
   overflow-wrap: anywhere;
 }
 
 .wiki-cell-val {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--bronze);
+  font: 600 0.74rem/1.3 var(--font-mono);
+  color: var(--gold-bright);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .wiki-cell-meta {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   line-height: 1.3;
   color: var(--ink-3);
 }
@@ -1995,43 +2196,53 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .wiki-cell-tags .stamp {
-  padding: 1px 5px;
-  font-size: 0.6875rem;
+  padding: 1px 6px;
+  font-size: 0.65rem;
 }
 
 .empty-state {
-  margin-top: 24px;
-  padding: 36px 24px;
+  margin-top: 20px;
+  padding: 40px 24px;
   text-align: center;
-  background-color: var(--vellum-alt);
-  border: 1.5px solid var(--rule);
+  background-color: var(--bg-plate);
+  border: 1px solid var(--gold-border);
 }
 
 .empty-title {
-  font-size: 1.3rem;
-  color: var(--iron);
+  font-size: 1.35rem;
+  color: var(--gold-bright);
 }
 
 .empty-body {
-  margin: 8px auto 18px;
+  margin: 8px auto 20px;
   max-width: 56ch;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
 }
 
-/* Native <dialog> Item Infobox */
+.empty-actions {
+  justify-content: center;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ================================================================
+   Terraria Authentic Tooltip x Hextech Infobox <dialog>
+   ================================================================ */
 .infobox-dialog {
-  width: min(940px, calc(100% - 24px));
-  max-height: calc(100vh - 32px);
+  width: min(980px, calc(100% - 24px));
+  max-height: calc(100vh - 28px);
   padding: 0;
-  background-color: var(--vellum);
-  color: var(--iron);
-  border: 2px solid var(--rule);
+  background: linear-gradient(180deg, #101A2B, #090E18);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
   overflow: auto;
 }
 
 .infobox-dialog::backdrop {
-  background-color: rgba(11, 14, 20, 0.76);
+  background-color: rgba(3, 6, 11, 0.82);
+  backdrop-filter: blur(4px);
 }
 
 .dialog-toolbar {
@@ -2043,14 +2254,14 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   justify-content: space-between;
   gap: 12px;
   min-height: 48px;
-  padding: 0 0 0 16px;
-  background-color: var(--obsidian);
-  color: var(--on-dark);
-  border-bottom: 2px solid var(--brass);
+  padding: 0 0 0 18px;
+  background-color: var(--bg-void);
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--gold-border);
 }
 
 .dialog-id {
-  color: var(--brass);
+  color: var(--teal-bright);
   overflow-wrap: anywhere;
   min-width: 0;
 }
@@ -2067,24 +2278,24 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   justify-content: center;
   gap: 6px;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   background: transparent;
-  color: var(--on-dark);
+  color: var(--ink);
   border: 0;
-  border-left: 1px solid var(--on-dark-hair);
-  font: 600 0.8125rem/1.2 var(--font-body);
+  border-left: 1px solid var(--hair-slate);
+  font: 600 0.82rem/1.2 var(--font-body);
   cursor: pointer;
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .toolbar-btn:hover {
-  background-color: var(--on-dark);
-  color: var(--obsidian);
+  background-color: var(--gold-wash);
+  color: var(--gold-bright);
 }
 
 .toolbar-btn[data-copied="true"] {
-  background-color: var(--verdigris-dark);
-  color: var(--obsidian);
+  background-color: var(--emerald);
+  color: var(--bg-void);
 }
 
 .toolbar-close {
@@ -2105,7 +2316,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 
 @media (min-width: 800px) {
   .dialog-body {
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 310px);
+    grid-template-columns: minmax(0, 1.48fr) minmax(264px, 316px);
     gap: 28px;
     padding: 24px;
     align-items: start;
@@ -2113,15 +2324,23 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .dialog-item-title {
-  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+  font-size: clamp(1.55rem, 1.25rem + 0.8vw, 2rem);
   line-height: 1.15;
-  color: var(--iron);
+  color: var(--rarity);
+}
+
+.dialog-rarity-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .dialog-main-block {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid var(--hair-strong);
+  border-top: 1px solid var(--hair-slate);
 }
 
 .dialog-main-block:first-child {
@@ -2134,30 +2353,85 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   margin-bottom: 10px;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bronze);
+  color: var(--gold);
+}
+
+/* Authentic Terraria Tooltip Frame */
+.terraria-tooltip-box {
+  padding: 14px 16px;
+  background: rgba(12, 18, 36, 0.96);
+  border: 1.5px solid #2A3D64;
+  box-shadow: inset 0 0 0 1px rgba(200, 170, 110, 0.32);
 }
 
 .tooltip-text {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink);
   white-space: pre-line;
 }
 
-/* Terraria [c/RRGGBB:text] light-ground accessible classes */
-.tt-c-6ee7b7 { color: #155B51; font-weight: 600; }
-.tt-c-9aa0a6 { color: #4A515E; }
-.tt-c-ffb38a { color: #8F2024; font-weight: 600; }
-.tt-c-ffd166 { color: #7D5410; font-weight: 600; }
-.tt-c-ffe58a { color: #6E480A; font-weight: 600; }
+/* Collapsible Shift-detail block */
+.shift-details {
+  border: 1px solid #2A3D64;
+  background: rgba(9, 14, 26, 0.92);
+}
 
-/* Infobox ruled ledger (right column) */
+.shift-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  transition: background-color 120ms var(--ease);
+}
+
+.shift-summary::-webkit-details-marker {
+  display: none;
+}
+
+.shift-summary:hover {
+  background: var(--bg-plate-alt);
+}
+
+.shift-chevron {
+  margin-left: auto;
+  display: inline-flex;
+  color: var(--gold);
+  transition: transform 160ms var(--ease);
+}
+
+.shift-details[open] .shift-chevron {
+  transform: rotate(180deg);
+}
+
+.shift-body {
+  padding: 12px 16px 14px;
+  border-top: 1px solid rgba(147, 161, 181, 0.18);
+}
+
+/* Terraria [c/RRGGBB:text] authentic dark-ground colors */
+.tt-c-6ee7b7 { color: #6EE7B7; font-weight: 600; }
+.tt-c-9aa0a6 { color: #A0AEC0; }
+.tt-c-ffb38a { color: #FFB38A; font-weight: 600; }
+.tt-c-ffd166 { color: #FFD166; font-weight: 600; }
+.tt-c-ffe58a { color: #FFE58A; font-weight: 600; }
+
+/* Right Infobox Vault Column */
 .dialog-aside {
-  border: 1.5px solid var(--rule);
-  background-color: var(--vellum-alt);
+  border: 1.5px solid var(--gold-border);
+  background-color: var(--bg-plate);
+  box-shadow: inset 0 0 0 1px rgba(200, 170, 110, 0.16);
 }
 
 .infobox-sprite-plate {
@@ -2166,15 +2440,16 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 148px;
-  padding: 20px;
-  background-color: var(--obsidian);
-  border-bottom: 1.5px solid var(--rule);
+  min-height: 156px;
+  padding: 22px;
+  background-color: var(--bg-void);
+  background-image: radial-gradient(circle at 50% 60%, var(--rarity-wash), transparent 68%);
+  border-bottom: 1.5px solid var(--rarity);
 }
 
 .infobox-sprite-plate img {
-  max-width: 136px;
-  max-height: 136px;
+  max-width: 138px;
+  max-height: 138px;
   object-fit: contain;
 }
 
@@ -2185,7 +2460,7 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .infobox-table tr {
-  border-bottom: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair-slate);
 }
 
 .infobox-table tr:last-child {
@@ -2205,22 +2480,23 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   text-align: right;
   padding: 8px 12px;
   font-weight: 600;
-  color: var(--iron);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   vertical-align: top;
 }
 
 .infobox-subhead {
   padding: 8px 12px;
-  background-color: var(--iron);
-  color: var(--brass);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  background: var(--bg-void);
+  border-top: 1px solid var(--gold-deep);
+  border-bottom: 1px solid var(--gold-deep);
+  color: var(--gold-bright);
+  font: 700 0.72rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Recipe / Upgrade chips */
+/* Clickable Recipe / Upgrade Badges */
 .recipe-grid {
   display: flex;
   flex-wrap: wrap;
@@ -2233,17 +2509,18 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   gap: 8px;
   min-height: 44px;
   padding: 4px 12px 4px 6px;
-  background-color: var(--vellum-alt);
-  color: var(--iron);
-  border: 1px solid var(--rule);
+  background-color: var(--bg-plate-alt);
+  color: var(--ink);
+  border: 1px solid var(--gold-deep);
   font: 600 0.875rem/1.2 var(--font-body);
   cursor: pointer;
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
 }
 
 .recipe-chip:hover {
-  background-color: var(--iron);
-  color: var(--on-dark);
+  background-color: var(--bg-plate-high);
+  border-color: var(--rarity);
+  color: var(--rarity);
 }
 
 .recipe-chip-well {
@@ -2252,7 +2529,8 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--obsidian);
+  background-color: var(--bg-void);
+  border: 1px solid var(--hair-slate);
   flex: none;
 }
 
@@ -2263,46 +2541,62 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
 }
 
 .mats-list {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 0.875rem;
+  gap: 6px 10px;
+  font-size: 0.84rem;
   color: var(--ink-2);
 }
 
 .mats-list li {
+  padding: 4px 10px;
+  background: var(--bg-void);
+  border: 1px solid var(--hair-slate);
   font-variant-numeric: tabular-nums;
 }
 
-/* Footer */
+/* ================================================================
+   Footer
+   ================================================================ */
 .site-footer {
-  margin-top: clamp(48px, 6vw, 72px);
-  background-color: var(--obsidian);
-  color: #D4CEC2;
-  border-top: 2px solid var(--brass);
+  margin-top: clamp(52px, 6vw, 76px);
+  background-color: var(--bg-void);
+  color: var(--ink-2);
+  border-top: 1px solid var(--gold-border);
 }
 
 .footer-inner {
-  padding: 24px 0 30px;
+  padding: 26px 0 32px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .legal-line {
-  max-width: 78ch;
-  font-size: 0.875rem;
+  max-width: 82ch;
+  font-size: 0.84rem;
   line-height: 1.55;
-  color: #D4CEC2;
+  color: var(--ink-3);
 }
 
 .footer-meta {
-  font-size: 0.8125rem;
-  color: var(--brass);
+  font-size: 0.84rem;
+  color: var(--gold-bright);
   font-weight: 600;
+}
+
+.footer-shortcuts {
+  font-size: 0.8rem;
+  color: var(--ink-3);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2313,6 +2607,3 @@ h1:focus-visible, h2:focus-visible, h3:focus-visible {
     scroll-behavior: auto !important;
   }
 }
-
-#animation-empty { padding: 44px 0; border-bottom: 1px solid var(--hair); }
-#animation-empty p { margin-top: 8px; color: var(--ink-2); }

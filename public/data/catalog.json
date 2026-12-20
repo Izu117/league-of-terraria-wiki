@@ -349,7 +349,7 @@
       "text": [
         "Goredrinker",
         "+45 max life  +10% melee damage\n+15 Ability Haste\n[c/6EE7B7:Active: Thirsting Slash (10s CD)]\nSlash nearby enemies to heal missing life.",
-        "[c/6EE7B7:Active: Thirsting Slash (10s CD)]\nSlash within 8 tiles for 110 base melee damage.\nHeal 8% of missing life plus 2% per additional\nenemy, up to 16% of max life.\nDedicated slot stats\n+27 max life\n+6.1% melee damage\n+9.1 Ability Haste"
+        "[c/6EE7B7:Active: Thirsting Slash (10s CD)]\nSlash within 8 tiles for 110 base melee damage.\nHeal 8% of missing life plus 2% per additional\nenemy, up to 16% of max life.\nDedicated slot stats\n+27 max life\n+6.2% melee damage\n+9.3 Ability Haste"
       ],
       "stats": {
         "maxLife": 45,
@@ -1123,7 +1123,7 @@
       "tierId": "T10_MoonLord",
       "rarity": "Red",
       "text": [
-        "Deathblade",
+        "Deathblade (Legacy)",
         "[c/FFD166:Perfection]\nCritical strikes deal 35% more damage.\n[c/FFD166:Death and Taxes]\nExecute non-boss foes below 7% life.",
         "[c/FFD166:Perfection]\nIncreases Critical Strike Damage by +35%.\n[c/FFD166:Death and Taxes]\nWhen damage leaves a non-boss at or below 7% life,\ndeliver a finishing strike."
       ],
@@ -1141,23 +1141,11 @@
         "knockback": 6.5,
         "archetype": "melee_swing"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "infinity_edge": 1,
-        "the_collector": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "DestroyerEmblem",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         44,
@@ -1288,6 +1276,53 @@
         58
       ],
       "sprite": "assets/items/ultra_hydra.png"
+    },
+    {
+      "id": "yi_project_blade",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "PROJECT: Yi — Alpha Blade",
+        "[c/FFD166:Perfection]\nCritical strikes deal 25% more damage.",
+        "[c/FFD166:Perfection]\nIncreases Critical Strike Damage by +25%."
+      ],
+      "stats": {},
+      "passive": [
+        "infinity_crit"
+      ],
+      "active": null,
+      "score": 1050.0,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 245,
+        "useTime": 14,
+        "knockback": 5.5,
+        "archetype": "melee_swing"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "infinity_edge": 1
+      },
+      "mats": [
+        {
+          "item": "InfluxWaver",
+          "count": 1
+        },
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        96,
+        96
+      ],
+      "sprite": "assets/items/yi_project_blade.png"
     },
     {
       "id": "faerie_charm",
@@ -4932,9 +4967,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "deathblade"
-      ],
+      "upgrades": [],
       "size": [
         56,
         56
@@ -4986,27 +5019,28 @@
     },
     {
       "id": "sundered_sky",
-      "slot": "accessory",
-      "tier": 8,
-      "tierId": "T8_Golem",
-      "rarity": "Yellow",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
       "text": [
         "Sundered Sky",
-        "+60 max life  +8.8% melee damage\n+8.8% ranged damage  +15 Ability Haste\n[c/FFD166:Lightshield Strike]\nYour first physical hit on a foe crits\nand restores missing life.",
-        "[c/FFD166:Lightshield Strike]\nYour first physical hit on each foe crits and\nrestores 3% of missing life. Fixed 6s cooldown per\ntarget."
+        "[c/FFD166:Lightshield Strike]\nThrusts and lances crit and heal.\nThe third thrust dashes and shields.",
+        "[c/FFD166:Lightshield Strike]\nThrusts and lances crit and heal for 4.5% of\nmissing life (minimum 20) once per foe every\n2.75s. The third thrust lunges, deflects ordinary\nshots and grants a 70 shield for 3.5s (4s\ncooldown)."
       ],
-      "stats": {
-        "maxLife": 60,
-        "meleeDamagePct": 8.8,
-        "rangedDamagePct": 8.8,
-        "abilityHaste": 15
-      },
+      "stats": {},
       "passive": [
         "sundered_sky_crit"
       ],
       "active": null,
-      "score": 157.4,
-      "weapon": null,
+      "score": 681.82,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 250,
+        "useTime": 22,
+        "knockback": 7.5,
+        "archetype": "melee_swing"
+      },
       "method": "craft",
       "gold": null,
       "parts": {
@@ -5015,17 +5049,21 @@
       },
       "mats": [
         {
-          "item": "Ectoplasm",
+          "item": "FragmentSolar",
+          "count": 10
+        },
+        {
+          "item": "LunarBar",
           "count": 8
         }
       ],
-      "station": "MythrilAnvil",
+      "station": "LunarCraftingStation",
       "upgrades": [
         "divine_sunderer"
       ],
       "size": [
-        50,
-        50
+        96,
+        96
       ],
       "sprite": "assets/items/sundered_sky.png"
     },
@@ -5383,11 +5421,11 @@
       ],
       "station": "LunarCraftingStation",
       "upgrades": [
-        "deathblade"
+        "yi_project_blade"
       ],
       "size": [
-        62,
-        62
+        96,
+        96
       ],
       "sprite": "assets/items/infinity_edge.png"
     },
@@ -6119,18 +6157,18 @@
       "rarity": "Yellow",
       "text": [
         "Shadowflame",
-        "+14% magic damage  +7 Magic Penetration\n[c/FFD166:Cinderbloom]\nMagic always crits below 25% enemy life.",
+        "+17% magic damage  +7 Magic Penetration\n[c/FFD166:Cinderbloom]\nMagic always crits below 25% enemy life.",
         "[c/FFD166:Cinderbloom]\nMagic hits critically strike against enemies below\n25% life and deal 20% more critical damage."
       ],
       "stats": {
-        "magicDamagePct": 14,
+        "magicDamagePct": 17,
         "magicPenFlat": 7
       },
       "passive": [
         "shadowflame_crit"
       ],
       "active": null,
-      "score": 77.0,
+      "score": 89.0,
       "weapon": null,
       "method": "craft",
       "gold": null,
@@ -6162,16 +6200,16 @@
       "rarity": "Yellow",
       "text": [
         "Zhonya's Hourglass",
-        "+10% magic damage  +5 defense\n[c/6EE7B7:Active: Time Stop (18s CD)]\nBecome invulnerable but unable to act.",
-        "[c/6EE7B7:Active: Time Stop (18s CD)]\nEnter stasis for 2.5s. You cannot act or take\ndamage. If automatic activation is enabled,\nsurvive a lethal blow at 1 life. Fixed cooldown."
+        "+13% magic damage  +7 defense\n[c/6EE7B7:Active: Time Stop (18s CD)]\nBecome invulnerable but unable to act.",
+        "[c/6EE7B7:Active: Time Stop (18s CD)]\nEnter stasis for 2.5s. You cannot act or take\ndamage. If automatic activation is enabled,\nsurvive a lethal blow at 1 life. Fixed cooldown.\nDedicated slot stats\n+11.8% magic damage\n+5 defense"
       ],
       "stats": {
-        "magicDamagePct": 10,
-        "defense": 5
+        "magicDamagePct": 13,
+        "defense": 7
       },
       "passive": [],
       "active": "zhonya_stasis",
-      "score": 62.5,
+      "score": 83.5,
       "weapon": null,
       "method": "craft",
       "gold": null,
@@ -6781,7 +6819,7 @@
       "text": [
         "Banner of Command",
         "+7 defense  +16 Magic Resist\n+15 Ability Haste\n[c/FFD166:Siege Commander]\nGain one sentry slot. Whip hits can\ntrigger Hand of Baron.\n[c/FFD166:Harmonious Aura]\nNearby allies and you gain\n8% defense.\n[c/6EE7B7:Active: Hand of Baron (20s CD)]\nPromote your nearest LoL sentry\n(portals count) and buff nearby allies.",
-        "[c/FFD166:Siege Commander]\n+1 sentry slots. Whip hits trigger Hand of Baron\nwhen ready.\n[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +8%\ndefense.\n[c/6EE7B7:Active: Hand of Baron (20s CD)]\nPromote your nearest LoL sentry for 12s, including\nportals. Gain +12% summon damage and whip speed.\nNearby allies gain 8 defense, 15 magic resist and\n10% movement speed.\nDedicated slot stats\n+4 defense\n+11.9 Magic Resist\n+11.1 Ability Haste\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
+        "[c/FFD166:Siege Commander]\n+1 sentry slots. Whip hits trigger Hand of Baron\nwhen ready.\n[c/FFD166:Harmonious Aura]\nYou and teammates within 30 tiles gain +8%\ndefense.\n[c/6EE7B7:Active: Hand of Baron (20s CD)]\nPromote your nearest LoL sentry for 12s, including\nportals. Gain +12% summon damage and whip speed.\nNearby allies gain 8 defense, 15 magic resist and\n10% movement speed.\nDedicated slot stats\n+4 defense\n+12.2 Magic Resist\n+11.4 Ability Haste\nMagic Resist reduces projectile and beam damage by\nup to 30%, contact damage by up to 15%, and\nelemental damage-over-time duration by up to 30%."
       ],
       "stats": {
         "defense": 7,
@@ -7395,19 +7433,19 @@
       "rarity": "Yellow",
       "text": [
         "Titan's Resolve",
-        "+7 defense  +6% attack speed\n+5% all damage\n[c/FFD166:Titan's Resolve]\nHits dealt or taken build power.\n[c/FFE58A:Become a Colossus at 25 stacks.]",
+        "+9 defense  +6% attack speed\n+8% all damage\n[c/FFD166:Titan's Resolve]\nHits dealt or taken build power.\n[c/FFE58A:Become a Colossus at 25 stacks.]",
         "[c/FFD166:Titan's Resolve]\nDeal or take damage to build up to 25 stacks for\n10s. Each adds 0.4% damage. Every three grant 1\ndefense. At full stacks gain 6% damage reduction,\n15% thorns, knockback immunity and 1 life per\nsecond."
       ],
       "stats": {
-        "defense": 7,
+        "defense": 9,
         "attackSpeedPct": 6,
-        "allDamagePct": 5
+        "allDamagePct": 8
       },
       "passive": [
         "colossus_resolve"
       ],
       "active": null,
-      "score": 80.0,
+      "score": 105.5,
       "weapon": null,
       "method": "craft",
       "gold": null,

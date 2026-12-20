@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="League of Terraria — English devlog and synced item wiki covering all 171 compiled items and the Prismatic Anvil for tModLoader.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090e16">
+  <meta name="description" content="League of Terraria — English devlog, 60 fps arena animation showcase, and synced item wiki covering compiled League items and the Prismatic Anvil for tModLoader.">
   <title>League of Terraria — Devlog, Animations &amp; Wiki</title>
   <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/spectral-700.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/source-sans-3-400.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/source-sans-3-600.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/jetbrains-mono-500.woff2">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -19,12 +21,19 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./#devlog" id="brand-link">
-        <img class="pixel-art brand-mark" src="./assets/brand/icon_small.png" width="30" height="30" alt="">
-        <span class="brand-name">League of Terraria</span>
+        <span class="brand-crest" aria-hidden="true">
+          <img class="pixel-art brand-mark" src="./assets/brand/icon_small.png" width="30" height="30" alt="">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">League of Terraria</span>
+          <span class="brand-sub">tModLoader Codex</span>
+        </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a class="nav-tab" href="./#devlog" id="tab-devlog" data-tab="devlog">Devlog</a>
+        <a class="nav-tab" href="./#devlog" id="tab-devlog" data-tab="devlog">
+          <span>Devlog</span>
+        </a>
         <a class="nav-tab" href="./#animations" id="tab-animations" data-tab="animations">
           <span>Animations</span>
           <span class="nav-count" id="nav-animations-count">0</span>
@@ -43,8 +52,8 @@
     </div>
 
     <section id="view-devlog" class="view-panel" aria-label="Devlog">
-      <div class="wrap">
-        <div class="meta-bar" aria-label="Release metadata">
+      <div class="meta-strip">
+        <div class="wrap meta-bar" aria-label="Release metadata">
           <span class="meta-stamp" id="ledger-stamp">V2 OVERHAUL</span>
           <span class="meta-cell meta-num" id="ledger-version">v1.1.0</span>
           <time class="meta-cell meta-num" id="ledger-date">—</time>
@@ -54,25 +63,59 @@
             <button type="button" class="meta-copy-btn" id="hero-copy-btn"></button>
           </div>
         </div>
-        <p id="hero-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
 
-        <div class="hero" id="devlog-hero">
+      <div class="wrap">
+        <p id="hero-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-backdrop">
+        <div class="wrap hero" id="devlog-hero">
           <div class="hero-media">
-            <div class="specimen-tray" id="specimen-tray" role="group" aria-label="Wave 1 flagship specimens"></div>
-            <div class="tray-bar">
-              <span class="tray-caption" id="tray-caption">Wave 1 flagship specimens</span>
-              <a class="tray-link" href="./#wiki" id="tray-browse-link"></a>
+            <div class="vault-frame">
+              <div class="specimen-tray" id="specimen-tray" role="group" aria-label="Wave 1 flagship specimens"></div>
+              <div class="tray-bar">
+                <span class="tray-caption" id="tray-caption">Wave 1 flagship specimens</span>
+                <a class="tray-link" href="./#wiki" id="tray-browse-link"></a>
+              </div>
             </div>
           </div>
 
           <div class="hero-copy">
             <h1 id="hero-title" tabindex="-1">Combat VFX &amp; Item Forge Log</h1>
+            <div class="hex-rule" aria-hidden="true">
+              <span class="hex-rule-diamond"></span>
+            </div>
             <p class="hero-summary" id="hero-summary"></p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./#animations" id="hero-animations-link"></a>
               <a class="btn btn-secondary" href="./#wiki" id="hero-wiki-link"></a>
             </div>
             <nav class="jump-nav" id="hero-jumps" aria-label="Section index"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap scene-ribbon-wrap">
+        <div class="scene-ribbon" role="region" aria-label="Global preview lighting">
+          <div class="scene-ribbon-info">
+            <span class="scene-ribbon-label">Arena Lighting Preview</span>
+            <span class="scene-ribbon-note" id="devlog-scene-note">Default: Day · 60 fps Fancy Lighting ON</span>
+          </div>
+          <div class="seg seg-scene" role="group" aria-label="Global scene lighting" data-scene-group="global">
+            <button type="button" class="seg-btn seg-scene-btn" data-scene="day" aria-pressed="true">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+              </svg>
+              <span>Day</span>
+            </button>
+            <button type="button" class="seg-btn seg-scene-btn" data-scene="night" aria-pressed="false">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11z"></path>
+              </svg>
+              <span>Night</span>
+            </button>
           </div>
         </div>
       </div>
@@ -116,9 +159,20 @@
           </div>
           <div class="filter-field filter-field-seg">
             <span class="filter-label" id="af-scene-label">Default Scene</span>
-            <div class="seg" role="group" aria-labelledby="af-scene-label" id="animation-scene">
-              <button type="button" class="seg-btn" data-scene="night" aria-pressed="true">Night</button>
-              <button type="button" class="seg-btn" data-scene="day" aria-pressed="false">Day</button>
+            <div class="seg seg-scene" role="group" aria-labelledby="af-scene-label" id="animation-scene" data-scene-group="global">
+              <button type="button" class="seg-btn seg-scene-btn" data-scene="day" aria-pressed="true">
+                <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+                </svg>
+                <span>Day</span>
+              </button>
+              <button type="button" class="seg-btn seg-scene-btn" data-scene="night" aria-pressed="false">
+                <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11z"></path>
+                </svg>
+                <span>Night</span>
+              </button>
             </div>
           </div>
           <div class="filter-field filter-field-action">
@@ -126,10 +180,10 @@
           </div>
         </form>
         <div id="animation-list" class="hl-list"></div>
-        <div id="animation-empty" hidden>
-          <h2>No arena recordings yet</h2>
-          <p>All 12 V2 items are ready. Clean HUD-less 60 fps arena captures are queued.</p>
-          <div class="hl-actions">
+        <div id="animation-empty" class="empty-state" hidden>
+          <h2 class="empty-title">No arena recordings yet</h2>
+          <p class="empty-body">All V2 items are ready. Clean HUD-less 60 fps arena captures are queued.</p>
+          <div class="hl-actions empty-actions">
             <a class="btn btn-secondary" href="./#devlog">View Devlog</a>
             <a class="btn btn-secondary" href="./#wiki">Browse Wiki</a>
           </div>
@@ -148,7 +202,7 @@
           <div class="filter-search-row">
             <label class="sr-only" for="wiki-search">Search name, ID, tooltip, passive, or material</label>
             <span class="search-icon" id="search-icon-slot" aria-hidden="true"></span>
-            <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Search name, ID, tooltip, passive, or material...">
+            <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Search name, ID, tooltip, passive, or material... ( / )">
             <select id="filter-sort" class="filter-select" aria-label="Sort entries"></select>
           </div>
           <div class="filter-controls-row filter-bar">
@@ -190,8 +244,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
+      <div class="footer-brand-row">
+        <img class="pixel-art" src="./assets/brand/icon_small.png" width="20" height="20" alt="">
+        <p class="footer-meta meta-num" id="footer-meta"></p>
+      </div>
       <p class="legal-line" id="footer-legal"></p>
-      <p class="footer-meta meta-num" id="footer-meta"></p>
+      <p class="footer-shortcuts">Keyboard: <kbd>D</kbd> Day · <kbd>N</kbd> Night · <kbd>Space</kbd> Play/Pause · <kbd>/</kbd> Search Wiki · <kbd>Esc</kbd> Close Item</p>
     </div>
   </footer>
 

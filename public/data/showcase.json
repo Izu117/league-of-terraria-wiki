@@ -1,30 +1,891 @@
 {
   "schemaVersion": 3,
   "locale": "en-US",
-  "stamp": "V2-S4",
+  "stamp": "V2-S6A",
   "hero": {
     "title": "Combat VFX & Item Forge Log",
-    "summary": "Field notes from the V2 overhaul of League of Terraria for tModLoader, paired with a synced ledger of all 171 compiled items and the Prismatic Anvil.",
+    "summary": "Field notes from the V2 overhaul of League of Terraria for tModLoader, paired with a synced ledger of all 172 compiled items and the Prismatic Anvil.",
     "specimens": [
-      "black_hole_gauntlet",
+      "detonation_orb",
+      "everfrost",
+      "yi_project_blade",
+      "sundered_sky",
+      "infinity_edge",
       "aatrox_darkin_blade",
-      "galeforce",
-      "prowlers_claw",
-      "sunfire_aegis",
-      "heartsteel",
       "jhin_whisper",
       "yasuo_steel_tempest"
     ],
-    "caption": "Wave 1 flagship specimens"
+    "caption": "V2-S5 & V2-S6A flagship specimens"
   },
   "mediaStandard": {
     "fps": 60,
     "format": "MP4 (H.264 · yuv420p · faststart · muted)",
     "fancyLighting": "ON",
     "stage": "Arena",
-    "defaultScene": "night"
+    "defaultScene": "day"
   },
   "slices": [
+    {
+      "id": "v2-s6a",
+      "code": "V2-S6A",
+      "status": "ready",
+      "summary": "Seven Magic Staves overhauled with Calamity-tier 2x2 VFX, Nano Banana hero sprites, and animated pixelfx impact sheets — all passing blind 8.1–9.2/10 review.",
+      "items": [
+        {
+          "id": "detonation_orb",
+          "tag": "Supernova · Magic",
+          "headline": "Detonation Orb — Solar-Void Supernova",
+          "bullets": [
+            "Stacks luminous arcane orbs onto enemies with rapid LMB casts, building volatile rings around every hit target.",
+            "RMB detonates all stored stacks simultaneously in a Calamity-scale supernova burst with radial shockwaves and starlight shards.",
+            "Blind VFX review: 8.8 LMB / 9.2 RMB (GO)."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Stack & Detonate"
+          },
+          "clips": [
+            {
+              "id": "detonate",
+              "label": "RMB Detonate",
+              "trigger": {
+                "key": "LMB → RMB",
+                "label": "Supernova Burst"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/detonation_orb-detonate-day-v2-s6a.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-day-v2-s6a-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/detonation_orb-detonate-night-v2-s6a.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-night-v2-s6a-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            },
+            {
+              "id": "lmb",
+              "label": "LMB Orbs",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Arcane Volley"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/detonation_orb-lmb-day-v2-s6a.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-day-v2-s6a-poster.webp",
+                  "durationSec": 3.28,
+                  "fps": 60,
+                  "frames": 197,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/detonation_orb-lmb-night-v2-s6a.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "everfrost",
+          "tag": "Glacial Prism · Magic",
+          "headline": "Everfrost — Glacial Fan & Shatter Cone",
+          "bullets": [
+            "LMB launches a crystalline frost prism volley that shatters across stationary targets with layered 2x2 ice spikes and frost nova bursts.",
+            "RMB unleashes Glaciate — a sweeping glacial breath cone that freezes and marks targets along the firing lane.",
+            "Blind VFX review: 8.3 LMB / 8.8 RMB (GO)."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB / RMB",
+            "label": "Frost & Glaciate"
+          },
+          "clips": [
+            {
+              "id": "glaciate",
+              "label": "RMB Glaciate",
+              "trigger": {
+                "key": "RMB → LMB",
+                "label": "Frost Cone"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/everfrost-glaciate-day-v2-s6a.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-day-v2-s6a-poster.webp",
+                  "durationSec": 3.6,
+                  "fps": 60,
+                  "frames": 216,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/everfrost-glaciate-night-v2-s6a.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-night-v2-s6a-poster.webp",
+                  "durationSec": 3.6,
+                  "fps": 60,
+                  "frames": 216,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            },
+            {
+              "id": "lmb",
+              "label": "LMB Volley",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Prism Shards"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/everfrost-lmb-day-v2-s6a.mp4",
+                  "poster": "./assets/media/everfrost-lmb-day-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/everfrost-lmb-night-v2-s6a.mp4",
+                  "poster": "./assets/media/everfrost-lmb-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ludens_echo",
+          "tag": "Arcane Lightning · Magic",
+          "headline": "Luden's Echo — 3-Layer Storm Discharge",
+          "bullets": [
+            "Parabolic arcane star bolts detonate into multi-layer violet-white chain lightning arcs across nearby dummies.",
+            "Every bounce deals real Magic damage with crisp zap-hit sparks and zero visual clutter.",
+            "Blind VFX review: 9.0/10 (GO)."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Echo Discharge"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Echo Discharge",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Chain Lightning"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/ludens_echo-day-v2-s6a.mp4",
+                  "poster": "./assets/media/ludens_echo-day-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/ludens_echo-night-v2-s6a.mp4",
+                  "poster": "./assets/media/ludens_echo-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "malignance",
+          "tag": "Hatefog · Magic",
+          "headline": "Malignance — Crimson Hatefog & Cursed Skull",
+          "bullets": [
+            "Impacts ignite ground-hugging crimson Hatefog pools with animated grasping hands and a glowing golden-eyed cursed skull sigil.",
+            "Cleanly layered above the arena floor without clipping or opaque fire blobs.",
+            "Blind VFX review: 8.1/10 (GO)."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Hatefog Zone"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Hatefog Zone",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Cursed Pool"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/malignance-day-v2-s6a.mp4",
+                  "poster": "./assets/media/malignance-day-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/malignance-night-v2-s6a.mp4",
+                  "poster": "./assets/media/malignance-night-v2-s6a-poster.webp",
+                  "durationSec": 3.28,
+                  "fps": 60,
+                  "frames": 197,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "rylais_crystal_scepter",
+          "tag": "Frost Control · Magic",
+          "headline": "Rylai's Crystal Scepter — Tri-Shard Snowburst",
+          "bullets": [
+            "Fires crisp cyan crystal lances that erupt into AlphaBlend snowflake bursts and triple refracted crystal streaks on impact.",
+            "Blind VFX review: 8.1/10 (GO)."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Crystal Volley"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Crystal Volley",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Frost Burst"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/rylais_crystal_scepter-day-v2-s6a.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-day-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/rylais_crystal_scepter-night-v2-s6a.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "lost_chapter",
+          "tag": "Early Tome · Magic",
+          "headline": "Lost Chapter — Glyph-Page Arcane Bolts",
+          "bullets": [
+            "Channels crisp violet rune-page bolts with starlight impact rings designed for early-game mana sustain.",
+            "Blind VFX review: 8.2/10 (GO)."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Rune Bolt"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Rune Bolt",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Glyph Cast"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/lost_chapter-day-v2-s6a.mp4",
+                  "poster": "./assets/media/lost_chapter-day-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/lost_chapter-night-v2-s6a.mp4",
+                  "poster": "./assets/media/lost_chapter-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "amplifying_tome",
+          "tag": "Starter Tome · Magic",
+          "headline": "Amplifying Tome — Emerald Sigil Spark",
+          "bullets": [
+            "T0 starter magic tome upgraded with clean 2x2 emerald sigil trails and crisp rune impact sparks.",
+            "Blind VFX review: 8.1/10 (GO)."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6a",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Sigil Bolt"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Sigil Bolt",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Starter Cast"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/amplifying_tome-day-v2-s6a.mp4",
+                  "poster": "./assets/media/amplifying_tome-day-v2-s6a-poster.webp",
+                  "durationSec": 3.28,
+                  "fps": 60,
+                  "frames": 197,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                },
+                "night": {
+                  "mp4": "./assets/media/amplifying_tome-night-v2-s6a.mp4",
+                  "poster": "./assets/media/amplifying_tome-night-v2-s6a-poster.webp",
+                  "durationSec": 3.3,
+                  "fps": 60,
+                  "frames": 198,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s6a"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-s5",
+      "code": "V2-S5",
+      "status": "ready",
+      "summary": "Calamity VFX Forge Engine, 2x2 PointClamp cel-stepped trail ribbons, continuous melee channels, layered PROJECT: Yi armor, and seven overhauled T8–T10 melee weapons.",
+      "items": [
+        {
+          "id": "yi_project_blade",
+          "tag": "Cyber Katana · Melee",
+          "headline": "PROJECT: Yi — Alpha Strike & Highlander Overdrive",
+          "bullets": [
+            "Full layered PROJECT: Yi cyber-armor rendered via PlayerDrawLayer (visor helm, torso, legs, and dynamic plasma scarf) while held.",
+            "LMB flows through a 3-beat 3D plasma katana combo ending in Double Strike; RMB vanishes for a multi-target Alpha Strike zig-zag into 5s Highlander Overdrive with expanded Murasama-scale slashes and real-damage Judgment Cuts.",
+            "Replaces legacy Deathblade (kept as a save-safe legacy stub)."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "RMB → LMB",
+            "label": "Alpha Strike & Overdrive"
+          },
+          "clips": [
+            {
+              "id": "overdrive",
+              "label": "Alpha Strike + Overdrive",
+              "trigger": {
+                "key": "RMB → LMB",
+                "label": "Highlander Overdrive"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v2-s5.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-day-v2-s5-poster.webp",
+                  "durationSec": 4.1,
+                  "fps": 60,
+                  "frames": 246,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v2-s5.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-night-v2-s5-poster.webp",
+                  "durationSec": 4.1,
+                  "fps": 60,
+                  "frames": 246,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            },
+            {
+              "id": "lmb",
+              "label": "LMB 3-Beat + Double Strike",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Wuju Combo"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/yi_project_blade-lmb-day-v2-s5.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-day-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/yi_project_blade-lmb-night-v2-s5.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-night-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "sundered_sky",
+          "tag": "Lightshield Lance · Melee",
+          "headline": "Sundered Sky — Lightshield Strike & DNA Laser",
+          "bullets": [
+            "0-degree lunging lance thrust with 5 afterimages, a 3D hexagonal barrier burst, and a screen-piercing DNA helix healing beam.",
+            "Built on the 2x2 PointClamp cel-stepped LoLTrailRibbon shader."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Lightshield Thrust"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Lightshield Thrust",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Lance & Helix Beam"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/sundered_sky-day-v2-s5.mp4",
+                  "poster": "./assets/media/sundered_sky-day-v2-s5-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/sundered_sky-night-v2-s5.mp4",
+                  "poster": "./assets/media/sundered_sky-night-v2-s5-poster.webp",
+                  "durationSec": 3.5,
+                  "fps": 60,
+                  "frames": 210,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "infinity_edge",
+          "tag": "Runic Greatsword · Melee",
+          "headline": "Infinity Edge — Three-Plane Runic Cleave",
+          "bullets": [
+            "96x96 2x2 golden-emerald runic greatsword alternating across three 3D swing planes (overhead, uppercut, horizontal cleave).",
+            "Each beat unleashes a distinct runic beam: vertical rune pillar, twin double-helix ribbons, and a 6-rune starburst finisher."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "3-Beat Runic Combo"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "3-Beat Runic Combo",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Runic Beams"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/infinity_edge-day-v2-s5.mp4",
+                  "poster": "./assets/media/infinity_edge-day-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/infinity_edge-night-v2-s5.mp4",
+                  "poster": "./assets/media/infinity_edge-night-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ultra_hydra",
+          "tag": "Volcanic Greataxe · Melee",
+          "headline": "Ultra Hydra — Volcanic Flame Pillars & Smoke",
+          "bullets": [
+            "Continuous melee channel combining Ravenous cleave and Titanic shockwaves into erupting volcanic flame pillars with opaque 2x2 smoke plumes."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Volcanic Cleave"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Volcanic Cleave",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Flame Pillars"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/ultra_hydra-day-v2-s5.mp4",
+                  "poster": "./assets/media/ultra_hydra-day-v2-s5-poster.webp",
+                  "durationSec": 3.38,
+                  "fps": 60,
+                  "frames": 203,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/ultra_hydra-night-v2-s5.mp4",
+                  "poster": "./assets/media/ultra_hydra-night-v2-s5-poster.webp",
+                  "durationSec": 3.38,
+                  "fps": 60,
+                  "frames": 203,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "blade_of_the_ruined_king",
+          "tag": "Shadow Isles · Melee",
+          "headline": "Blade of The Ruined King — Ruined Mist & Crown Mark",
+          "bullets": [
+            "Sweeping Shadow Isles teal sickle trails paired with Viego mist particles and floating Ruined Crown curse marks on hit targets."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Ruined Sickle Combo"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Ruined Sickle Combo",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Mist & Crown"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/blade_of_the_ruined_king-day-v2-s5.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-day-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/blade_of_the_ruined_king-night-v2-s5.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-night-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "ravenous_hydra",
+          "tag": "Crimson Cleave · Melee",
+          "headline": "Ravenous Hydra — 300° Crimson Crescent",
+          "bullets": [
+            "Wide 300-degree crimson crescent smear with lingering embers and radial lifesteal cleave across grouped dummies."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Crimson Crescent"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Crimson Crescent",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Radial Cleave"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/ravenous_hydra-day-v2-s5.mp4",
+                  "poster": "./assets/media/ravenous_hydra-day-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/ravenous_hydra-night-v2-s5.mp4",
+                  "poster": "./assets/media/ravenous_hydra-night-v2-s5-poster.webp",
+                  "durationSec": 3.38,
+                  "fps": 60,
+                  "frames": 203,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "titanic_hydra",
+          "tag": "Earthshaker · Melee",
+          "headline": "Titanic Hydra — Serrated Ground Shockwave",
+          "bullets": [
+            "Heavy ground-hugging serrated shockwave that tears forward through the arena floor with rocky impact debris."
+          ],
+          "wide": false,
+          "category": "Weapon",
+          "updatedAt": "2026-12-20",
+          "version": "v2-s5",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Tectonic Wave"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "Tectonic Wave",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Ground Shockwave"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/titanic_hydra-day-v2-s5.mp4",
+                  "poster": "./assets/media/titanic_hydra-day-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                },
+                "night": {
+                  "mp4": "./assets/media/titanic_hydra-night-v2-s5.mp4",
+                  "poster": "./assets/media/titanic_hydra-night-v2-s5-poster.webp",
+                  "durationSec": 3.4,
+                  "fps": 60,
+                  "frames": 204,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-s5"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "v2-s4",
       "code": "V2-S4",
