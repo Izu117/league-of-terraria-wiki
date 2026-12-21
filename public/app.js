@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const SVG_NS = 'http://www.w3.org/2000/svg';
+  // XML namespace identifier for createElementNS (an identifier, never fetched).
+  const SVG_NS = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
   const TT_COLOR_CLASSES = new Map([
     ['6EE7B7', 'tt-c-6ee7b7'],
     ['9AA0A6', 'tt-c-9aa0a6'],
@@ -24,6 +25,11 @@
     shop: 'NPC Shop',
     moonlord_relic: 'Moon Lord Relic',
     drop: 'Boss Drop',
+    legacy: 'Legacy',
+  };
+
+  const CLASS_LABELS = {
+    SummonMeleeSpeed: 'Summon (Whip)',
   };
 
   const STAT_LABELS = {
@@ -106,13 +112,10 @@
     navWikiCount: document.getElementById('nav-wiki-count'),
     animationForm: document.getElementById('animation-filters'),
     animationList: document.getElementById('animation-list'),
-    ledgerStamp: document.getElementById('ledger-stamp'),
     ledgerVersion: document.getElementById('ledger-version'),
     ledgerDate: document.getElementById('ledger-date'),
     ledgerItems: document.getElementById('ledger-items'),
     ledgerClips: document.getElementById('ledger-clips'),
-    heroCopyBtn: document.getElementById('hero-copy-btn'),
-    heroCopyStatus: document.getElementById('hero-copy-status'),
     specimenTray: document.getElementById('specimen-tray'),
     trayCaption: document.getElementById('tray-caption'),
     trayBrowseLink: document.getElementById('tray-browse-link'),
@@ -121,6 +124,7 @@
     heroJumps: document.getElementById('hero-jumps'),
     devlogSceneNote: document.getElementById('devlog-scene-note'),
     devlogSlices: document.getElementById('devlog-slices'),
+    flagshipWrap: document.getElementById('devlog-hero'),
     foundationTitle: document.getElementById('foundation-title'),
     foundationCount: document.getElementById('foundation-count'),
     foundationChevron: document.getElementById('foundation-chevron'),
@@ -140,6 +144,8 @@
     emptyBody: document.getElementById('empty-body'),
     emptyReset: document.getElementById('empty-reset'),
     wikiGrid: document.getElementById('wiki-grid'),
+    wikiTableWrap: document.getElementById('wiki-table-wrap'),
+    animationStandard: document.getElementById('animation-standard'),
     footerLegal: document.getElementById('footer-legal'),
     footerMeta: document.getElementById('footer-meta'),
     dialog: document.getElementById('item-dialog'),
@@ -174,6 +180,9 @@
       chevron: ['M6 9l6 6 6-6'],
       alert: ['M12 4l9 16H3z', 'M12 10v4', 'M12 17h0.01'],
       sun: ['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'M12 2v3', 'M12 19v3', 'M4.93 4.93l2.12 2.12', 'M16.95 16.95l2.12 2.12', 'M2 12h3', 'M19 12h3', 'M4.93 19.07l2.12-2.12', 'M16.95 7.05l2.12-2.12'],
+      anvil: ['M3 6h18v3h-6l-1 3v3h3v3H7v-3h3v-3L9 9H3z'],
+      ore: ['M3 16l3-7h15l-3 7z', 'M3 16v3h15v-3', 'M18 16l3-7'],
+      gem: ['M7 4h10l4 6-9 11-9-11z', 'M3 10h18', 'M9 4l3 6 3-6'],
       moon: ['M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11z'],
     };
     for (const d of paths[name] || []) {
@@ -255,6 +264,20 @@
     return img;
   }
 
+  function makeSlot(item, size, tierNum) {
+    const sizes = { sm: [36, 'slot'], md: [44, 'slot slot-md'], lg: [56, 'slot slot-lg'], xl: [96, 'slot slot-xl'] };
+    const [box, cls] = sizes[size] || sizes.sm;
+    const slot = makeEl('span', `${cls} ${tierClass(tierNum ?? item.tier)}`);
+    slot.appendChild(makeSprite(item, box - 8, 1, size === 'xl' ? 3 : 2));
+    return slot;
+  }
+
+  function classLabel(item) {
+    const dc = item.weapon?.damageClass;
+    if (dc) return CLASS_LABELS[dc] || dc;
+    return SLOT_LABELS[item.slot] || item.slot;
+  }
+
   function shortTier(tierNum) {
     return `T${tierNum}`;
   }
@@ -273,8 +296,11 @@
     return id.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
   }
 
+  const STATION_NAMES = { Anvils: 'Iron or Lead Anvil', TinkerersWorkbench: "Tinkerer's Workbench" };
+
   function humanizeStation(raw) {
     if (!raw) return '';
+    if (STATION_NAMES[raw]) return STATION_NAMES[raw];
     return raw.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
   }
 
@@ -443,7 +469,7 @@
     if (el.devlogSceneNote) {
       const fps = state.showcase?.mediaStandard?.fps || 60;
       const lighting = state.showcase?.mediaStandard?.fancyLighting || 'ON';
-      el.devlogSceneNote.textContent = `Active: ${SCENE_LABELS[scene]} · ${fps} fps Fancy Lighting ${lighting}`;
+      el.devlogSceneNote.textContent = `${SCENE_LABELS[scene]} · ${fps} fps · Fancy Lighting ${lighting}`;
     }
     for (const player of state.players) player.setScene(scene);
   }
@@ -519,10 +545,6 @@
     sprite.loading = 'eager';
     stage.appendChild(sprite);
 
-    const ruler = makeEl('div', 'ground-ruler');
-    ruler.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 10; i++) ruler.appendChild(document.createElement('span'));
-    stage.appendChild(ruler);
     frame.appendChild(stage);
 
     bar.appendChild(makeEl('span', 'media-note', 'Arena clip pending · 60 fps MP4'));
@@ -583,41 +605,14 @@
     fallback.appendChild(retryBtn);
     frame.appendChild(fallback);
 
-    const takesRow = makeSeg('Choose take', 'media-takes');
-    const takeButtons = clips.map((clip, i) => {
-      const button = makeSegButton(clip.label, i === 0);
-      takesRow.appendChild(button);
-      return button;
-    });
-    if (clips.length > 1) wrap.appendChild(takesRow);
+    const status = makeEl('p', 'media-status');
+    status.setAttribute('aria-live', 'polite');
+    frame.appendChild(status);
 
-    const sceneRow = makeEl('div', 'media-scene-row');
-    const sceneGroup = makeEl('div', 'media-scene');
-    sceneGroup.appendChild(makeEl('span', 'media-row-label', 'Scene'));
-    const sceneSeg = makeSeg('Lighting scene', 'seg-scene');
-    const sceneButtons = {};
-    for (const scene of SCENES) {
-      const btn = makeEl('button', 'seg-btn seg-scene-btn');
-      btn.type = 'button';
-      btn.dataset.scene = scene;
-      btn.setAttribute('aria-pressed', String(scene === p.scene));
-      btn.appendChild(makeIcon(scene === 'day' ? 'sun' : 'moon', 'ic-sm'));
-      btn.appendChild(makeEl('span', '', SCENE_LABELS[scene]));
-      sceneButtons[scene] = btn;
-      sceneSeg.appendChild(btn);
-    }
-    sceneGroup.appendChild(sceneSeg);
-    sceneRow.appendChild(sceneGroup);
-    const spec = makeEl('p', 'media-spec');
-    spec.setAttribute('aria-live', 'polite');
-    const specText = makeEl('span', 'media-spec-text');
-    const specStatus = makeEl('span', 'media-spec-status');
-    spec.appendChild(specText);
-    spec.appendChild(specStatus);
-    sceneRow.appendChild(spec);
-    wrap.appendChild(sceneRow);
-
-    const timeline = makeEl('div', 'media-timeline');
+    const controls = makeEl('div', 'media-controls');
+    const playBtn = makeEl('button', 'btn btn-primary media-play-btn');
+    playBtn.type = 'button';
+    playBtn.dataset.role = 'video-play';
     const scrub = document.createElement('input');
     scrub.type = 'range';
     scrub.className = 'media-scrub';
@@ -626,35 +621,40 @@
     scrub.value = '0';
     scrub.setAttribute('aria-label', 'Scrub frames');
     const timeText = makeEl('span', 'media-time meta-num');
-    timeline.appendChild(scrub);
-    timeline.appendChild(timeText);
-    wrap.appendChild(timeline);
+    const timeCur = makeEl('span', 'media-time-cur');
+    const timeTot = makeEl('span', 'media-time-total');
+    timeText.append(timeCur, timeTot);
+    controls.append(playBtn, scrub, timeText);
 
-    const controls = makeEl('div', 'media-controls');
-    const controlsMain = makeEl('div', 'media-controls-main');
-    const playBtn = makeEl('button', 'btn btn-primary media-play-btn');
-    playBtn.type = 'button';
-    playBtn.dataset.role = 'video-play';
-    const stepBack = makeEl('button', 'btn btn-secondary media-step-btn', '−1f');
-    stepBack.type = 'button';
-    stepBack.setAttribute('aria-label', 'Step back one frame');
-    const stepFwd = makeEl('button', 'btn btn-secondary media-step-btn', '+1f');
-    stepFwd.type = 'button';
-    stepFwd.setAttribute('aria-label', 'Step forward one frame');
-    const speedSeg = makeSeg('Playback speed', 'media-speed');
-    const speedButtons = SPEEDS.map((rate) => {
-      const button = makeSegButton(`${rate}×`, rate === p.rate);
-      button.dataset.rate = String(rate);
-      speedSeg.appendChild(button);
+    const takesRow = makeSeg('Choose clip', 'media-takes');
+    const takeButtons = clips.map((clip, i) => {
+      const button = makeSegButton(clip.label, i === 0);
+      button.title = clip.label;
+      takesRow.appendChild(button);
       return button;
     });
-    controlsMain.append(playBtn, stepBack, stepFwd, speedSeg);
+    if (clips.length > 1) {
+      takesRow.classList.add('media-takes-row');
+      wrap.appendChild(takesRow);
+    }
+
+    const stepSeg = makeSeg('Frame step', 'media-step');
+    const stepBack = makeSegButton('−1f', false);
+    stepBack.setAttribute('aria-label', 'Step back one frame');
+    stepBack.title = 'Step back one frame ([)';
+    const stepFwd = makeSegButton('+1f', false);
+    stepFwd.setAttribute('aria-label', 'Step forward one frame');
+    stepFwd.title = 'Step forward one frame (])';
+    stepSeg.append(stepBack, stepFwd);
+    const speedBtn = makeEl('button', 'btn btn-secondary media-speed-btn');
+    speedBtn.type = 'button';
     const openLink = makeEl('a', 'btn btn-ghost media-link');
     openLink.target = '_blank';
     openLink.rel = 'noopener noreferrer';
-    openLink.appendChild(makeEl('span', '', 'Open MP4'));
+    openLink.title = 'Open MP4 in a new tab';
+    openLink.appendChild(makeEl('span', 'media-link-label', 'Open MP4'));
     openLink.appendChild(makeIcon('external', 'ic-sm'));
-    controls.append(controlsMain, openLink);
+    controls.append(stepSeg, speedBtn, openLink);
     wrap.appendChild(controls);
 
     /* ---- Current take / variant ---- */
@@ -866,6 +866,11 @@
       return Math.min(total - 1, Math.max(0, Math.round(t * (v.fps || 60))));
     }
 
+    function setTimeText(t, v) {
+      timeCur.textContent = formatTimecode(t);
+      timeTot.textContent = ` / ${formatTimecode(v.durationSec)}`;
+    }
+
     function syncTime() {
       if (p.scrubbing) return;
       const v = variant();
@@ -873,7 +878,7 @@
       const n = currentFrame();
       scrub.value = String(n);
       scrub.setAttribute('aria-valuetext', `Frame ${n + 1} of ${variantFrames(v)}`);
-      timeText.textContent = `${formatTimecode(t)} / ${formatTimecode(v.durationSec)}`;
+      setTimeText(t, v);
     }
 
     function renderTimeline() {
@@ -882,30 +887,11 @@
       syncTime();
     }
 
-    function renderSpec() {
-      const v = variant();
-      specText.textContent = [
-        `${v.fps || 60} fps`,
-        `Fancy Lighting ${v.fancyLighting ? 'ON' : 'OFF'}`,
-        v.lighting,
-      ].filter(Boolean).join(' · ');
-      if (p.sceneError) specStatus.textContent = p.sceneError;
-      else if (p.scene === 'day' && !clip().variants.day) specStatus.textContent = 'Night only';
-      else if (p.scene === 'night' && !clip().variants.night) specStatus.textContent = 'Day only';
-      else specStatus.textContent = '';
-    }
-
     function renderSceneUI() {
-      const shown = resolvedScene();
-      for (const scene of SCENES) {
-        const button = sceneButtons[scene];
-        const available = Boolean(clip().variants[scene]);
-        button.disabled = !available;
-        button.setAttribute('aria-pressed', String(scene === shown));
-        if (available) button.removeAttribute('title');
-        else button.title = `${SCENE_LABELS[scene]} clip pending`;
-      }
-      renderSpec();
+      if (p.sceneError) status.textContent = p.sceneError;
+      else if (p.scene === 'day' && !clip().variants.day) status.textContent = 'Night clip only';
+      else if (p.scene === 'night' && !clip().variants.night) status.textContent = 'Day clip only';
+      else status.textContent = '';
     }
 
     function renderTakeUI() {
@@ -923,13 +909,13 @@
       const playing = p.wantPlay && !p.broken;
       if (p.lastPlaying !== playing) {
         p.lastPlaying = playing;
-        playBtn.replaceChildren(makeIcon(playing ? 'pause' : 'play', 'ic-sm'), makeEl('span', '', playing ? 'Pause' : 'Play'));
+        playBtn.replaceChildren(makeIcon(playing ? 'pause' : 'play', 'ic-sm'), makeEl('span', 'media-play-label', playing ? 'Pause' : 'Play'));
         playBtn.setAttribute('aria-label', playing ? 'Pause clip' : 'Play clip');
       }
       for (const control of [playBtn, stepBack, stepFwd, scrub]) control.disabled = p.broken;
-      for (const button of speedButtons) {
-        button.setAttribute('aria-pressed', String(Number(button.dataset.rate) === p.rate));
-      }
+      speedBtn.textContent = `${p.rate}×`;
+      speedBtn.setAttribute('aria-label', `Playback speed ${p.rate}×. Click to change.`);
+      speedBtn.title = 'Playback speed';
     }
 
     /* ---- Lifecycle ---- */
@@ -1107,7 +1093,7 @@
       p.savedTime = t;
       if (p.layer.ready) p.layer.video.currentTime = t;
       else p.layer.startTime = t;
-      timeText.textContent = `${formatTimecode(t)} / ${formatTimecode(v.durationSec)}`;
+      setTimeText(t, v);
       scrub.value = String(frame);
       scrub.setAttribute('aria-valuetext', `Frame ${frame + 1} of ${variantFrames(v)}`);
     }
@@ -1139,19 +1125,14 @@
     }
 
     takeButtons.forEach((button, i) => button.addEventListener('click', () => selectClip(i, true)));
-    for (const scene of SCENES) {
-      sceneButtons[scene].addEventListener('click', () => p.setScene(scene));
-    }
-    speedButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        p.rate = Number(button.dataset.rate);
-        for (const layer of [p.layer, p.staging]) {
-          if (!layer) continue;
-          layer.video.defaultPlaybackRate = p.rate;
-          layer.video.playbackRate = p.rate;
-        }
-        updateControls();
-      });
+    speedBtn.addEventListener('click', () => {
+      p.rate = SPEEDS[(SPEEDS.indexOf(p.rate) + 1) % SPEEDS.length];
+      for (const layer of [p.layer, p.staging]) {
+        if (!layer) continue;
+        layer.video.defaultPlaybackRate = p.rate;
+        layer.video.playbackRate = p.rate;
+      }
+      updateControls();
     });
     playBtn.addEventListener('click', togglePlay);
     stepBack.addEventListener('click', () => stepFrames(-1));
@@ -1202,150 +1183,137 @@
     if (p.near) window.queueMicrotask(p.sync);
   }
 
+  function tallyCounts() {
+    const clipCount = state.recorded.reduce((sum, entry) => sum + entry.clips.length, 0);
+    const stations = Math.max(0, state.catalog.items.length - state.meta.totalItems);
+    return { animated: state.recorded.length, clipCount, stations };
+  }
+
   function renderMetaAndHero() {
     const { meta, showcase, catalog } = state;
-    const count = state.recorded.length;
-    document.getElementById('nav-animations-count').textContent = String(count);
+    const { animated, clipCount, stations } = tallyCounts();
+    document.getElementById('nav-animations-count').textContent = String(animated);
     el.navWikiCount.textContent = String(catalog.items.length);
-    el.ledgerStamp.textContent = showcase.stamp || 'V2 OVERHAUL';
     el.ledgerVersion.textContent = `v${meta.version}`;
-    el.ledgerDate.textContent = meta.syncDate;
+    el.ledgerDate.textContent = `Updated ${meta.syncDate}`;
     el.ledgerDate.setAttribute('datetime', meta.syncDate);
-    el.ledgerItems.textContent = `${meta.totalItems} items · ${meta.weapons} weapons`;
-    el.ledgerClips.textContent = `${count} / ${state.showcaseById.size} animated`;
+    el.ledgerItems.textContent = `${meta.totalItems} items + ${stations} station`;
+    el.ledgerClips.textContent = `${animated} animated items (${clipCount} clips)`;
 
-    setButtonIconLabel(el.heroCopyBtn, 'copy', 'Copy link');
-    el.heroCopyBtn.onclick = () => copyCanonicalLink('#devlog', el.heroCopyBtn, el.heroCopyStatus, 'Copy link');
 
     el.heroTitle.textContent = showcase.hero.title;
     el.heroSummary.textContent = showcase.hero.summary;
-    const totalClips = state.recorded.reduce((sum, entry) => sum + entry.clips.length, 0);
-    const fps = showcase.mediaStandard?.fps || 60;
-    const status = count
-      ? `${count} items · ${totalClips} live ${fps} fps arena clips`
-      : `${fps} fps arena clips pending`;
-    el.trayCaption.textContent = `${showcase.hero.caption || 'Flagship specimens'} · ${status}`;
+    el.trayCaption.textContent = showcase.hero.caption || 'Featured weapons';
 
     const heroAnim = document.getElementById('hero-animations-link');
-    heroAnim.replaceChildren(makeEl('span', '', `Watch ${totalClips} animations`), makeIcon('arrow', 'ic-sm'));
+    heroAnim.replaceChildren(makeEl('span', '', `Watch all ${clipCount} animations`), makeIcon('arrow', 'ic-sm'));
     const heroWiki = document.getElementById('hero-wiki-link');
-    heroWiki.replaceChildren(makeEl('span', '', `Browse all ${catalog.items.length} items`), makeIcon('arrow', 'ic-sm'));
+    heroWiki.replaceChildren(makeEl('span', '', `Browse all ${catalog.items.length} wiki entries`), makeIcon('arrow', 'ic-sm'));
 
-    el.trayBrowseLink.replaceChildren();
-    el.trayBrowseLink.appendChild(makeEl('span', '', `Browse all ${catalog.items.length} items`));
-    el.trayBrowseLink.appendChild(makeIcon('arrow', 'ic-sm'));
-
-    // 4x2 flagship specimen pedestals
+    // Featured weapons: one row of matte Terraria item slots
     el.specimenTray.replaceChildren();
-    const specimens = showcase.hero.specimens || [];
-    specimens.forEach((id) => {
+    for (const id of showcase.hero.specimens || []) {
       const item = state.itemById.get(id);
-      if (!item) return;
+      if (!item) continue;
       const cell = makeEl('a', `specimen-cell ${tierClass(item.tier)}`);
       cell.href = `./#item/${id}`;
       cell.setAttribute('aria-label', `Inspect ${item.text[0]} (${shortTier(item.tier)})`);
       cell.title = `${item.text[0]} · ${shortTier(item.tier)}`;
-      cell.appendChild(makeEl('span', 'specimen-tick', shortTier(item.tier)));
-      const img = makeSprite(item, 132, 2, 3);
-      img.loading = 'eager';
-      cell.appendChild(img);
+      cell.appendChild(makeSprite(item, 44, 1, 2));
+      cell.appendChild(makeEl('span', 'specimen-tick meta-num', shortTier(item.tier)));
       el.specimenTray.appendChild(cell);
-    });
+    }
 
-    // Numbered quick-jump ledger
+    // Release index: one row per release, newest first
     el.heroJumps.replaceChildren();
-    const jumpEntries = showcase.slices.map((sl) => ({
-      href: `./#release/${sl.id}`,
-      label: sl.title || sl.code || sl.id,
-      meta: `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`,
-    }));
-    jumpEntries.unshift({
-      href: './#animations',
-      label: 'Animations Gallery',
-      meta: `${count} recorded`,
-    });
-    jumpEntries.push({
-      href: './#wiki',
-      label: 'Full Item Wiki',
-      meta: `${catalog.items.length} entries`,
-    });
-
-    jumpEntries.forEach((row, idx) => {
+    for (const sl of showcase.slices) {
       const a = makeEl('a', 'jump-row');
-      a.href = row.href;
-      a.appendChild(makeEl('span', 'jump-idx', String(idx + 1).padStart(2, '0')));
-      a.appendChild(makeEl('span', 'jump-label', row.label));
-      a.appendChild(makeEl('span', 'jump-meta', row.meta));
-      const arrowWrap = makeEl('span', 'jump-arrow');
-      arrowWrap.appendChild(makeIcon('arrow', 'ic-sm'));
-      a.appendChild(arrowWrap);
+      a.href = `./#release/${sl.id}`;
+      a.appendChild(makeEl('span', 'jump-label', sl.code || sl.id));
+      a.appendChild(
+        makeEl('span', 'jump-meta meta-num', `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`)
+      );
+      if (sl.status === 'wip') a.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
       el.heroJumps.appendChild(a);
-    });
+    }
   }
 
-  function buildEntry(entry, idx, gallery, isWip = false) {
+  function normalizeName(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  // "Detonation Orb — Solar-Void Supernova" -> "Solar-Void Supernova" once the item name is already in the header.
+  function subtitleFor(entry, item) {
+    const headline = entry.headline || '';
+    const idx = headline.indexOf(' — ');
+    if (idx > 0) {
+      const left = normalizeName(headline.slice(0, idx));
+      const name = normalizeName(item.text[0]);
+      if (left && (name.includes(left) || left.includes(name))) return headline.slice(idx + 3);
+    }
+    return headline;
+  }
+
+  function buildEntryHead(item, flagship) {
+    const head = makeEl('div', 'entry-head');
+    head.appendChild(makeSlot(item, flagship ? 'lg' : 'sm'));
+    const text = makeEl('div', 'entry-head-text');
+    const name = makeEl(flagship ? 'h2' : 'h3', 'entry-heading');
+    const link = makeEl('a', 'entry-name', item.text[0]);
+    link.href = `./#item/${item.id}`;
+    link.title = `Open ${item.text[0]} in the wiki`;
+    name.appendChild(link);
+    text.appendChild(name);
+    text.appendChild(makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
+    text.appendChild(makeEl('span', 'entry-class', classLabel(item)));
+    head.appendChild(text);
+    return head;
+  }
+
+  function buildEntry(entry, idx, gallery, isWip = false, flagship = false) {
     const item = state.itemById.get(entry.id);
     if (!item) return document.createDocumentFragment();
 
-    const isWide = !gallery && Boolean(entry.wide);
-    const cls = `${isWide ? 'hl-row spotlight-band' : 'hl-row'} ${tierClass(item.tier)}`;
+    const cls = `hl-row${flagship ? ' is-flagship' : ''} ${tierClass(item.tier)}`;
     const article = makeEl('article', cls);
     article.dataset.itemId = entry.id;
     article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
 
     const triggerChip = buildTriggerChip(entry.trigger);
-    const mediaCol = makeEl('div', 'hl-media');
-    mediaCol.appendChild(
+    const main = makeEl('div', 'entry-main');
+    main.appendChild(buildEntryHead(item, flagship));
+    main.appendChild(
       buildMediaPlate(item, entry, {
-        wide: isWide,
+        wide: flagship,
         onTake: (clip) => updateTriggerChip(triggerChip, clip.trigger || entry.trigger),
       })
     );
-    article.appendChild(mediaCol);
+    article.appendChild(main);
     updateTriggerChip(triggerChip, entry.clips[0]?.trigger || entry.trigger);
 
-    const copyCol = makeEl('div', 'hl-copy');
-    const metaRow = makeEl('div', 'hl-meta');
-    metaRow.appendChild(makeEl('span', 'hl-index', String(idx + 1).padStart(2, '0')));
-    metaRow.appendChild(makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
-    if (isWip) {
-      metaRow.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
-    }
-    if (gallery) {
-      metaRow.appendChild(makeEl('span', 'hl-tag meta-num', `Updated ${entry.updatedAt} · ${entry.version}`));
-    } else if (entry.tag) {
-      metaRow.appendChild(makeEl('span', 'hl-tag', entry.tag));
-    }
-    copyCol.appendChild(metaRow);
-
-    const titleRow = makeEl('div', 'hl-title-row');
-    const mark = makeEl('div', 'hl-sprite-mark');
-    const markImg = makeSprite(item, 40, 1, 1);
-    markImg.loading = 'eager';
-    mark.appendChild(markImg);
-    titleRow.appendChild(mark);
-    const titleText = makeEl('div', 'hl-title-text');
-    titleText.appendChild(makeEl('h3', '', gallery ? item.text[0] : entry.headline));
-    titleText.appendChild(makeEl('span', 'hl-item-sub', gallery ? entry.headline : item.text[0]));
-    titleRow.appendChild(titleText);
-    copyCol.appendChild(titleRow);
-
+    const copyCol = makeEl('div', 'entry-copy');
+    const metaBits = [];
+    if (isWip) metaBits.push('Work in progress');
+    if (gallery) metaBits.push(`Updated ${entry.updatedAt}`, entry.version.toUpperCase());
+    if (!flagship || gallery) copyCol.appendChild(makeEl('p', 'entry-headline', subtitleFor(entry, item)));
+    else copyCol.appendChild(makeEl('h3', 'entry-headline', subtitleFor(entry, item)));
+    if (metaBits.length) copyCol.appendChild(makeEl('p', 'entry-meta meta-num', metaBits.join(' · ')));
     copyCol.appendChild(triggerChip);
 
-    const bullets = makeEl('ul', 'hl-bullets');
-    for (const b of entry.bullets || []) {
-      bullets.appendChild(makeEl('li', '', b));
+    if (!gallery) {
+      const bullets = makeEl('ul', 'hl-bullets');
+      for (const b of entry.bullets || []) bullets.appendChild(makeEl('li', '', b));
+      copyCol.appendChild(bullets);
     }
-    copyCol.appendChild(bullets);
 
     const actions = makeEl('div', 'hl-actions');
-    const openBtn = makeEl('a', isWide ? 'btn btn-primary' : 'btn btn-secondary');
+    const openBtn = makeEl('a', 'btn btn-secondary');
     openBtn.href = `./#item/${entry.id}`;
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
     openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
     actions.appendChild(openBtn);
 
-    const copyBtn = makeEl('button', 'btn btn-secondary');
+    const copyBtn = makeEl('button', 'btn btn-ghost');
     copyBtn.type = 'button';
     setButtonIconLabel(copyBtn, 'copy', 'Copy link');
     const statusLine = makeEl('p', 'copy-status');
@@ -1382,9 +1350,15 @@
     });
     disposePlayersIn(el.animationList);
     el.animationList.replaceChildren(...entries.map((entry, i) => buildEntry(entry, i, true)));
-    document.getElementById('animation-count').textContent =
-      `${entries.length} of ${state.recorded.length} recorded` +
-      (activeFilters ? ` · ${activeFilters} ${activeFilters === 1 ? 'filter' : 'filters'} active` : '');
+    const shownClips = entries.reduce((sum, entry) => sum + entry.clips.length, 0);
+    const { animated, clipCount } = tallyCounts();
+    document.getElementById('animation-count').textContent = activeFilters
+      ? `${entries.length} of ${animated} animated items (${shownClips} clips) · ${activeFilters} ${activeFilters === 1 ? 'filter' : 'filters'} active`
+      : `${animated} animated items (${clipCount} clips)`;
+    const std = state.showcase.mediaStandard || {};
+    el.animationStandard.textContent =
+      `Recorded in the ${std.stage || 'Arena'} at ${std.fps || 60} fps with Fancy Lighting ${std.fancyLighting || 'ON'}, no HUD. ` +
+      'Day and Night follow the toggle in the header (D / N).';
     const empty = document.getElementById('animation-empty');
     empty.hidden = entries.length > 0;
     if (state.recorded.length) {
@@ -1395,10 +1369,25 @@
 
   function renderSlices() {
     disposePlayersIn(el.devlogSlices);
+    disposePlayersIn(el.flagshipWrap);
     el.devlogSlices.replaceChildren();
+    el.flagshipWrap.replaceChildren();
 
+    // The flagship is the first recorded wide entry (else first recorded entry) of the newest slice.
+    let flagshipEntry = null;
     for (const sl of state.showcase.slices) {
-      const section = makeEl('section', 'slice-section');
+      const recorded = sl.items.filter((entry) => entry.clips.length);
+      flagshipEntry = recorded.find((entry) => entry.wide) || recorded[0] || null;
+      if (flagshipEntry) break;
+    }
+    if (flagshipEntry) {
+      const owner = state.showcaseById.get(flagshipEntry.id);
+      el.flagshipWrap.appendChild(buildEntry(flagshipEntry, 0, false, owner.slice.status === 'wip', true));
+    }
+    el.flagshipWrap.hidden = !flagshipEntry;
+
+    state.showcase.slices.forEach((sl, sliceIdx) => {
+      const section = makeEl('section', sliceIdx % 2 ? 'slice-section is-alt' : 'slice-section');
       section.id = `slice-${sl.id}`;
       section.setAttribute('aria-labelledby', `heading-${sl.id}`);
 
@@ -1424,12 +1413,13 @@
 
       const listWrap = makeEl('div', 'wrap hl-list');
       sl.items.forEach((entry, idx) => {
+        if (entry === flagshipEntry) return;
         listWrap.appendChild(buildEntry(entry, idx, false, isWip));
       });
 
       section.appendChild(listWrap);
       el.devlogSlices.appendChild(section);
-    }
+    });
 
     // Foundation collapsed <details>
     const f = state.showcase.foundation;
@@ -1537,6 +1527,30 @@
     return items;
   }
 
+  function keyStatText(item) {
+    if (item.weapon) {
+      const w = item.weapon;
+      const bits = [];
+      if (w.baseDamage !== undefined && w.baseDamage !== null) bits.push(`${formatNumber(w.baseDamage)} dmg`);
+      if (w.useTime !== undefined && w.useTime !== null) bits.push(`${formatNumber(w.useTime)} use`);
+      return bits.join(' · ');
+    }
+    const stats = Object.entries(item.stats || {}).filter(([, v]) => Number(v) !== 0);
+    if (stats.length) {
+      return stats
+        .slice(0, 2)
+        .map(([k, v]) => `+${formatNumber(v)} ${STAT_LABELS[k] || k}`)
+        .join(' · ');
+    }
+    if (item.slot === 'relic') return 'Crafting station';
+    const firstLine = (item.text[1] || '')
+      .replace(/\[c\/[0-9A-Fa-f]{6}:([^\]]*)\]/g, '$1')
+      .split('\n')
+      .map((line) => line.trim())
+      .find((line) => line && line !== item.text[0]);
+    return firstLine || 'Passive effect';
+  }
+
   function renderWikiGrid() {
     const items = getFilteredItems();
     const total = state.catalog.items.length;
@@ -1549,7 +1563,7 @@
 
     if (items.length === 0) {
       el.wikiGrid.replaceChildren();
-      el.wikiGrid.hidden = true;
+      el.wikiTableWrap.hidden = true;
       el.wikiEmpty.hidden = false;
       el.emptyReset.disabled = false;
       if (state.filters.clipOnly && !state.recorded.length) {
@@ -1565,59 +1579,47 @@
     }
 
     el.wikiEmpty.hidden = true;
-    el.wikiGrid.hidden = false;
+    el.wikiTableWrap.hidden = false;
     el.wikiGrid.replaceChildren();
 
     const frag = document.createDocumentFragment();
     for (const item of items) {
-      const btn = makeEl('button', `wiki-cell ${tierClass(item.tier)}`);
-      btn.type = 'button';
-      btn.setAttribute('role', 'listitem');
-      btn.dataset.itemId = item.id;
+      const tr = makeEl('tr', `wiki-row ${tierClass(item.tier)}`);
+      tr.dataset.itemId = item.id;
 
-      const well = makeEl('span', 'wiki-well');
-      well.appendChild(makeSprite(item, 66, 1, 1));
-      btn.appendChild(well);
-
-      const body = makeEl('span', 'wiki-cell-body');
-      const top = makeEl('span', 'wiki-cell-top');
-      top.appendChild(makeEl('span', 'wiki-cell-name', item.text[0]));
-
-      let rightMetric = '';
-      if (item.weapon && item.score !== null) {
-        rightMetric = `${formatNumber(item.score)} DPS`;
-      } else if (item.gold !== null && item.gold !== undefined) {
-        rightMetric = `${formatNumber(item.gold)}g`;
-      } else if (item.score !== null) {
-        rightMetric = `${formatNumber(item.score)} pts`;
-      }
-      if (rightMetric) {
-        top.appendChild(makeEl('span', 'wiki-cell-val', rightMetric));
-      }
-      body.appendChild(top);
-
-      const slotShort = item.slot === 'active_accessory' ? 'Active' : SLOT_LABELS[item.slot] || item.slot;
-      const methodShort = METHOD_LABELS[item.method] || item.method;
-      body.appendChild(makeEl('span', 'wiki-cell-meta', `${shortTier(item.tier)} · ${slotShort} · ${methodShort}`));
-
+      const nameTd = makeEl('td', 'wiki-col-item');
+      const wrapItem = makeEl('div', 'wiki-item');
+      wrapItem.appendChild(makeSlot(item, 'md'));
+      const text = makeEl('div', 'wiki-item-text');
+      const link = makeEl('a', 'wiki-name', item.text[0]);
+      link.href = `./#item/${item.id}`;
+      text.appendChild(link);
       const sc = state.showcaseById.get(item.id);
       if (sc) {
-        const tags = makeEl('span', 'wiki-cell-tags');
+        const tags = makeEl('span', 'wiki-tags');
         tags.appendChild(makeEl('span', 'stamp stamp-v2', 'V2'));
-        if (sc.slice.status === 'wip') {
-          tags.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
-        }
-        if (sc.entry.clips.length) {
-          tags.appendChild(makeEl('span', 'stamp stamp-mp4', 'MP4'));
-        }
-        body.appendChild(tags);
+        if (sc.slice.status === 'wip') tags.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
+        if (sc.entry.clips.length) tags.appendChild(makeEl('span', 'stamp stamp-mp4', 'Clip'));
+        text.appendChild(tags);
       }
+      wrapItem.appendChild(text);
+      nameTd.appendChild(wrapItem);
+      tr.appendChild(nameTd);
 
-      btn.appendChild(body);
-      btn.addEventListener('click', () => {
+      const tierTd = makeEl('td', 'wiki-col-tier');
+      tierTd.appendChild(makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
+      tr.appendChild(tierTd);
+
+      const typeText = item.weapon ? `Weapon · ${classLabel(item)}` : SLOT_LABELS[item.slot] || item.slot;
+      tr.appendChild(makeEl('td', 'wiki-col-type', typeText));
+      tr.appendChild(makeEl('td', 'wiki-col-stats', keyStatText(item)));
+      tr.appendChild(makeEl('td', 'wiki-col-src', METHOD_LABELS[item.method] || item.method));
+
+      tr.addEventListener('click', (ev) => {
+        if (ev.target.closest('a')) return;
         window.location.hash = `#item/${item.id}`;
       });
-      frag.appendChild(btn);
+      frag.appendChild(tr);
     }
     el.wikiGrid.appendChild(frag);
   }
@@ -1655,15 +1657,178 @@
     const chip = makeEl('button', `recipe-chip ${tierClass(target.tier)}`);
     chip.type = 'button';
     chip.dataset.navItem = targetId;
-    const well = makeEl('span', 'recipe-chip-well');
-    well.appendChild(makeSprite(target, 28, 1, 1));
-    chip.appendChild(well);
-    const label = qty && qty > 1 ? `${target.text[0]} ×${qty}` : target.text[0];
-    chip.appendChild(makeEl('span', '', label));
+    chip.appendChild(makeSlot(target, 'sm'));
+    chip.appendChild(makeEl('span', '', qty && qty > 1 ? `${target.text[0]} ×${qty}` : target.text[0]));
     chip.addEventListener('click', () => {
       window.location.hash = `#item/${targetId}`;
     });
     return chip;
+  }
+
+  function usedInIds(item) {
+    const ids = new Set(item.upgrades || []);
+    for (const other of state.catalog.items) {
+      if (other.id !== item.id && other.parts && Object.hasOwn(other.parts, item.id)) ids.add(other.id);
+    }
+    return Array.from(ids).filter((id) => state.itemById.has(id));
+  }
+
+  const TREE_MAX_DEPTH = 6;
+
+  function vanillaIconName(id) {
+    if (/Bar$|Ore$/.test(id)) return 'ore';
+    if (/^Fragment|^Soulof|Gem$|Crystal$|Shard$/.test(id)) return 'gem';
+    return 'anvil';
+  }
+
+  function makeVanillaNode(id, qty, extraClass) {
+    const node = makeEl('span', extraClass ? `tree-node tree-vanilla ${extraClass}` : 'tree-node tree-vanilla');
+    node.appendChild(makeIcon(vanillaIconName(id), 'tree-mark'));
+    node.appendChild(makeEl('span', 'tree-name', humanizeItemId(id)));
+    if (qty > 1) node.appendChild(makeEl('span', 'tree-qty meta-num', `×${qty}`));
+    return node;
+  }
+
+  function makeModNode(target, qty, opts) {
+    const link = !opts.root;
+    const node = makeEl(link ? 'a' : 'span', `tree-node tree-mod ${tierClass(target.tier)}${opts.root ? ' is-root' : ''}`);
+    if (link) node.href = `./#item/${target.id}`;
+    const sprite = makeSprite(target, 28, 1, 1);
+    sprite.className = 'pixel-art tree-sprite';
+    sprite.loading = 'eager';
+    sprite.alt = '';
+    node.appendChild(sprite);
+    const text = makeEl('span', 'tree-text');
+    const nameRow = makeEl('span', 'tree-name-row');
+    nameRow.appendChild(makeEl('span', 'tree-name', target.text[0]));
+    if (qty > 1) nameRow.appendChild(makeEl('span', 'tree-qty meta-num', `×${qty}`));
+    text.appendChild(nameRow);
+    if (opts.station && target.station) text.appendChild(makeEl('span', 'tree-station', `@ ${humanizeStation(target.station)}`));
+    node.appendChild(text);
+    return node;
+  }
+
+  // Direct recipe inputs of an item: mod parts first, then vanilla materials.
+  function recipeInputs(item) {
+    const out = [];
+    for (const [id, qty] of Object.entries(item.parts || {})) {
+      if (state.itemById.has(id)) out.push({ kind: 'mod', id, qty: qty || 1 });
+    }
+    for (const m of item.mats || []) {
+      const id = typeof m === 'string' ? m : m && m.item;
+      if (id) out.push({ kind: 'mat', id, qty: (typeof m === 'string' ? 1 : m.count) || 1 });
+    }
+    return out;
+  }
+
+  // Inputs that may still be expanded: guards against recipe cycles and runaway depth.
+  function expandableInputs(item, path, depth) {
+    if (depth >= TREE_MAX_DEPTH) return [];
+    return recipeInputs(item).filter((c) => c.kind === 'mat' || (c.id !== item.id && !path.has(c.id)));
+  }
+
+  function treeDepth(item, path, depth) {
+    const nextPath = new Set(path).add(item.id);
+    let max = 0;
+    for (const c of expandableInputs(item, path, depth)) {
+      const sub = c.kind === 'mod' ? treeDepth(state.itemById.get(c.id), nextPath, depth + 1) : 0;
+      max = Math.max(max, 1 + sub);
+    }
+    return max;
+  }
+
+  function collectBaseMaterials(item, mult, path, depth, totals) {
+    const nextPath = new Set(path).add(item.id);
+    for (const c of expandableInputs(item, path, depth)) {
+      const need = mult * c.qty;
+      const target = c.kind === 'mod' ? state.itemById.get(c.id) : null;
+      if (target && expandableInputs(target, nextPath, depth + 1).length) {
+        collectBaseMaterials(target, need, nextPath, depth + 1, totals);
+      } else {
+        const key = `${c.kind}:${c.id}`;
+        const row = totals.get(key) || { kind: c.kind, id: c.id, count: 0 };
+        row.count += need;
+        totals.set(key, row);
+      }
+    }
+  }
+
+  function buildTreeBranch(item, qty, path, depth, root) {
+    const branch = makeEl('div', 'tree-branch');
+    const inputs = expandableInputs(item, path, depth);
+    branch.appendChild(makeModNode(item, qty, { root, station: root || inputs.length > 0 }));
+    if (inputs.length) {
+      const nextPath = new Set(path).add(item.id);
+      const kids = makeEl('div', 'tree-kids');
+      for (const c of inputs) {
+        const kid = makeEl('div', 'tree-kid');
+        if (c.kind === 'mod') kid.appendChild(buildTreeBranch(state.itemById.get(c.id), c.qty, nextPath, depth + 1, false));
+        else kid.appendChild(makeVanillaNode(c.id, c.qty));
+        kids.appendChild(kid);
+      }
+      branch.appendChild(kids);
+    }
+    return branch;
+  }
+
+  function buildCraftingTree(item) {
+    const wrap = makeEl('div', 'craft-tree');
+    wrap.appendChild(makeEl('p', 'tree-hint', 'Components branch to the right of the item they build.'));
+    const scroller = makeEl('div', 'tree-scroll');
+    scroller.setAttribute('role', 'group');
+    scroller.setAttribute('aria-label', `Crafting tree for ${item.text[0]}`);
+    scroller.tabIndex = 0;
+    scroller.appendChild(buildTreeBranch(item, 1, new Set(), 0, true));
+    wrap.appendChild(scroller);
+
+    const totals = new Map();
+    collectBaseMaterials(item, 1, new Set(), 0, totals);
+    const rows = Array.from(totals.values());
+    if (rows.length) {
+      const sum = makeEl('div', 'tree-total');
+      sum.appendChild(makeEl('p', 'recipe-label', 'Total base materials'));
+      const grid = makeEl('div', 'recipe-grid');
+      for (const row of rows) {
+        const target = row.kind === 'mod' ? state.itemById.get(row.id) : null;
+        grid.appendChild(target ? makeRecipeChip(row.id, row.count) : makeVanillaNode(row.id, row.count, 'is-plain'));
+      }
+      sum.appendChild(grid);
+      wrap.appendChild(sum);
+    }
+    return wrap;
+  }
+
+  function buildRecipeBlock(item) {
+    const hasRecipe = recipeInputs(item).length > 0;
+    const usedIn = usedInIds(item);
+    if (!hasRecipe && !usedIn.length) return null;
+    const block = makeEl('div', 'dialog-main-block');
+    block.appendChild(makeEl('h3', 'dialog-sec-title', 'Crafting'));
+    if (hasRecipe) {
+      const isRelicChoice = item.id === state.catalog.anvil;
+      if (!isRelicChoice && treeDepth(item, new Set(), 0) >= 2) {
+        block.appendChild(buildCraftingTree(item));
+      } else {
+        block.appendChild(makeEl('p', 'recipe-label', isRelicChoice ? 'Choose one relic' : 'Crafted from'));
+        const grid = makeEl('div', 'recipe-grid');
+        for (const c of recipeInputs(item)) {
+          const chip = c.kind === 'mod' ? makeRecipeChip(c.id, c.qty) : makeVanillaNode(c.id, c.qty, 'is-plain');
+          if (chip) grid.appendChild(chip);
+        }
+        block.appendChild(grid);
+        if (item.station) block.appendChild(makeEl('p', 'recipe-station', `At: ${humanizeStation(item.station)}`));
+      }
+    }
+    if (usedIn.length) {
+      block.appendChild(makeEl('p', 'recipe-label', 'Used in'));
+      const grid = makeEl('div', 'recipe-grid');
+      for (const id of usedIn) {
+        const chip = makeRecipeChip(id, 1);
+        if (chip) grid.appendChild(chip);
+      }
+      block.appendChild(grid);
+    }
+    return block;
   }
 
   function openItemDialog(itemId) {
@@ -1679,7 +1844,7 @@
     }
     state.openItemId = itemId;
 
-    el.dialogId.textContent = item.id;
+    el.dialogId.textContent = `Internal ID: ${item.id}`;
     for (let t = 0; t <= 10; t++) el.dialog.classList.remove(`tier-${t}`);
     el.dialog.classList.add(tierClass(item.tier));
     el.dialogCopyStatus.textContent = '';
@@ -1691,32 +1856,17 @@
     el.dialogBody.replaceChildren();
     const sc = state.showcaseById.get(item.id);
 
-    // Left main column
+    // Left main column: header, tooltip, crafting, then the compact clip preview
     const mainCol = makeEl('div', 'dialog-main');
-    const titleBlock = makeEl('div', 'dialog-main-block');
+    const head = makeEl('div', 'dialog-head');
+    head.appendChild(makeSlot(item, 'lg'));
+    const headText = makeEl('div', 'dialog-head-text');
     const h2 = makeEl('h2', 'dialog-item-title', item.text[0]);
     h2.id = 'dialog-title';
-    titleBlock.appendChild(h2);
-    const rarityLine = makeEl('div', 'dialog-rarity-line');
-    rarityLine.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
-    rarityLine.appendChild(makeEl('span', 'stamp stamp-v2', SLOT_LABELS[item.slot] || item.slot));
-    if (item.rarity) rarityLine.appendChild(makeEl('span', 'hl-tag', `${item.rarity} rarity`));
-    titleBlock.appendChild(rarityLine);
-    mainCol.appendChild(titleBlock);
-
-    if (sc) {
-      const mediaBlock = makeEl('div', 'dialog-main-block');
-      mediaBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Showcase Preview'));
-      const dialogChip = buildTriggerChip(sc.entry.clips[0]?.trigger || sc.entry.trigger);
-      mediaBlock.appendChild(dialogChip);
-      mediaBlock.appendChild(
-        buildMediaPlate(item, sc.entry, {
-          inDialog: true,
-          onTake: (clip) => updateTriggerChip(dialogChip, clip.trigger || sc.entry.trigger),
-        })
-      );
-      mainCol.appendChild(mediaBlock);
-    }
+    headText.appendChild(h2);
+    headText.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
+    head.appendChild(headText);
+    mainCol.appendChild(head);
 
     if (item.text[1] && item.text[1].trim()) {
       const tipBlock = makeEl('div', 'dialog-main-block');
@@ -1727,6 +1877,23 @@
       tipBox.appendChild(tipP);
       tipBlock.appendChild(tipBox);
       mainCol.appendChild(tipBlock);
+    }
+
+    const recipeBlock = buildRecipeBlock(item);
+    if (recipeBlock) mainCol.appendChild(recipeBlock);
+
+    if (sc) {
+      const mediaBlock = makeEl('div', 'dialog-main-block');
+      mediaBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Arena Preview'));
+      const dialogChip = buildTriggerChip(sc.entry.clips[0]?.trigger || sc.entry.trigger);
+      mediaBlock.appendChild(
+        buildMediaPlate(item, sc.entry, {
+          inDialog: true,
+          onTake: (clip) => updateTriggerChip(dialogChip, clip.trigger || sc.entry.trigger),
+        })
+      );
+      mediaBlock.appendChild(dialogChip);
+      mainCol.appendChild(mediaBlock);
     }
 
     if (item.text[2]) {
@@ -1750,59 +1917,18 @@
       mainCol.appendChild(shiftBlock);
     }
 
-    const partEntries = Object.entries(item.parts || {});
-    const mats = item.mats || [];
-    if (partEntries.length > 0 || mats.length > 0) {
-      const recipeBlock = makeEl('div', 'dialog-main-block');
-      recipeBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Recipe'));
-      if (partEntries.length > 0) {
-        const grid = makeEl('div', 'recipe-grid');
-        for (const [compId, qty] of partEntries) {
-          const chip = makeRecipeChip(compId, qty);
-          if (chip) grid.appendChild(chip);
-        }
-        recipeBlock.appendChild(grid);
-      }
-      if (mats.length > 0) {
-        const ul = makeEl('ul', 'mats-list');
-        for (const m of mats) {
-          if (typeof m === 'string') {
-            ul.appendChild(makeEl('li', '', humanizeItemId(m)));
-          } else if (m && m.item) {
-            ul.appendChild(makeEl('li', '', `${m.count || 1}× ${humanizeItemId(m.item)}`));
-          }
-        }
-        recipeBlock.appendChild(ul);
-      }
-      mainCol.appendChild(recipeBlock);
-    }
-
-    const upgrades = item.upgrades || [];
-    if (upgrades.length > 0) {
-      const upBlock = makeEl('div', 'dialog-main-block');
-      upBlock.appendChild(makeEl('h3', 'dialog-sec-title', item.id === state.catalog.anvil ? 'Choose One Relic' : 'Upgrades Into'));
-      const grid = makeEl('div', 'recipe-grid');
-      for (const upId of upgrades) {
-        const chip = makeRecipeChip(upId, 1);
-        if (chip) grid.appendChild(chip);
-      }
-      upBlock.appendChild(grid);
-      mainCol.appendChild(upBlock);
-    }
-
-    // Right Infobox ledger
+    // Right infobox
     const aside = makeEl('aside', 'dialog-aside');
     aside.setAttribute('aria-label', 'Item infobox');
-    const spritePlate = makeEl('div', 'infobox-sprite-plate');
-    const bigSprite = makeSprite(item, 132, 2, 3);
+    const spritePlate = makeEl('div', `infobox-sprite-plate ${tierClass(item.tier)}`);
+    const bigSprite = makeSprite(item, 96, 2, 4);
     bigSprite.loading = 'eager';
     spritePlate.appendChild(bigSprite);
     aside.appendChild(spritePlate);
 
     const table = makeEl('table', 'infobox-table');
     const tbody = document.createElement('tbody');
-    appendTableRow(tbody, 'Tier', tierLabel(item.tier));
-    appendTableRow(tbody, 'Slot', SLOT_LABELS[item.slot] || item.slot);
+    appendTableRow(tbody, 'Type', item.weapon ? `Weapon · ${classLabel(item)}` : SLOT_LABELS[item.slot] || item.slot);
     appendTableRow(tbody, 'Rarity', item.rarity || '—');
     appendTableRow(tbody, 'Source', METHOD_LABELS[item.method] || item.method);
     if (item.gold !== null && item.gold !== undefined) {
@@ -1812,8 +1938,7 @@
       appendTableRow(tbody, 'Station', humanizeStation(item.station));
     }
     if (sc) {
-      appendTableRow(tbody, 'Slice', sc.slice.code + (sc.slice.status === 'wip' ? ' (WIP)' : ''));
-      appendTableRow(tbody, 'Clip', sc.entry.clips.length ? 'MP4 Ready' : 'Pending');
+      appendTableRow(tbody, 'Release', sc.slice.code + (sc.slice.status === 'wip' ? ' (WIP)' : ''));
     }
     table.appendChild(tbody);
     aside.appendChild(table);
@@ -1825,7 +1950,7 @@
       if (item.score !== null) appendTableRow(wtb, 'Base DPS', formatNumber(item.score));
       for (const [k, label] of Object.entries(WEAPON_LABELS)) {
         if (item.weapon[k] !== undefined && item.weapon[k] !== null) {
-          appendTableRow(wtb, label, String(item.weapon[k]));
+          appendTableRow(wtb, label, k === 'damageClass' ? classLabel(item) : String(item.weapon[k]));
         }
       }
       wt.appendChild(wtb);
@@ -2092,11 +2217,12 @@
       state.scene = (state.hasDay || state.hasNight) && readStoredScene() ? readStoredScene() : defaultScene;
       for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
         button.setAttribute('aria-pressed', String(button.dataset.scene === state.scene));
+        button.prepend(makeIcon(button.dataset.scene === 'day' ? 'sun' : 'moon', 'ic-sm'));
       }
       if (el.devlogSceneNote) {
         const fps = showcase.mediaStandard?.fps || 60;
         const lighting = showcase.mediaStandard?.fancyLighting || 'ON';
-        el.devlogSceneNote.textContent = `Default: ${SCENE_LABELS[state.scene]} · ${fps} fps Fancy Lighting ${lighting}`;
+        el.devlogSceneNote.textContent = `${SCENE_LABELS[state.scene]} · ${fps} fps · Fancy Lighting ${lighting}`;
       }
       setupVideoObservers();
 

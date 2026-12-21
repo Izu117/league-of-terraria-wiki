@@ -1,11 +1,10 @@
 """Dedicated League of Terraria Wiki showcase capture harness.
 
-Supports batch recording for both V2-S6A (7 Magic Staves) and V2-S5 (7 Melees)
+Supports V2-S6A, V2-S5 and the optional polish8d37dec batch
 with Day + Night 60fps fullscreen capture, minimap OFF, and per-clip `/lolqa arena`
 + `/lolqa cd` reset so dash/blink weapons never drift away from stationary dummies.
 
-Safety: refuses to kill an already-running tModLoader instance unless --force-kill
-is passed, or waits with --wait-free <seconds> so sibling sessions never collide.
+Safety: waits up to --wait-free seconds for an existing tModLoader to exit.
 """
 from __future__ import annotations
 
@@ -52,6 +51,51 @@ SEQUENCES: dict[str, list[dict]] = {
     ],
 }
 
+# Pin the verified actions here so capture survives cleanup of tmp_live_qa_polish1..5.
+POLISH_BATCH = "polish8d37dec"
+POLISH_HURT = {
+    "ravenous_hydra", "divine_sunderer", "sundered_sky", "aatrox_darkin_blade",
+    "unending_despair", "void_immolation",
+}
+POLISH_SEQUENCES = {
+    "p8_melee": [
+        {"t": 0.6, "op": "move", "rx": 0.75, "ry": 0.5},
+        {"t": 0.8, "op": "click", "rx": 0.75, "ry": 0.5, "hold_ms": 2900},
+    ],
+    "p8_magic": [
+        {"t": 0.6, "op": "move", "rx": 0.75, "ry": 0.5},
+        {"t": 0.8, "op": "click", "rx": 0.75, "ry": 0.5, "hold_ms": 3200},
+    ],
+    "p8_aura": [{"t": 0.1, "op": "move", "rx": 0.72, "ry": 0.5}],
+    "p8_active": [
+        {"t": 0.25, "op": "move", "rx": 0.68, "ry": 0.5},
+        {"t": 0.45, "op": "key", "key": "z"},
+    ],
+    "p8_aatrox": [
+        {"t": 0.15, "op": "move", "rx": 0.68, "ry": 0.5},
+        {"t": 0.25, "op": "click", "button": "right", "rx": 0.68, "ry": 0.5, "hold_ms": 90},
+        {"t": 1.15, "op": "click", "button": "left", "rx": 0.68, "ry": 0.5, "hold_ms": 2800},
+    ],
+    # Standalone transformation from tmp_live_qa_aatrox_pa3.
+    "p8_transform": [{"t": 0.4, "op": "click", "button": "right", "rx": 0.74, "ry": 0.5}],
+    # Polish batches 3/4 reference tmp_live_qa_audit for these two combos.
+    "p8_jhin": [
+        {"t": 0.05, "op": "chat", "text": "/lolqa v2s4"},
+        {"t": 0.45, "op": "click", "button": "left", "rx": 0.72, "ry": 0.5, "hold_ms": 1500},
+        {"t": 2.15, "op": "click", "button": "right", "rx": 0.72, "ry": 0.5, "hold_ms": 90},
+        *[{"t": t, "op": "click", "button": "left", "rx": 0.72, "ry": 0.5, "hold_ms": 90}
+          for t in (2.55, 3.15, 3.75, 4.35)],
+    ],
+    "p8_yasuo": [
+        {"t": 0.25, "op": "click", "button": "left", "rx": 0.68, "ry": 0.5, "hold_ms": 1800},
+        {"t": 2.3, "op": "click", "button": "right", "rx": 0.68, "ry": 0.5, "hold_ms": 90},
+        {"t": 2.45, "op": "click", "button": "left", "rx": 0.68, "ry": 0.5, "hold_ms": 500},
+    ],
+}
+# End the basic attack takes before the first right-click.
+POLISH_SEQUENCES["p8_lotus"] = POLISH_SEQUENCES["p8_jhin"][:2]
+POLISH_SEQUENCES["p8_q123"] = POLISH_SEQUENCES["p8_yasuo"][:1]
+
 # (weapon, clip_id, arena_preset, extra_static_dummies, seconds, seq_kind)
 BATCHES: dict[str, list[tuple[str, str, str, int, float, str]]] = {
     "v2s6a": [
@@ -74,6 +118,27 @@ BATCHES: dict[str, list[tuple[str, str, str, int, float, str]]] = {
         ("blade_of_the_ruined_king", "lmb", "melee_arc", 0, 4.0, "lmb_melee"),
         ("ravenous_hydra", "lmb", "melee_arc", 0, 4.0, "lmb_melee"),
         ("titanic_hydra", "lmb", "melee_arc", 0, 4.0, "lmb_melee"),
+    ],
+    POLISH_BATCH: [
+        ("malignance", "lmb", "ranged_line", 0, 4.2, "p8_magic"),
+        ("infinity_edge", "lmb", "melee_arc", 0, 3.8, "p8_melee"),
+        ("blade_of_the_ruined_king", "lmb", "melee_arc", 0, 3.8, "p8_melee"),
+        ("ravenous_hydra", "lmb", "melee_arc", 0, 3.8, "p8_melee"),
+        ("divine_sunderer", "lmb", "melee_arc", 0, 3.8, "p8_melee"),
+        ("sundered_sky", "lmb", "melee_arc", 0, 3.8, "p8_melee"),
+        ("aatrox_darkin_blade", "ult-q123", "melee_arc", 0, 4.4, "p8_aatrox"),
+        ("aatrox_darkin_blade", "transform", "transform_self", 0, 3.0, "p8_transform"),
+        ("jhin_whisper", "curtain-call", "ranged_line", 0, 5.2, "p8_jhin"),
+        ("jhin_whisper", "lmb-lotus", "ranged_line", 0, 3.0, "p8_lotus"),
+        ("yasuo_steel_tempest", "q123", "melee_arc", 0, 3.8, "p8_q123"),
+        ("yasuo_steel_tempest", "eq3", "dash_active", 0, 3.8, "p8_yasuo"),
+        ("prowlers_claw", "sandswipe", "dash_active", 0, 2.6, "p8_active"),
+        ("black_hole_gauntlet", "event-horizon", "aura_ring", 0, 4.8, "p8_active"),
+        ("unending_despair", "anguish", "aura_ring", 0, 4.8, "p8_aura"),
+        ("void_immolation", "aura", "aura_ring", 0, 2.8, "p8_aura"),
+        ("hollow_radiance", "aura", "aura_ring", 0, 2.6, "p8_aura"),
+        ("frozen_heart", "aura", "aura_ring", 0, 2.6, "p8_aura"),
+        ("sunfire_aegis", "aura", "aura_ring", 0, 2.6, "p8_aura"),
     ],
 }
 
@@ -167,7 +232,10 @@ def main() -> int:
     seq_dir = OUT_ROOT / "_seqs"
     seq_dir.mkdir(parents=True, exist_ok=True)
     seq_paths: dict[str, Path] = {}
-    for name, data in SEQUENCES.items():
+    sequences = SEQUENCES.copy()
+    if POLISH_BATCH in args.batch:
+        sequences.update(POLISH_SEQUENCES)
+    for name, data in sequences.items():
         p = seq_dir / f"{name}.json"
         p.write_text(json.dumps(data), encoding="utf-8")
         seq_paths[name] = p
@@ -254,6 +322,9 @@ def main() -> int:
             time.sleep(0.35)
             game("key", "--key", "1")
             time.sleep(0.25)
+            if batch_name == POLISH_BATCH and weapon in POLISH_HURT:
+                game("chat", "--text", "/lolqa hurt 50")
+                time.sleep(0.35)
             game(
                 "record",
                 "--fps",

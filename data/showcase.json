@@ -3,8 +3,8 @@
   "locale": "en-US",
   "stamp": "V2-S6A",
   "hero": {
-    "title": "Combat VFX & Item Forge Log",
-    "summary": "Field notes from the V2 overhaul of League of Terraria for tModLoader, paired with a synced ledger of all 172 compiled items and the Prismatic Anvil.",
+    "title": "V2 Combat Overhaul Devlog",
+    "summary": "Patch notes and 60 fps arena footage for League of Terraria's V2 overhaul, plus a wiki of all 172 items and the Prismatic Anvil.",
     "specimens": [
       "detonation_orb",
       "everfrost",
@@ -15,7 +15,7 @@
       "jhin_whisper",
       "yasuo_steel_tempest"
     ],
-    "caption": "V2-S5 & V2-S6A flagship specimens"
+    "caption": "Featured weapons from V2-S5 and V2-S6A"
   },
   "mediaStandard": {
     "fps": 60,
@@ -29,16 +29,15 @@
       "id": "v2-s6a",
       "code": "V2-S6A",
       "status": "ready",
-      "summary": "Seven Magic Staves overhauled with Calamity-tier 2x2 VFX, Nano Banana hero sprites, and animated pixelfx impact sheets — all passing blind 8.1–9.2/10 review.",
+      "summary": "Seven magic weapons get new spell effects: stacking orbs that detonate, glacial prisms, storm lightning and creeping cursed fog, each with its own impact visuals.",
       "items": [
         {
           "id": "detonation_orb",
-          "tag": "Supernova · Magic",
-          "headline": "Detonation Orb — Solar-Void Supernova",
+          "tag": "Stacking · Magic",
+          "headline": "Detonation Orb — Stack and Detonate",
           "bullets": [
-            "Stacks luminous arcane orbs onto enemies with rapid LMB casts, building volatile rings around every hit target.",
-            "RMB detonates all stored stacks simultaneously in a Calamity-scale supernova burst with radial shockwaves and starlight shards.",
-            "Blind VFX review: 8.8 LMB / 9.2 RMB (GO)."
+            "Left-click casts rapid arcane orbs. Each hit adds a stack to the target, shown as a ring around it.",
+            "Right-click detonates all stored stacks at once, dealing area damage around each stacked target."
           ],
           "wide": true,
           "category": "Weapon",
@@ -54,7 +53,7 @@
               "label": "RMB Detonate",
               "trigger": {
                 "key": "LMB → RMB",
-                "label": "Supernova Burst"
+                "label": "Detonate Stacks"
               },
               "variants": {
                 "day": {
@@ -124,9 +123,8 @@
           "tag": "Glacial Prism · Magic",
           "headline": "Everfrost — Glacial Fan & Shatter Cone",
           "bullets": [
-            "LMB launches a crystalline frost prism volley that shatters across stationary targets with layered 2x2 ice spikes and frost nova bursts.",
-            "RMB unleashes Glaciate — a sweeping glacial breath cone that freezes and marks targets along the firing lane.",
-            "Blind VFX review: 8.3 LMB / 8.8 RMB (GO)."
+            "Left-click launches a volley of frost prisms that shatter across targets in layered ice spikes and frost bursts.",
+            "Right-click unleashes Glaciate, a sweeping glacial breath cone that freezes and marks every target in the firing lane."
           ],
           "wide": true,
           "category": "Weapon",
@@ -212,9 +210,8 @@
           "tag": "Arcane Lightning · Magic",
           "headline": "Luden's Echo — 3-Layer Storm Discharge",
           "bullets": [
-            "Parabolic arcane star bolts detonate into multi-layer violet-white chain lightning arcs across nearby dummies.",
-            "Every bounce deals real Magic damage with crisp zap-hit sparks and zero visual clutter.",
-            "Blind VFX review: 9.0/10 (GO)."
+            "Star bolts split into three lightning layers that chain between nearby enemies.",
+            "Every bounce deals full Magic damage to the next target in range."
           ],
           "wide": false,
           "category": "Weapon",
@@ -266,9 +263,8 @@
           "tag": "Hatefog · Magic",
           "headline": "Malignance — Crimson Hatefog & Cursed Skull",
           "bullets": [
-            "Impacts ignite ground-hugging crimson Hatefog pools with animated grasping hands and a glowing golden-eyed cursed skull sigil.",
-            "Cleanly layered above the arena floor without clipping or opaque fire blobs.",
-            "Blind VFX review: 8.1/10 (GO)."
+            "Impacts ignite ground-hugging crimson Hatefog pools, complete with grasping hands and a glowing golden-eyed cursed skull sigil.",
+            "The fog sits low on the ground so the fight stays readable."
           ],
           "wide": false,
           "category": "Weapon",
@@ -288,28 +284,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/malignance-day-v2-s6a.mp4",
-                  "poster": "./assets/media/malignance-day-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/malignance-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/malignance-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 4.2,
                   "fps": 60,
-                  "frames": 198,
+                  "frames": 252,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "tag": "v2-p8"
                 },
                 "night": {
-                  "mp4": "./assets/media/malignance-night-v2-s6a.mp4",
-                  "poster": "./assets/media/malignance-night-v2-s6a-poster.webp",
-                  "durationSec": 3.28,
+                  "mp4": "./assets/media/malignance-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/malignance-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 4.2,
                   "fps": 60,
-                  "frames": 197,
+                  "frames": 252,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -320,8 +316,7 @@
           "tag": "Frost Control · Magic",
           "headline": "Rylai's Crystal Scepter — Tri-Shard Snowburst",
           "bullets": [
-            "Fires crisp cyan crystal lances that erupt into AlphaBlend snowflake bursts and triple refracted crystal streaks on impact.",
-            "Blind VFX review: 8.1/10 (GO)."
+            "Fires crystal lances that shatter into snowflakes and three crystal streaks on impact."
           ],
           "wide": false,
           "category": "Weapon",
@@ -373,8 +368,7 @@
           "tag": "Early Tome · Magic",
           "headline": "Lost Chapter — Glyph-Page Arcane Bolts",
           "bullets": [
-            "Channels crisp violet rune-page bolts with starlight impact rings designed for early-game mana sustain.",
-            "Blind VFX review: 8.2/10 (GO)."
+            "Channels rune-page bolts that create an impact ring on hit. Low mana cost suits early game."
           ],
           "wide": false,
           "category": "Weapon",
@@ -426,8 +420,7 @@
           "tag": "Starter Tome · Magic",
           "headline": "Amplifying Tome — Emerald Sigil Spark",
           "bullets": [
-            "T0 starter magic tome upgraded with clean 2x2 emerald sigil trails and crisp rune impact sparks.",
-            "Blind VFX review: 8.1/10 (GO)."
+            "A tier 0 starter magic tome. Bolts leave a sigil trail and spark on impact."
           ],
           "wide": false,
           "category": "Weapon",
@@ -480,16 +473,16 @@
       "id": "v2-s5",
       "code": "V2-S5",
       "status": "ready",
-      "summary": "Calamity VFX Forge Engine, 2x2 PointClamp cel-stepped trail ribbons, continuous melee channels, layered PROJECT: Yi armor, and seven overhauled T8–T10 melee weapons.",
+      "summary": "Seven late-game melee weapons (T8–T10) get new swing trails and combo finishers, and PROJECT: Yi adds a layered armor set that appears on you while you hold the blade.",
       "items": [
         {
           "id": "yi_project_blade",
           "tag": "Cyber Katana · Melee",
           "headline": "PROJECT: Yi — Alpha Strike & Highlander Overdrive",
           "bullets": [
-            "Full layered PROJECT: Yi cyber-armor rendered via PlayerDrawLayer (visor helm, torso, legs, and dynamic plasma scarf) while held.",
-            "LMB flows through a 3-beat 3D plasma katana combo ending in Double Strike; RMB vanishes for a multi-target Alpha Strike zig-zag into 5s Highlander Overdrive with expanded Murasama-scale slashes and real-damage Judgment Cuts.",
-            "Replaces legacy Deathblade (kept as a save-safe legacy stub)."
+            "While held, the full PROJECT: Yi cyber-armor appears on your character: visor helm, torso, legs and a flowing plasma scarf.",
+            "Left-click chains a three-beat plasma katana combo that ends in a Double Strike. Right-click vanishes into a multi-target Alpha Strike zig-zag, then starts 5 seconds of Highlander Overdrive with wider slashes and real-damage Judgment Cuts.",
+            "Replaces the old Deathblade, which stays in the game as a Legacy item so existing saves keep working."
           ],
           "wide": true,
           "category": "Weapon",
@@ -575,12 +568,12 @@
           "tag": "Lightshield Lance · Melee",
           "headline": "Sundered Sky — Lightshield Strike & DNA Laser",
           "bullets": [
-            "0-degree lunging lance thrust with 5 afterimages, a 3D hexagonal barrier burst, and a screen-piercing DNA helix healing beam.",
-            "Built on the 2x2 PointClamp cel-stepped LoLTrailRibbon shader."
+            "A straight lunging lance thrust leaves five afterimages, then erupts into a hexagonal barrier burst and a screen-piercing DNA-helix healing beam.",
+            "Smooth, stepped trail ribbons follow every strike."
           ],
           "wide": true,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -596,28 +589,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/sundered_sky-day-v2-s5.mp4",
-                  "poster": "./assets/media/sundered_sky-day-v2-s5-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/sundered_sky-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 },
                 "night": {
-                  "mp4": "./assets/media/sundered_sky-night-v2-s5.mp4",
-                  "poster": "./assets/media/sundered_sky-night-v2-s5-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/sundered_sky-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -628,12 +621,12 @@
           "tag": "Runic Greatsword · Melee",
           "headline": "Infinity Edge — Three-Plane Runic Cleave",
           "bullets": [
-            "96x96 2x2 golden-emerald runic greatsword alternating across three 3D swing planes (overhead, uppercut, horizontal cleave).",
-            "Each beat unleashes a distinct runic beam: vertical rune pillar, twin double-helix ribbons, and a 6-rune starburst finisher."
+            "A golden-emerald runic greatsword that alternates between three swing planes: overhead, uppercut and horizontal cleave.",
+            "Each swing fires a different rune beam: a vertical rune pillar, twin helix ribbons, and a six-rune starburst finisher."
           ],
           "wide": false,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -649,28 +642,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/infinity_edge-day-v2-s5.mp4",
-                  "poster": "./assets/media/infinity_edge-day-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/infinity_edge-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 },
                 "night": {
-                  "mp4": "./assets/media/infinity_edge-night-v2-s5.mp4",
-                  "poster": "./assets/media/infinity_edge-night-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/infinity_edge-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -681,7 +674,7 @@
           "tag": "Volcanic Greataxe · Melee",
           "headline": "Ultra Hydra — Volcanic Flame Pillars & Smoke",
           "bullets": [
-            "Continuous melee channel combining Ravenous cleave and Titanic shockwaves into erupting volcanic flame pillars with opaque 2x2 smoke plumes."
+            "A continuous melee channel that blends Ravenous cleaves with Titanic shockwaves, erupting into volcanic flame pillars and thick smoke."
           ],
           "wide": false,
           "category": "Weapon",
@@ -733,11 +726,11 @@
           "tag": "Shadow Isles · Melee",
           "headline": "Blade of The Ruined King — Ruined Mist & Crown Mark",
           "bullets": [
-            "Sweeping Shadow Isles teal sickle trails paired with Viego mist particles and floating Ruined Crown curse marks on hit targets."
+            "Sweeping teal Shadow Isles sickle trails mix with drifting mist, and floating Ruined Crown curse marks appear on enemies you hit."
           ],
           "wide": false,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -753,28 +746,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-day-v2-s5.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-day-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 },
                 "night": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-night-v2-s5.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-night-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -785,11 +778,11 @@
           "tag": "Crimson Cleave · Melee",
           "headline": "Ravenous Hydra — 300° Crimson Crescent",
           "bullets": [
-            "Wide 300-degree crimson crescent smear with lingering embers and radial lifesteal cleave across grouped dummies."
+            "A wide 300-degree crimson crescent smear leaves lingering embers and a radial lifesteal cleave across grouped enemies."
           ],
           "wide": false,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -805,28 +798,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ravenous_hydra-day-v2-s5.mp4",
-                  "poster": "./assets/media/ravenous_hydra-day-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/ravenous_hydra-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/ravenous_hydra-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 },
                 "night": {
-                  "mp4": "./assets/media/ravenous_hydra-night-v2-s5.mp4",
-                  "poster": "./assets/media/ravenous_hydra-night-v2-s5-poster.webp",
-                  "durationSec": 3.38,
+                  "mp4": "./assets/media/ravenous_hydra-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/ravenous_hydra-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 203,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -837,7 +830,7 @@
           "tag": "Earthshaker · Melee",
           "headline": "Titanic Hydra — Serrated Ground Shockwave",
           "bullets": [
-            "Heavy ground-hugging serrated shockwave that tears forward through the arena floor with rocky impact debris."
+            "A heavy, serrated shockwave tears forward along the ground, throwing up rocky debris on impact."
           ],
           "wide": false,
           "category": "Weapon",
@@ -883,6 +876,57 @@
               }
             }
           ]
+        },
+        {
+          "id": "divine_sunderer",
+          "tag": "Halberd · Melee",
+          "headline": "Divine Sunderer — Three-Strike Combo",
+          "bullets": [
+            "Hold left-click to chain three halberd strikes. Aim through a group to cleave several enemies at once.",
+            "The final slam sends a golden spire up from the ground, scattering blue and gold shards."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-p8",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "3-Beat Halberd + Spire"
+          },
+          "clips": [
+            {
+              "id": "lmb",
+              "label": "3-Beat Halberd + Spire",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "3-Beat Halberd + Spire"
+              },
+              "variants": {
+                "day": {
+                  "fancyLighting": true,
+                  "mp4": "./assets/media/divine_sunderer-lmb-day-v2-p8.mp4",
+                  "poster": "./assets/media/divine_sunderer-lmb-day-v2-p8-poster.webp",
+                  "durationSec": 3.783,
+                  "fps": 60,
+                  "frames": 227,
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-p8"
+                },
+                "night": {
+                  "fancyLighting": true,
+                  "mp4": "./assets/media/divine_sunderer-lmb-night-v2-p8.mp4",
+                  "poster": "./assets/media/divine_sunderer-lmb-night-v2-p8-poster.webp",
+                  "durationSec": 3.783,
+                  "fps": 60,
+                  "frames": 227,
+                  "width": 854,
+                  "height": 480,
+                  "tag": "v2-p8"
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -898,14 +942,14 @@
           "clipScript": "data/clips/aatrox_darkin_blade.example.json",
           "headline": "The Darkin Blade — World Ender PA3",
           "bullets": [
-            "Blender renders become 2×2 pixel art for the porcelain-white Iconoclast helm, torso armor, 16-frame halo and 24-frame articulated upper and lower wings.",
+            "Transforming into World Ender adds a porcelain-white Iconoclast helm, torso armor, a 16-frame halo and 24-frame articulated upper and lower wings.",
             "An attack or dash cancels the 36-tick transformation cleanly.",
             "Three tiers of filigree slashes mark the ultimate, with a 4-tick echo and visual hitstop. Q3 draws a 12-petal sigil inside a four-corner frame.",
-            "LoLWorldEnderSky runs locally and yields to BlackHoleSky."
+            "The World Ender sky effect plays locally and yields to the Black Hole sky."
           ],
           "wide": true,
           "category": "Weapon",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s4",
           "trigger": {
             "key": "LMB ×3",
@@ -921,28 +965,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-s4.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-s4-poster.webp",
-                  "durationSec": 2.9,
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-p8.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-p8-poster.webp",
+                  "durationSec": 4.383,
                   "fps": 60,
-                  "frames": 174,
+                  "frames": 263,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-s4.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-s4-poster.webp",
-                  "durationSec": 2.9,
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-p8.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-p8-poster.webp",
+                  "durationSec": 4.4,
                   "fps": 60,
-                  "frames": 174,
+                  "frames": 264,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             },
@@ -955,28 +999,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-s4.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-s4-poster.webp",
-                  "durationSec": 1.6,
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-p8.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-p8-poster.webp",
+                  "durationSec": 3.0,
                   "fps": 60,
-                  "frames": 96,
+                  "frames": 180,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-s4.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-s4-poster.webp",
-                  "durationSec": 1.6,
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-p8.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-p8-poster.webp",
+                  "durationSec": 3.0,
                   "fps": 60,
-                  "frames": 96,
+                  "frames": 180,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -988,12 +1032,12 @@
           "clipScript": null,
           "headline": "Whisper — Curtain Call V2",
           "bullets": [
-            "The 40×56 kneeling sniper layer uses 2×2 pixels and holds the pose for 14 ticks after the fourth shot.",
+            "A kneeling sniper pose holds for 14 ticks after the fourth shot.",
             "A seamless smoke ribbon trails each shot as left-click attacks progress from 1 to 4.",
             "Numerals I–IV glow brighter as the pitch rises and lotuses bloom. Shot four adds a four-point star and a double shockwave."
           ],
           "category": "Weapon",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s4",
           "trigger": {
             "key": "RMB",
@@ -1009,28 +1053,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-s4-poster.webp",
-                  "durationSec": 4.1,
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-p8.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-p8-poster.webp",
+                  "durationSec": 5.2,
                   "fps": 60,
-                  "frames": 246,
+                  "frames": 312,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-s4-poster.webp",
-                  "durationSec": 4.1,
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-p8.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-p8-poster.webp",
+                  "durationSec": 5.2,
                   "fps": 60,
-                  "frames": 246,
+                  "frames": 312,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             },
@@ -1043,28 +1087,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-s4-poster.webp",
-                  "durationSec": 3.7,
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-p8.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-p8-poster.webp",
+                  "durationSec": 3.0,
                   "fps": 60,
-                  "frames": 222,
+                  "frames": 180,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-s4.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-s4-poster.webp",
-                  "durationSec": 3.7,
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-p8.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-p8-poster.webp",
+                  "durationSec": 3.0,
                   "fps": 60,
-                  "frames": 222,
+                  "frames": 180,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1076,12 +1120,12 @@
           "clipScript": null,
           "headline": "Steel Tempest — Choreography V2",
           "bullets": [
-            "QueueWindCrescent draws WindRise, WindCleave, SpiralThrust and Spin in three passes.",
+            "Wind slashes chain from Wind Rise into Wind Cleave, Spiral Thrust and Spin across three passes.",
             "The Q3 tornado travels 45 tiles through walls. EQ and EQ3 spins stay locked to the horizontal axis.",
             "Sweeping Blade dashes 6.5 tiles toward an enemy within 8 tiles on a 0.47s cooldown, or 4.5 tiles without a target."
           ],
           "category": "Weapon",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s4",
           "trigger": {
             "key": "LMB ×3",
@@ -1097,28 +1141,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-s4-poster.webp",
-                  "durationSec": 3.7,
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-p8.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 222,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-s4-poster.webp",
-                  "durationSec": 3.7,
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-p8.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-p8-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 222,
+                  "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             },
@@ -1131,28 +1175,28 @@
               },
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-s4-poster.webp",
-                  "durationSec": 3.9,
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-p8.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 234,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-s4.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-s4-poster.webp",
-                  "durationSec": 3.9,
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-p8.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-p8-poster.webp",
+                  "durationSec": 3.783,
                   "fps": 60,
-                  "frames": 234,
+                  "frames": 227,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s4"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1167,21 +1211,21 @@
       "id": "v2-s3",
       "code": "V2-S3",
       "status": "ready",
-      "summary": "Rebuilt LoLAuraRing.fx as a seamless 2D noise aura shader with combat fade and dynamic ground lighting, alongside a custom black-hole shader with CustomSky darkening and boss lightning tethers.",
+      "summary": "Auras now render as seamless rings that fade out of combat, and the Black Hole Gauntlet darkens the sky and tethers nearby bosses with lightning.",
       "items": [
         {
           "id": "black_hole_gauntlet",
           "wide": true,
           "tag": "Shader · CustomSky",
           "clipScript": "data/clips/black_hole_gauntlet.example.json",
-          "headline": "Black Hole Gauntlet: sky fade & supernova finisher",
+          "headline": "Black Hole Gauntlet: sky fade & shockwave finisher",
           "bullets": [
-            "Custom black-hole shader paired with CustomSky darkening and crackling lightning tethers.",
+            "A custom black-hole effect darkens the sky and crackles with lightning tethers.",
             "Pulls NPCs inward, deflects normal hostile projectiles, and tethers bosses within 24 tiles (-8% damage).",
-            "Finishes with a supernova shockwave burst after 3.5s active duration (12s cooldown)."
+            "Finishes with a shockwave burst after 3.5s active duration (12s cooldown)."
           ],
           "category": "Active",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Z",
@@ -1193,28 +1237,28 @@
               "label": "Event Horizon",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/black_hole_gauntlet-night-v2-s3.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-night-v2-s3-poster.webp",
-                  "durationSec": 4.7,
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-p8.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-p8-poster.webp",
+                  "durationSec": 4.783,
                   "fps": 60,
-                  "frames": 282,
+                  "frames": 287,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/black_hole_gauntlet-day-v2-s3.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-day-v2-s3-poster.webp",
-                  "durationSec": 4.7,
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-p8.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-p8-poster.webp",
+                  "durationSec": 4.783,
                   "fps": 60,
-                  "frames": 282,
+                  "frames": 287,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1226,12 +1270,12 @@
           "clipScript": null,
           "headline": "Seamless 2D Immolate ring with combat fade",
           "bullets": [
-            "Runs on the rebuilt LoLAuraRing.fx seamless 2D noise shader with dynamic ground lighting.",
+            "The aura is now a seamless ring with dynamic ground lighting.",
             "Fades to 0% out of combat so traversal and building stay uncluttered.",
             "Burns enemies within 7 tiles every second with a 2.5s Hellfire debuff."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1243,28 +1287,28 @@
               "label": "Immolate Aura",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/sunfire_aegis-night-v2-s3.mp4",
-                  "poster": "./assets/media/sunfire_aegis-night-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/sunfire_aegis-aura-night-v2-p8.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-night-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/sunfire_aegis-day-v2-s3.mp4",
-                  "poster": "./assets/media/sunfire_aegis-day-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/sunfire_aegis-aura-day-v2-p8.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-day-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1276,12 +1320,12 @@
           "clipScript": null,
           "headline": "Hollow Radiance aura & ember blast on kill",
           "bullets": [
-            "Built on the seamless 2D LoLAuraRing.fx shader with an ember blast when foes die within 3s.",
+            "A seamless aura ring with an ember blast when foes die within 3s.",
             "Applies 2s Shadowflame inside a 7-tile burning radius around the player.",
             "Adds Magic Resist to mitigate projectile, beam, and elemental DoT damage."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1293,28 +1337,28 @@
               "label": "Desolate Aura",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/hollow_radiance-night-v2-s3.mp4",
-                  "poster": "./assets/media/hollow_radiance-night-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/hollow_radiance-aura-night-v2-p8.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-night-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/hollow_radiance-day-v2-s3.mp4",
-                  "poster": "./assets/media/hollow_radiance-day-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/hollow_radiance-aura-day-v2-p8.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-day-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1326,12 +1370,12 @@
           "clipScript": null,
           "headline": "13-tile Void aura with Bézier soul-drain wisps",
           "bullets": [
-            "Expanded 13-tile LoLAuraRing.fx aura with dynamic ground light and combat fade-out.",
-            "Curved Bézier soul-drain wisps pull back toward the player as enemies take tick damage.",
+            "An expanded 13-tile aura with dynamic ground light that fades out of combat.",
+            "Curved soul-drain wisps pull back toward the player as enemies take tick damage.",
             "Restores 0.6% max life per target drained under the shared combat healing cap."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1343,28 +1387,28 @@
               "label": "Void Aura & Wisps",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/void_immolation-night-v2-s3.mp4",
-                  "poster": "./assets/media/void_immolation-night-v2-s3-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/void_immolation-aura-night-v2-p8.mp4",
+                  "poster": "./assets/media/void_immolation-aura-night-v2-p8-poster.webp",
+                  "durationSec": 2.8,
                   "fps": 60,
-                  "frames": 228,
+                  "frames": 168,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/void_immolation-day-v2-s3.mp4",
-                  "poster": "./assets/media/void_immolation-day-v2-s3-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/void_immolation-aura-day-v2-p8.mp4",
+                  "poster": "./assets/media/void_immolation-aura-day-v2-p8-poster.webp",
+                  "durationSec": 2.8,
                   "fps": 60,
-                  "frames": 228,
+                  "frames": 168,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1376,12 +1420,12 @@
           "clipScript": null,
           "headline": "4-second Anguish pulse with Bézier soul-drain wisps",
           "bullets": [
-            "Pairs the LoLAuraRing.fx ring with curved Bézier soul-drain wisps returning to the caster.",
+            "Pairs the aura ring with curved soul-drain wisps returning to the caster.",
             "Every 4s in combat, damages enemies within 10 tiles and heals 0.8% max life each (3% cycle cap).",
             "Follows the shared 1.5% max life per second combat healing limit."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1393,28 +1437,28 @@
               "label": "Anguish Pulse",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/unending_despair-night-v2-s3.mp4",
-                  "poster": "./assets/media/unending_despair-night-v2-s3-poster.webp",
-                  "durationSec": 4.4,
+                  "mp4": "./assets/media/unending_despair-anguish-night-v2-p8.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-night-v2-p8-poster.webp",
+                  "durationSec": 4.783,
                   "fps": 60,
-                  "frames": 264,
+                  "frames": 287,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/unending_despair-day-v2-s3.mp4",
-                  "poster": "./assets/media/unending_despair-day-v2-s3-poster.webp",
-                  "durationSec": 4.4,
+                  "mp4": "./assets/media/unending_despair-anguish-day-v2-p8.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-day-v2-p8-poster.webp",
+                  "durationSec": 4.8,
                   "fps": 60,
-                  "frames": 264,
+                  "frames": 288,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1426,12 +1470,12 @@
           "clipScript": null,
           "headline": "22-tile chill aura with ambient snow VFX",
           "bullets": [
-            "Frost-toned LoLAuraRing.fx aura layered with drifting snow particles around the player.",
+            "A frost-toned aura ring layered with drifting snow particles around the player.",
             "Slows non-boss enemies inside a 22-tile radius by 15%.",
             "Reduces contact and projectile damage taken from chilled enemies by 8%."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1443,28 +1487,28 @@
               "label": "Winter's Caress",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/frozen_heart-night-v2-s3.mp4",
-                  "poster": "./assets/media/frozen_heart-night-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/frozen_heart-aura-night-v2-p8.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-night-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/frozen_heart-day-v2-s3.mp4",
-                  "poster": "./assets/media/frozen_heart-day-v2-s3-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/frozen_heart-aura-day-v2-p8.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-day-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "tag": "v2-p8"
                 }
               }
             }
@@ -1592,7 +1636,7 @@
             "Mark detonates for accumulated damage when the window ends (3s cooldown)."
           ],
           "category": "Active",
-          "updatedAt": "2026-12-18",
+          "updatedAt": "2026-12-21",
           "version": "v2-s2",
           "trigger": {
             "key": "Z",
@@ -1604,28 +1648,28 @@
               "label": "Prowler Dash",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/prowlers_claw-night-v2-s2.mp4",
-                  "poster": "./assets/media/prowlers_claw-night-v2-s2-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-night-v2-p8.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-night-v2-p8-poster.webp",
+                  "durationSec": 2.6,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 156,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s2"
+                  "tag": "v2-p8"
                 },
                 "day": {
-                  "mp4": "./assets/media/prowlers_claw-day-v2-s2.mp4",
-                  "poster": "./assets/media/prowlers_claw-day-v2-s2-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-day-v2-p8.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-day-v2-p8-poster.webp",
+                  "durationSec": 2.583,
                   "fps": 60,
-                  "frames": 204,
+                  "frames": 155,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s2"
+                  "tag": "v2-p8"
                 }
               }
             }
