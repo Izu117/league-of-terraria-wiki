@@ -1,16 +1,17 @@
 """Encode the complete polish8d37dec batch, update the showcase and verify sync."""
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 if __package__:
-    from .capture_showcase import BATCHES, MOD_ROOT, OUT_ROOT, POLISH_BATCH, WIKI_ROOT
+    from .capture_showcase import BATCHES, MOD_ROOT, MOTION_THRESHOLD, OUT_ROOT, POLISH_BATCH, WIKI_ROOT, motion_score
     from .encode_showcase import staged_file
 else:
-    from capture_showcase import BATCHES, MOD_ROOT, OUT_ROOT, POLISH_BATCH, WIKI_ROOT
+    from capture_showcase import BATCHES, MOD_ROOT, MOTION_THRESHOLD, OUT_ROOT, POLISH_BATCH, WIKI_ROOT, motion_score
     from encode_showcase import staged_file
 
 TAG = "v2-p8"
@@ -41,16 +42,18 @@ def divine_sunderer() -> dict:
     }
 
 
-def prepare_jobs(showcase: dict) -> list[tuple[Path, dict]]:
+def prepare_jobs(showcase: dict, only: set[str] | None = None) -> list[tuple[Path, dict]]:
     slices = showcase["slices"]
-    melee = next(s for s in slices if s["id"] == "v2-s5")
     items = {item["id"]: item for s in slices for item in s["items"]}
-    if "divine_sunderer" not in items:
+    if "divine_sunderer" not in items and (only is None or "divine_sunderer" in only):
+        melee = next(s for s in slices if s["id"] == "v2-s5")
         items["divine_sunderer"] = divine_sunderer()
         melee["items"].append(items["divine_sunderer"])
 
     jobs = []
     for weapon, clip_id, *_ in BATCHES[POLISH_BATCH]:
+        if only is not None and weapon not in only:
+            continue
         item = items[weapon]
         item["updatedAt"] = UPDATED
         clips = {clip["id"]: clip for clip in item["clips"]}
@@ -83,12 +86,22 @@ def encode(source: Path) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", choices=sorted({s[0] for s in BATCHES[POLISH_BATCH]}),
+                        metavar="WEAPON", help="Encode only these weapon IDs (both scenes)")
+    args = parser.parse_args()
     original = MANIFEST.read_bytes()
     showcase = json.loads(original)
-    jobs = prepare_jobs(showcase)
+    jobs = prepare_jobs(showcase, set(args.only) if args.only else None)
     missing = [p.name for p, _ in jobs if not p.is_file() or not p.stat().st_size]
     if missing:
         raise SystemExit(f"Missing or empty captures in {RAW}: " + ", ".join(missing))
+
+    # Check the actual inputs before writing any assets, even after a partial rerun.
+    failed = [p.name for p, _ in jobs if motion_score(p) < MOTION_THRESHOLD]
+    if failed:
+        print("QA FAILED. Encoding blocked: " + ", ".join(failed), file=sys.stderr)
+        return 2
 
     for index, (source, variant) in enumerate(jobs, 1):
         print(f"[{index}/{len(jobs)}] {source.name}", flush=True)

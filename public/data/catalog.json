@@ -838,8 +838,8 @@
       "rarity": "Cyan",
       "text": [
         "Hexbolt Companion",
-        "[c/FFD166:Hexbolt Sentry]\nPlace a sentry that fires at nearby foes.\n[c/FFD166:Covering Fire]\nPromoted sentries fire a bonus bolt\nevery third shot.",
-        "[c/FFD166:Hexbolt Sentry]\nPlace a sentry that fires every 22 ticks, or 18\nwhile promoted. Each promoted third shot adds a\nfull-damage bolt.\n[c/FFD166:Covering Fire]\nWhile promoted by Hand of Baron, the sentry fires\nan extra powerful bolt every third shot."
+        "[c/FFD166:Hextech Companion Drone]\nEach flying drone uses 1 minion slot.\nFires every 0.5 seconds.\n[c/FFD166:Runaan Bolts]\nUp to two extra bolts hit other foes\nfor 35% damage each.",
+        "[c/FFD166:Hextech Companion Drone]\nEach flying drone uses 1 minion slot. Fires every\n0.5 seconds.\n[c/FFD166:Runaan Bolts]\nUp to two extra bolts hit other foes for 35%\ndamage each."
       ],
       "stats": {},
       "passive": [
@@ -855,7 +855,7 @@
         "knockback": 4.0,
         "shootSpeed": 14.0,
         "mana": 12,
-        "archetype": "summon_sentry"
+        "archetype": "summon_staff"
       },
       "method": "craft",
       "gold": null,
@@ -902,19 +902,11 @@
         "shootSpeed": 14.0,
         "archetype": "summon_whip"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "staff_of_flowing_water": 1,
-        "dawncore": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         44,
@@ -1323,6 +1315,154 @@
         96
       ],
       "sprite": "assets/items/yi_project_blade.png"
+    },
+    {
+      "id": "thresh_death_sentence",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Thresh's Death Sentence",
+        "LMB — Soul Harvest: Lash with a chain scythe. Each\nsoul in the floating Lantern adds 1 minion tag\ndamage (max 10).\nRMB — The Box (12s CD): Five walls shatter for\n4.5s, slowing foes and boosting minion damage by\n20%. The Lantern heals and shields you.",
+        ""
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": 616.67,
+      "weapon": {
+        "damageClass": "SummonMeleeSpeed",
+        "baseDamage": 185,
+        "useTime": 18,
+        "knockback": 5.0,
+        "shootSpeed": 15.0,
+        "archetype": "summon_whip"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "imperial_mandate": 1
+      },
+      "mats": [
+        {
+          "item": "Ectoplasm",
+          "count": 12
+        },
+        {
+          "item": "FragmentStardust",
+          "count": 8
+        },
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/thresh_death_sentence.png"
+    },
+    {
+      "id": "annie_tibbers",
+      "slot": "weapon",
+      "tier": 5,
+      "tierId": "T5_EarlyHardmode",
+      "rarity": "LightRed",
+      "text": [
+        "Annie's Tibbers",
+        "[c/FFD166:Ember Roar]\nEach slot powers up one bear.\nIt slams foes or throws fireballs.",
+        "[c/FFD166:Ember Roar]\nEach slot strengthens one bear. It slams and burns\nnearby foes or hurls fireballs at distant foes."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc"
+      ],
+      "active": null,
+      "score": 115.0,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 46,
+        "useTime": 24,
+        "knockback": 4.0,
+        "shootSpeed": 12.0,
+        "mana": 10,
+        "archetype": "summon_staff"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "blasting_wand": 1
+      },
+      "mats": [
+        {
+          "item": "HellstoneBar",
+          "count": 12
+        },
+        {
+          "item": "SoulofNight",
+          "count": 8
+        }
+      ],
+      "station": "MythrilAnvil",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/annie_tibbers.png"
+    },
+    {
+      "id": "azir_sand_soldiers",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Azir's Sand Soldiers",
+        "[c/FFD166:Solar Phalanx]\nSoldiers thrust together, piercing foes.\nAfter 5 soldiers, extra slots boost damage.",
+        "[c/FFD166:Solar Phalanx]\nSoldiers thrust together, piercing foes. After 5\nsoldiers, extra slots boost damage."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc"
+      ],
+      "active": null,
+      "score": 395.45,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 145,
+        "useTime": 22,
+        "knockback": 4.0,
+        "shootSpeed": 14.0,
+        "mana": 14,
+        "archetype": "summon_staff"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "aether_wisp": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentStardust",
+          "count": 10
+        },
+        {
+          "item": "LunarBar",
+          "count": 10
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        42,
+        42
+      ],
+      "sprite": "assets/items/azir_sand_soldiers.png"
     },
     {
       "id": "faerie_charm",
@@ -2037,6 +2177,7 @@
       "mats": [],
       "station": "",
       "upgrades": [
+        "annie_tibbers",
         "dawncore",
         "lich_bane",
         "malignance",
@@ -3280,6 +3421,7 @@
       "station": "Anvils",
       "upgrades": [
         "ardent_censer",
+        "azir_sand_soldiers",
         "cosmic_drive",
         "lich_bane",
         "shurelyas_battlesong",
@@ -5438,7 +5580,7 @@
       "text": [
         "Steel Tempest",
         "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate. Two hits ready Q3.\nRight-click to dash. Attack mid-dash to spin.\n[c/9AA0A6:Scales with Melee damage]",
-        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate even on a miss. Their waves\ntravel 22 and 26 tiles. Each cast that hits grants\none stack for 6s. At two stacks, Q3 sends a\ntornado through walls for 45 tiles. It knocks up\nmobs and hits bosses twice more for 12% each.\nRight-click for Sweeping Blade. Dash 6.5 tiles\ntoward an enemy within 8 tiles (0.47s cooldown, 4s\nper target). Without a target, dash 4.5 tiles\ntoward the cursor (1.4s cooldown). Attack during\nthe dash for EQ, a spin that builds a stack. At\ntwo stacks, EQ3 knocks up nearby mobs instead of\nfiring a tornado."
+        "[c/FFD166:Gathering Storm]\nQ1 and Q2 alternate even on a miss. Their waves\ntravel 22 and 26 tiles. Each cast that hits grants\none stack for 6s. At two stacks, Q3 sends a\ntornado through walls for 45 tiles. It knocks up\nmobs and hits bosses twice more for 12% each.\nRight-click for Sweeping Blade. Dash 10.5 tiles\ntoward an enemy within 13 tiles (0.3s cooldown, 4s\nper target). Without a target, dash 8 tiles toward\nthe cursor (0.6s cooldown). Attack within 0.3s of\nstarting the dash for EQ, a spin that builds a\nstack. At two stacks, EQ3 knocks up nearby mobs\ninstead of firing a tornado."
       ],
       "stats": {},
       "passive": [
@@ -6486,9 +6628,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "puppeteer"
-      ],
+      "upgrades": [],
       "size": [
         46,
         46
@@ -6665,7 +6805,9 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [],
+      "upgrades": [
+        "thresh_death_sentence"
+      ],
       "size": [
         58,
         58
@@ -6708,9 +6850,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "puppeteer"
-      ],
+      "upgrades": [],
       "size": [
         40,
         40

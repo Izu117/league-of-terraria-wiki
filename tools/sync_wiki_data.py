@@ -457,6 +457,8 @@ def main() -> int:
     }
 
     catalog_bytes = dump_json_bytes(catalog)
+    # Keep the website catalog (including the Anvil) and expose enabled items separately.
+    items_bytes = dump_json_bytes({"items": [i for i in catalog["items"] if i["id"] != ANVIL]})
     showcase_bytes = dump_json_bytes(showcase)
     meta_path = out_dir / "data/meta.json"
     meta_bytes = dump_json_bytes(meta)
@@ -481,6 +483,7 @@ def main() -> int:
             if rel.startswith("assets/items/"):
                 icons_updated += 1
 
+    write_bytes_idempotent(out_dir / "data/items.json", items_bytes, args.check, drifts)
     write_bytes_idempotent(out_dir / "data/catalog.json", catalog_bytes, args.check, drifts)
     write_bytes_idempotent(out_dir / "data/showcase.json", showcase_bytes, args.check, drifts)
     write_bytes_idempotent(meta_path, meta_bytes, args.check, drifts)

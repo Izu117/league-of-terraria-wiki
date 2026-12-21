@@ -1,30 +1,575 @@
 {
   "schemaVersion": 3,
   "locale": "en-US",
-  "stamp": "V2-S6A",
+  "stamp": "V2-S6B",
   "hero": {
     "title": "V2 Combat Overhaul Devlog",
-    "summary": "Patch notes and 60 fps arena footage for League of Terraria's V2 overhaul, plus a wiki of all 172 items and the Prismatic Anvil.",
+    "summary": "Watch weapons in action at 60 fps and explore all 175 items, their recipes and the Prismatic Anvil.",
     "specimens": [
-      "detonation_orb",
-      "everfrost",
-      "yi_project_blade",
-      "sundered_sky",
-      "infinity_edge",
-      "aatrox_darkin_blade",
-      "jhin_whisper",
-      "yasuo_steel_tempest"
+      "annie_tibbers",
+      "azir_sand_soldiers",
+      "thresh_death_sentence",
+      "hexbolt_companion",
+      "rapid_firecannon",
+      "kraken_slayer",
+      "terminus",
+      "reapers_toll"
     ],
-    "caption": "Featured weapons from V2-S5 and V2-S6A"
+    "caption": "Summons and ranged weapons from V2-S6B"
   },
   "mediaStandard": {
     "fps": 60,
     "format": "MP4 (H.264 · yuv420p · faststart · muted)",
     "fancyLighting": "ON",
-    "stage": "Arena",
-    "defaultScene": "day"
+    "stage": "Sky Arena",
+    "defaultScene": "day",
+    "lighting": {
+      "day": "Sky Arena · Glass",
+      "night": "Sky Arena · Brick"
+    }
   },
   "slices": [
+    {
+      "id": "v2-s6b",
+      "code": "V2-S6B",
+      "status": "ready",
+      "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Four ranged weapons reward steady aim with charged shots and finishing strikes.",
+      "items": [
+        {
+          "id": "annie_tibbers",
+          "tag": "Minion · Summon",
+          "headline": "Annie's Tibbers — Ember Roar",
+          "bullets": [
+            "Summon Tibbers to slam nearby enemies and throw fireballs at distant ones.",
+            "Cast again to spend another minion slot strengthening the same bear."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB",
+            "label": "Ember Roar"
+          },
+          "clips": [
+            {
+              "id": "summon",
+              "label": "Ember Roar",
+              "trigger": {
+                "key": "LMB",
+                "label": "Ember Roar"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/annie_tibbers-summon-day-v2-sky.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-day-v2-sky-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/annie_tibbers-summon-night-v2-sky.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-night-v2-sky-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "azir_sand_soldiers",
+          "tag": "Minion · Summon",
+          "headline": "Azir's Sand Soldiers — Solar Phalanx",
+          "bullets": [
+            "Each cast adds a soldier to your formation, up to five.",
+            "Line up enemies so the soldiers can pierce several with a single thrust."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB",
+            "label": "Solar Phalanx"
+          },
+          "clips": [
+            {
+              "id": "summon",
+              "label": "Solar Phalanx",
+              "trigger": {
+                "key": "LMB",
+                "label": "Solar Phalanx"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/azir_sand_soldiers-summon-day-v2-sky.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-summon-day-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/azir_sand_soldiers-summon-night-v2-sky.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-summon-night-v2-sky-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "thresh_death_sentence",
+          "tag": "Whip · Summon",
+          "headline": "Thresh's Death Sentence — Soul Harvest & The Box",
+          "bullets": [
+            "Lash enemies with the chain scythe. Souls in your lantern increase minion tag damage.",
+            "Right-click to trap foes in The Box. Its walls slow enemies and make them take more damage from minions."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Soul Harvest & The Box"
+          },
+          "clips": [
+            {
+              "id": "whip-box",
+              "label": "Soul Harvest & The Box",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Soul Harvest & The Box"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/thresh_death_sentence-whip-box-day-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-whip-box-day-v2-sky-poster.webp",
+                  "durationSec": 5.483,
+                  "fps": 60,
+                  "frames": 329,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/thresh_death_sentence-whip-box-night-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-whip-box-night-v2-sky-poster.webp",
+                  "durationSec": 5.5,
+                  "fps": 60,
+                  "frames": 330,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "hexbolt_companion",
+          "tag": "Minion · Summon",
+          "headline": "Hexbolt Companion — Runaan Bolts",
+          "bullets": [
+            "Summon a flying drone that fires every half second.",
+            "Against a group, two extra bolts can strike nearby enemies."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB",
+            "label": "Runaan Bolts"
+          },
+          "clips": [
+            {
+              "id": "summon",
+              "label": "Runaan Bolts",
+              "trigger": {
+                "key": "LMB",
+                "label": "Runaan Bolts"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/hexbolt_companion-summon-day-v2-sky.mp4",
+                  "poster": "./assets/media/hexbolt_companion-summon-day-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/hexbolt_companion-summon-night-v2-sky.mp4",
+                  "poster": "./assets/media/hexbolt_companion-summon-night-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reality_fracture",
+          "tag": "Sentry · Summon",
+          "headline": "Reality Fracture — Void Swarm",
+          "bullets": [
+            "Open a rift that sends Voidspawn after nearby enemies.",
+            "Right-click to call reinforcements at the cursor while the swarm has room."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Void Swarm"
+          },
+          "clips": [
+            {
+              "id": "rift",
+              "label": "Void Swarm",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Void Swarm"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/reality_fracture-rift-day-v2-sky.mp4",
+                  "poster": "./assets/media/reality_fracture-rift-day-v2-sky-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/reality_fracture-rift-night-v2-sky.mp4",
+                  "poster": "./assets/media/reality_fracture-rift-night-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "zzrot_portal",
+          "tag": "Sentry · Summon",
+          "headline": "Zz'Rot Portal — Void Gate",
+          "bullets": [
+            "Place a gate on a floor or platform to summon a steady stream of Voidspawn.",
+            "Right-click to send more into the fight, up to the swarm limit."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Void Gate"
+          },
+          "clips": [
+            {
+              "id": "portal",
+              "label": "Void Gate",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Void Gate"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/zzrot_portal-portal-day-v2-sky.mp4",
+                  "poster": "./assets/media/zzrot_portal-portal-day-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/zzrot_portal-portal-night-v2-sky.mp4",
+                  "poster": "./assets/media/zzrot_portal-portal-night-v2-sky-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "rapid_firecannon",
+          "tag": "Ranged · Energized Railgun",
+          "headline": "Rapid Firecannon — Energized Railgun",
+          "bullets": [
+            "Hold left-click to fire down the line.",
+            "When the cannon recharges, the next shot travels faster and hits harder."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Energized Railgun"
+          },
+          "clips": [
+            {
+              "id": "railgun",
+              "label": "Energized Railgun",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Energized Railgun"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/rapid_firecannon-railgun-day-v2-sky.mp4",
+                  "poster": "./assets/media/rapid_firecannon-railgun-day-v2-sky-poster.webp",
+                  "durationSec": 5.8,
+                  "fps": 60,
+                  "frames": 348,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/rapid_firecannon-railgun-night-v2-sky.mp4",
+                  "poster": "./assets/media/rapid_firecannon-railgun-night-v2-sky-poster.webp",
+                  "durationSec": 5.783,
+                  "fps": 60,
+                  "frames": 347,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "kraken_slayer",
+          "tag": "Ranged · Trident Strike",
+          "headline": "Kraken Slayer — Trident Strike",
+          "bullets": [
+            "Land three hits to bring down the trident.",
+            "The third hit deals extra damage based on the target's maximum life."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Trident Strike"
+          },
+          "clips": [
+            {
+              "id": "trident",
+              "label": "Trident Strike",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Trident Strike"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/kraken_slayer-trident-day-v2-sky.mp4",
+                  "poster": "./assets/media/kraken_slayer-trident-day-v2-sky-poster.webp",
+                  "durationSec": 5.8,
+                  "fps": 60,
+                  "frames": 348,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/kraken_slayer-trident-night-v2-sky.mp4",
+                  "poster": "./assets/media/kraken_slayer-trident-night-v2-sky-poster.webp",
+                  "durationSec": 5.8,
+                  "fps": 60,
+                  "frames": 348,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "terminus",
+          "tag": "Ranged · Eclipse",
+          "headline": "Terminus — Eclipse",
+          "bullets": [
+            "Alternate light and dark shots to build three stacks of each.",
+            "Right-click at full stacks to fire a pair of converging shots."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Eclipse"
+          },
+          "clips": [
+            {
+              "id": "eclipse",
+              "label": "Eclipse",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Eclipse"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/terminus-eclipse-day-v2-sky.mp4",
+                  "poster": "./assets/media/terminus-eclipse-day-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/terminus-eclipse-night-v2-sky.mp4",
+                  "poster": "./assets/media/terminus-eclipse-night-v2-sky-poster.webp",
+                  "durationSec": 5.983,
+                  "fps": 60,
+                  "frames": 359,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reapers_toll",
+          "tag": "Ranged · Soul Siphon",
+          "headline": "Reaper's Toll — Soul Siphon",
+          "bullets": [
+            "Keep firing to build attack speed. Every third hit releases a soul siphon.",
+            "Reap deals extra damage based on the enemy's current and missing life."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB Hold",
+            "label": "Soul Siphon"
+          },
+          "clips": [
+            {
+              "id": "siphon",
+              "label": "Soul Siphon",
+              "trigger": {
+                "key": "LMB Hold",
+                "label": "Soul Siphon"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/reapers_toll-siphon-day-v2-sky.mp4",
+                  "poster": "./assets/media/reapers_toll-siphon-day-v2-sky-poster.webp",
+                  "durationSec": 5.8,
+                  "fps": 60,
+                  "frames": 348,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/reapers_toll-siphon-night-v2-sky.mp4",
+                  "poster": "./assets/media/reapers_toll-siphon-night-v2-sky-poster.webp",
+                  "durationSec": 5.8,
+                  "fps": 60,
+                  "frames": 348,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "title": "V2-S6B · Summons & Ranged Weapons",
+      "tag": "v2-s6b",
+      "date": "2026-12-21"
+    },
     {
       "id": "v2-s6a",
       "code": "V2-S6A",
@@ -57,28 +602,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/detonation_orb-detonate-day-v2-s6a.mp4",
-                  "poster": "./assets/media/detonation_orb-detonate-day-v2-s6a-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/detonation_orb-detonate-day-v2-sky.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-day-v2-sky-poster.webp",
+                  "durationSec": 4.4,
                   "fps": 60,
-                  "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 264,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/detonation_orb-detonate-night-v2-s6a.mp4",
-                  "poster": "./assets/media/detonation_orb-detonate-night-v2-s6a-poster.webp",
-                  "durationSec": 3.8,
+                  "mp4": "./assets/media/detonation_orb-detonate-night-v2-sky.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-night-v2-sky-poster.webp",
+                  "durationSec": 4.4,
                   "fps": 60,
-                  "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 264,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -91,28 +636,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/detonation_orb-lmb-day-v2-s6a.mp4",
-                  "poster": "./assets/media/detonation_orb-lmb-day-v2-s6a-poster.webp",
-                  "durationSec": 3.28,
+                  "mp4": "./assets/media/detonation_orb-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 197,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/detonation_orb-lmb-night-v2-s6a.mp4",
-                  "poster": "./assets/media/detonation_orb-lmb-night-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/detonation_orb-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -144,28 +689,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/everfrost-glaciate-day-v2-s6a.mp4",
-                  "poster": "./assets/media/everfrost-glaciate-day-v2-s6a-poster.webp",
-                  "durationSec": 3.6,
+                  "mp4": "./assets/media/everfrost-glaciate-day-v2-sky.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-day-v2-sky-poster.webp",
+                  "durationSec": 4.183,
                   "fps": 60,
-                  "frames": 216,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 251,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/everfrost-glaciate-night-v2-s6a.mp4",
-                  "poster": "./assets/media/everfrost-glaciate-night-v2-s6a-poster.webp",
-                  "durationSec": 3.6,
+                  "mp4": "./assets/media/everfrost-glaciate-night-v2-sky.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-night-v2-sky-poster.webp",
+                  "durationSec": 4.2,
                   "fps": 60,
-                  "frames": 216,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 252,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -178,28 +723,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/everfrost-lmb-day-v2-s6a.mp4",
-                  "poster": "./assets/media/everfrost-lmb-day-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/everfrost-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/everfrost-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/everfrost-lmb-night-v2-s6a.mp4",
-                  "poster": "./assets/media/everfrost-lmb-night-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/everfrost-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/everfrost-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -231,28 +776,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ludens_echo-day-v2-s6a.mp4",
-                  "poster": "./assets/media/ludens_echo-day-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/ludens_echo-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/ludens_echo-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/ludens_echo-night-v2-s6a.mp4",
-                  "poster": "./assets/media/ludens_echo-night-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/ludens_echo-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/ludens_echo-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -284,28 +829,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/malignance-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/malignance-lmb-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/malignance-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/malignance-lmb-day-v2-sky-poster.webp",
                   "durationSec": 4.2,
                   "fps": 60,
                   "frames": 252,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/malignance-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/malignance-lmb-night-v2-p8-poster.webp",
-                  "durationSec": 4.2,
+                  "mp4": "./assets/media/malignance-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/malignance-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.183,
                   "fps": 60,
-                  "frames": 252,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 251,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -336,28 +881,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/rylais_crystal_scepter-day-v2-s6a.mp4",
-                  "poster": "./assets/media/rylais_crystal_scepter-day-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/rylais_crystal_scepter-night-v2-s6a.mp4",
-                  "poster": "./assets/media/rylais_crystal_scepter-night-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -388,28 +933,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/lost_chapter-day-v2-s6a.mp4",
-                  "poster": "./assets/media/lost_chapter-day-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/lost_chapter-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/lost_chapter-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/lost_chapter-night-v2-s6a.mp4",
-                  "poster": "./assets/media/lost_chapter-night-v2-s6a-poster.webp",
-                  "durationSec": 3.3,
+                  "mp4": "./assets/media/lost_chapter-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/lost_chapter-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 198,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s6a"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -502,28 +1047,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v2-s5.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-day-v2-s5-poster.webp",
-                  "durationSec": 4.1,
+                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v2-sky.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-day-v2-sky-poster.webp",
+                  "durationSec": 4.583,
                   "fps": 60,
-                  "frames": 246,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 275,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v2-s5.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-night-v2-s5-poster.webp",
-                  "durationSec": 4.1,
+                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v2-sky.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-night-v2-sky-poster.webp",
+                  "durationSec": 4.583,
                   "fps": 60,
-                  "frames": 246,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 275,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -536,28 +1081,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-day-v2-s5.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-day-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/yi_project_blade-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 204,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-night-v2-s5.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-night-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/yi_project_blade-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 204,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -589,28 +1134,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/sundered_sky-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/sundered_sky-lmb-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/sundered_sky-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-day-v2-sky-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/sundered_sky-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/sundered_sky-lmb-night-v2-p8-poster.webp",
+                  "mp4": "./assets/media/sundered_sky-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-night-v2-sky-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -642,28 +1187,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/infinity_edge-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/infinity_edge-lmb-day-v2-p8-poster.webp",
-                  "durationSec": 3.783,
+                  "mp4": "./assets/media/infinity_edge-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 228,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/infinity_edge-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/infinity_edge-lmb-night-v2-p8-poster.webp",
-                  "durationSec": 3.783,
+                  "mp4": "./assets/media/infinity_edge-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 3.8,
                   "fps": 60,
-                  "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 228,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -678,7 +1223,7 @@
           ],
           "wide": false,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -694,28 +1239,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ultra_hydra-day-v2-s5.mp4",
-                  "poster": "./assets/media/ultra_hydra-day-v2-s5-poster.webp",
-                  "durationSec": 3.38,
+                  "mp4": "./assets/media/ultra_hydra-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/ultra_hydra-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 203,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/ultra_hydra-night-v2-s5.mp4",
-                  "poster": "./assets/media/ultra_hydra-night-v2-s5-poster.webp",
-                  "durationSec": 3.38,
+                  "mp4": "./assets/media/ultra_hydra-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/ultra_hydra-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 3.983,
                   "fps": 60,
-                  "frames": 203,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 239,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -746,28 +1291,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-p8-poster.webp",
-                  "durationSec": 3.783,
-                  "fps": 60,
-                  "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
-                "night": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-p8-poster.webp",
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-sky-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -834,7 +1379,7 @@
           ],
           "wide": false,
           "category": "Weapon",
-          "updatedAt": "2026-12-20",
+          "updatedAt": "2026-12-21",
           "version": "v2-s5",
           "trigger": {
             "key": "LMB Hold",
@@ -850,28 +1395,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/titanic_hydra-day-v2-s5.mp4",
-                  "poster": "./assets/media/titanic_hydra-day-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/titanic_hydra-lmb-day-v2-sky.mp4",
+                  "poster": "./assets/media/titanic_hydra-lmb-day-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 204,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/titanic_hydra-night-v2-s5.mp4",
-                  "poster": "./assets/media/titanic_hydra-night-v2-s5-poster.webp",
-                  "durationSec": 3.4,
+                  "mp4": "./assets/media/titanic_hydra-lmb-night-v2-sky.mp4",
+                  "poster": "./assets/media/titanic_hydra-lmb-night-v2-sky-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 204,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 240,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s5"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -964,29 +1509,29 @@
                 "label": "Sweetspot Combo"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-p8.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-p8-poster.webp",
+                "day": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-sky.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-sky-poster.webp",
                   "durationSec": 4.383,
                   "fps": 60,
                   "frames": 263,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
-                "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-p8.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-p8-poster.webp",
+                "night": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-sky.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-sky-poster.webp",
                   "durationSec": 4.4,
                   "fps": 60,
                   "frames": 264,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -998,29 +1543,29 @@
                 "label": "World Ender"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-p8.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-p8-poster.webp",
-                  "durationSec": 3.0,
-                  "fps": 60,
-                  "frames": 180,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-p8.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-sky.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-sky-poster.webp",
                   "durationSec": 3.0,
                   "fps": 60,
                   "frames": 180,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-sky.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-sky-poster.webp",
+                  "durationSec": 3.0,
+                  "fps": 60,
+                  "frames": 180,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1052,29 +1597,29 @@
                 "label": "4-Shot Sniper"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-p8.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-p8-poster.webp",
-                  "durationSec": 5.2,
-                  "fps": 60,
-                  "frames": 312,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-p8.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-sky.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-sky-poster.webp",
+                  "durationSec": 5.183,
+                  "fps": 60,
+                  "frames": 311,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-sky.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-sky-poster.webp",
                   "durationSec": 5.2,
                   "fps": 60,
                   "frames": 312,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -1086,29 +1631,29 @@
                 "label": "4th Shot & Lotus"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-p8.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-p8-poster.webp",
-                  "durationSec": 3.0,
-                  "fps": 60,
-                  "frames": 180,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-p8.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-sky.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-sky-poster.webp",
+                  "durationSec": 2.983,
+                  "fps": 60,
+                  "frames": 179,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-sky.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-sky-poster.webp",
                   "durationSec": 3.0,
                   "fps": 60,
                   "frames": 180,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1140,29 +1685,29 @@
                 "label": "Steel Tempest"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-p8.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-p8-poster.webp",
-                  "durationSec": 3.783,
-                  "fps": 60,
-                  "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-p8.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-sky.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-sky-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-sky.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-sky-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             },
@@ -1174,29 +1719,29 @@
                 "label": "Sweeping Blade"
               },
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-p8.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-p8-poster.webp",
-                  "durationSec": 3.783,
-                  "fps": 60,
-                  "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-p8.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-sky.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-sky-poster.webp",
+                  "durationSec": 3.8,
+                  "fps": 60,
+                  "frames": 228,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-sky.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-sky-poster.webp",
                   "durationSec": 3.783,
                   "fps": 60,
                   "frames": 227,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1236,29 +1781,29 @@
               "id": "event-horizon",
               "label": "Event Horizon",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-p8.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-p8-poster.webp",
-                  "durationSec": 4.783,
-                  "fps": 60,
-                  "frames": 287,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-p8.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-sky.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-sky-poster.webp",
                   "durationSec": 4.783,
                   "fps": 60,
                   "frames": 287,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-sky.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-sky-poster.webp",
+                  "durationSec": 4.8,
+                  "fps": 60,
+                  "frames": 288,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1286,29 +1831,29 @@
               "id": "aura",
               "label": "Immolate Aura",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/sunfire_aegis-aura-night-v2-p8.mp4",
-                  "poster": "./assets/media/sunfire_aegis-aura-night-v2-p8-poster.webp",
-                  "durationSec": 2.6,
-                  "fps": 60,
-                  "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/sunfire_aegis-aura-day-v2-p8.mp4",
-                  "poster": "./assets/media/sunfire_aegis-aura-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/sunfire_aegis-aura-day-v2-sky.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-day-v2-sky-poster.webp",
+                  "durationSec": 2.583,
+                  "fps": 60,
+                  "frames": 155,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/sunfire_aegis-aura-night-v2-sky.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-night-v2-sky-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1336,29 +1881,29 @@
               "id": "aura",
               "label": "Desolate Aura",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/hollow_radiance-aura-night-v2-p8.mp4",
-                  "poster": "./assets/media/hollow_radiance-aura-night-v2-p8-poster.webp",
-                  "durationSec": 2.6,
-                  "fps": 60,
-                  "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/hollow_radiance-aura-day-v2-p8.mp4",
-                  "poster": "./assets/media/hollow_radiance-aura-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/hollow_radiance-aura-day-v2-sky.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-day-v2-sky-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/hollow_radiance-aura-night-v2-sky.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-night-v2-sky-poster.webp",
+                  "durationSec": 2.583,
+                  "fps": 60,
+                  "frames": 155,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1386,29 +1931,29 @@
               "id": "aura",
               "label": "Void Aura & Wisps",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/void_immolation-aura-night-v2-p8.mp4",
-                  "poster": "./assets/media/void_immolation-aura-night-v2-p8-poster.webp",
-                  "durationSec": 2.8,
-                  "fps": 60,
-                  "frames": 168,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/void_immolation-aura-day-v2-p8.mp4",
-                  "poster": "./assets/media/void_immolation-aura-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/void_immolation-aura-day-v2-sky.mp4",
+                  "poster": "./assets/media/void_immolation-aura-day-v2-sky-poster.webp",
                   "durationSec": 2.8,
                   "fps": 60,
                   "frames": 168,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/void_immolation-aura-night-v2-sky.mp4",
+                  "poster": "./assets/media/void_immolation-aura-night-v2-sky-poster.webp",
+                  "durationSec": 2.8,
+                  "fps": 60,
+                  "frames": 168,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1436,29 +1981,29 @@
               "id": "anguish",
               "label": "Anguish Pulse",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/unending_despair-anguish-night-v2-p8.mp4",
-                  "poster": "./assets/media/unending_despair-anguish-night-v2-p8-poster.webp",
+                "day": {
+                  "mp4": "./assets/media/unending_despair-anguish-day-v2-sky.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-day-v2-sky-poster.webp",
                   "durationSec": 4.783,
                   "fps": 60,
                   "frames": 287,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
-                "day": {
-                  "mp4": "./assets/media/unending_despair-anguish-day-v2-p8.mp4",
-                  "poster": "./assets/media/unending_despair-anguish-day-v2-p8-poster.webp",
+                "night": {
+                  "mp4": "./assets/media/unending_despair-anguish-night-v2-sky.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-night-v2-sky-poster.webp",
                   "durationSec": 4.8,
                   "fps": 60,
                   "frames": 288,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1486,29 +2031,29 @@
               "id": "aura",
               "label": "Winter's Caress",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/frozen_heart-aura-night-v2-p8.mp4",
-                  "poster": "./assets/media/frozen_heart-aura-night-v2-p8-poster.webp",
-                  "durationSec": 2.6,
-                  "fps": 60,
-                  "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
-                },
                 "day": {
-                  "mp4": "./assets/media/frozen_heart-aura-day-v2-p8.mp4",
-                  "poster": "./assets/media/frozen_heart-aura-day-v2-p8-poster.webp",
-                  "durationSec": 2.6,
+                  "mp4": "./assets/media/frozen_heart-aura-day-v2-sky.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-day-v2-sky-poster.webp",
+                  "durationSec": 3.183,
                   "fps": 60,
-                  "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 191,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/frozen_heart-aura-night-v2-sky.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-night-v2-sky-poster.webp",
+                  "durationSec": 3.2,
+                  "fps": 60,
+                  "frames": 192,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1525,7 +2070,7 @@
             "Per-target cooldown: 12s against bosses, 15s against ordinary enemies."
           ],
           "category": "Aura",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-21",
           "version": "v2-s3",
           "trigger": {
             "key": "Passive",
@@ -1536,29 +2081,29 @@
               "id": "clang",
               "label": "Colossal CLANG!",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/heartsteel-night-v2-s3.mp4",
-                  "poster": "./assets/media/heartsteel-night-v2-s3-poster.webp",
-                  "durationSec": 3.1,
-                  "fps": 60,
-                  "frames": 186,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-s3"
-                },
                 "day": {
-                  "mp4": "./assets/media/heartsteel-day-v2-s3.mp4",
-                  "poster": "./assets/media/heartsteel-day-v2-s3-poster.webp",
-                  "durationSec": 3.1,
+                  "mp4": "./assets/media/heartsteel-clang-day-v2-sky.mp4",
+                  "poster": "./assets/media/heartsteel-clang-day-v2-sky-poster.webp",
+                  "durationSec": 4.783,
                   "fps": 60,
-                  "frames": 186,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
+                  "frames": 287,
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-s3"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/heartsteel-clang-night-v2-sky.mp4",
+                  "poster": "./assets/media/heartsteel-clang-night-v2-sky-poster.webp",
+                  "durationSec": 4.8,
+                  "fps": 60,
+                  "frames": 288,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
@@ -1647,29 +2192,29 @@
               "id": "sandswipe",
               "label": "Prowler Dash",
               "variants": {
-                "night": {
-                  "mp4": "./assets/media/prowlers_claw-sandswipe-night-v2-p8.mp4",
-                  "poster": "./assets/media/prowlers_claw-sandswipe-night-v2-p8-poster.webp",
+                "day": {
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-day-v2-sky.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-day-v2-sky-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
                 },
-                "day": {
-                  "mp4": "./assets/media/prowlers_claw-sandswipe-day-v2-p8.mp4",
-                  "poster": "./assets/media/prowlers_claw-sandswipe-day-v2-p8-poster.webp",
+                "night": {
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-night-v2-sky.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-night-v2-sky-poster.webp",
                   "durationSec": 2.583,
                   "fps": 60,
                   "frames": 155,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
                   "width": 854,
                   "height": 480,
-                  "tag": "v2-p8"
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
                 }
               }
             }
