@@ -1,0 +1,11 @@
+name = "lot-feedback"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://izu117.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lot-feedback"
+database_id = "b4fe9734-46e5-4f4c-8b37-fcc639d3a914"

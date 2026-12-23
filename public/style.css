@@ -999,5 +999,5 @@ kbd {
 /* ---------- Friend feedback ---------- */
 .feedback-stars { justify-self: start; }
 .feedback-field { width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background-color: var(--slot); color: var(--ink); font: 400 0.9375rem/1.4 var(--font-body); resize: vertical; }
-.feedback-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .feedback-status { color: var(--ink-2); font-size: 0.875rem; }

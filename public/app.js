@@ -1831,7 +1831,8 @@
     return block;
   }
 
-  /* ---------- Friend feedback: kept in this browser, shared by copy and paste ---------- */
+  /* ---------- Friend feedback: sent to the author; unsent drafts stay in this browser ---------- */
+  const FEEDBACK_URL = 'https://lot-feedback.alterj1273.workers.dev';
   const FEEDBACK_KEY = 'lot-feedback';
   let feedbackMemory = {};
 
@@ -1854,55 +1855,15 @@
     } catch {
       /* private mode: kept until the tab closes */
     }
-    refreshFeedbackButtons();
   }
 
-  function feedbackText() {
-    const rows = Object.entries(readFeedback()).map(([id, entry]) => {
-      const name = state.itemById.get(id)?.text[0] || id;
-      const stars = entry.stars ? `${entry.stars}/5` : 'no rating';
-      const note = String(entry.note || '').trim().replace(/\s*\n\s*/g, ' / ');
-      return `- ${name} [${id}] ${stars}${note ? `: ${note}` : ''}`;
+  async function postFeedback(itemId, stars, note) {
+    const res = await fetch(FEEDBACK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ item: itemId, stars, note }),
     });
-    return `League of Terraria feedback (${rows.length})\n${rows.join('\n')}`;
-  }
-
-  function refreshFeedbackButtons() {
-    const count = Object.keys(readFeedback()).length;
-    document.querySelectorAll('[data-feedback-copy]').forEach((btn) => {
-      btn.disabled = count === 0;
-      btn.textContent = `Copy my feedback (${count})`;
-    });
-  }
-
-  function makeFeedbackCopy() {
-    const box = makeEl('div', 'feedback-copy');
-    const btn = makeEl('button', 'btn btn-primary');
-    btn.type = 'button';
-    btn.dataset.feedbackCopy = 'true';
-    const status = makeEl('p', 'feedback-status');
-    status.setAttribute('role', 'status');
-    // Shown only when the browser refuses clipboard access.
-    const manual = makeEl('textarea', 'feedback-field');
-    manual.readOnly = true;
-    manual.rows = 6;
-    manual.hidden = true;
-    manual.setAttribute('aria-label', 'Feedback to copy');
-    btn.addEventListener('click', async () => {
-      const text = feedbackText();
-      try {
-        await navigator.clipboard.writeText(text);
-        manual.hidden = true;
-        status.textContent = 'Copied. Paste it into your chat with the author.';
-      } catch {
-        manual.value = text;
-        manual.hidden = false;
-        manual.select();
-        status.textContent = 'Press Ctrl+C to copy, then paste it into your chat with the author.';
-      }
-    });
-    box.append(btn, status, manual);
-    return box;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
   }
 
   function buildFeedbackBlock(item) {
@@ -1916,8 +1877,9 @@
     row.setAttribute('aria-label', 'Rating from 1 to 5');
     const note = makeEl('textarea', 'feedback-field');
     note.rows = 3;
+    note.maxLength = 2000;
     note.value = saved.note || '';
-    note.placeholder = 'What looks or feels wrong? Any language.';
+    note.placeholder = 'What looks or feels wrong? Any language. Enter sends, Shift+Enter adds a line.';
     note.setAttribute('aria-label', `Notes about ${item.text[0]}`);
 
     const buttons = [1, 2, 3, 4, 5].map((n) => {
@@ -1930,9 +1892,57 @@
       row.appendChild(btn);
       return btn;
     });
-    note.addEventListener('input', () => saveFeedback(item.id, stars, note.value));
 
-    block.append(row, note, makeFeedbackCopy());
+    const actions = makeEl('div', 'feedback-actions');
+    const send = makeEl('button', 'btn btn-primary', 'Send');
+    send.type = 'button';
+    const status = makeEl('p', 'feedback-status');
+    status.setAttribute('role', 'status');
+    actions.append(send, status);
+
+    let sending = false;
+    async function submit() {
+      if (sending) return;
+      if (!stars && !note.value.trim()) {
+        status.textContent = 'Write a note or pick a rating first.';
+        return;
+      }
+      sending = true;
+      send.disabled = true;
+      status.textContent = 'Sending\u2026';
+      const sentStars = stars;
+      const sentNote = note.value;
+      try {
+        await postFeedback(item.id, sentStars, sentNote.trim());
+        // Keep anything typed or re-rated while the request was in flight.
+        if (note.value === sentNote) note.value = '';
+        if (stars === sentStars) {
+          stars = 0;
+          buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        }
+        saveFeedback(item.id, stars, note.value);
+        status.textContent = 'Sent. Thank you!';
+      } catch {
+        status.textContent = 'Could not send. Your text is still here, try again in a moment.';
+      } finally {
+        sending = false;
+        send.disabled = false;
+      }
+    }
+
+    send.addEventListener('click', submit);
+    note.addEventListener('input', () => {
+      status.textContent = '';
+      saveFeedback(item.id, stars, note.value);
+    });
+    note.addEventListener('keydown', (ev) => {
+      // isComposing: Enter that only confirms a Vietnamese/CJK input method must not send.
+      if (ev.key !== 'Enter' || ev.shiftKey || ev.isComposing) return;
+      ev.preventDefault();
+      submit();
+    });
+
+    block.append(row, note, actions);
     return block;
   }
 
@@ -2078,7 +2088,6 @@
 
     el.dialogBody.appendChild(mainCol);
     el.dialogBody.appendChild(aside);
-    refreshFeedbackButtons();
 
     if (!el.dialog.open) {
       el.dialog.showModal();
@@ -2345,7 +2354,5 @@
     }
   }
 
-  document.querySelector('#view-wiki .page-sub').after(makeFeedbackCopy());
-  refreshFeedbackButtons();
   init();
 })();
