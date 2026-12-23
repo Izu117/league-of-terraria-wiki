@@ -127,9 +127,25 @@ SEQUENCES.update({
     "clang": [click(3.2, 850, dx=200)],
 })
 
+# 23 Dec updates: long takes so every stage of each kit shows.
+SEQUENCES.update({
+    # Three casts, then Mourning Mist on a steady beat: drain, mark, Wraith, empower, self-destruct.
+    "maiden": [dict(t=.3, op="move", rx=.72, ry=.5),
+               *[dict(t=t, op="click", button="left", rx=.72, ry=.5, hold_ms=110) for t in (.6, 1.2, 1.75)],
+               *[dict(t=round(2.4 + .75 * n, 2), op="click", button="right", rx=.72, ry=.5, hold_ms=110)
+                 for n in range(20)]],
+    # One cast (another would replace it and reset its stacks), then let it thrust, fire and sacrifice themselves to the Sun Disc.
+    "sun_disc": [click(.5, dx=190, dy=0)],
+    # Chain and bank twenty souls, release the Soul Armor, keep lashing under it.
+    "soul_armor": [click(.5, 11000, dx=170), click(12.0, 140, 170, button="right"), click(13.2, 4400, dx=170)],
+})
+
 # (weapon, clip_id, arena_preset, extra_static_dummies, seconds, seq_kind)
 BATCHES: dict[str, list[tuple[str, str, str, int, float, str]]] = {
     "v2s6b": [
+        ("yorick_maiden", "sakura-maiden", "aoe_multi", 0, 18.0, "maiden"),
+        ("azir_sand_soldiers", "sun-disc", "aoe_multi", 0, 28.0, "sun_disc"),
+        ("thresh_death_sentence", "soul-armor", "aoe_multi", 0, 18.0, "soul_armor"),
         ("annie_tibbers", "summon", "aoe_multi", 0, 6.0, "triple"),
         ("azir_sand_soldiers", "summon", "aoe_multi", 0, 6.0, "triple"),
         ("thresh_death_sentence", "whip-box", "aoe_multi", 0, 5.5, "whip"),
@@ -359,7 +375,7 @@ def close_game(pid: int) -> None:
 
 
 def poster_time(clip_id):
-    return {"clang": 3.45, "eclipse": 3.4, "detonate": 2.6, "overdrive": 1.0,
+    return {"sakura-maiden": 9.0, "sun-disc": 21.0, "soul-armor": 13.0, "clang": 3.45, "eclipse": 3.4, "detonate": 2.6, "overdrive": 1.0,
             "glaciate": 1.0, "cloudburst": .65, "sandswipe": .65,
             "whip-box": 2.35, "summon": 2.2}.get(clip_id, 1.6)
 

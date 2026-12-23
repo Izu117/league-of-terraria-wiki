@@ -6,14 +6,14 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapons in action at 60 fps and explore all 175 items, their recipes and the Prismatic Anvil.",
     "specimens": [
-      "annie_tibbers",
+      "yorick_maiden",
       "azir_sand_soldiers",
       "thresh_death_sentence",
+      "annie_tibbers",
       "hexbolt_companion",
       "rapid_firecannon",
       "kraken_slayer",
-      "terminus",
-      "reapers_toll"
+      "terminus"
     ],
     "caption": "Summons and ranged weapons from V2-S6B"
   },
@@ -35,6 +35,59 @@
       "status": "ready",
       "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Four ranged weapons reward steady aim with charged shots and finishing strikes.",
       "items": [
+        {
+          "id": "yorick_maiden",
+          "tag": "Minion · Summon",
+          "headline": "Yorick's Maiden — Sakura Maiden",
+          "bullets": [
+            "The Maiden drains souls while Mourning Mist marks enemies and raises the Mist Walker.",
+            "The Mist Walker claws, empowers and finally self-destructs into a giant sakura blossom."
+          ],
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Sakura Maiden & Mist Walker"
+          },
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-23",
+          "version": "v2-s6b",
+          "clips": [
+            {
+              "id": "sakura-maiden",
+              "label": "Sakura Maiden & Mist Walker",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Sakura Maiden & Mist Walker"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-day-v2-sky.mp4",
+                  "poster": "./assets/media/yorick_maiden-sakura-maiden-day-v2-sky-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-night-v2-sky.mp4",
+                  "poster": "./assets/media/yorick_maiden-sakura-maiden-night-v2-sky-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
         {
           "id": "annie_tibbers",
           "tag": "Minion · Summon",
@@ -90,35 +143,35 @@
         },
         {
           "id": "azir_sand_soldiers",
-          "tag": "Minion · Summon",
-          "headline": "Azir's Sand Soldiers — Solar Phalanx",
+          "tag": "Sentry · Summon",
+          "headline": "Azir's Sand Soldiers — Sun Disc",
           "bullets": [
-            "Each cast adds a soldier to your formation, up to five.",
-            "Line up enemies so the soldiers can pierce several with a single thrust."
+            "The Sand Soldier throws ricocheting sand lances, then burns enemies with a solar ray.",
+            "At full attack speed the soldier gives itself to the Sun Disc, which pours sun fire and grants you Ascended."
           ],
           "wide": true,
           "category": "Weapon",
-          "updatedAt": "2026-12-21",
+          "updatedAt": "2026-12-23",
           "version": "v2-s6b",
           "trigger": {
             "key": "LMB",
-            "label": "Solar Phalanx"
+            "label": "Sand Soldier & Sun Disc"
           },
           "clips": [
             {
-              "id": "summon",
-              "label": "Solar Phalanx",
+              "id": "sun-disc",
+              "label": "Sand Soldier & Sun Disc",
               "trigger": {
                 "key": "LMB",
-                "label": "Solar Phalanx"
+                "label": "Sand Soldier & Sun Disc"
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/azir_sand_soldiers-summon-day-v2-sky.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-summon-day-v2-sky-poster.webp",
-                  "durationSec": 5.983,
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-day-v2-sky.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-day-v2-sky-poster.webp",
+                  "durationSec": 28.0,
                   "fps": 60,
-                  "frames": 359,
+                  "frames": 1680,
                   "width": 854,
                   "height": 480,
                   "fancyLighting": true,
@@ -126,11 +179,11 @@
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/azir_sand_soldiers-summon-night-v2-sky.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-summon-night-v2-sky-poster.webp",
-                  "durationSec": 6.0,
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-night-v2-sky.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-night-v2-sky-poster.webp",
+                  "durationSec": 27.983,
                   "fps": 60,
-                  "frames": 360,
+                  "frames": 1679,
                   "width": 854,
                   "height": 480,
                   "fancyLighting": true,
@@ -144,34 +197,34 @@
         {
           "id": "thresh_death_sentence",
           "tag": "Whip · Summon",
-          "headline": "Thresh's Death Sentence — Soul Harvest & The Box",
+          "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
           "bullets": [
-            "Lash enemies with the chain scythe. Souls in your lantern increase minion tag damage.",
-            "Right-click to trap foes in The Box. Its walls slow enemies and make them take more damage from minions."
+            "Three lashes chain a foe to you while each lash banks souls.",
+            "With 20 souls, right-click to loose them on the chained foe and take up Soul Armor."
           ],
           "wide": true,
           "category": "Weapon",
-          "updatedAt": "2026-12-21",
+          "updatedAt": "2026-12-23",
           "version": "v2-s6b",
           "trigger": {
             "key": "LMB + RMB",
-            "label": "Soul Harvest & The Box"
+            "label": "Soul Chain & High Noon"
           },
           "clips": [
             {
-              "id": "whip-box",
-              "label": "Soul Harvest & The Box",
+              "id": "soul-armor",
+              "label": "Soul Chain & High Noon",
               "trigger": {
                 "key": "LMB + RMB",
-                "label": "Soul Harvest & The Box"
+                "label": "Soul Chain & High Noon"
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/thresh_death_sentence-whip-box-day-v2-sky.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-whip-box-day-v2-sky-poster.webp",
-                  "durationSec": 5.483,
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky-poster.webp",
+                  "durationSec": 18.0,
                   "fps": 60,
-                  "frames": 329,
+                  "frames": 1080,
                   "width": 854,
                   "height": 480,
                   "fancyLighting": true,
@@ -179,11 +232,11 @@
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/thresh_death_sentence-whip-box-night-v2-sky.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-whip-box-night-v2-sky-poster.webp",
-                  "durationSec": 5.5,
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky-poster.webp",
+                  "durationSec": 18.0,
                   "fps": 60,
-                  "frames": 330,
+                  "frames": 1080,
                   "width": 854,
                   "height": 480,
                   "fancyLighting": true,
@@ -568,7 +621,7 @@
       ],
       "title": "V2-S6B · Summons & Ranged Weapons",
       "tag": "v2-s6b",
-      "date": "2026-12-21"
+      "date": "2026-12-23"
     },
     {
       "id": "v2-s6a",

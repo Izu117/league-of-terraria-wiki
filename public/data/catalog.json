@@ -135,20 +135,11 @@
       "active": null,
       "score": 94.5,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "heartsteel": 1,
-        "phantom_dancer": 1,
-        "chain_vest": 1
-      },
-      "mats": [
-        {
-          "item": "FragmentSolar",
-          "count": 6
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -181,24 +172,11 @@
       "active": "hand_of_baron",
       "score": 165.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "moonstone_renewer": 1,
-        "redemption": 1,
-        "banner_of_command": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "PapyrusScarab",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         42,
@@ -229,20 +207,11 @@
       "active": null,
       "score": 110.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "tear_of_the_goddess": 1,
-        "sheen": 1,
-        "caulfields_warhammer": 1
-      },
-      "mats": [
-        {
-          "item": "ChlorophyteBar",
-          "count": 8
-        }
-      ],
-      "station": "MythrilAnvil",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -270,24 +239,11 @@
       "active": "seraph_shield",
       "score": 148.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "tear_of_the_goddess": 1,
-        "lost_chapter": 1,
-        "banshees_veil": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "MagnetFlower",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -318,22 +274,12 @@
       "active": null,
       "score": 146.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "boots_of_swiftness": 1,
-        "berserkers_greaves": 1
-      },
-      "mats": [
-        {
-          "item": "FragmentSolar",
-          "count": 6
-        }
-      ],
-      "station": "LunarCraftingStation",
-      "upgrades": [
-        "boots_of_jarvan_i"
-      ],
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
       "size": [
         46,
         46
@@ -360,20 +306,11 @@
       "active": "goredrinker_slash",
       "score": 113.5,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "phage": 1,
-        "vampiric_scepter": 1,
-        "caulfields_warhammer": 1
-      },
-      "mats": [
-        {
-          "item": "Ectoplasm",
-          "count": 8
-        }
-      ],
-      "station": "MythrilAnvil",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -402,23 +339,11 @@
       "active": "prowler_dash",
       "score": 149.6,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "youmuus_ghostblade": 1,
-        "eclipse": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "MasterNinjaGear",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -446,24 +371,11 @@
       "active": "black_hole_vortex",
       "score": 167.5,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "frozen_heart": 1,
-        "iceborn_gauntlet": 1,
-        "randuins_omen": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "FrozenShield",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -494,20 +406,11 @@
       "active": null,
       "score": 139.5,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "warmogs_armor": 1,
-        "spirit_visage": 1,
-        "kaenic_rookern": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         42,
@@ -541,23 +444,11 @@
         "mana": 14,
         "archetype": "magic_detonation"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "ludens_echo": 1,
-        "shadowflame": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "CelestialEmblem",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         40,
@@ -589,23 +480,11 @@
         "knockback": 8.0,
         "archetype": "melee_cleave"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "trinity_force": 1,
-        "sundered_sky": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "DestroyerEmblem",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         62,
@@ -635,7 +514,7 @@
       "active": null,
       "score": 117.5,
       "weapon": null,
-      "method": "moonlord_relic",
+      "method": "legacy",
       "gold": null,
       "parts": {},
       "mats": [],
@@ -673,20 +552,11 @@
         "mana": 14,
         "shootSpeed": 15
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "rylais_crystal_scepter": 1,
-        "lost_chapter": 1,
-        "glacial_buckler": 1
-      },
-      "mats": [
-        {
-          "item": "FragmentNebula",
-          "count": 6
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         34,
@@ -718,27 +588,11 @@
       "active": "rocketbelt_dash",
       "score": 210.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "runaans_hurricane": 1,
-        "phantom_dancer": 1
-      },
-      "mats": [
-        {
-          "item": "EoCShield",
-          "count": 1
-        },
-        {
-          "item": "MasterNinjaGear",
-          "count": 1
-        },
-        {
-          "item": "LunarBar",
-          "count": 10
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         38,
@@ -768,7 +622,7 @@
       "active": null,
       "score": 172.0,
       "weapon": null,
-      "method": "moonlord_relic",
+      "method": "legacy",
       "gold": null,
       "parts": {},
       "mats": [],
@@ -805,24 +659,11 @@
       "active": "locket_shield",
       "score": 176.36,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "jaksho_the_protean": 1,
-        "heartsteel": 1,
-        "titans_resolve": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "PaladinsShield",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         42,
@@ -857,19 +698,11 @@
         "mana": 12,
         "archetype": "summon_staff"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "runaans_hurricane": 1,
-        "kraken_slayer": 1
-      },
-      "mats": [
-        {
-          "item": "Ectoplasm",
-          "count": 8
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         56,
@@ -941,23 +774,11 @@
         "mana": 14,
         "archetype": "summon_zzrot"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "zzrot_portal": 1,
-        "nashors_tooth": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "PygmyNecklace",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         42,
@@ -991,23 +812,11 @@
         "shootSpeed": 20.0,
         "archetype": "ranged_3hit"
       },
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "kraken_slayer": 1,
-        "guinsoos_rageblade": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "SniperScope",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         42,
@@ -1039,23 +848,11 @@
       "active": null,
       "score": 305.9,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "sunfire_aegis": 1,
-        "hollow_radiance": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "HeroShield",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         50,
@@ -1084,23 +881,11 @@
       "active": "zhonya_stasis",
       "score": 107.0,
       "weapon": null,
-      "method": "craft",
+      "method": "legacy",
       "gold": null,
-      "parts": {
-        "rabadons_deathcap": 1,
-        "zhonyas_hourglass": 1
-      },
-      "mats": [
-        {
-          "item": "LunarBar",
-          "count": 10
-        },
-        {
-          "item": "CelestialEmblem",
-          "count": 1
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         54,
@@ -1167,7 +952,7 @@
       "active": null,
       "score": 116.0,
       "weapon": null,
-      "method": "moonlord_relic",
+      "method": "legacy",
       "gold": null,
       "parts": {},
       "mats": [],
@@ -1209,7 +994,7 @@
       "active": null,
       "score": 298.65,
       "weapon": null,
-      "method": "moonlord_relic",
+      "method": "legacy",
       "gold": null,
       "parts": {},
       "mats": [],
@@ -1324,7 +1109,7 @@
       "rarity": "Red",
       "text": [
         "Thresh's Death Sentence",
-        "LMB — Soul Harvest: Lash with a chain scythe. Each\nsoul in the floating Lantern adds 1 minion tag\ndamage (max 10).\nRMB — The Box (12s CD): Five walls shatter for\n4.5s, slowing foes and boosting minion damage by\n20%. The Lantern heals and shields you.",
+        "LMB — Death Sentence: 3 lashes chain a foe to you\nfor 12s. Chained: minion hits heal you and you\ntake 10% less damage. Lashes bank souls (max 20).\nRMB — Soul Armor (20 souls, chained): 20 souls\nstrike the chained foe, then burst: all take 10%\nmore damage for 6s. Soul armor 8s: +15% summon\ndamage, defense and speed, 10% dodge, lashes\ninflict Soul Burn.",
         ""
       ],
       "stats": {},
@@ -1408,7 +1193,9 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [],
+      "upgrades": [
+        "yorick_maiden"
+      ],
       "size": [
         42,
         42
@@ -1423,8 +1210,8 @@
       "rarity": "Red",
       "text": [
         "Azir's Sand Soldiers",
-        "[c/FFD166:Solar Phalanx]\nSoldiers thrust together, piercing foes.\nAfter 5 soldiers, extra slots boost damage.",
-        "[c/FFD166:Solar Phalanx]\nSoldiers thrust together, piercing foes. After 5\nsoldiers, extra slots boost damage."
+        "[c/FFD166:Solar Phalanx]\nPlaces a Sand Soldier sentry.\n3 thrusts that ricochet, then a 2s laser.",
+        "[c/FFD166:Solar Phalanx]\nSand Soldier sentry: thrusts that ricochet, then a\nlaser."
       ],
       "stats": {},
       "passive": [
@@ -1463,6 +1250,60 @@
         42
       ],
       "sprite": "assets/items/azir_sand_soldiers.png"
+    },
+    {
+      "id": "yorick_maiden",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Yorick's Maiden",
+        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click to fire Mourning Mist.",
+        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click for Mourning Mist. Drain grants up to\n30% summon damage and a 100 HP shield. Allied hits\nburst marks, burning up to three foes and raising\nthree Mist Walkers."
+      ],
+      "stats": {},
+      "passive": [
+        "minion_spawn_proc"
+      ],
+      "active": null,
+      "score": 412.5,
+      "weapon": {
+        "damageClass": "Summon",
+        "baseDamage": 165,
+        "useTime": 24,
+        "knockback": 3.5,
+        "shootSpeed": 14.0,
+        "mana": 16,
+        "archetype": "summon_staff"
+      },
+      "method": "craft",
+      "gold": null,
+      "parts": {
+        "annie_tibbers": 1,
+        "liandrys_torment": 1
+      },
+      "mats": [
+        {
+          "item": "FragmentStardust",
+          "count": 12
+        },
+        {
+          "item": "LunarBar",
+          "count": 12
+        },
+        {
+          "item": "Ectoplasm",
+          "count": 12
+        }
+      ],
+      "station": "LunarCraftingStation",
+      "upgrades": [],
+      "size": [
+        56,
+        56
+      ],
+      "sprite": "assets/items/yorick_maiden.png"
     },
     {
       "id": "faerie_charm",
@@ -1979,10 +1820,7 @@
       "parts": {},
       "mats": [],
       "station": "",
-      "upgrades": [
-        "muramana",
-        "seraphs_embrace"
-      ],
+      "upgrades": [],
       "size": [
         36,
         36
@@ -2410,9 +2248,7 @@
         }
       ],
       "station": "Anvils",
-      "upgrades": [
-        "zephyr"
-      ],
+      "upgrades": [],
       "size": [
         52,
         52
@@ -2452,7 +2288,7 @@
       ],
       "station": "Anvils",
       "upgrades": [
-        "zephyr"
+        "boots_of_jarvan_i"
       ],
       "size": [
         32,
@@ -2690,7 +2526,7 @@
       "method": "craft",
       "gold": null,
       "parts": {
-        "zephyr": 1,
+        "berserkers_greaves": 1,
         "sorcerers_shoes": 1,
         "mercurys_treads": 1,
         "plated_steelcaps": 1,
@@ -3104,7 +2940,6 @@
       ],
       "station": "Anvils",
       "upgrades": [
-        "atmas_reckoning",
         "dead_mans_plate",
         "iceborn_gauntlet",
         "jaksho_the_protean",
@@ -3647,7 +3482,6 @@
       "station": "Anvils",
       "upgrades": [
         "banner_of_command",
-        "everfrost",
         "frozen_heart"
       ],
       "size": [
@@ -3691,7 +3525,6 @@
       "upgrades": [
         "iceborn_gauntlet",
         "lich_bane",
-        "muramana",
         "trinity_force"
       ],
       "size": [
@@ -3735,7 +3568,6 @@
       "upgrades": [
         "aatrox_darkin_blade",
         "blade_of_the_ruined_king",
-        "goredrinker",
         "hextech_gunblade",
         "ravenous_hydra"
       ],
@@ -3865,10 +3697,8 @@
       "upgrades": [
         "deaths_dance",
         "eclipse",
-        "goredrinker",
         "hextech_gunblade",
         "maw_of_malmortius",
-        "muramana",
         "ravenous_hydra",
         "sundered_sky"
       ],
@@ -3996,7 +3826,6 @@
       "station": "Anvils",
       "upgrades": [
         "black_cleaver",
-        "goredrinker",
         "trinity_force"
       ],
       "size": [
@@ -4175,10 +4004,8 @@
       "station": "Anvils",
       "upgrades": [
         "blackfire_torch",
-        "everfrost",
         "ludens_echo",
-        "malignance",
-        "seraphs_embrace"
+        "malignance"
       ],
       "size": [
         54,
@@ -4609,10 +4436,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "atmas_reckoning",
-        "galeforce"
-      ],
+      "upgrades": [],
       "size": [
         50,
         50
@@ -4699,10 +4523,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "galeforce",
-        "hexbolt_companion"
-      ],
+      "upgrades": [],
       "size": [
         34,
         34
@@ -4744,9 +4565,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "prowlers_claw"
-      ],
+      "upgrades": [],
       "size": [
         34,
         34
@@ -4789,9 +4608,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "prowlers_claw"
-      ],
+      "upgrades": [],
       "size": [
         58,
         58
@@ -4880,9 +4697,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "reapers_toll"
-      ],
+      "upgrades": [],
       "size": [
         52,
         52
@@ -4972,10 +4787,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "hexbolt_companion",
-        "reapers_toll"
-      ],
+      "upgrades": [],
       "size": [
         46,
         46
@@ -5200,9 +5012,7 @@
         }
       ],
       "station": "LunarCraftingStation",
-      "upgrades": [
-        "divine_sunderer"
-      ],
+      "upgrades": [],
       "size": [
         96,
         96
@@ -5515,9 +5325,7 @@
         }
       ],
       "station": "LunarCraftingStation",
-      "upgrades": [
-        "divine_sunderer"
-      ],
+      "upgrades": [],
       "size": [
         48,
         48
@@ -5760,9 +5568,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "everfrost"
-      ],
+      "upgrades": [],
       "size": [
         56,
         56
@@ -5854,9 +5660,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "detonation_orb"
-      ],
+      "upgrades": [],
       "size": [
         44,
         44
@@ -6070,9 +5874,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "reality_fracture"
-      ],
+      "upgrades": [],
       "size": [
         58,
         58
@@ -6113,9 +5915,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "seraphs_embrace"
-      ],
+      "upgrades": [],
       "size": [
         52,
         52
@@ -6242,7 +6042,9 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [],
+      "upgrades": [
+        "yorick_maiden"
+      ],
       "size": [
         48,
         48
@@ -6325,9 +6127,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "detonation_orb"
-      ],
+      "upgrades": [],
       "size": [
         46,
         46
@@ -6366,9 +6166,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "wooglets_witchcap"
-      ],
+      "upgrades": [],
       "size": [
         42,
         42
@@ -6407,9 +6205,7 @@
         }
       ],
       "station": "LunarCraftingStation",
-      "upgrades": [
-        "wooglets_witchcap"
-      ],
+      "upgrades": [],
       "size": [
         56,
         56
@@ -6539,9 +6335,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "diadem_of_songs"
-      ],
+      "upgrades": [],
       "size": [
         46,
         46
@@ -6758,9 +6552,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "diadem_of_songs"
-      ],
+      "upgrades": [],
       "size": [
         46,
         46
@@ -6892,9 +6684,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "black_hole_gauntlet"
-      ],
+      "upgrades": [],
       "size": [
         42,
         42
@@ -6941,9 +6731,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "reality_fracture"
-      ],
+      "upgrades": [],
       "size": [
         56,
         56
@@ -6987,9 +6775,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "diadem_of_songs"
-      ],
+      "upgrades": [],
       "size": [
         52,
         52
@@ -7071,9 +6857,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "black_hole_gauntlet"
-      ],
+      "upgrades": [],
       "size": [
         48,
         48
@@ -7116,9 +6900,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "cloak_of_starry_night"
-      ],
+      "upgrades": [],
       "size": [
         44,
         44
@@ -7204,9 +6986,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "void_immolation"
-      ],
+      "upgrades": [],
       "size": [
         58,
         58
@@ -7249,9 +7029,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "void_immolation"
-      ],
+      "upgrades": [],
       "size": [
         58,
         58
@@ -7380,9 +7158,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "black_hole_gauntlet"
-      ],
+      "upgrades": [],
       "size": [
         54,
         54
@@ -7424,9 +7200,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "cloak_of_starry_night"
-      ],
+      "upgrades": [],
       "size": [
         42,
         42
@@ -7467,10 +7241,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "atmas_reckoning",
-        "gargoyle_stoneplate"
-      ],
+      "upgrades": [],
       "size": [
         36,
         36
@@ -7511,9 +7282,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "cloak_of_starry_night"
-      ],
+      "upgrades": [],
       "size": [
         52,
         52
@@ -7556,9 +7325,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "gargoyle_stoneplate"
-      ],
+      "upgrades": [],
       "size": [
         48,
         48
@@ -7600,9 +7367,7 @@
         }
       ],
       "station": "MythrilAnvil",
-      "upgrades": [
-        "gargoyle_stoneplate"
-      ],
+      "upgrades": [],
       "size": [
         54,
         54
@@ -7630,12 +7395,7 @@
       "parts": {},
       "mats": [],
       "station": "",
-      "upgrades": [
-        "dragonheart",
-        "gamblers_blade",
-        "talisman_of_ascension",
-        "the_golden_spatula"
-      ],
+      "upgrades": [],
       "size": [
         58,
         58
