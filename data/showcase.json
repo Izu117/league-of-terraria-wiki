@@ -8,6 +8,7 @@
     "specimens": [
       "yorick_maiden",
       "azir_sand_soldiers",
+      "thresh_death_sentence",
       "annie_tibbers",
       "hexbolt_companion",
       "rapid_firecannon",
@@ -31,7 +32,7 @@
     {
       "id": "v2-s6b",
       "code": "V2-S6B",
-      "status": "wip",
+      "status": "ready",
       "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Four ranged weapons reward steady aim with charged shots and finishing strikes.",
       "items": [
         {
@@ -209,7 +210,42 @@
             "key": "LMB + RMB",
             "label": "Soul Chain & High Noon"
           },
-          "clips": []
+          "clips": [
+            {
+              "id": "soul-armor",
+              "label": "Soul Chain & High Noon",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Soul Chain & High Noon"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 854,
+                  "height": 480,
+                  "fancyLighting": true,
+                  "tag": "v2-sky",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
         },
         {
           "id": "hexbolt_companion",
