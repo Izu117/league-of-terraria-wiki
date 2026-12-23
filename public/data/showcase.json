@@ -4,7 +4,7 @@
   "stamp": "V2-S6B",
   "hero": {
     "title": "V2 Combat Overhaul Devlog",
-    "summary": "Watch weapons in action at 60 fps and explore all 175 items, their recipes and the Prismatic Anvil.",
+    "summary": "Watch weapons in action at 60 fps and explore all 176 items, their recipes and the Prismatic Anvil.",
     "specimens": [
       "yorick_maiden",
       "azir_sand_soldiers",
@@ -61,27 +61,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-day-v2-sky.mp4",
-                  "poster": "./assets/media/yorick_maiden-sakura-maiden-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-day-v3.mp4",
+                  "poster": "./assets/media/yorick_maiden-sakura-maiden-day-v3-poster.webp",
                   "durationSec": 18.0,
                   "fps": 60,
                   "frames": 1080,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-night-v2-sky.mp4",
-                  "poster": "./assets/media/yorick_maiden-sakura-maiden-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yorick_maiden-sakura-maiden-night-v3.mp4",
+                  "poster": "./assets/media/yorick_maiden-sakura-maiden-night-v3-poster.webp",
                   "durationSec": 18.0,
                   "fps": 60,
                   "frames": 1080,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -114,27 +114,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/annie_tibbers-summon-day-v2-sky.mp4",
-                  "poster": "./assets/media/annie_tibbers-summon-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/annie_tibbers-summon-day-v3.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-day-v3-poster.webp",
                   "durationSec": 6.0,
                   "fps": 60,
                   "frames": 360,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/annie_tibbers-summon-night-v2-sky.mp4",
-                  "poster": "./assets/media/annie_tibbers-summon-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/annie_tibbers-summon-night-v3.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-night-v3-poster.webp",
                   "durationSec": 6.0,
                   "fps": 60,
                   "frames": 360,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -167,27 +167,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-day-v2-sky.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-day-v3.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-day-v3-poster.webp",
                   "durationSec": 28.0,
                   "fps": 60,
                   "frames": 1680,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-night-v2-sky.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-night-v3.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-night-v3-poster.webp",
                   "durationSec": 27.983,
                   "fps": 60,
                   "frames": 1679,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -220,27 +220,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v3.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v3-poster.webp",
                   "durationSec": 18.0,
                   "fps": 60,
                   "frames": 1080,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v3.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v3-poster.webp",
                   "durationSec": 18.0,
                   "fps": 60,
                   "frames": 1080,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -273,27 +273,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/hexbolt_companion-summon-day-v2-sky.mp4",
-                  "poster": "./assets/media/hexbolt_companion-summon-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/hexbolt_companion-summon-day-v3.mp4",
+                  "poster": "./assets/media/hexbolt_companion-summon-day-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/hexbolt_companion-summon-night-v2-sky.mp4",
-                  "poster": "./assets/media/hexbolt_companion-summon-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/hexbolt_companion-summon-night-v3.mp4",
+                  "poster": "./assets/media/hexbolt_companion-summon-night-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -326,27 +326,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/reality_fracture-rift-day-v2-sky.mp4",
-                  "poster": "./assets/media/reality_fracture-rift-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/reality_fracture-rift-day-v3.mp4",
+                  "poster": "./assets/media/reality_fracture-rift-day-v3-poster.webp",
                   "durationSec": 6.0,
                   "fps": 60,
                   "frames": 360,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/reality_fracture-rift-night-v2-sky.mp4",
-                  "poster": "./assets/media/reality_fracture-rift-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/reality_fracture-rift-night-v3.mp4",
+                  "poster": "./assets/media/reality_fracture-rift-night-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -379,27 +379,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/zzrot_portal-portal-day-v2-sky.mp4",
-                  "poster": "./assets/media/zzrot_portal-portal-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/zzrot_portal-portal-day-v3.mp4",
+                  "poster": "./assets/media/zzrot_portal-portal-day-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/zzrot_portal-portal-night-v2-sky.mp4",
-                  "poster": "./assets/media/zzrot_portal-portal-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/zzrot_portal-portal-night-v3.mp4",
+                  "poster": "./assets/media/zzrot_portal-portal-night-v3-poster.webp",
                   "durationSec": 6.0,
                   "fps": 60,
                   "frames": 360,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -432,27 +432,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/rapid_firecannon-railgun-day-v2-sky.mp4",
-                  "poster": "./assets/media/rapid_firecannon-railgun-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/rapid_firecannon-railgun-day-v3.mp4",
+                  "poster": "./assets/media/rapid_firecannon-railgun-day-v3-poster.webp",
                   "durationSec": 5.8,
                   "fps": 60,
                   "frames": 348,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/rapid_firecannon-railgun-night-v2-sky.mp4",
-                  "poster": "./assets/media/rapid_firecannon-railgun-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/rapid_firecannon-railgun-night-v3.mp4",
+                  "poster": "./assets/media/rapid_firecannon-railgun-night-v3-poster.webp",
                   "durationSec": 5.783,
                   "fps": 60,
                   "frames": 347,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -485,27 +485,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/kraken_slayer-trident-day-v2-sky.mp4",
-                  "poster": "./assets/media/kraken_slayer-trident-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/kraken_slayer-trident-day-v3.mp4",
+                  "poster": "./assets/media/kraken_slayer-trident-day-v3-poster.webp",
                   "durationSec": 5.8,
                   "fps": 60,
                   "frames": 348,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/kraken_slayer-trident-night-v2-sky.mp4",
-                  "poster": "./assets/media/kraken_slayer-trident-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/kraken_slayer-trident-night-v3.mp4",
+                  "poster": "./assets/media/kraken_slayer-trident-night-v3-poster.webp",
                   "durationSec": 5.8,
                   "fps": 60,
                   "frames": 348,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -538,27 +538,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/terminus-eclipse-day-v2-sky.mp4",
-                  "poster": "./assets/media/terminus-eclipse-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/terminus-eclipse-day-v3.mp4",
+                  "poster": "./assets/media/terminus-eclipse-day-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1184,
+                  "height": 666,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/terminus-eclipse-night-v2-sky.mp4",
-                  "poster": "./assets/media/terminus-eclipse-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/terminus-eclipse-night-v3.mp4",
+                  "poster": "./assets/media/terminus-eclipse-night-v3-poster.webp",
                   "durationSec": 5.983,
                   "fps": 60,
                   "frames": 359,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1184,
+                  "height": 666,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -591,27 +591,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/reapers_toll-siphon-day-v2-sky.mp4",
-                  "poster": "./assets/media/reapers_toll-siphon-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/reapers_toll-siphon-day-v3.mp4",
+                  "poster": "./assets/media/reapers_toll-siphon-day-v3-poster.webp",
                   "durationSec": 5.8,
                   "fps": 60,
                   "frames": 348,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1056,
+                  "height": 594,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/reapers_toll-siphon-night-v2-sky.mp4",
-                  "poster": "./assets/media/reapers_toll-siphon-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/reapers_toll-siphon-night-v3.mp4",
+                  "poster": "./assets/media/reapers_toll-siphon-night-v3-poster.webp",
                   "durationSec": 5.8,
                   "fps": 60,
                   "frames": 348,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1056,
+                  "height": 594,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -655,27 +655,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/detonation_orb-detonate-day-v2-sky.mp4",
-                  "poster": "./assets/media/detonation_orb-detonate-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/detonation_orb-detonate-day-v3.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-day-v3-poster.webp",
                   "durationSec": 4.4,
                   "fps": 60,
                   "frames": 264,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1184,
+                  "height": 666,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/detonation_orb-detonate-night-v2-sky.mp4",
-                  "poster": "./assets/media/detonation_orb-detonate-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/detonation_orb-detonate-night-v3.mp4",
+                  "poster": "./assets/media/detonation_orb-detonate-night-v3-poster.webp",
                   "durationSec": 4.4,
                   "fps": 60,
                   "frames": 264,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1184,
+                  "height": 666,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -689,27 +689,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/detonation_orb-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/detonation_orb-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/detonation_orb-lmb-day-v3.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1024,
+                  "height": 576,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/detonation_orb-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/detonation_orb-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/detonation_orb-lmb-night-v3.mp4",
+                  "poster": "./assets/media/detonation_orb-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1024,
+                  "height": 576,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -742,27 +742,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/everfrost-glaciate-day-v2-sky.mp4",
-                  "poster": "./assets/media/everfrost-glaciate-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/everfrost-glaciate-day-v3.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-day-v3-poster.webp",
                   "durationSec": 4.183,
                   "fps": 60,
                   "frames": 251,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/everfrost-glaciate-night-v2-sky.mp4",
-                  "poster": "./assets/media/everfrost-glaciate-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/everfrost-glaciate-night-v3.mp4",
+                  "poster": "./assets/media/everfrost-glaciate-night-v3-poster.webp",
                   "durationSec": 4.2,
                   "fps": 60,
                   "frames": 252,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -776,27 +776,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/everfrost-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/everfrost-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/everfrost-lmb-day-v3.mp4",
+                  "poster": "./assets/media/everfrost-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/everfrost-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/everfrost-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/everfrost-lmb-night-v3.mp4",
+                  "poster": "./assets/media/everfrost-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -829,27 +829,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ludens_echo-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/ludens_echo-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/ludens_echo-lmb-day-v3.mp4",
+                  "poster": "./assets/media/ludens_echo-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/ludens_echo-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/ludens_echo-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/ludens_echo-lmb-night-v3.mp4",
+                  "poster": "./assets/media/ludens_echo-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -882,27 +882,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/malignance-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/malignance-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/malignance-lmb-day-v3.mp4",
+                  "poster": "./assets/media/malignance-lmb-day-v3-poster.webp",
                   "durationSec": 4.2,
                   "fps": 60,
                   "frames": 252,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1088,
+                  "height": 612,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/malignance-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/malignance-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/malignance-lmb-night-v3.mp4",
+                  "poster": "./assets/media/malignance-lmb-night-v3-poster.webp",
                   "durationSec": 4.183,
                   "fps": 60,
                   "frames": 251,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1088,
+                  "height": 612,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -934,27 +934,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/rylais_crystal_scepter-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-day-v3.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/rylais_crystal_scepter-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/rylais_crystal_scepter-lmb-night-v3.mp4",
+                  "poster": "./assets/media/rylais_crystal_scepter-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -986,27 +986,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/lost_chapter-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/lost_chapter-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/lost_chapter-lmb-day-v3.mp4",
+                  "poster": "./assets/media/lost_chapter-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1088,
+                  "height": 612,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/lost_chapter-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/lost_chapter-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/lost_chapter-lmb-night-v3.mp4",
+                  "poster": "./assets/media/lost_chapter-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1088,
+                  "height": 612,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1100,27 +1100,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v2-sky.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-day-v3-poster.webp",
                   "durationSec": 4.583,
                   "fps": 60,
                   "frames": 275,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v2-sky.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-overdrive-night-v3-poster.webp",
                   "durationSec": 4.583,
                   "fps": 60,
                   "frames": 275,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1134,27 +1134,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yi_project_blade-lmb-day-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yi_project_blade-lmb-night-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1187,27 +1187,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/sundered_sky-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/sundered_sky-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/sundered_sky-lmb-day-v3.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/sundered_sky-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/sundered_sky-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/sundered_sky-lmb-night-v3.mp4",
+                  "poster": "./assets/media/sundered_sky-lmb-night-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1240,27 +1240,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/infinity_edge-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/infinity_edge-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/infinity_edge-lmb-day-v3.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/infinity_edge-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/infinity_edge-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/infinity_edge-lmb-night-v3.mp4",
+                  "poster": "./assets/media/infinity_edge-lmb-night-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1292,27 +1292,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ultra_hydra-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/ultra_hydra-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/ultra_hydra-lmb-day-v3.mp4",
+                  "poster": "./assets/media/ultra_hydra-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/ultra_hydra-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/ultra_hydra-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/ultra_hydra-lmb-night-v3.mp4",
+                  "poster": "./assets/media/ultra_hydra-lmb-night-v3-poster.webp",
                   "durationSec": 3.983,
                   "fps": 60,
                   "frames": 239,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1344,27 +1344,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-day-v3.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1024,
+                  "height": 576,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/blade_of_the_ruined_king-lmb-night-v3.mp4",
+                  "poster": "./assets/media/blade_of_the_ruined_king-lmb-night-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1024,
+                  "height": 576,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1396,28 +1396,28 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/ravenous_hydra-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/ravenous_hydra-lmb-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/ravenous_hydra-lmb-day-v3.mp4",
+                  "poster": "./assets/media/ravenous_hydra-lmb-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
+                  "width": 1280,
+                  "height": 720,
+                  "tag": "v3"
                 },
                 "night": {
-                  "mp4": "./assets/media/ravenous_hydra-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/ravenous_hydra-lmb-night-v2-p8-poster.webp",
+                  "mp4": "./assets/media/ravenous_hydra-lmb-night-v3.mp4",
+                  "poster": "./assets/media/ravenous_hydra-lmb-night-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
+                  "width": 1280,
+                  "height": 720,
+                  "tag": "v3"
                 }
               }
             }
@@ -1448,27 +1448,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/titanic_hydra-lmb-day-v2-sky.mp4",
-                  "poster": "./assets/media/titanic_hydra-lmb-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/titanic_hydra-lmb-day-v3.mp4",
+                  "poster": "./assets/media/titanic_hydra-lmb-day-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1120,
+                  "height": 630,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/titanic_hydra-lmb-night-v2-sky.mp4",
-                  "poster": "./assets/media/titanic_hydra-lmb-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/titanic_hydra-lmb-night-v3.mp4",
+                  "poster": "./assets/media/titanic_hydra-lmb-night-v3-poster.webp",
                   "durationSec": 4.0,
                   "fps": 60,
                   "frames": 240,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1120,
+                  "height": 630,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1502,25 +1502,25 @@
               "variants": {
                 "day": {
                   "fancyLighting": true,
-                  "mp4": "./assets/media/divine_sunderer-lmb-day-v2-p8.mp4",
-                  "poster": "./assets/media/divine_sunderer-lmb-day-v2-p8-poster.webp",
+                  "mp4": "./assets/media/divine_sunderer-lmb-day-v3.mp4",
+                  "poster": "./assets/media/divine_sunderer-lmb-day-v3-poster.webp",
                   "durationSec": 3.783,
                   "fps": 60,
                   "frames": 227,
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
+                  "width": 1152,
+                  "height": 648,
+                  "tag": "v3"
                 },
                 "night": {
                   "fancyLighting": true,
-                  "mp4": "./assets/media/divine_sunderer-lmb-night-v2-p8.mp4",
-                  "poster": "./assets/media/divine_sunderer-lmb-night-v2-p8-poster.webp",
+                  "mp4": "./assets/media/divine_sunderer-lmb-night-v3.mp4",
+                  "poster": "./assets/media/divine_sunderer-lmb-night-v3-poster.webp",
                   "durationSec": 3.783,
                   "fps": 60,
                   "frames": 227,
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-p8"
+                  "width": 1152,
+                  "height": 648,
+                  "tag": "v3"
                 }
               }
             }
@@ -1563,27 +1563,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-sky.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-day-v3.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-day-v3-poster.webp",
                   "durationSec": 4.383,
                   "fps": 60,
                   "frames": 263,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-sky.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/aatrox_darkin_blade-ult-q123-night-v3.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-ult-q123-night-v3-poster.webp",
                   "durationSec": 4.4,
                   "fps": 60,
                   "frames": 264,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1597,27 +1597,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v2-sky.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-day-v3.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-day-v3-poster.webp",
                   "durationSec": 3.0,
                   "fps": 60,
                   "frames": 180,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v2-sky.mp4",
-                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/aatrox_darkin_blade-transform-night-v3.mp4",
+                  "poster": "./assets/media/aatrox_darkin_blade-transform-night-v3-poster.webp",
                   "durationSec": 3.0,
                   "fps": 60,
                   "frames": 180,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1651,27 +1651,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v2-sky.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-day-v3.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-day-v3-poster.webp",
                   "durationSec": 5.183,
                   "fps": 60,
                   "frames": 311,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v2-sky.mp4",
-                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-curtain-call-night-v3.mp4",
+                  "poster": "./assets/media/jhin_whisper-curtain-call-night-v3-poster.webp",
                   "durationSec": 5.2,
                   "fps": 60,
                   "frames": 312,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1685,27 +1685,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v2-sky.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-day-v3.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-day-v3-poster.webp",
                   "durationSec": 2.983,
                   "fps": 60,
                   "frames": 179,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1056,
+                  "height": 594,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v2-sky.mp4",
-                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/jhin_whisper-lmb-lotus-night-v3.mp4",
+                  "poster": "./assets/media/jhin_whisper-lmb-lotus-night-v3-poster.webp",
                   "durationSec": 3.0,
                   "fps": 60,
                   "frames": 180,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1056,
+                  "height": 594,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1739,27 +1739,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v2-sky.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-day-v3.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1248,
+                  "height": 702,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v2-sky.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-q123-night-v3.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-q123-night-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1248,
+                  "height": 702,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1773,27 +1773,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v2-sky.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-day-v3.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-day-v3-poster.webp",
                   "durationSec": 3.8,
                   "fps": 60,
                   "frames": 228,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v2-sky.mp4",
-                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/yasuo_steel_tempest-eq3-night-v3.mp4",
+                  "poster": "./assets/media/yasuo_steel_tempest-eq3-night-v3-poster.webp",
                   "durationSec": 3.783,
                   "fps": 60,
                   "frames": 227,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1835,27 +1835,27 @@
               "label": "Event Horizon",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-sky.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-day-v3.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-day-v3-poster.webp",
                   "durationSec": 4.783,
                   "fps": 60,
                   "frames": 287,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-sky.mp4",
-                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/black_hole_gauntlet-event-horizon-night-v3.mp4",
+                  "poster": "./assets/media/black_hole_gauntlet-event-horizon-night-v3-poster.webp",
                   "durationSec": 4.8,
                   "fps": 60,
                   "frames": 288,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1885,27 +1885,27 @@
               "label": "Immolate Aura",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/sunfire_aegis-aura-day-v2-sky.mp4",
-                  "poster": "./assets/media/sunfire_aegis-aura-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/sunfire_aegis-aura-day-v3.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-day-v3-poster.webp",
                   "durationSec": 2.583,
                   "fps": 60,
                   "frames": 155,
-                  "width": 854,
-                  "height": 480,
+                  "width": 960,
+                  "height": 540,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/sunfire_aegis-aura-night-v2-sky.mp4",
-                  "poster": "./assets/media/sunfire_aegis-aura-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/sunfire_aegis-aura-night-v3.mp4",
+                  "poster": "./assets/media/sunfire_aegis-aura-night-v3-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "width": 854,
-                  "height": 480,
+                  "width": 960,
+                  "height": 540,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1935,27 +1935,27 @@
               "label": "Desolate Aura",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/hollow_radiance-aura-day-v2-sky.mp4",
-                  "poster": "./assets/media/hollow_radiance-aura-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/hollow_radiance-aura-day-v3.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-day-v3-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/hollow_radiance-aura-night-v2-sky.mp4",
-                  "poster": "./assets/media/hollow_radiance-aura-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/hollow_radiance-aura-night-v3.mp4",
+                  "poster": "./assets/media/hollow_radiance-aura-night-v3-poster.webp",
                   "durationSec": 2.583,
                   "fps": 60,
                   "frames": 155,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -1985,27 +1985,27 @@
               "label": "Void Aura & Wisps",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/void_immolation-aura-day-v2-sky.mp4",
-                  "poster": "./assets/media/void_immolation-aura-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/void_immolation-aura-day-v3.mp4",
+                  "poster": "./assets/media/void_immolation-aura-day-v3-poster.webp",
                   "durationSec": 2.8,
                   "fps": 60,
                   "frames": 168,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1248,
+                  "height": 702,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/void_immolation-aura-night-v2-sky.mp4",
-                  "poster": "./assets/media/void_immolation-aura-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/void_immolation-aura-night-v3.mp4",
+                  "poster": "./assets/media/void_immolation-aura-night-v3-poster.webp",
                   "durationSec": 2.8,
                   "fps": 60,
                   "frames": 168,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1248,
+                  "height": 702,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -2035,27 +2035,27 @@
               "label": "Anguish Pulse",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/unending_despair-anguish-day-v2-sky.mp4",
-                  "poster": "./assets/media/unending_despair-anguish-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/unending_despair-anguish-day-v3.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-day-v3-poster.webp",
                   "durationSec": 4.783,
                   "fps": 60,
                   "frames": 287,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/unending_despair-anguish-night-v2-sky.mp4",
-                  "poster": "./assets/media/unending_despair-anguish-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/unending_despair-anguish-night-v3.mp4",
+                  "poster": "./assets/media/unending_despair-anguish-night-v3-poster.webp",
                   "durationSec": 4.8,
                   "fps": 60,
                   "frames": 288,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1216,
+                  "height": 684,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -2085,27 +2085,27 @@
               "label": "Winter's Caress",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/frozen_heart-aura-day-v2-sky.mp4",
-                  "poster": "./assets/media/frozen_heart-aura-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/frozen_heart-aura-day-v3.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-day-v3-poster.webp",
                   "durationSec": 3.183,
                   "fps": 60,
                   "frames": 191,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/frozen_heart-aura-night-v2-sky.mp4",
-                  "poster": "./assets/media/frozen_heart-aura-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/frozen_heart-aura-night-v3.mp4",
+                  "poster": "./assets/media/frozen_heart-aura-night-v3-poster.webp",
                   "durationSec": 3.2,
                   "fps": 60,
                   "frames": 192,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1152,
+                  "height": 648,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -2135,27 +2135,27 @@
               "label": "Colossal CLANG!",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/heartsteel-clang-day-v2-sky.mp4",
-                  "poster": "./assets/media/heartsteel-clang-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/heartsteel-clang-day-v3.mp4",
+                  "poster": "./assets/media/heartsteel-clang-day-v3-poster.webp",
                   "durationSec": 4.783,
                   "fps": 60,
                   "frames": 287,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/heartsteel-clang-night-v2-sky.mp4",
-                  "poster": "./assets/media/heartsteel-clang-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/heartsteel-clang-night-v3.mp4",
+                  "poster": "./assets/media/heartsteel-clang-night-v3-poster.webp",
                   "durationSec": 4.8,
                   "fps": 60,
                   "frames": 288,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -2196,28 +2196,28 @@
               "label": "Cloudburst Dash",
               "variants": {
                 "night": {
-                  "mp4": "./assets/media/galeforce-night-v2-s2.mp4",
-                  "poster": "./assets/media/galeforce-night-v2-s2-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/galeforce-cloudburst-night-v3.mp4",
+                  "poster": "./assets/media/galeforce-cloudburst-night-v3-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 240,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-s2"
+                  "width": 832,
+                  "height": 468,
+                  "tag": "v3"
                 },
                 "day": {
-                  "mp4": "./assets/media/galeforce-day-v2-s2.mp4",
-                  "poster": "./assets/media/galeforce-day-v2-s2-poster.webp",
-                  "durationSec": 3.5,
+                  "mp4": "./assets/media/galeforce-cloudburst-day-v3.mp4",
+                  "poster": "./assets/media/galeforce-cloudburst-day-v3-poster.webp",
+                  "durationSec": 4.0,
                   "fps": 60,
-                  "frames": 210,
+                  "frames": 240,
                   "fancyLighting": true,
                   "lighting": "Glass sky",
-                  "width": 854,
-                  "height": 480,
-                  "tag": "v2-s2"
+                  "width": 832,
+                  "height": 468,
+                  "tag": "v3"
                 }
               }
             }
@@ -2246,27 +2246,27 @@
               "label": "Prowler Dash",
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/prowlers_claw-sandswipe-day-v2-sky.mp4",
-                  "poster": "./assets/media/prowlers_claw-sandswipe-day-v2-sky-poster.webp",
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-day-v3.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-day-v3-poster.webp",
                   "durationSec": 2.6,
                   "fps": 60,
                   "frames": 156,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/prowlers_claw-sandswipe-night-v2-sky.mp4",
-                  "poster": "./assets/media/prowlers_claw-sandswipe-night-v2-sky-poster.webp",
+                  "mp4": "./assets/media/prowlers_claw-sandswipe-night-v3.mp4",
+                  "poster": "./assets/media/prowlers_claw-sandswipe-night-v3-poster.webp",
                   "durationSec": 2.583,
                   "fps": 60,
                   "frames": 155,
-                  "width": 854,
-                  "height": 480,
+                  "width": 1280,
+                  "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2-sky",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }

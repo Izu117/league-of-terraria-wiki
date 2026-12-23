@@ -4,16 +4,21 @@ A dark game wiki in the spirit of the Calamity Mod Wiki (dark mode), with Terrar
 
 ## Colors
 
+Charcoal, so the footage is the colourful thing on the page; one amber accent.
+
 | Role | Hex |
 |---|---|
-| Canvas (page, footer) | `#11151d` |
-| Sheet (main surface) | `#181e29` (alt band `#1b2230`) |
-| Panel (header, infobox, table head, controls) | `#202837` (hover `#2a3447`) |
-| Hairline | `#2d384d`; strong border / dialog `#32405a` |
-| Item slot (recessed, matte) | `#121722` |
-| Ink / ink-2 / ink-3 | `#e8edf7` / `#bcc6d9` / `#8f9bb4` |
-| Link / primary | `#82b4ff` / `#2f6fd6` (hover `#2860c0`) |
+| Canvas (page, footer) | `#0e0e0f` |
+| Sheet (main surface, alt band) | `#151516` |
+| Panel (header, infobox, table head, controls) | `#1d1d1f` (hover `#28282b`) |
+| Hairline | `#262628`; strong border `#343437` |
+| Recess (video well, inputs) | `#0a0a0b` |
+| Item slot (Terraria inventory) | `#2c3266` (hover `#3b4386`), 8px radius, inner `#0a0a0b` ring, rarity border |
+| Ink / ink-2 / ink-3 | `#f2efe9` / `#c3beb5` / `#948f86` |
+| Link / primary | `#f0b455` / `#d99a35` (hover `#c2862a`), text on primary `#17120a` |
 | Warning (WIP, errors) | `#ff9a8a` |
+
+Video has no frame or control-bar fill, and is the first thing in the item dialog.
 
 Rarity tints (item names, tier badges, slot borders): T0 `#e6e9ef`, T1 `#9696ff`, T2 `#96ff96`, T3-T4 `#ffc896`, T5 `#ff9696`, T6 `#ff96ff`, T7 `#96ff0a`, T8 `#ffff0a`, T9 `#05c8ff`, T10 `#ff5a86`. All pass 4.5:1 on the sheet.
 

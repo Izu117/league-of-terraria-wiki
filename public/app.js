@@ -175,6 +175,7 @@
       copy: ['M9 9h10v11H9z', 'M5 15V4h10'],
       check: ['M5 12l5 5 9-10'],
       external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5H5V6h5'],
+      expand: ['M4 9V4h5', 'M15 4h5v5', 'M20 15v5h-5', 'M9 20H4v-5'],
       search: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M20 20l-4.2-4.2'],
       close: ['M6 6l12 12', 'M18 6L6 18'],
       chevron: ['M6 9l6 6 6-6'],
@@ -319,6 +320,8 @@
   function parseTooltipFragment(raw) {
     const frag = document.createDocumentFragment();
     if (!raw) return frag;
+    // The game tooltip is hard-wrapped; let a sentence reflow to the reader's screen.
+    raw = raw.replace(/\n(?=[a-z])/g, ' ');
     const regex = /\[c\/([0-9A-Fa-f]{6}):([^\]]*)\]/g;
     let last = 0;
     let match;
@@ -654,7 +657,17 @@
     openLink.title = 'Open MP4 in a new tab';
     openLink.appendChild(makeEl('span', 'media-link-label', 'Open MP4'));
     openLink.appendChild(makeIcon('external', 'ic-sm'));
-    controls.append(stepSeg, speedBtn, openLink);
+    const fullBtn = makeEl('button', 'btn btn-secondary media-full-btn');
+    fullBtn.type = 'button';
+    fullBtn.title = 'Full screen';
+    fullBtn.setAttribute('aria-label', 'Full screen');
+    fullBtn.appendChild(makeIcon('expand', 'ic-sm'));
+    fullBtn.addEventListener('click', () => {
+      // iPhone Safari only allows the video itself to go full screen.
+      if (frame.requestFullscreen) frame.requestFullscreen().catch(() => {});
+      else if (p.layer && p.layer.video.webkitEnterFullscreen) p.layer.video.webkitEnterFullscreen();
+    });
+    controls.append(stepSeg, speedBtn, fullBtn, openLink);
     wrap.appendChild(controls);
 
     /* ---- Current take / variant ---- */
@@ -2079,9 +2092,6 @@
       mainCol.appendChild(tipBlock);
     }
 
-    const recipeBlock = buildRecipeBlock(item);
-    if (recipeBlock) mainCol.appendChild(recipeBlock);
-
     if (sc) {
       const mediaBlock = makeEl('div', 'dialog-main-block');
       mediaBlock.appendChild(makeEl('h3', 'dialog-sec-title', 'Arena Preview'));
@@ -2093,9 +2103,12 @@
         })
       );
       mediaBlock.appendChild(dialogChip);
-      mainCol.appendChild(mediaBlock);
+      // The footage goes first, directly under the item name.
+      head.after(mediaBlock);
     }
 
+    const recipeBlock = buildRecipeBlock(item);
+    if (recipeBlock) mainCol.appendChild(recipeBlock);
 
     if (item.text[2]) {
       const shiftBlock = makeEl('div', 'dialog-main-block');
