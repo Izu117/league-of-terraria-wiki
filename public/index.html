@@ -217,6 +217,7 @@
     <div class="dialog-toolbar">
       <span class="dialog-crumb">Item Wiki</span>
       <div class="dialog-actions">
+        <button type="button" class="toolbar-btn" id="dialog-comments">Comments</button>
         <button type="button" class="toolbar-btn" id="dialog-copy"></button>
         <button type="button" class="toolbar-btn toolbar-close" id="dialog-close" aria-label="Close item dialog"></button>
       </div>
@@ -224,6 +225,21 @@
     <p id="dialog-copy-status" class="dialog-copy-status" role="status" aria-live="polite"></p>
     <div id="dialog-body" class="dialog-body"></div>
     <p class="dialog-foot mono-data" id="dialog-id"></p>
+  </dialog>
+
+  <button type="button" class="comments-tab" id="comments-open" aria-haspopup="dialog">Comments</button>
+  <dialog id="comments-drawer" class="comments-drawer" aria-labelledby="comments-title">
+    <div class="comments-panel">
+      <div class="comments-head">
+        <h2 id="comments-title">Comments</h2>
+        <button type="button" class="toolbar-btn" id="comments-close">Close</button>
+      </div>
+      <p class="comments-about" id="comments-about"></p>
+      <div id="comments-form"></div>
+      <button type="button" class="seg-btn comments-filter" id="comments-filter" aria-pressed="false">Only this item</button>
+      <p class="feedback-status" id="comments-empty" role="status"></p>
+      <ul class="comments-list" id="comments-list"></ul>
+    </div>
   </dialog>
 
   <script src="./app.js" defer></script>

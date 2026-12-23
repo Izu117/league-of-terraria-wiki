@@ -1,4 +1,4 @@
-// Receives friend feedback from the wiki and stores it in D1. Write-only: nothing is readable over HTTP.
+// Public comments for the wiki, stored in D1: anyone on the site can post and read them.
 const MAX_PER_HOUR = 120;
 
 export default {
@@ -6,13 +6,19 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const headers = {
       'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN,
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     };
     const reply = (status) => new Response(null, { status, headers });
 
     if (origin !== env.ALLOWED_ORIGIN) return reply(403);
     if (request.method === 'OPTIONS') return reply(204);
+    if (request.method === 'GET') {
+      const { results } = await env.DB.prepare(
+        'SELECT id, created, item, stars, note FROM feedback ORDER BY id DESC LIMIT 200',
+      ).all();
+      return Response.json(results, { headers: { ...headers, 'Cache-Control': 'no-store' } });
+    }
     if (request.method !== 'POST') return reply(405);
 
     const body = await request.text();

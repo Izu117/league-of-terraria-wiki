@@ -1831,7 +1831,7 @@
     return block;
   }
 
-  /* ---------- Friend feedback: sent to the author; unsent drafts stay in this browser ---------- */
+  /* ---------- Public comments: a drawer on the right; unsent drafts stay in this browser ---------- */
   const FEEDBACK_URL = 'https://lot-feedback.alterj1273.workers.dev';
   const FEEDBACK_KEY = 'lot-feedback';
   let feedbackMemory = {};
@@ -1866,28 +1866,75 @@
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
   }
 
-  function buildFeedbackBlock(item) {
-    const saved = readFeedback()[item.id] || {};
+  const GENERAL = 'general';
+  const comments = { target: GENERAL, onlyTarget: false, rows: null, failed: false, ui: null };
+
+  function commentName(id) {
+    if (id === GENERAL) return 'General';
+    return state.itemById.get(id)?.text[0] || id;
+  }
+
+  async function loadComments() {
+    comments.failed = false;
+    try {
+      const res = await fetch(FEEDBACK_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      comments.rows = await res.json();
+    } catch {
+      comments.failed = true;
+    }
+    renderCommentList();
+  }
+
+  function renderCommentList() {
+    const { list, empty } = comments.ui;
+    const rows = (comments.rows || []).filter((row) => !comments.onlyTarget || row.item === comments.target);
+    list.replaceChildren(...rows.map((row) => {
+      const entry = makeEl('li', 'comment');
+      const meta = makeEl('div', 'comment-meta');
+      let name;
+      if (state.itemById.has(row.item)) {
+        name = makeEl('a', 'comment-item text-link', commentName(row.item));
+        name.href = `./#item/${row.item}`;
+        name.addEventListener('click', () => comments.ui.drawer.close());
+      } else {
+        name = makeEl('span', 'comment-item', commentName(row.item));
+      }
+      meta.appendChild(name);
+      if (row.stars) meta.appendChild(makeEl('span', 'comment-stars', `${row.stars} \u2605`));
+      const when = new Date(`${row.created.replace(' ', 'T')}Z`);
+      meta.appendChild(makeEl('time', 'comment-time', when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
+      entry.appendChild(meta);
+      if (row.note) entry.appendChild(makeEl('p', 'comment-note', row.note));
+      return entry;
+    }));
+    if (comments.failed) empty.textContent = 'Could not load comments. Close and open this panel to retry.';
+    else if (!comments.rows) empty.textContent = 'Loading\u2026';
+    else empty.textContent = rows.length ? '' : 'No comments yet. Be the first.';
+  }
+
+  function buildCommentForm(target) {
+    const saved = readFeedback()[target] || {};
     let stars = saved.stars || 0;
-    const block = makeEl('div', 'dialog-main-block feedback-block');
-    block.appendChild(makeEl('h3', 'dialog-sec-title', 'Your Feedback'));
+    const form = makeEl('div', 'comment-form');
 
     const row = makeEl('div', 'seg feedback-stars');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Rating from 1 to 5');
+    row.hidden = target === GENERAL;
     const note = makeEl('textarea', 'feedback-field');
     note.rows = 3;
     note.maxLength = 2000;
     note.value = saved.note || '';
-    note.placeholder = 'What looks or feels wrong? Any language. Enter sends, Shift+Enter adds a line.';
-    note.setAttribute('aria-label', `Notes about ${item.text[0]}`);
+    note.placeholder = 'Write a comment, any language. Enter sends, Shift+Enter adds a line.';
+    note.setAttribute('aria-label', `Comment about ${commentName(target)}`);
 
     const buttons = [1, 2, 3, 4, 5].map((n) => {
       const btn = makeSegButton(`${n} \u2605`, n === stars);
       btn.addEventListener('click', () => {
         stars = stars === n ? 0 : n;
         buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === stars)));
-        saveFeedback(item.id, stars, note.value);
+        saveFeedback(target, stars, note.value);
       });
       row.appendChild(btn);
       return btn;
@@ -1896,7 +1943,7 @@
     const actions = makeEl('div', 'feedback-actions');
     const send = makeEl('button', 'btn btn-primary', 'Send');
     send.type = 'button';
-    const status = makeEl('p', 'feedback-status');
+    const status = makeEl('p', 'feedback-status', 'Everyone visiting the wiki can read this.');
     status.setAttribute('role', 'status');
     actions.append(send, status);
 
@@ -1904,7 +1951,7 @@
     async function submit() {
       if (sending) return;
       if (!stars && !note.value.trim()) {
-        status.textContent = 'Write a note or pick a rating first.';
+        status.textContent = 'Write a comment first.';
         return;
       }
       sending = true;
@@ -1913,15 +1960,16 @@
       const sentStars = stars;
       const sentNote = note.value;
       try {
-        await postFeedback(item.id, sentStars, sentNote.trim());
+        await postFeedback(target, sentStars, sentNote.trim());
         // Keep anything typed or re-rated while the request was in flight.
         if (note.value === sentNote) note.value = '';
         if (stars === sentStars) {
           stars = 0;
           buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
         }
-        saveFeedback(item.id, stars, note.value);
+        saveFeedback(target, stars, note.value);
         status.textContent = 'Sent. Thank you!';
+        await loadComments();
       } catch {
         status.textContent = 'Could not send. Your text is still here, try again in a moment.';
       } finally {
@@ -1933,7 +1981,7 @@
     send.addEventListener('click', submit);
     note.addEventListener('input', () => {
       status.textContent = '';
-      saveFeedback(item.id, stars, note.value);
+      saveFeedback(target, stars, note.value);
     });
     note.addEventListener('keydown', (ev) => {
       // isComposing: Enter that only confirms a Vietnamese/CJK input method must not send.
@@ -1942,8 +1990,45 @@
       submit();
     });
 
-    block.append(row, note, actions);
-    return block;
+    form.append(row, note, actions);
+    return form;
+  }
+
+  function openComments(target) {
+    const { drawer, about, slot, filter } = comments.ui;
+    comments.target = target;
+    comments.onlyTarget = target !== GENERAL;
+    about.textContent = target === GENERAL ? 'About the whole mod or wiki' : `About ${commentName(target)}`;
+    filter.hidden = target === GENERAL;
+    filter.setAttribute('aria-pressed', String(comments.onlyTarget));
+    slot.replaceChildren(buildCommentForm(target));
+    renderCommentList();
+    drawer.showModal();
+    loadComments();
+  }
+
+  function setupComments() {
+    const byId = (id) => document.getElementById(id);
+    const ui = {
+      drawer: byId('comments-drawer'),
+      about: byId('comments-about'),
+      slot: byId('comments-form'),
+      filter: byId('comments-filter'),
+      list: byId('comments-list'),
+      empty: byId('comments-empty'),
+    };
+    comments.ui = ui;
+    byId('comments-open').addEventListener('click', () => openComments(GENERAL));
+    byId('dialog-comments').addEventListener('click', () => openComments(state.openItemId));
+    byId('comments-close').addEventListener('click', () => ui.drawer.close());
+    ui.drawer.addEventListener('click', (ev) => {
+      if (ev.target === ui.drawer) ui.drawer.close();
+    });
+    ui.filter.addEventListener('click', () => {
+      comments.onlyTarget = !comments.onlyTarget;
+      ui.filter.setAttribute('aria-pressed', String(comments.onlyTarget));
+      renderCommentList();
+    });
   }
 
   function openItemDialog(itemId) {
@@ -2011,7 +2096,6 @@
       mainCol.appendChild(mediaBlock);
     }
 
-    mainCol.appendChild(buildFeedbackBlock(item));
 
     if (item.text[2]) {
       const shiftBlock = makeEl('div', 'dialog-main-block');
@@ -2204,7 +2288,7 @@
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const t = ev.target;
       const isField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-      if (isField) return;
+      if (isField || comments.ui.drawer.open) return;
       const key = ev.key.toLowerCase();
       if (key === 'd') {
         setGlobalScene('day');
@@ -2354,5 +2438,6 @@
     }
   }
 
+  setupComments();
   init();
 })();
