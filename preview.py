@@ -195,6 +195,7 @@ def make_handler(root: Path, base_path: str):
 
 
 class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 refuses parallel page loads on Windows
     allow_reuse_address = True
     daemon_threads = True
 

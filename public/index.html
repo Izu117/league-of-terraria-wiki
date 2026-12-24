@@ -20,7 +20,7 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="./#devlog" id="brand-link">
+      <a class="brand" href="./#home" id="brand-link">
         <img class="pixel-art brand-mark" src="./assets/brand/icon_small.png" width="32" height="32" alt="">
         <span class="brand-name">League of Terraria</span>
       </a>
@@ -51,7 +51,34 @@
       <div id="state-banner" class="state-banner" role="status" aria-live="polite" hidden></div>
     </div>
 
-    <section id="view-devlog" class="view-panel" aria-label="Devlog">
+    <section id="view-home" class="home" aria-label="Home">
+      <div class="home-world" aria-hidden="true"></div>
+      <div class="home-ui">
+        <h1 class="home-lead">League of Legends items in Terraria</h1>
+        <article class="home-scene is-on" data-scene="devlog">
+          <h2 class="home-title"><span>Devlog</span></h2>
+          <p class="home-copy">Every weapon rework as it lands, and how it plays.</p>
+          <a class="home-enter" href="./#devlog">Read the devlog</a>
+        </article>
+        <article class="home-scene" data-scene="animations" inert>
+          <h2 class="home-title"><span>Animations</span></h2>
+          <p class="home-copy">Every rework on film at 60 fps, by day and by night.</p>
+          <a class="home-enter" href="./#animations">Watch the clips</a>
+        </article>
+        <article class="home-scene" data-scene="wiki" inert>
+          <h2 class="home-title"><span>Wiki</span></h2>
+          <p class="home-copy">Every item in the mod, with its stats and full recipe tree.</p>
+          <a class="home-enter" href="./#wiki">Search the wiki</a>
+        </article>
+      </div>
+      <nav class="home-bar" aria-label="Choose a world">
+        <button type="button" class="home-slot" data-go="0" aria-current="true"><img class="pixel-art" src="./assets/items/yorick_maiden.png" alt=""><span>Devlog</span></button>
+        <button type="button" class="home-slot" data-go="1"><img class="pixel-art" src="./assets/items/thresh_death_sentence.png" alt=""><span>Animations</span></button>
+        <button type="button" class="home-slot" data-go="2"><img class="pixel-art" src="./assets/items/azir_sand_soldiers.png" alt=""><span>Wiki</span></button>
+      </nav>
+    </section>
+
+    <section id="view-devlog" class="view-panel" aria-label="Devlog" hidden>
       <div class="wrap masthead">
         <h1 id="hero-title" tabindex="-1">Devlog</h1>
         <p class="masthead-summary" id="hero-summary"></p>
@@ -239,6 +266,7 @@
     </div>
   </dialog>
 
+  <script src="./home.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

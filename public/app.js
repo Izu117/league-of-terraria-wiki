@@ -81,7 +81,7 @@
     itemById: new Map(),
     showcaseById: new Map(),
     recorded: [],
-    activeTab: 'devlog',
+    activeTab: 'home',
     openItemId: null,
     lastFocusedEl: null,
     savedScrollY: 0,
@@ -479,7 +479,7 @@
   }
 
   function routeWithMotion() {
-    const raw = window.location.hash || '#devlog';
+    const raw = window.location.hash || '#home';
     if (raw.startsWith('#item/')) {
       if (el.dialog.open) withMotion('swap', applyRoute);
       else withMotion('open', applyRoute, [listSlot, dialogSlot]);
@@ -489,9 +489,13 @@
       withMotion('close', applyRoute, [dialogSlot, listSlot]);
       return;
     }
-    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : 'devlog';
+    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : raw === '#home' ? 'home' : 'devlog';
     if (tab === state.activeTab) applyRoute();
     else {
+      if (tab === 'home' || state.activeTab === 'home') {
+        withMotion(tab === 'home' ? 'exit' : 'enter', applyRoute);
+        return;
+      }
       const order = ['devlog', 'animations', 'wiki'];
       document.documentElement.dataset.vtDir = order.indexOf(tab) < order.indexOf(state.activeTab) ? 'back' : 'forward';
       withMotion('tab', applyRoute);
@@ -708,7 +712,7 @@
   /* A clip does not jump from its last frame to its first: it rests on the
    * ending, fades out, and starts the next pass. */
   const END_REST_MS = 1400;
-  function softLoop(video, canPlay) {
+  function softLoop(video, canPlay, onRest = null) {
     video.loop = false;
     let timer = 0;
     const release = () => {
@@ -723,6 +727,10 @@
         video.classList.add('is-rewinding');
         timer = window.setTimeout(() => {
           delete video.dataset.holding;
+          if (onRest) {
+            onRest();
+            return;
+          }
           video.currentTime = 0;
           if (canPlay()) video.play().catch(() => {});
           video.classList.remove('is-rewinding');
@@ -803,6 +811,46 @@
     return wrap;
   }
 
+  /* Title cards built by tools/build_covers.py for items reworked from scratch. */
+  const COVERS = { yorick_maiden: '#ee83c5', azir_sand_soldiers: '#f5b83d', thresh_death_sentence: '#ff7a26' };
+  const coverPath = (id, layer) => `./assets/covers/${id}-${layer}.webp`;
+
+  /* What stands in for a clip until someone asks to play it. */
+  function buildCover(item, title, art) {
+    const cover = makeEl('button', art ? 'cover has-art' : 'cover');
+    cover.type = 'button';
+    cover.setAttribute('aria-label', `Play clip: ${title}`);
+    const layer = (name, src) => {
+      const img = document.createElement('img');
+      img.className = `cover-${name}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = '';
+      if (src) img.src = src;
+      cover.appendChild(img);
+      return img;
+    };
+    const base = layer(art ? 'bg' : 'poster', art ? coverPath(item.id, 'bg') : '');
+    if (art) {
+      cover.style.setProperty('--cover', COVERS[item.id]);
+      layer('fx', coverPath(item.id, 'fx'));
+      layer('hero', coverPath(item.id, 'hero'));
+      cover.appendChild(makeEl('span', 'cover-title', title));
+      cover.addEventListener('pointermove', (ev) => {
+        if (!finePointer.matches) return;
+        const box = cover.getBoundingClientRect();
+        cover.style.setProperty('--mx', ((ev.clientX - box.left) / box.width - 0.5).toFixed(3));
+        cover.style.setProperty('--my', ((ev.clientY - box.top) / box.height - 0.5).toFixed(3));
+      }, { passive: true });
+      cover.addEventListener('pointerleave', () => {
+        cover.style.setProperty('--mx', 0);
+        cover.style.setProperty('--my', 0);
+      });
+    }
+    cover.appendChild(makeEl('span', 'cover-play'));
+    return { cover, base };
+  }
+
   function createPlayer(wrap, frame, item, entry, opts) {
     const clips = entry.clips;
     const p = {
@@ -812,7 +860,8 @@
       scene: state.scene,
       rate: 1,
       autoLoop: Boolean(opts.autoLoop),
-      wantPlay: (!opts.inDialog || Boolean(opts.autoLoop)) && canAutoplay(),
+      wantPlay: Boolean(opts.autostart),
+      started: Boolean(opts.autostart),
       scrubbing: false,
       near: !state.mountObserver || Boolean(opts.inDialog && !opts.autoLoop),
       ratio: !state.playObserver || (opts.inDialog && !opts.autoLoop) ? 1 : 0,
@@ -1028,7 +1077,7 @@
       video.addEventListener('play', () => {
         if (layer === p.layer) startTick(layer);
       });
-      softLoop(video, () => layer === p.layer && p.wantPlay && p.ratio >= 0.35 && !p.scrubbing);
+      softLoop(video, () => layer === p.layer && p.wantPlay && p.ratio >= 0.35 && !p.scrubbing, () => { if (layer === p.layer) p.rest(); });
       video.addEventListener('error', () => onLayerError(layer));
       return layer;
     }
@@ -1090,6 +1139,38 @@
 
     p.layer = makeLayer(false);
     frame.insertBefore(p.layer.video, fallback);
+
+    const hasArt = Boolean(COVERS[item.id]) && !opts.autoLoop;
+    const { cover, base: coverBase } = buildCover(item, opts.title || item.text[0], hasArt);
+    cover.classList.toggle('is-open', p.started);
+    cover.tabIndex = p.started ? -1 : 0;
+    frame.insertBefore(cover, fallback);
+    const paintCover = () => {
+      if (!hasArt && variant().poster) coverBase.src = relPath(variant().poster);
+    };
+
+    /* Open the card into the clip. One clip plays at a time. */
+    function begin() {
+      if (p.started) return;
+      p.started = true;
+      cover.classList.add('is-open');
+      cover.tabIndex = -1;
+      if (document.activeElement === cover) playBtn.focus({ preventScroll: true });
+      for (const other of state.players) if (other !== p) other.rest();
+    }
+
+    /* Back to the card, from the first frame. */
+    p.rest = () => {
+      if (!p.started) return;
+      p.started = false;
+      p.wantPlay = false;
+      p.savedTime = 0;
+      cover.classList.remove('is-open');
+      cover.tabIndex = 0;
+      p.sync();
+      p.savedTime = 0;
+      syncTime();
+    };
 
     p.blobUrls = () => {
       const urls = [];
@@ -1199,7 +1280,13 @@
 
     p.sync = () => {
       const suspended = state.dialogOpen && !p.inDialog;
-      if (p.near && !suspended && !wrap.closest('[hidden]')) mount();
+      // Leaving the screen returns to the card; a player that has not been seen yet is still arriving.
+      if (p.near) p.seen = true;
+      if (p.started && p.seen && !p.near) {
+        p.rest();
+        return;
+      }
+      if (p.started && !suspended && !wrap.closest('[hidden]')) mount();
       else unmount();
       const layer = p.layer;
       if (layer.url) {
@@ -1226,6 +1313,7 @@
 
     /* ---- Take switching ---- */
     function retry() {
+      begin();
       forgetBlobUrl(relPath(variant().mp4));
       p.broken = false;
       hideFallback();
@@ -1242,6 +1330,7 @@
           return;
         }
         const video = p.layer.video;
+        begin();
         if (!p.wantPlay || video.paused || video.ended) {
           p.savedTime = 0;
           if (p.layer.ready) video.currentTime = 0;
@@ -1258,6 +1347,7 @@
       p.sceneError = '';
       hideFallback();
       if (byUser) {
+        begin();
         p.wantPlay = motionOn();
         p.ratio = Math.max(p.ratio, 0.35);
       }
@@ -1266,6 +1356,7 @@
       layer.scene = resolvedScene();
       setPoster(layer.video, v);
       renderTakeUI();
+      paintCover();
       if (layer.url) {
         layer.video.pause();
         open(layer, relPath(v.mp4), 0).then((ok) => {
@@ -1317,6 +1408,7 @@
       p.scene = scene;
       p.sceneError = '';
       const toV = variant();
+      paintCover();
       renderTakeUI();
       if (toV === fromV) return;
       p.savedTime = mapTime(p.layer.ready ? p.layer.video.currentTime : p.savedTime, fromV, toV);
@@ -1347,6 +1439,7 @@
     function togglePlay() {
       delete p.layer.video.dataset.holding;
       state.lastActivePlayer = p;
+      begin();
       if (p.broken) {
         retry();
         return;
@@ -1365,6 +1458,7 @@
     }
 
     function stepFrames(delta) {
+      begin();
       p.wantPlay = false;
       p.scrubbing = false;
       p.sync();
@@ -1390,6 +1484,7 @@
     });
     fallback.addEventListener('click', (ev) => ev.stopPropagation());
     scrub.addEventListener('input', () => {
+      begin();
       p.scrubbing = true;
       p.sync();
       seekFrame(Number(scrub.value));
@@ -1419,6 +1514,7 @@
 
     /* ---- Boot ---- */
     setPoster(p.layer.video, variant());
+    paintCover();
     renderTakeUI();
     updateControls();
     state.players.add(p);
@@ -1521,7 +1617,7 @@
     const item = state.itemById.get(entry.id);
     if (!item) return document.createDocumentFragment();
 
-    const cls = `hl-row${flagship ? ' is-flagship' : ''} ${tierClass(item.tier)}`;
+    const cls = `hl-row${flagship ? ' is-flagship' : ''}${COVERS[entry.id] && !gallery ? ' has-cover' : ''} ${tierClass(item.tier)}`;
     const article = makeEl('article', cls);
     article.dataset.itemId = entry.id;
     article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
@@ -1532,6 +1628,8 @@
     main.appendChild(
       buildMediaPlate(item, entry, {
         wide: flagship,
+        autostart: gallery,
+        title: subtitleFor(entry, item),
         onTake: (clip) => updateTriggerChip(triggerChip, clip.trigger || entry.trigger),
       })
     );
@@ -1926,7 +2024,7 @@
     poster.loading = 'lazy';
     poster.decoding = 'async';
     poster.alt = '';
-    poster.src = relPath(sceneVariant(entry).poster);
+    poster.src = COVERS[entry.id] ? coverPath(entry.id, 'flat') : relPath(sceneVariant(entry).poster);
     media.appendChild(poster);
     const caption = makeEl('span', 'tile-caption');
     caption.append(makeSlot(item, 'md'), makeEl('span', 'tile-name', item.text[0]), makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
@@ -1941,7 +2039,7 @@
   function refreshTiles() {
     stopPreview();
     for (const [id, tile] of tiles) {
-      tile.querySelector('img').src = relPath(sceneVariant(state.showcaseById.get(id).entry).poster);
+      if (!COVERS[id]) tile.querySelector('img').src = relPath(sceneVariant(state.showcaseById.get(id).entry).poster);
     }
   }
 
@@ -2327,6 +2425,56 @@
     el.toggleV2.setAttribute('aria-pressed', 'false');
     el.toggleClip.setAttribute('aria-pressed', 'false');
     renderWikiGrid();
+  }
+
+  /* Weapon numbers against the whole mod. The bar is the share of the best weapon's value;
+     the three highest DPS and damage values run the Expert rainbow. */
+  const RANKED_STATS = [
+    ['Base DPS', (item) => item.score, true],
+    ['Base Damage', (item) => item.weapon.baseDamage, true],
+    ['Use Time', (item) => item.weapon.useTime, false, true],
+    ['Knockback', (item) => item.weapon.knockback, false],
+    ['Shot Speed', (item) => item.weapon.shootSpeed, false],
+  ];
+
+  function buildWeaponStats(item) {
+    const kind = damageKind(item);
+    const box = makeEl('section', `wstats is-${kind}`);
+    box.appendChild(makeEl('div', 'infobox-subhead', 'Weapon Stats'));
+    const plate = makeEl('p', 'wstats-class');
+    plate.append(pixelIcon(kind), makeEl('strong', '', classLabel(item)));
+    box.appendChild(plate);
+    const list = makeEl('dl', 'wstats-list');
+    const weapons = state.catalog.items.filter((other) => other.weapon);
+    for (const [label, read, canShine, lowIsBest] of RANKED_STATS) {
+      const value = Number(read(item));
+      if (!value) continue;
+      const all = weapons.map((other) => Number(read(other))).filter(Boolean);
+      const rank = 1 + all.filter((other) => (lowIsBest ? other < value : other > value)).length;
+      const share = lowIsBest ? Math.min(...all) / value : value / Math.max(...all);
+      const row = makeEl('div', 'wstat');
+      const dd = makeEl('dd', 'meta-num');
+      if (lowIsBest) dd.appendChild(makeEl('small', '', speedWord(value)));
+      if (canShine && rank <= 3) {
+        dd.appendChild(makeEl('small', '', `#${rank} in the mod`));
+        const shine = makeEl('span', 'game-plate');
+        shine.appendChild(makeEl('span', 'expert-text', formatNumber(Math.round(value))));
+        dd.appendChild(shine);
+      } else {
+        dd.appendChild(makeEl('span', rank <= 5 ? 'wstat-top' : '', formatNumber(canShine ? Math.round(value) : value)));
+      }
+      const bar = makeEl('span', 'wstat-bar');
+      bar.style.setProperty('--share', share.toFixed(3));
+      row.append(makeEl('dt', '', label), dd, bar);
+      list.appendChild(row);
+    }
+    if (item.weapon.mana) {
+      const row = makeEl('div', 'wstat');
+      row.append(makeEl('dt', '', 'Mana'), makeEl('dd', 'meta-num', String(item.weapon.mana)));
+      list.appendChild(row);
+    }
+    box.appendChild(list);
+    return box;
   }
 
   function appendTableRow(tbody, label, value) {
@@ -2856,8 +3004,9 @@
 
     const table = makeEl('table', 'infobox-table');
     const tbody = document.createElement('tbody');
-    appendTableRow(tbody, 'Type', item.weapon ? `Weapon · ${classLabel(item)}` : SLOT_LABELS[item.slot] || item.slot);
-    appendTableRow(tbody, 'Rarity', item.rarity || '—');
+    appendTableRow(tbody, 'Type', SLOT_LABELS[item.slot] || item.slot);
+    appendTableRow(tbody, 'Rarity', '');
+    tbody.lastElementChild.lastElementChild.appendChild(makeEl('span', `game-plate rare-${(item.rarity || 'White').toLowerCase()}`, (item.rarity || 'White').replace(/([a-z])([A-Z])/g, '$1 $2')));
     appendTableRow(tbody, 'Source', METHOD_LABELS[item.method] || item.method);
     if (item.gold !== null && item.gold !== undefined) {
       appendTableRow(tbody, 'Value', `${formatNumber(item.gold)} gold`);
@@ -2870,35 +3019,11 @@
       art.className = 'pixel-art station-art';
       tbody.lastElementChild.lastElementChild.prepend(art);
     }
-    if (sc) {
-      appendTableRow(tbody, 'Release', sc.slice.code + (sc.slice.status === 'wip' ? ' (WIP)' : ''));
-    }
     table.appendChild(tbody);
     aside.appendChild(table);
 
     if (item.weapon) {
-      aside.appendChild(makeEl('div', 'infobox-subhead', 'Weapon Stats'));
-      const wt = makeEl('table', 'infobox-table');
-      const wtb = document.createElement('tbody');
-      if (item.score !== null) appendTableRow(wtb, 'Base DPS', formatNumber(item.score));
-      for (const [k, label] of Object.entries(WEAPON_LABELS)) {
-        if (item.weapon[k] !== undefined && item.weapon[k] !== null) {
-          appendTableRow(wtb, label, k === 'damageClass' ? classLabel(item) : String(item.weapon[k]));
-        }
-      }
-      for (const row of wtb.rows) {
-        const name = row.cells[0].textContent;
-        const cell = row.cells[row.cells.length - 1];
-        if (name === WEAPON_LABELS.baseDamage) {
-          row.className = `is-${damageKind(item)}`;
-          cell.prepend(pixelIcon(damageKind(item)));
-        } else if (name === WEAPON_LABELS.useTime) {
-          cell.prepend(pixelIcon('speed'));
-          cell.append(` · ${speedWord(item.weapon.useTime)}`);
-        }
-      }
-      wt.appendChild(wtb);
-      aside.appendChild(wt);
+      aside.appendChild(buildWeaponStats(item));
     }
 
     const statEntries = Object.entries(item.stats || {}).filter(([, v]) => Number(v) !== 0);
@@ -2965,6 +3090,7 @@
 
   function setTab(tab) {
     state.activeTab = tab;
+    document.documentElement.dataset.tab = tab;
     for (const link of document.querySelectorAll('.nav-tab')) {
       const active = link.dataset.tab === tab;
       document.getElementById(`view-${link.dataset.tab}`).hidden = !active;
@@ -2978,7 +3104,7 @@
 
   function applyRoute() {
     hideBanner();
-    const raw = window.location.hash || '#devlog';
+    const raw = window.location.hash || '#home';
 
     if (raw.startsWith('#item/')) {
       const id = decodeURIComponent(raw.slice('#item/'.length));
@@ -3009,6 +3135,12 @@
       setTab('wiki');
       if (!wikiRows.size) renderWikiGrid();
       window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    if (raw === '#home') {
+      setTab('home');
+      window.scrollTo(0, 0);
       return;
     }
 
