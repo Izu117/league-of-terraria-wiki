@@ -143,6 +143,7 @@
         },
         {
           "id": "azir_sand_soldiers",
+          "page": "./azir.html",
           "tag": "Sentry · Summon",
           "headline": "Azir's Sand Soldiers — Sun Disc",
           "bullets": [
@@ -151,7 +152,7 @@
           ],
           "wide": true,
           "category": "Weapon",
-          "updatedAt": "2026-12-23",
+          "updatedAt": "2026-12-24",
           "version": "v2-s6b",
           "trigger": {
             "key": "LMB",
@@ -167,27 +168,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-day-v3.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-day-v3-poster.webp",
-                  "durationSec": 28.0,
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-day-v4.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-day-v4-poster.webp",
+                  "durationSec": 16.983,
                   "fps": 60,
-                  "frames": 1680,
+                  "frames": 1019,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v3",
+                  "tag": "v4",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-night-v3.mp4",
-                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-night-v3-poster.webp",
-                  "durationSec": 27.983,
+                  "mp4": "./assets/media/azir_sand_soldiers-sun-disc-night-v4.mp4",
+                  "poster": "./assets/media/azir_sand_soldiers-sun-disc-night-v4-poster.webp",
+                  "durationSec": 17.0,
                   "fps": 60,
-                  "frames": 1679,
+                  "frames": 1020,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v3",
+                  "tag": "v4",
                   "lighting": "Sky Arena · Brick"
                 }
               }

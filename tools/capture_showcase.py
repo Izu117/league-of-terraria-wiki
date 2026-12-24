@@ -144,7 +144,7 @@ SEQUENCES.update({
 BATCHES: dict[str, list[tuple[str, str, str, int, float, str]]] = {
     "v2s6b": [
         ("yorick_maiden", "sakura-maiden", "aoe_multi", 0, 18.0, "maiden"),
-        ("azir_sand_soldiers", "sun-disc", "aoe_multi", 0, 28.0, "sun_disc"),
+        ("azir_sand_soldiers", "sun-disc", "aoe_multi", 0, 17.0, "sun_disc"),
         ("thresh_death_sentence", "soul-armor", "aoe_multi", 0, 18.0, "soul_armor"),
         ("annie_tibbers", "summon", "aoe_multi", 0, 6.0, "triple"),
         ("azir_sand_soldiers", "summon", "aoe_multi", 0, 6.0, "triple"),
@@ -374,8 +374,39 @@ def close_game(pid: int) -> None:
     sp.run(["taskkill", "/F", "/PID", str(pid)], capture_output=True)
 
 
+def place_window(hwnd: int, w: int = 2560, h: int = 1440) -> None:
+    """Fill a 1440p monitor with the game, so clips never come out scaled down to a smaller primary one."""
+    import ctypes
+    from ctypes import wintypes as wt
+    user = ctypes.WinDLL("user32", use_last_error=True)
+    user.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+    found: list[tuple[int, int]] = []
+    proto = ctypes.WINFUNCTYPE(wt.BOOL, wt.HMONITOR, wt.HDC, ctypes.POINTER(wt.RECT), wt.LPARAM)
+
+    def collect(_monitor, _dc, area, _data):
+        r = area.contents
+        if r.right - r.left >= w and r.bottom - r.top >= h:
+            found.append((r.left, r.top))
+        return True
+
+    user.EnumDisplayMonitors(None, None, proto(collect), 0)
+    if not found:
+        raise SystemExit(f"No {w}x{h} monitor is active")
+    handle = wt.HWND(hwnd)
+    style = user.GetWindowLongW(handle, -16)
+    user.SetWindowLongW(handle, -16, style & ~0x00CF0000)  # no caption or resize frame
+    size = wt.RECT()
+    for _ in range(5):
+        user.SetWindowPos(handle, None, *found[0], w, h, 0x0004 | 0x0020)  # NOZORDER | FRAMECHANGED
+        time.sleep(1)
+        user.GetClientRect(handle, ctypes.byref(size))
+        if (size.right, size.bottom) == (w, h):
+            return
+    raise SystemExit(f"Game window stayed at {size.right}x{size.bottom}, expected {w}x{h}")
+
+
 def poster_time(clip_id):
-    return {"sakura-maiden": 9.0, "sun-disc": 21.0, "soul-armor": 13.0, "clang": 3.45, "eclipse": 3.4, "detonate": 2.6, "overdrive": 1.0,
+    return {"sakura-maiden": 9.0, "sun-disc": 10.0, "soul-armor": 13.0, "clang": 3.45, "eclipse": 3.4, "detonate": 2.6, "overdrive": 1.0,
             "glaciate": 1.0, "cloudburst": .65, "sandswipe": .65,
             "whip-box": 2.35, "summon": 2.2}.get(clip_id, 1.6)
 
@@ -422,6 +453,7 @@ def main() -> int:
     parser.add_argument("--scenes", nargs="+", choices=("day", "night"), default=["day", "night"])
     parser.add_argument("--force", action="store_true", help="Re-record even if clip already exists")
     parser.add_argument("--wait-free", type=int, default=300, help="Wait up to N seconds for another tML to exit")
+    parser.add_argument("--source-dir", type=Path, help="Take the mod build, player and world from here instead of the shared tModLoader folder")
     args = parser.parse_args()
     args.batch = args.batch or (["sky_all"] if args.only else ["v2s6a", "v2s5"])
     try:
@@ -510,11 +542,12 @@ def main() -> int:
         print("All requested clips already exist (use --force to re-record).", flush=True)
         return 0
 
-    run([*RUN, "stage", "--save-dir", str(PROFILE), "--player", PLAYER, "--world", WORLD, "--fancy-lighting"])
+    run([*RUN, "stage", "--save-dir", str(PROFILE), "--player", PLAYER, "--world", WORLD, "--fancy-lighting",
+         *(["--source-dir", str(args.source_dir)] if args.source_dir else [])])
     cfg_path = PROFILE / "config.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
     cfg.update(
-        Fullscreen=True,
+        Fullscreen=False,
         WindowBorderless=True,
         DisplayWidth=2560,
         DisplayHeight=1440,
@@ -531,6 +564,7 @@ def main() -> int:
     window = json.loads(out.strip().splitlines()[-1])
     hwnd = window["hwnd"]
     try:
+        place_window(hwnd)
         print(f"Launched tModLoader hwnd={hwnd} for {len(jobs)} clips", flush=True)
 
         def game(*gargs: str) -> None:

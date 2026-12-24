@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
+  <title>Azir's Sand Soldiers — League of Terraria</title>
+  <meta name="description" content="Place one Sand Soldier and watch it fight until it becomes the Sun Disc. Recorded in game.">
+  <meta name="theme-color" content="#21409c">
+  <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
+  <link rel="preload" href="./assets/fonts/solar-slab.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./azir.css">
+  <script src="./azir.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the weapon</a>
+
+  <header class="bar">
+    <a class="bar-home" href="./#item/azir_sand_soldiers">
+      <img src="./assets/brand/icon_small.png" width="30" height="30" alt="">
+      <span>Back to the wiki</span>
+    </a>
+    <div class="bar-tools">
+      <button type="button" class="tool" id="fx" aria-pressed="false">Effects</button>
+      <button type="button" class="tool" id="scene" aria-pressed="false">Night</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="sky" aria-hidden="true">
+        <div class="disc">
+          <span class="wing wing-l"></span>
+          <span class="wing wing-r"></span>
+          <span class="ring outer"></span>
+          <span class="ring inner"></span>
+          <span class="ring core"></span>
+        </div>
+        <span class="guard guard-l"></span>
+        <span class="guard guard-r"></span>
+        <span class="dune"></span>
+      </div>
+      <div class="sand">
+        <h1 id="title"><span>Azir’s</span> <span>Sand Soldiers</span></h1>
+        <p class="lede">Place one soldier and let it fight. When it has struck enough, it gives up its body and becomes the sun.</p>
+        <a class="cta" href="#stage">Place a soldier</a>
+      </div>
+    </section>
+
+    <section class="build" id="build" aria-labelledby="build-title">
+      <div class="build-pin">
+        <div class="build-copy">
+          <h2 id="build-title">It builds itself</h2>
+          <p>The spear breaks out of the sand first. Legs and chest heave free, the last plates lock on, and it drops into its stance.</p>
+          <p>In game this takes under two seconds. <span class="scrolls">Here it moves as you scroll.</span></p>
+          <p class="note">It is a sentry: it holds the spot you chose, uses one sentry slot and thrusts at enemies up to 30 tiles away.</p>
+        </div>
+        <span class="rise" role="img" aria-label="A Sand Soldier in jade and gold armor, spear forward"></span>
+      </div>
+    </section>
+
+    <section class="stage-sec" id="stage" aria-labelledby="stage-title">
+      <div class="stage" id="screen">
+        <video id="reel" muted playsinline preload="metadata" poster="./assets/showcase/azir/stage-day.webp" aria-label="Recorded arena footage of a Sand Soldier"></video>
+        <p class="stage-error" id="reel-error" hidden>The footage did not load. Reload the page to try again.</p>
+      </div>
+      <div class="rig">
+        <div class="stage-say">
+          <h2 id="stage-title" aria-live="polite">Click to place it</h2>
+          <p id="stage-hint">Place it once. The soldier handles the rest.</p>
+        </div>
+        <div class="dial" id="dial">
+          <span class="dial-ring" aria-hidden="true"><span class="dial-lit"></span><span class="dial-core"></span></span>
+          <p><b id="thrusts">0</b> of <span id="needed">5</span> thrusts</p>
+        </div>
+        <button type="button" class="act" id="place">Place soldier</button>
+      </div>
+      <ol class="beats" id="beats">
+        <li><button type="button" data-beat="rise"><b>Rise</b><span>It assembles where you point.</span></button></li>
+        <li><button type="button" data-beat="thrust"><b>Thrusts</b><span>Each lance leaps to as many as five enemies, 15% weaker per jump.</span></button></li>
+        <li><button type="button" data-beat="ray"><b>Ray</b><span>After three thrusts it burns the same way for two seconds.</span></button></li>
+        <li><button type="button" data-beat="give"><b>Sacrifice</b><span>Every soldier you own pours into one point.</span></button></li>
+        <li><button type="button" data-beat="disc"><b>Sun Disc</b><span>Three seconds of fire. It picks bosses first.</span></button></li>
+        <li><button type="button" data-beat="again"><b>Return</b><span>The soldiers rise where they stood, if you have the slots.</span></button></li>
+      </ol>
+      <p class="small">Footage recorded in game with one soldier. Every thrust that lands makes it 5% faster, up to 25%. The disc can come once every 20 seconds.</p>
+    </section>
+
+    <section class="boon" aria-labelledby="boon-title">
+      <button type="button" class="boon-view" id="boon-view" aria-label="Replay the ascension">
+        <video id="boon" muted playsinline preload="none" poster="./assets/showcase/azir/ascended-day.webp"></video>
+      </button>
+      <div class="boon-copy">
+        <h2 id="boon-title">You ascend. They burn.</h2>
+        <p>As the disc ignites you are Ascended for eight seconds. You run 50% faster, your summons deal 20% more damage, and the jade ring takes one whole hit for you before it breaks.</p>
+        <p>Whatever the disc burns carries a broken sun for five seconds. It loses 15% of its defense and deals 15% less damage. Anything but a boss is also 15% slower.</p>
+      </div>
+    </section>
+
+    <section class="forge" aria-labelledby="forge-title">
+      <img class="staff" src="./assets/showcase/azir/staff.png" width="42" height="42" alt="The Sand Soldiers staff">
+      <div class="forge-copy">
+        <h2 id="forge-title">Made from stardust</h2>
+        <div class="mats" id="mats"></div>
+        <p id="forge-facts"></p>
+        <a class="cta" href="./#item/azir_sand_soldiers">Open the item sheet</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>League of Terraria was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+  </footer>
+</body>
+</html>
