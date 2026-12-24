@@ -172,6 +172,12 @@ def azir(back, front):
     put(front, frame('vfx_azir_soldier', 1, 24, 0, flip=True), 284, FLOOR + 2, True)
 
 
+def darius(back, front):
+    put(back, frame('vfx_darius_blade_tall', 1, 6, 1), 292, FLOOR + 4, True)
+    head = frame('vfx_darius_head', 1, 8, 6, flip=True)
+    put(front, head, 226, 80)
+
+
 def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, flip=False):
     return lambda card: put(card, frame(name, cols, rows, i, tint, flip, height), x, y, dim=dim)
 
@@ -181,6 +187,7 @@ CARDS = {
     'yorick_maiden': ('#c06ab0', 'round', yorick),
     'thresh_death_sentence': ('#e0602a', 'jagged', thresh),
     'azir_sand_soldiers': ('#3fae9c', 'dune', azir),
+    'darius_wolf_axe': ('#c8324e', 'jagged', darius),
     'annie_tibbers': ('#e0502a', 'jagged', fx('vfx_thresh_pillar', 1, 3, 1, height=150, y=86)),
     'hexbolt_companion': ('#4fb0e0', 'round', fx('vfx_forge_rune_circle', tint='#4fb0e0', height=144, dim=.6)),
     'reality_fracture': ('#a45ae0', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 0)),
