@@ -321,6 +321,30 @@ def audit_video(path: Path) -> None:
             raise ValueError(f"Media audit failed for {path.name}: expected {key}={value}")
 
 
+def validate_mechanics(entry: dict, item_id: str, out_dir: Path, audit_media: bool) -> None:
+    """Per-ability notes on an item; their clips are extra cuts and are not counted as takes."""
+    seen: set[str] = set()
+    for part in entry.get("mechanics", []):
+        label = f"{item_id}/mechanic/{part.get('id')}"
+        for field in ("id", "name", "text"):
+            value = part.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Invalid {field} for {label}")
+            scan_text_for_leaks(value, "showcase mechanic")
+        if part["id"] in seen:
+            raise ValueError(f"Duplicate mechanic '{label}'")
+        seen.add(part["id"])
+        validate_trigger(part, label)
+        clip = part.get("clip")
+        if clip is None:
+            continue
+        for name, media in clip["variants"].items():
+            validate_variant(media, f"{label}/{name}")
+            video = validate_media(media, out_dir, 3, f"{label}/{name}")
+            if audit_media:
+                audit_video(video)
+
+
 def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path,
                       audit_media: bool = False) -> dict[str, int]:
     version = showcase.get("schemaVersion")
@@ -390,6 +414,7 @@ def validate_showcase(showcase: dict, valid_ids: set[str], out_dir: Path,
                     paired_count += 1
                 variant_count += len(variants)
                 clips_present += 1
+            validate_mechanics(entry, item_id, out_resolved, audit_media)
     return {
         "showcaseCount": entries,
         "clipsPresent": clips_present,

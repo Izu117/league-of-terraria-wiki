@@ -344,8 +344,101 @@
     return frag;
   }
 
+  /* Effects follow the system setting until the visitor picks one with the header switch. */
+  const MOTION_KEY = 'lot-motion';
+  let motionPref = null;
+  try { motionPref = window.localStorage.getItem(MOTION_KEY); } catch { /* storage blocked */ }
+
+  function motionOn() {
+    if (motionPref === 'on') return true;
+    if (motionPref === 'off') return false;
+    return !state.reducedMotion.matches;
+  }
+
+  function applyMotion() {
+    document.documentElement.dataset.motion = motionOn() ? 'on' : 'off';
+    const toggle = document.getElementById('motion-toggle');
+    if (toggle) toggle.setAttribute('aria-pressed', String(motionOn()));
+  }
+
+  function toggleMotion() {
+    motionPref = motionOn() ? 'off' : 'on';
+    try { window.localStorage.setItem(MOTION_KEY, motionPref); } catch { /* storage blocked */ }
+    applyMotion();
+    for (const player of state.players) {
+      if (!player.inDialog || player.autoLoop) player.wantPlay = motionOn() && canAutoplay();
+    }
+    syncAllPlayers();
+  }
+
+  let motionRun = 0;
+
+  /* Runs a DOM update inside a view transition when the browser and the visitor allow it. */
+  function withMotion(kind, update, names = []) {
+    if (!motionOn() || !document.startViewTransition) {
+      update();
+      return;
+    }
+    const root = document.documentElement;
+    root.dataset.vt = kind;
+    const run = ++motionRun;
+    const [before, after] = names;
+    const first = before && before();
+    if (first) first.style.viewTransitionName = 'item-slot';
+    let second = null;
+    const transition = document.startViewTransition(() => {
+      if (first) first.style.viewTransitionName = '';
+      update();
+      second = after && after();
+      if (second) second.style.viewTransitionName = 'item-slot';
+    });
+    const clear = () => {
+      if (second) second.style.viewTransitionName = '';
+      if (run === motionRun) delete root.dataset.vt;
+    };
+    transition.ready.catch(() => {});
+    transition.finished.then(clear, clear);
+  }
+
+  /* The list slot the dialog grew out of, so it can shrink back into the same place. */
+  let clickedSlot = null;
+  let clickedItem = null;
+  function rememberSlot(ev) {
+    if (!ev.target.closest || el.dialog.contains(ev.target) || comments.ui?.drawer.contains(ev.target)) return;
+    const host = ev.target.closest('.wiki-row, .specimen-cell, article');
+    clickedSlot = host ? host.querySelector('.slot') || (host.matches('.specimen-cell') ? host : null) : null;
+    clickedItem = null;
+  }
+
+  const dialogSlot = () => el.dialogBody.querySelector('.dialog-head .slot');
+  function listSlot() {
+    if (!clickedSlot || !clickedSlot.isConnected) return null;
+    if (clickedItem && state.openItemId && clickedItem !== state.openItemId) return null;
+    return clickedSlot;
+  }
+
+  function routeWithMotion() {
+    const raw = window.location.hash || '#devlog';
+    if (raw.startsWith('#item/')) {
+      if (el.dialog.open) withMotion('swap', applyRoute);
+      else withMotion('open', applyRoute, [listSlot, dialogSlot]);
+      return;
+    }
+    if (el.dialog.open) {
+      withMotion('close', applyRoute, [dialogSlot, listSlot]);
+      return;
+    }
+    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : 'devlog';
+    if (tab === state.activeTab) applyRoute();
+    else {
+      const order = ['devlog', 'animations', 'wiki'];
+      document.documentElement.dataset.vtDir = order.indexOf(tab) < order.indexOf(state.activeTab) ? 'back' : 'forward';
+      withMotion('tab', applyRoute);
+    }
+  }
+
   function canAutoplay() {
-    if (state.reducedMotion.matches) return false;
+    if (!motionOn()) return false;
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && conn.saveData) return false;
     return true;
@@ -578,10 +671,11 @@
       clipIndex: 0,
       scene: state.scene,
       rate: 1,
-      wantPlay: !opts.inDialog && canAutoplay(),
+      autoLoop: Boolean(opts.autoLoop),
+      wantPlay: (!opts.inDialog || Boolean(opts.autoLoop)) && canAutoplay(),
       scrubbing: false,
-      near: !state.mountObserver || Boolean(opts.inDialog),
-      ratio: !state.playObserver || opts.inDialog ? 1 : 0,
+      near: !state.mountObserver || Boolean(opts.inDialog && !opts.autoLoop),
+      ratio: !state.playObserver || (opts.inDialog && !opts.autoLoop) ? 1 : 0,
       broken: false,
       savedTime: 0,
       layer: null,
@@ -996,7 +1090,7 @@
       forgetBlobUrl(relPath(variant().mp4));
       p.broken = false;
       hideFallback();
-      p.wantPlay = !state.reducedMotion.matches;
+      p.wantPlay = motionOn();
       p.ratio = Math.max(p.ratio, 0.35);
       p.sync();
     }
@@ -1012,7 +1106,7 @@
         if (!p.wantPlay || video.paused || video.ended) {
           p.savedTime = 0;
           if (p.layer.ready) video.currentTime = 0;
-          p.wantPlay = !state.reducedMotion.matches;
+          p.wantPlay = motionOn();
           p.ratio = Math.max(p.ratio, 0.35);
           p.sync();
         }
@@ -1025,7 +1119,7 @@
       p.sceneError = '';
       hideFallback();
       if (byUser) {
-        p.wantPlay = !state.reducedMotion.matches;
+        p.wantPlay = motionOn();
         p.ratio = Math.max(p.ratio, 0.35);
       }
       const layer = p.layer;
@@ -1189,7 +1283,7 @@
     updateControls();
     state.players.add(p);
     state.playerByEl.set(wrap, p);
-    if (!p.inDialog && state.mountObserver) {
+    if ((!p.inDialog || p.autoLoop) && state.mountObserver) {
       state.mountObserver.observe(wrap);
       state.playObserver.observe(wrap);
     }
@@ -1283,6 +1377,13 @@
     return head;
   }
 
+  function buildPageLink(entry) {
+    const link = makeEl('a', 'btn btn-primary');
+    link.href = entry.page;
+    link.append(makeEl('span', '', 'Try the weapon'), makeIcon('arrow', 'ic-sm'));
+    return link;
+  }
+
   function buildEntry(entry, idx, gallery, isWip = false, flagship = false) {
     const item = state.itemById.get(entry.id);
     if (!item) return document.createDocumentFragment();
@@ -1325,6 +1426,8 @@
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
     openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
     actions.appendChild(openBtn);
+
+    if (entry.page) actions.appendChild(buildPageLink(entry));
 
     const copyBtn = makeEl('button', 'btn btn-ghost');
     copyBtn.type = 'button';
@@ -2044,6 +2147,34 @@
     });
   }
 
+  /* One block per ability: what it does, and the footage that shows it when there is some. */
+  function buildMechanics(item, entry) {
+    if (!entry.mechanics || !entry.mechanics.length) return null;
+    const block = makeEl('div', 'dialog-main-block');
+    block.appendChild(makeEl('h3', 'dialog-sec-title', 'Mechanics'));
+    const list = makeEl('ol', 'mech-list');
+    for (const part of entry.mechanics) {
+      const row = makeEl('li', part.clip ? 'mech' : 'mech is-text');
+      if (part.clip) {
+        row.appendChild(
+          buildMediaPlate(item, { ...entry, clips: [part.clip] }, { inDialog: true, autoLoop: true })
+        );
+      }
+      const copy = makeEl('div', 'mech-copy');
+      copy.appendChild(makeEl('h4', 'mech-name', part.name));
+      if (part.trigger) {
+        const chip = buildTriggerChip(part.trigger);
+        updateTriggerChip(chip, part.trigger);
+        copy.appendChild(chip);
+      }
+      copy.appendChild(makeEl('p', 'mech-text', part.text));
+      row.appendChild(copy);
+      list.appendChild(row);
+    }
+    block.appendChild(list);
+    return block;
+  }
+
   function openItemDialog(itemId) {
     const item = state.itemById.get(itemId);
     if (!item) {
@@ -2056,6 +2187,7 @@
       state.savedScrollY = window.scrollY;
     }
     state.openItemId = itemId;
+    if (!el.dialog.open) clickedItem = itemId;
 
     el.dialogId.textContent = `Internal ID: ${item.id}`;
     for (let t = 0; t <= 10; t++) el.dialog.classList.remove(`tier-${t}`);
@@ -2103,8 +2235,11 @@
         })
       );
       mediaBlock.appendChild(dialogChip);
+      if (sc.entry.page) mediaBlock.appendChild(buildPageLink(sc.entry));
       // The footage goes first, directly under the item name.
       head.after(mediaBlock);
+      const mechanics = buildMechanics(item, sc.entry);
+      if (mechanics) mediaBlock.after(mechanics);
     }
 
     const recipeBlock = buildRecipeBlock(item);
@@ -2199,7 +2334,15 @@
     setDialogOpen(false);
   }
 
-  function closeItemDialog(updateHash = true) {
+  function closeItemDialog(updateHash = true, animate = true) {
+    if (animate && el.dialog.open) {
+      withMotion('close', () => closeItemDialogNow(updateHash), [dialogSlot, listSlot]);
+    } else {
+      closeItemDialogNow(updateHash);
+    }
+  }
+
+  function closeItemDialogNow(updateHash) {
     teardownDialog();
     state.openItemId = null;
     if (updateHash && window.location.hash.startsWith('#item/')) {
@@ -2222,13 +2365,18 @@
     el.stateBanner.textContent = '';
   }
 
+  const navLine = makeEl('span', 'nav-line');
+  navLine.setAttribute('aria-hidden', 'true');
+
   function setTab(tab) {
     state.activeTab = tab;
     for (const link of document.querySelectorAll('.nav-tab')) {
       const active = link.dataset.tab === tab;
       document.getElementById(`view-${link.dataset.tab}`).hidden = !active;
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+        link.appendChild(navLine);
+      } else link.removeAttribute('aria-current');
     }
     syncAllPlayers();
   }
@@ -2287,11 +2435,14 @@
   }
 
   function wireEvents() {
-    window.addEventListener('hashchange', applyRoute);
-    el.animationForm.addEventListener('change', renderAnimations);
+    window.addEventListener('hashchange', routeWithMotion);
+    document.addEventListener('click', rememberSlot, true);
+    document.getElementById('motion-toggle').addEventListener('click', toggleMotion);
+    state.reducedMotion.addEventListener('change', applyMotion);
+    el.animationForm.addEventListener('change', () => withMotion('filter', renderAnimations));
     document.getElementById('animation-reset').addEventListener('click', () => {
       el.animationForm.reset();
-      renderAnimations();
+      withMotion('filter', renderAnimations);
     });
     for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
       button.addEventListener('click', () => setGlobalScene(button.dataset.scene));
@@ -2309,7 +2460,7 @@
         setGlobalScene('night');
       } else if (ev.key === '/') {
         ev.preventDefault();
-        if (el.dialog.open) closeItemDialog(true);
+        if (el.dialog.open) closeItemDialog(true, false);
         if (state.activeTab !== 'wiki') window.location.hash = '#wiki';
         window.requestAnimationFrame(() => el.wikiSearch.focus());
       } else if (ev.key === ' ' && t.tagName !== 'BUTTON' && t.tagName !== 'A' && t.tagName !== 'SUMMARY') {
@@ -2345,32 +2496,32 @@
     });
     el.filterTier.addEventListener('change', () => {
       state.filters.tier = el.filterTier.value;
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
     el.filterSlot.addEventListener('change', () => {
       state.filters.slot = el.filterSlot.value;
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
     el.filterMethod.addEventListener('change', () => {
       state.filters.method = el.filterMethod.value;
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
     el.filterSort.addEventListener('change', () => {
       state.filters.sort = el.filterSort.value;
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
     el.toggleV2.addEventListener('click', () => {
       state.filters.v2Only = !state.filters.v2Only;
       el.toggleV2.setAttribute('aria-pressed', String(state.filters.v2Only));
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
     el.toggleClip.addEventListener('click', () => {
       state.filters.clipOnly = !state.filters.clipOnly;
       el.toggleClip.setAttribute('aria-pressed', String(state.filters.clipOnly));
-      renderWikiGrid();
+      withMotion('filter', renderWikiGrid);
     });
-    el.resetFilters.addEventListener('click', resetAllFilters);
-    el.emptyReset.addEventListener('click', resetAllFilters);
+    el.resetFilters.addEventListener('click', () => withMotion('filter', resetAllFilters));
+    el.emptyReset.addEventListener('click', () => withMotion('filter', resetAllFilters));
 
     el.dialogClose.addEventListener('click', () => closeItemDialog(true));
     el.dialog.addEventListener('cancel', (ev) => {
@@ -2385,6 +2536,7 @@
   }
 
   async function init() {
+    applyMotion();
     try {
       const [metaRes, catalogRes, showcaseRes] = await Promise.all([
         fetch('./data/meta.json'),

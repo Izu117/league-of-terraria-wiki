@@ -1,0 +1,161 @@
+/* Thresh weapon page. Colours are the weapon's own fire ramp: char, oxblood, noon, flame. */
+@font-face { font-family: "Jacquard 24"; font-display: swap; src: url("./assets/fonts/jacquard-24-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 200 800; font-display: swap; src: url("./assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
+
+:root {
+  --char: #2c1812;
+  --char-deep: #1c0e0a;
+  --ox: #96220e;
+  --noon: #e85812;
+  --flame: #fff6c4;
+  --display: "Jacquard 24", serif;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(16px, 5vw, 80px);
+  --px: 4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--char); scrollbar-color: var(--noon) var(--char); }
+:root[data-motion="on"] { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; background: var(--char); color: var(--flame); font: 400 1.125rem/1.6 "Atkinson Hyperlegible Next", sans-serif; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 0.98; }
+p { text-wrap: pretty; }
+img, .skull, .lantern, .meter, .forge-link { image-rendering: pixelated; }
+button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--flame); color: var(--ox); }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 9; padding: 8px 14px; background: var(--flame); color: var(--char); }
+.skip:focus { top: 8px; }
+
+/* ---------- Bar ---------- */
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--gutter); }
+.bar-home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--flame); font-weight: 600; text-decoration: none; }
+.bar-home:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.bar-tools { display: flex; gap: 4px; }
+.tool { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--flame); font-size: 1rem; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.tool:hover { text-decoration-color: var(--flame); }
+.tool[aria-pressed="true"] { text-decoration-color: var(--noon); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(620px, 100svh); padding: 96px var(--gutter) clamp(32px, 6vh, 64px); background: var(--ox); }
+.hero-art { position: absolute; inset: 0; pointer-events: none; }
+.sun { position: absolute; right: calc(var(--gutter) - 24px); top: 50%; width: calc(150px * var(--px) * 1.25); height: auto; translate: 0 -54%; }
+.skull { position: absolute; z-index: 3; right: calc(var(--gutter) + 60px); top: 50%; width: calc(142px * var(--px)); height: calc(150px * var(--px)); translate: 0 -50%; scale: -1 1; background: url("./assets/showcase/thresh/bull.png") 0 0 / 100% 400% no-repeat; }
+.hero-copy { position: relative; z-index: 4; display: grid; justify-items: start; gap: 22px; }
+h1 { font-size: clamp(4.75rem, 13.2vw, 13rem); line-height: 0.76; }
+h1 span { display: block; }
+.lede { max-width: 34ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
+.cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; background: var(--flame); color: var(--ox); font-size: 1.1875rem; font-weight: 700; text-decoration: none; transition: background-color 160ms var(--out), color 160ms var(--out); }
+.cta:hover { background: var(--noon); color: var(--char-deep); }
+.cta:active { translate: 0 2px; }
+
+/* The skull rises out of the sun once, then dives with the scroll as it does in game. */
+:root[data-motion="on"] .hero-art { animation: none; }
+:root[data-motion="on"] .skull { animation: loom 900ms var(--out) both; }
+@keyframes loom { from { translate: 0 -10%; opacity: 0; } }
+@supports (animation-timeline: scroll()) {
+  :root[data-motion="on"] .skull { animation: loom 900ms var(--out) both, dive linear both, bite step-end both; animation-timeline: auto, scroll(root), scroll(root); animation-range: normal, 0 90vh, 0 90vh; animation-composition: replace, add, replace; }
+}
+@keyframes dive { to { transform: translate(18vw, 74vh) rotate(-24deg); } }
+@keyframes bite { 0% { background-position: 0 0; } 18% { background-position: 0 33.333%; } 40% { background-position: 0 66.667%; } 86%, 100% { background-position: 0 100%; } }
+
+/* ---------- Stage ---------- */
+.stage-sec { position: relative; z-index: 4; padding-bottom: clamp(56px, 9vw, 112px); background: var(--char); }
+.stage-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: end; gap: 16px 48px; padding: 24px var(--gutter) 20px; }
+.stage-say p { max-width: 46ch; margin-top: 8px; }
+.stage { position: relative; aspect-ratio: 2; max-height: calc(100svh - 172px); min-height: 280px; width: 100%; overflow: hidden; background: var(--char-deep); cursor: crosshair; touch-action: manipulation; user-select: none; }
+.stage video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+.stage-error { position: absolute; inset: auto 0 0; padding: 14px var(--gutter); background: var(--ox); }
+.rig { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; }
+.lantern { width: 72px; height: 88px; background: url("./assets/showcase/thresh/held.png") 0 0 / 100% 300% no-repeat; }
+.lantern[data-heat="1"] { background-position: 0 50%; }
+.lantern[data-heat="2"] { background-position: 0 100%; }
+.count { font-variant-numeric: tabular-nums; }
+.count b { font-size: 2.25rem; line-height: 1; }
+.meter { position: relative; height: 27px; margin-top: 6px; }
+.meter::before, .meter-hot { content: ""; position: absolute; inset: 0; background: url("./assets/showcase/thresh/link.png") 0 0 / 69px 27px repeat-x; }
+.meter::before { filter: grayscale(1) brightness(0.5); }
+.meter-hot { clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0); }
+:root[data-motion="on"] .meter-hot { transition: clip-path 500ms var(--out); }
+.rig-actions { display: flex; gap: 10px; padding: 24px var(--gutter) 28px; }
+.act { min-height: 52px; padding: 0 22px; border: 3px solid var(--flame); border-radius: 0; background: none; color: var(--flame); font-weight: 700; transition: background-color 160ms var(--out), color 160ms var(--out), border-color 160ms var(--out); }
+.act:hover:not(:disabled) { background: var(--flame); color: var(--char); }
+.act:active:not(:disabled) { translate: 0 2px; }
+.act:disabled { border-color: #7a574a; color: #b8988a; cursor: not-allowed; }
+.act-hot:not(:disabled) { border-color: var(--noon); background: var(--noon); color: var(--char-deep); }
+.beats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 var(--gutter); }
+.beats button { display: block; width: 100%; height: 100%; padding: 14px 18px 18px 0; border: 0; border-top: 3px solid #6b3a2b; background: none; text-align: left; }
+.beats b { display: block; font-size: 1.25rem; line-height: 1.2; }
+.beats span { display: block; margin-top: 4px; color: #e6c9b2; font-size: 1rem; line-height: 1.45; }
+.beats button:hover b { color: #ff9a55; }
+.beats button[aria-current="step"] { border-top-color: var(--noon); }
+.beats button[aria-current="step"] b { color: #ff9a55; }
+.small { max-width: 70ch; padding: 24px var(--gutter) 0; box-sizing: content-box; color: #d8b9a4; font-size: 0.9375rem; }
+
+/* ---------- Chain ---------- */
+.chain-sec { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(32px, 7vw, 112px); padding: clamp(64px, 9vw, 128px) var(--gutter); background: var(--flame); color: var(--char); }
+.chain-sec ::selection { background: var(--ox); color: var(--flame); }
+.mark { width: 336px; height: auto; }
+.chain-copy > p { max-width: 58ch; margin-top: 20px; font-size: 1.25rem; }
+.facts { margin-top: 32px; max-width: 58ch; }
+.facts div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 2px solid #d9a877; }
+.facts dt { font-weight: 700; color: var(--ox); }
+
+/* ---------- Armor ---------- */
+.armor-sec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; background: var(--ox); }
+.armor-copy { align-self: center; padding: clamp(56px, 7vw, 104px) var(--gutter); }
+.armor-copy p { max-width: 48ch; margin-top: 18px; }
+.armor-list { margin: 28px 0 30px; font-size: 1.25rem; }
+.armor-list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; }
+.armor-list b { font-size: 2.5rem; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.armor-view { position: relative; min-height: 560px; padding: 0; border: 0; background: var(--char); overflow: hidden; }
+.armor-view:focus-visible { outline-offset: -6px; }
+.armor-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+
+/* ---------- Forge ---------- */
+.forge { padding: clamp(64px, 9vw, 120px) var(--gutter); background: var(--noon); color: var(--char-deep); }
+.forge :focus-visible { outline-color: var(--char-deep); }
+.forge-line { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: center; gap: 24px; margin: 36px 0 28px; }
+.mats { display: grid; gap: 6px; font-size: 1.25rem; font-weight: 600; }
+.mats a, .mats span { display: flex; align-items: center; gap: 14px; min-height: 40px; color: inherit; text-underline-offset: 5px; }
+.mats a { text-decoration: none; }
+.mats u { text-underline-offset: 5px; }
+.mats a:hover u { text-decoration-thickness: 3px; }
+.mats b { min-width: 48px; font-size: 1.75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.forge-link { height: 36px; background: url("./assets/showcase/thresh/link.png") 0 0 / 92px 36px repeat-x; filter: brightness(0.35); }
+.forge-hook { width: 240px; height: auto; }
+.forge-facts { max-width: 62ch; margin-bottom: 28px; font-weight: 500; }
+.cta-dark { background: var(--char-deep); color: var(--flame); }
+.cta-dark:hover { background: var(--ox); color: var(--flame); }
+
+.foot { padding: 28px var(--gutter) 36px; color: #d8b9a4; font-size: 0.875rem; }
+.foot p { max-width: 90ch; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1180px) { :root { --px: 3; } .mark { width: 252px; } }
+@media (max-width: 860px) {
+  :root { --px: 2; }
+  .hero { min-height: 100svh; }
+  .sun { top: 84px; right: -40px; width: 375px; translate: none; }
+  .skull { top: 104px; right: 14px; translate: none; }
+  h1 { font-size: clamp(5rem, 25.5vw, 9rem); }
+  .hero-copy { gap: 18px; }
+  .stage { aspect-ratio: 4 / 3; }
+  .stage-head { grid-template-columns: minmax(0, 1fr); }
+  .stage-say { min-height: 116px; }
+  .rig { gap: 16px; }
+  .rig-actions { padding-block: 16px 20px; }
+  .act { flex: 1; padding-inline: 10px; }
+  .beats { grid-template-columns: minmax(0, 1fr); }
+  .beats button { padding: 10px 0 14px; }
+  .chain-sec, .armor-sec { grid-template-columns: minmax(0, 1fr); }
+  .mark { width: 168px; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .armor-view { order: -1; min-height: 0; aspect-ratio: 1; }
+  .forge-line { grid-template-columns: minmax(0, 1fr); }
+  .forge-hook { width: 160px; }
+  .bar { padding-block: 8px; }
+}

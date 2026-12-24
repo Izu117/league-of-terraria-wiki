@@ -196,6 +196,7 @@
         },
         {
           "id": "thresh_death_sentence",
+          "page": "./thresh.html",
           "tag": "Whip · Summon",
           "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
           "bullets": [
@@ -244,6 +245,95 @@
                   "lighting": "Sky Arena · Brick"
                 }
               }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "death-sentence",
+              "name": "Death Sentence",
+              "trigger": {
+                "key": "LMB",
+                "label": "3 lashes"
+              },
+              "text": "Three lashes chain a foe to you for 12s. While it is chained, minion hits heal you and you take 10% less damage. Lashes bank souls, up to 20.",
+              "clip": {
+                "id": "lmb",
+                "label": "Death Sentence",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-day-v3.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-day-v3-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-night-v3.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-night-v3-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "soul-release",
+              "name": "Soul release",
+              "trigger": {
+                "key": "RMB",
+                "label": "20 souls, foe chained"
+              },
+              "text": "20 souls strike the chained foe, then burst: all take 10% more damage for 6s.",
+              "clip": {
+                "id": "rmb",
+                "label": "Soul release",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-day-v3.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-day-v3-poster.webp",
+                    "durationSec": 5.0,
+                    "fps": 60,
+                    "frames": 300,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-night-v3.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-night-v3-poster.webp",
+                    "durationSec": 5.0,
+                    "fps": 60,
+                    "frames": 300,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "soul-armor",
+              "name": "Soul Armor",
+              "trigger": {
+                "key": "RMB",
+                "label": "Lasts 8s"
+              },
+              "text": "+15% summon damage, defense and speed, 10% dodge, and your lashes inflict Soul Burn."
             }
           ]
         },

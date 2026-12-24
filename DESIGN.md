@@ -45,3 +45,19 @@ Rarity tints (item names, tier badges, slot borders): T0 `#e6e9ef`, T1 `#9696ff`
 - Browser surfaces are themed: `::selection`, scrollbar, `:focus-visible`, caret, `tabular-nums`.
 - Strict CSP: no inline CSS or JS, no external URLs, DOM built with `createElement` and `textContent` only.
 - Copy is player-facing. Never ship tool, review-score or pipeline jargon.
+
+## Motion
+
+- Native only: View Transitions for tab, filter and item dialog changes (item slot morphs into the dialog header); CSS transitions for press, hover, drawer and notes.
+- About 420-560ms in, 300ms or less out, `cubic-bezier(0.16, 1, 0.3, 1)`; blur up to 18px only while something moves. Tabs slide in the travel direction, dialog blocks cascade, rows surface on scroll (Owner asked for clearly visible effects).
+- Effects and autoplay follow the system "reduce motion" setting until the visitor uses the header Effects switch (`data-motion` on `<html>`, stored as `lot-motion`).
+
+## Mechanics section
+
+- Optional `mechanics` list on a showcase entry: name, trigger, short text and an optional looping clip. Only attach footage that visibly shows that ability.
+
+## Weapon pages
+
+- A featured T10 item may get its own page (`thresh.html`, linked by `page` in showcase data). It does not reuse the wiki look: the grounds come from that weapon's in-game fire or trail ramp, and the art is its real sprites at integer scale.
+- Thresh: char `#2c1812`, oxblood `#96220e`, noon `#e85812`, flame `#fff6c4`, whole sections in one colour. Jacquard 24 (pixel blackletter) for headings only; Atkinson for everything read or pressed.
+- One signature interaction: the visitor uses the weapon's real inputs and each input plays the matching stretch of recorded footage. No simulated combat. Numbers come from the mod code the footage was built from.

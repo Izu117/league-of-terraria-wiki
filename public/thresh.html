@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
+  <title>Thresh's Death Sentence — League of Terraria</title>
+  <meta name="description" content="Work the whip yourself: chain a foe, fill the lantern with 20 souls and release the bull skull. Recorded in game.">
+  <meta name="theme-color" content="#96220e">
+  <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
+  <link rel="preload" href="./assets/fonts/jacquard-24-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./thresh.css">
+  <script src="./thresh.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the weapon</a>
+
+  <header class="bar">
+    <a class="bar-home" href="./#item/thresh_death_sentence">
+      <img src="./assets/brand/icon_small.png" width="30" height="30" alt="">
+      <span>Back to the wiki</span>
+    </a>
+    <div class="bar-tools">
+      <button type="button" class="tool" id="fx" aria-pressed="false">Effects</button>
+      <button type="button" class="tool" id="scene" aria-pressed="false">Night</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-art" aria-hidden="true">
+        <img class="sun" src="./assets/showcase/thresh/sun.png" width="150" height="150" alt="">
+        <span class="skull"></span>
+      </div>
+      <div class="hero-copy">
+        <h1 id="title"><span>Thresh’s</span> <span>Death</span> <span>Sentence</span></h1>
+        <p class="lede">A summoner’s whip. Three lashes chain one enemy to you. Twenty souls put a bull skull through it.</p>
+        <a class="cta" href="#stage">Take the whip</a>
+      </div>
+    </section>
+
+    <section class="stage-sec" id="stage" aria-labelledby="stage-title">
+      <div class="stage-head">
+        <div class="stage-say">
+          <h2 id="stage-title" aria-live="polite">Left-click to lash</h2>
+          <p id="stage-hint">Land three lashes to chain the middle dummy.</p>
+        </div>
+        <div class="rig">
+          <span class="lantern" id="lantern" aria-hidden="true"></span>
+          <div>
+            <p class="count"><b id="souls">0</b> of 20 souls</p>
+            <div class="meter" aria-hidden="true"><span class="meter-hot" id="meter"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage" id="screen">
+        <video id="reel" muted playsinline preload="metadata" poster="./assets/showcase/thresh/stage-day.webp" aria-label="Recorded arena footage of the whip"></video>
+        <p class="stage-error" id="reel-error" hidden>The footage did not load. Reload the page to try again.</p>
+      </div>
+      <div class="rig-actions">
+        <button type="button" class="act" id="lash">Lash</button>
+        <button type="button" class="act act-hot" id="release" disabled>Release souls</button>
+      </div>
+      <ol class="beats" id="beats">
+        <li><button type="button" data-at="12.1"><b>Ignite</b><span>The coat catches fire. Just over a second.</span></button></li>
+        <li><button type="button" data-at="13.25"><b>Armor</b><span>It slams shut and burns everything near you.</span></button></li>
+        <li><button type="button" data-at="13.7"><b>Souls</b><span>All 20 leave the lantern within one second.</span></button></li>
+        <li><button type="button" data-at="14.65"><b>Skull</b><span>It rises behind you, then dives at the chained enemy.</span></button></li>
+        <li><button type="button" data-at="15.6"><b>Burst</b><span>Everything caught in it takes 10% more damage for 6s.</span></button></li>
+      </ol>
+      <p class="small">Footage recorded in game. The lantern here fills in five lashes; in a fight, each enemy struck gives one soul.</p>
+    </section>
+
+    <section class="chain-sec" aria-labelledby="chain-title">
+      <img class="mark" src="./assets/showcase/thresh/mark.png" width="42" height="44" alt="The hook-and-chain mark shown on a chained enemy">
+      <div class="chain-copy">
+        <h2 id="chain-title">Pick one enemy and stay on it</h2>
+        <p>Hit the same enemy three times, each within four seconds of the last, and it is chained to you for 12 seconds. If it dies, the chain takes the nearest enemy instead.</p>
+        <dl class="facts">
+          <div><dt>While chained</dt><dd>You take 10% less damage.</dd></div>
+          <div><dt>Healing</dt><dd>Your summon hits heal you for part of the damage they deal.</dd></div>
+          <div><dt>It snaps</dt><dd>Beyond 35 tiles.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="armor-sec" aria-labelledby="armor-title">
+      <div class="armor-copy">
+        <h2 id="armor-title">Eight seconds in Soul Armor</h2>
+        <ul class="armor-list">
+          <li><b>+15%</b> summon damage</li>
+          <li><b>−15%</b> damage taken</li>
+          <li><b>+15%</b> movement speed</li>
+          <li><b>10%</b> chance to dodge a hit</li>
+        </ul>
+        <p>Your lashes now set Soul Burn for four seconds: the target loses 20 defense and burns for 60 damage a second.</p>
+        <p>When the armor ends the chain goes with it, and you cannot chain again for 15 seconds.</p>
+      </div>
+      <button type="button" class="armor-view" id="armor-view" aria-label="Replay the transformation">
+        <video id="armor" muted playsinline preload="none" poster="./assets/showcase/thresh/armor-day.webp"></video>
+      </button>
+    </section>
+
+    <section class="forge" aria-labelledby="forge-title">
+      <h2 id="forge-title">Forged after the Moon Lord</h2>
+      <div class="forge-line">
+        <div class="mats" id="mats"></div>
+        <span class="forge-link" aria-hidden="true"></span>
+        <img class="forge-hook" src="./assets/showcase/thresh/hook_noon.png" width="40" height="32" alt="The burning hook">
+      </div>
+      <p class="forge-facts" id="forge-facts"></p>
+      <a class="cta cta-dark" href="./#item/thresh_death_sentence">Open the item sheet</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>League of Terraria was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+  </footer>
+</body>
+</html>
