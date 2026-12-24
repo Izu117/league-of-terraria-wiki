@@ -125,6 +125,31 @@ def item(iid, target=110):
     return outline(im.resize((im.width * k, im.height * k), 0))
 
 
+def reel(name, rows, picks, scale=1, flip=False):
+    """All frames of one move, cropped to one shared box so that nothing jitters."""
+    im = Image.open(MOD + name + '.png').convert('RGBA')
+    h = im.height // rows
+    fs = [im.crop((0, i * h, im.width, i * h + h)) for i in picks]
+    if scale == 2:
+        fs = [f.resize((f.width // 2, f.height // 2), 0).resize((f.width // 2 * 2, f.height // 2 * 2), 0) for f in fs]
+    boxes = [f.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox() for f in fs]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    fs = [f.crop(box) for f in fs]
+    return [f.transpose(0) for f in fs] if flip else fs
+
+
+# id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
+MOVES = {
+    'yorick_maiden': {'hero': (1100, lambda: [(reel('vfx_yorick_maiden', 40, range(8), 2), 184, 84, False)])},
+    'thresh_death_sentence': {
+        'fx': (420, lambda: [(reel('vfx_thresh_pillar', 3, (1, 2, 0)), 146, FLOOR + 2, True),
+                             (reel('vfx_thresh_pillar', 3, (0, 1, 2)), 300, FLOOR + 2, True)]),
+        'hero': (1300, lambda: [(reel('vfx_thresh_bull', 4, range(4)), 228, 84, False)])},
+    'azir_sand_soldiers': {'hero': (900, lambda: [(reel('vfx_azir_soldier', 24, range(6)), 168, FLOOR + 2, True),
+                                                  (reel('vfx_azir_soldier', 24, range(6), flip=True), 284, FLOOR + 2, True)])},
+}
+
+
 def yorick(back, front):
     put(back, frame('vfx_yorick_tree', 1, 8, 4), 296, FLOOR + 3, True)
     put(back, native(frame('vfx_yorick_gate', 1, 8, 4)), 236, FLOOR + 2, True)
@@ -216,6 +241,39 @@ def cards():
             save(im.resize((W * ZOOM, H * ZOOM), 0) if layer == 'flat' else im, f'{out}{iid}-{layer}.webp')
 
 
+def moves():
+    for iid, layers in MOVES.items():
+        for layer in ('fx', 'hero'):
+            path = f'{WEB}assets/covers/{iid}-{layer}'
+            if layer not in layers:
+                Image.open(path + '.webp').save(path + '-move.webp', lossless=True, method=6)
+                continue
+            loop, cast = layers[layer]
+            cast = cast()
+            count = len(cast[0][0])
+            frames = []
+            for i in range(count):
+                card = Image.new('RGBA', (W, H))
+                for reel_frames, x, y, stands in cast:
+                    put(card, reel_frames[i], x, y, stands)
+                frames.append(card)
+            frames[0].save(path + '-move.webp', save_all=True, append_images=frames[1:], duration=round(loop / count),
+                           loop=0, lossless=True, method=6)
+
+
+def share():
+    """The picture a chat app shows for a link to the site: the three champions side by side."""
+    w, h = 320, 168
+    out = Image.new('RGBA', (w, h))
+    for i, (iid, dx) in enumerate((('yorick_maiden', 156), ('thresh_death_sentence', 174), ('azir_sand_soldiers', 172))):
+        card = Image.open(f'{WEB}assets/covers/{iid}-flat.webp').convert('RGBA').resize((W, H), 0)
+        x = [0, 107, 214][i]
+        out.paste(card.crop((dx, 6, dx + 106, 6 + h)), (x, 0))
+        if i:
+            out.paste((12, 10, 20, 255), (x - 2, 0, x, h))
+    out.convert('RGB').resize((w * 4, h * 4), 0).save(WEB + 'assets/brand/share.png', optimize=True)
+
+
 def home():
     out = WEB + 'assets/home/'
     os.makedirs(out, exist_ok=True)
@@ -246,4 +304,6 @@ def home():
 
 
 cards()
+moves()
+share()
 home()

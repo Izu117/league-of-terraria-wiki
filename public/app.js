@@ -152,6 +152,9 @@
     dialogId: document.getElementById('dialog-id'),
     dialogCopy: document.getElementById('dialog-copy'),
     dialogClose: document.getElementById('dialog-close'),
+    dialogPrev: document.getElementById('dialog-prev'),
+    dialogNext: document.getElementById('dialog-next'),
+    dialogPlace: document.getElementById('dialog-place'),
     dialogCopyStatus: document.getElementById('dialog-copy-status'),
     dialogBody: document.getElementById('dialog-body'),
   };
@@ -170,6 +173,8 @@
     svg.setAttribute('class', extraClass ? `ic ${extraClass}` : 'ic');
     const paths = {
       arrow: ['M4 12h14', 'M13 6l6 6-6 6'],
+      'arrow-left': ['M15 6l-6 6 6 6'],
+      'arrow-right': ['M9 6l6 6-6 6'],
       play: ['M7 5l11 7-11 7z'],
       pause: ['M8 5h3v14H8z', 'M14 5h3v14h-3z'],
       copy: ['M9 9h10v11H9z', 'M5 15V4h10'],
@@ -315,6 +320,11 @@
     if (!t) return `Tier ${tierNum}`;
     const clean = t.id.replace(/^T\d+_/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
     return `T${tierNum} · ${clean}`;
+  }
+
+  /* Players read the name; the internal code only stays in links. */
+  function releaseName(slice) {
+    return (slice.title || slice.code || slice.id).replace(/^V\d+-S\w+\s+[—·]\s+/, '');
   }
 
   function parseTooltipFragment(raw) {
@@ -855,6 +865,9 @@
   const coverPath = (id, layer) => `./assets/covers/${id}-${layer}.webp`;
 
   /* What stands in for a clip until someone asks to play it. */
+  /* The rebuilt champions have a cast that moves, exported as animated images. */
+  const MOVING_COVERS = new Set(['yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers']);
+
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');
     cover.type = 'button';
@@ -872,8 +885,9 @@
     const base = layer(art ? 'bg' : 'poster', art ? coverPath(item.id, 'bg') : '');
     if (art) {
       cover.style.setProperty('--cover', COVERS[item.id]);
-      layer('fx', coverPath(item.id, 'fx'));
-      layer('hero', coverPath(item.id, 'hero'));
+      const moving = MOVING_COVERS.has(item.id) && motionOn() && !state.reducedMotion.matches ? '-move' : '';
+      layer('fx', coverPath(item.id, `fx${moving}`));
+      layer('hero', coverPath(item.id, `hero${moving}`));
       const long = title.length > 20 || title.split(/\s+/).some((word) => word.length > 9);
       cover.appendChild(makeEl('span', `cover-title${long ? ' is-long' : ''}`, title));
       cover.addEventListener('pointermove', (ev) => {
@@ -1612,13 +1626,50 @@
     for (const sl of showcase.slices) {
       const a = makeEl('a', 'jump-row');
       a.href = `./#release/${sl.id}`;
-      a.appendChild(makeEl('span', 'jump-label', sl.code || sl.id));
+      a.appendChild(makeEl('span', 'jump-label', releaseName(sl)));
       a.appendChild(
         makeEl('span', 'jump-meta meta-num', `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`)
       );
       if (sl.status === 'wip') a.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
       el.heroJumps.appendChild(a);
     }
+  }
+
+  function renderRoadmap() {
+    const plan = state.showcase.roadmap;
+    const box = document.getElementById('roadmap');
+    const face = plan && state.itemById.get(plan.emblem);
+    box.hidden = !plan;
+    if (!plan) return;
+    document.getElementById('roadmap-intro').textContent = plan.intro;
+    if (face) {
+      const sprite = makeSprite(face, 176, 1, 8);
+      document.getElementById('roadmap-emblem').replaceChildren(sprite);
+      paintItemBackdrop(document.getElementById('roadmap-backdrop'), face, sprite.matches('img') ? sprite : sprite.querySelector('img'));
+    }
+    const groups = plan.groups.map((group) => {
+      const section = makeEl('section', `road-group is-${group.state}`);
+      section.appendChild(makeEl('h3', '', group.name));
+      const list = makeEl('ul', 'road-list');
+      for (const entry of group.entries) {
+        const item = state.itemById.get(entry.id);
+        if (entry.id && !item) continue;
+        const row = makeEl('li', item ? tierClass(item.tier) : 'is-unseen');
+        const face = item ? makeSlot(item, 'md') : makeEl('span', 'slot slot-md road-unknown', '?');
+        if (!item) face.setAttribute('aria-hidden', 'true');
+        const text = makeEl('span', 'road-text');
+        const name = makeEl(item ? 'a' : 'span', 'road-name', item ? item.text[0] : entry.name);
+        if (item) name.href = `./#item/${item.id}`;
+        text.appendChild(name);
+        const note = entry.note || (item && classLabel(item));
+        if (note) text.appendChild(makeEl('span', 'road-note', note));
+        row.append(face, text);
+        list.appendChild(row);
+      }
+      section.appendChild(list);
+      return section;
+    });
+    document.getElementById('roadmap-groups').replaceChildren(...groups);
   }
 
   function normalizeName(text) {
@@ -2133,6 +2184,8 @@
     el.devlogSlices.replaceChildren();
     el.flagshipWrap.replaceChildren();
 
+    renderRoadmap();
+
     // The flagship is the first recorded wide entry (else first recorded entry) of the newest slice.
     let flagshipEntry = null;
     for (const sl of state.showcase.slices) {
@@ -2154,7 +2207,7 @@
       const headerWrap = makeEl('div', 'wrap');
       const head = makeEl('div', 'slice-head');
       const titleGroup = makeEl('div', 'slice-title-group');
-      const h2 = makeEl('h2', '', sl.title || sl.code || sl.id);
+      const h2 = makeEl('h2', '', releaseName(sl));
       h2.id = `heading-${sl.id}`;
       h2.tabIndex = -1;
       titleGroup.appendChild(h2);
@@ -2524,10 +2577,40 @@
     }
     const shown = new Set(items.map((item) => item.id));
     for (const [id, row] of wikiRows) row.hidden = !shown.has(id);
-    const current = [...el.wikiGrid.children].filter((row) => !row.hidden);
-    if (current.some((row, i) => row.dataset.itemId !== items[i].id)) {
-      for (const item of items) el.wikiGrid.appendChild(wikiRows.get(item.id));
+    // Sorted by tier, the list reads as a journey: each boss opens the group it unlocks.
+    const byTier = f.sort.startsWith('tier-');
+    const wanted = [];
+    for (const [i, item] of items.entries()) {
+      if (byTier && item.tier !== items[i - 1]?.tier) wanted.push(bossRow(item.tier));
+      wanted.push(wikiRows.get(item.id));
     }
+    for (const row of bossRows.values()) row.hidden = !wanted.includes(row);
+    const current = [...el.wikiGrid.children].filter((row) => !row.hidden);
+    if (current.length !== wanted.length || current.some((row, i) => row !== wanted[i])) el.wikiGrid.append(...wanted);
+  }
+
+  const BOSSES = { 3: 'Skeletron', 5: 'the Wall of Flesh', 6: 'the mechanical bosses', 7: 'Plantera', 8: 'Golem', 9: 'the Lunatic Cultist', 10: 'the Moon Lord' };
+  const bossRows = new Map();
+  function bossRow(tier) {
+    if (!bossRows.has(tier)) {
+      const row = makeEl('tr', `boss-row ${tierClass(tier)}`);
+      const cell = makeEl('th');
+      cell.colSpan = 5;
+      cell.scope = 'rowgroup';
+      const line = makeEl('span', 'boss-line');
+      if (BOSSES[tier]) {
+        const head = document.createElement('img');
+        head.className = 'pixel-art boss-head';
+        head.src = `./assets/bosses/t${tier}.png`;
+        head.alt = '';
+        line.appendChild(head);
+      }
+      line.appendChild(makeEl('span', 'boss-name', BOSSES[tier] ? `After ${BOSSES[tier]}` : tier ? tierLabel(tier) : 'Before any boss'));
+      cell.appendChild(line);
+      row.appendChild(cell);
+      bossRows.set(tier, row);
+    }
+    return bossRows.get(tier);
   }
 
   function resetAllFilters() {
@@ -3074,6 +3157,7 @@
     const headText = makeEl('div', 'dialog-head-text');
     const h2 = makeEl('h2', 'dialog-item-title', item.text[0]);
     h2.id = 'dialog-title';
+    h2.tabIndex = -1;
     headText.appendChild(h2);
     headText.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
     head.appendChild(headText);
@@ -3177,11 +3261,47 @@
     el.dialogBody.appendChild(mainCol);
     el.dialogBody.appendChild(aside);
 
-    if (!el.dialog.open) {
-      el.dialog.showModal();
-    }
+    updateDialogSteps(item);
+    const stepping = el.dialog.open && document.activeElement?.closest('.dialog-steps');
+    if (!el.dialog.open) el.dialog.showModal();
+    // The first button would take focus and look pressed: start on the name instead.
+    if (!stepping) h2.focus({ preventScroll: true });
     setDialogOpen(true);
     el.dialog.scrollTop = 0;
+  }
+
+  /* Previous and next follow the list the reader came from. */
+  function dialogList(item) {
+    if (state.activeTab === 'animations') {
+      const shown = [...tiles].filter(([, tile]) => tile.isConnected).map(([id, tile]) => [id, tile]);
+      const order = [...el.animationList.children];
+      const ids = shown.sort((a, b) => order.indexOf(a[1]) - order.indexOf(b[1])).map(([id]) => id);
+      if (ids.includes(item.id)) return ids;
+    }
+    const pool = (items) => items.filter((other) => inChest(other) === inChest(item)).map((other) => other.id);
+    const listed = pool(getFilteredItems());
+    return listed.includes(item.id) ? listed : pool(state.catalog.items);
+  }
+
+  function updateDialogSteps(item) {
+    const list = dialogList(item);
+    const at = list.indexOf(item.id);
+    el.dialogPlace.textContent = `${at + 1} / ${list.length}`;
+    for (const [button, step, word, icon] of [[el.dialogPrev, -1, 'Previous', 'arrow-left'], [el.dialogNext, 1, 'Next', 'arrow-right']]) {
+      const other = state.itemById.get(list[(at + step + list.length) % list.length]);
+      if (!button.firstChild) button.appendChild(makeIcon(icon));
+      button.disabled = list.length < 2;
+      button.setAttribute('aria-label', `${word} item: ${other.text[0]}`);
+      button.title = other.text[0];
+      button.onclick = () => stepDialog(other.id, step);
+    }
+  }
+
+  function stepDialog(id, step) {
+    // Browsing replaces the address, so Back leaves the item instead of replaying every one.
+    history.replaceState(null, '', `#item/${id}`);
+    document.documentElement.dataset.vtDir = step < 0 ? 'back' : 'forward';
+    withMotion('swap', applyRoute);
   }
 
   function teardownDialog() {
@@ -3281,9 +3401,9 @@
     }
 
     setTab('devlog');
-    if (raw.startsWith('#release/')) {
+    if (raw.startsWith('#release/') || raw === '#roadmap') {
       const sliceId = decodeURIComponent(raw.slice('#release/'.length));
-      const sec = document.getElementById(`slice-${sliceId}`);
+      const sec = document.getElementById(raw === '#roadmap' ? 'roadmap' : `slice-${sliceId}`);
       if (sec) {
         // Off-screen sections have an estimated height until drawn, so aim again as they settle.
         let tries = 0;
@@ -3323,6 +3443,11 @@
       const t = ev.target;
       const isField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
       if (isField || comments.ui.drawer.open) return;
+      if (el.dialog.open && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !t.closest?.('[role="slider"], [role="tablist"]')) {
+        ev.preventDefault();
+        (ev.key === 'ArrowLeft' ? el.dialogPrev : el.dialogNext).click();
+        return;
+      }
       const key = ev.key.toLowerCase();
       if (key === 'd') {
         setGlobalScene('day');
@@ -3430,7 +3555,7 @@
         state.itemById.set(item.id, item);
       }
       for (const sl of showcase.slices) {
-        el.animationForm.elements.slice.add(new Option(sl.code, sl.id));
+        el.animationForm.elements.slice.add(new Option(releaseName(sl), sl.id));
         for (const entry of sl.items) {
           entry.clips ??= entry.media?.mp4 ? [entry.media] : [];
           for (const clip of entry.clips) {

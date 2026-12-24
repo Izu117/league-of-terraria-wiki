@@ -1512,3 +1512,52 @@ kbd {
   @keyframes vt-dialog-in { from { opacity: 0; translate: 0 60px; scale: 0.92; } }
   @keyframes vt-dialog-out { to { opacity: 0; translate: 0 36px; scale: 0.95; } }
 }
+
+/* ---------- Wiki: each boss opens the group of items it unlocks ---------- */
+.boss-row th { padding: 26px 12px 8px; border-bottom: 3px solid var(--rarity); text-align: left; }
+.boss-row:first-child th { padding-top: 14px; }
+.boss-line { display: flex; align-items: center; gap: 12px; }
+.boss-head { width: auto; height: 44px; }
+.boss-name { color: var(--ink); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
+
+/* ---------- Item page: step through the list ---------- */
+.dialog-steps { display: flex; align-items: center; gap: 6px; }
+.dialog-place { margin-left: 6px; }
+.dialog-item-title:focus { outline: none; }
+@media (max-width: 720px) {
+  .boss-row, .boss-row th { display: block; }
+  .boss-row[hidden] { display: none; }
+  .boss-name { font-size: 1.25rem; }
+}
+@media (max-width: 420px) { .dialog-steps .dialog-crumb { display: none; } }
+
+/* ---------- Roadmap: what was rebuilt, what is on the bench, what follows ---------- */
+.roadmap { margin-top: 40px; scroll-margin-top: var(--header-h); }
+.roadmap-head { position: relative; overflow: hidden; background: #0f0d1a; color: #fff; }
+.roadmap-banner { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(16px, 4vw, 56px); min-height: 230px; padding-block: 24px; }
+.roadmap-emblem { flex: none; filter: drop-shadow(4px 0 0 #0c0a14) drop-shadow(-4px 0 0 #0c0a14) drop-shadow(0 4px 0 #0c0a14) drop-shadow(0 -4px 0 #0c0a14); }
+.roadmap-banner h2 { color: #fff; font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; text-shadow: 0 0.06em 0 #0c0a14; }
+.roadmap-banner h2:focus { outline: none; }
+.roadmap-banner p { max-width: 46ch; margin-top: 12px; color: #fff; text-shadow: 0 1px 0 #0c0a14, 0 0 8px #0c0a14; }
+.roadmap-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(20px, 4vw, 56px); padding-block: 32px 16px; }
+.road-group h3 { padding-bottom: 10px; border-bottom: 4px solid var(--line-strong); font-size: 1.375rem; letter-spacing: -0.015em; }
+.road-group.is-done h3 { border-color: #4f9a4a; }
+.road-group.is-now h3 { border-color: #d98a1f; }
+.road-list { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.road-list li { display: flex; align-items: center; gap: 14px; }
+.road-text { display: grid; gap: 2px; min-width: 0; }
+.road-name { color: var(--ink); font-weight: 700; text-decoration: none; }
+a.road-name { color: var(--rarity); }
+a.road-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.road-note { color: var(--ink-2); font-size: 0.9375rem; }
+.road-unknown { display: grid; place-items: center; color: var(--ink-3); font-weight: 800; }
+@media (max-width: 720px) {
+  .roadmap-groups { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-banner { min-height: 180px; }
+  .roadmap-emblem { zoom: 0.55; }
+}
+.jump-meta { white-space: nowrap; }
+@media (max-width: 480px) {
+  .dialog-toolbar { gap: 6px; padding-inline: 8px; }
+  #dialog-copy > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

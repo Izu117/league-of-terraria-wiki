@@ -15,7 +15,7 @@
       "kraken_slayer",
       "terminus"
     ],
-    "caption": "Summons and ranged weapons from V2-S6B"
+    "caption": "From the latest release"
   },
   "mediaStandard": {
     "fps": 60,
@@ -197,9 +197,18 @@
         {
           "id": "thresh_death_sentence",
           "highlights": [
-            { "key": "LMB", "text": "Three lashes chain a foe for 12s; while it is chained you take 10% less damage." },
-            { "key": "RMB", "text": "At 20 souls, burst the chained foe: everything hit takes 10% more damage for 6s." },
-            { "key": "8s", "text": "Soul Armor: +15% summon damage, defense and speed, 10% dodge." }
+            {
+              "key": "LMB",
+              "text": "Three lashes chain a foe for 12s; while it is chained you take 10% less damage."
+            },
+            {
+              "key": "RMB",
+              "text": "At 20 souls, burst the chained foe: everything hit takes 10% more damage for 6s."
+            },
+            {
+              "key": "8s",
+              "text": "Soul Armor: +15% summon damage, defense and speed, 10% dodge."
+            }
           ],
           "tag": "Whip · Summon",
           "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
@@ -720,6 +729,7 @@
     {
       "id": "v2-s6a",
       "code": "V2-S6A",
+      "title": "Magic Weapons",
       "status": "ready",
       "summary": "Seven magic weapons get new spell effects: stacking orbs that detonate, glacial prisms, storm lightning and creeping cursed fog, each with its own impact visuals.",
       "items": [
@@ -1164,6 +1174,7 @@
     {
       "id": "v2-s5",
       "code": "V2-S5",
+      "title": "Late-game Melee",
       "status": "ready",
       "summary": "Seven late-game melee weapons (T8–T10) get new swing trails and combo finishers, and PROJECT: Yi adds a layered armor set that appears on you while you hold the blade.",
       "items": [
@@ -2391,6 +2402,58 @@
       {
         "tag": "Wave 1",
         "text": "HUD-less arena captures with FancyLighting ON under the glass sky at night."
+      }
+    ]
+  },
+  "roadmap": {
+    "emblem": "darius_wolf_axe",
+    "intro": "Tier 10 champions are being rebuilt from scratch, one at a time. An entry moves up when it is ready.",
+    "groups": [
+      {
+        "name": "Rebuilt",
+        "state": "done",
+        "entries": [
+          {
+            "id": "darius_wolf_axe"
+          },
+          {
+            "id": "yorick_maiden"
+          },
+          {
+            "id": "azir_sand_soldiers"
+          },
+          {
+            "id": "thresh_death_sentence"
+          }
+        ]
+      },
+      {
+        "name": "In the workshop",
+        "state": "now",
+        "entries": [
+          {
+            "name": "PROJECT: Vayne",
+            "note": "A wrist crossbow that brings its own suit of light"
+          }
+        ]
+      },
+      {
+        "name": "Up next",
+        "state": "next",
+        "entries": [
+          {
+            "id": "yi_project_blade",
+            "note": "Full rework"
+          },
+          {
+            "id": "sundered_sky",
+            "note": "Full rework"
+          },
+          {
+            "name": "Aurelion Sol",
+            "note": "A crown for mages, new to the mod"
+          }
+        ]
       }
     ]
   }
