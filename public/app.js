@@ -344,33 +344,8 @@
     return frag;
   }
 
-  /* Effects follow the system setting until the visitor picks one with the header switch. */
-  const MOTION_KEY = 'lot-motion';
-  let motionPref = null;
-  try { motionPref = window.localStorage.getItem(MOTION_KEY); } catch { /* storage blocked */ }
-
-  function motionOn() {
-    if (motionPref === 'on') return true;
-    if (motionPref === 'off') return false;
-    return !state.reducedMotion.matches;
-  }
-
-  function applyMotion() {
-    document.documentElement.dataset.motion = motionOn() ? 'on' : 'off';
-    const toggle = document.getElementById('motion-toggle');
-    if (toggle) toggle.setAttribute('aria-pressed', String(motionOn()));
-  }
-
-  function toggleMotion() {
-    motionPref = motionOn() ? 'off' : 'on';
-    try { window.localStorage.setItem(MOTION_KEY, motionPref); } catch { /* storage blocked */ }
-    applyMotion();
-    playIntro();
-    for (const player of state.players) {
-      if (!player.inDialog || player.autoLoop) player.wantPlay = motionOn() && canAutoplay();
-    }
-    syncAllPlayers();
-  }
+  /* Effects are part of the site: always on, for every visitor (Owner decision, 2026-12-25). */
+  const motionOn = () => true;
 
   let motionRun = 0;
 
@@ -433,13 +408,14 @@
       layer.appendChild(ring);
       const runs = [ring.animate([{ opacity: 1, scale: '0.3' }, { opacity: 0, scale: '3.4' }],
         { duration: 700, delay: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' })];
-      for (let i = 0; i < 44; i++) {
+      const count = finePointer.matches ? 44 : 24;
+      for (let i = 0; i < count; i++) {
         const ember = makeEl('i', 'ember');
         const size = 6 + (i % 3) * 3;
         ember.style.width = ember.style.height = `${size}px`;
         ember.style.backgroundColor = ember.style.color = colors[i % colors.length];
         layer.appendChild(ember);
-        const angle = (i / 44) * Math.PI * 2 + (i % 5) * 0.13;
+        const angle = (i / count) * Math.PI * 2 + (i % 5) * 0.13;
         const reach = 70 + ((i * 37) % 150);
         const x = Math.cos(angle) * reach;
         const y = Math.sin(angle) * reach * 0.7;
@@ -455,8 +431,11 @@
   }
 
   /* Runs a DOM update inside a view transition when the browser and the visitor allow it. */
+  let inMotionUpdate = false;
+
   function withMotion(kind, update, names = []) {
-    if (!motionOn() || !document.startViewTransition) {
+    // A transition started inside another one would cancel it: just apply the change.
+    if (inMotionUpdate || !motionOn() || !document.startViewTransition) {
       update();
       return;
     }
@@ -469,7 +448,8 @@
     let second = null;
     const transition = document.startViewTransition(() => {
       if (first) first.style.viewTransitionName = '';
-      update();
+      inMotionUpdate = true;
+      try { update(); } finally { inMotionUpdate = false; }
       second = after && after();
       if (second) second.style.viewTransitionName = 'item-slot';
     });
@@ -629,6 +609,7 @@
 
   function syncAllPlayers() {
     for (const player of state.players) player.sync();
+    story?.sync();
   }
 
   function setDialogOpen(open) {
@@ -636,19 +617,27 @@
     syncAllPlayers();
   }
 
+  /* Day and Night change the page with the footage, not only the footage. */
+  function applyTheme(scene) {
+    const night = scene === 'night';
+    document.documentElement.dataset.theme = night ? 'dark' : 'light';
+    document.getElementById('sky-switch')?.setAttribute('aria-checked', String(night));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#0e0e0f' : '#eef3fb');
+  }
+
   function setGlobalScene(scene, persist = true) {
     if (!SCENES.includes(scene)) return;
     state.scene = scene;
     if (persist) storeScene(scene);
-    for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
-      button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
-    }
+    applyTheme(scene);
     if (el.devlogSceneNote) {
       const fps = state.showcase?.mediaStandard?.fps || 60;
       const lighting = state.showcase?.mediaStandard?.fancyLighting || 'ON';
       el.devlogSceneNote.textContent = `${SCENE_LABELS[scene]} · ${fps} fps · Fancy Lighting ${lighting}`;
     }
     for (const player of state.players) player.setScene(scene);
+    refreshTiles();
+    story?.setScene();
   }
 
   /* ---------------------------------------------------------------------
@@ -658,6 +647,41 @@
     if (!trigger) return null;
     if (typeof trigger === 'string') return { key: trigger, label: '' };
     return { key: trigger.key || '', label: trigger.label || '' };
+  }
+
+  /* Terraria's own item sprites: class emblems, Stopwatch, Feral Claws. The mouse is drawn to match. */
+  const ICON_SIZES = { lmb: [24, 32], rmb: [24, 32], clock: [28, 32], speed: [22, 24], melee: [28, 28], ranged: [28, 28], magic: [28, 28], summon: [28, 28] };
+
+  function pixelIcon(name) {
+    const img = document.createElement('img');
+    img.src = `./assets/icons/${name}.png`;
+    [img.width, img.height] = ICON_SIZES[name];
+    img.alt = '';
+    img.className = `pixel-art px px-${name}`;
+    return img;
+  }
+
+  /* "LMB + RMB" or "8s" with the matching icon in front of each word. */
+  function keyNodes(text) {
+    const frag = document.createDocumentFragment();
+    for (const part of String(text).split(/(LMB|RMB|\b\d+(?:\.\d+)?s\b)/)) {
+      if (!part) continue;
+      const icon = part === 'LMB' ? 'lmb' : part === 'RMB' ? 'rmb' : /^\d+(?:\.\d+)?s$/.test(part) ? 'clock' : '';
+      if (!icon) { frag.appendChild(document.createTextNode(part)); continue; }
+      const key = makeEl('span', 'key-icon');
+      key.append(pixelIcon(icon), document.createTextNode(part));
+      frag.appendChild(key);
+    }
+    return frag;
+  }
+
+  const DAMAGE_KINDS = { Melee: 'melee', Ranged: 'ranged', Magic: 'magic', Summon: 'summon', SummonMeleeSpeed: 'summon' };
+  const damageKind = (item) => DAMAGE_KINDS[item.weapon?.damageClass] || 'melee';
+
+  /* The speed words Terraria itself uses for a use time. */
+  function speedWord(useTime) {
+    const steps = [[8, 'Insanely fast'], [20, 'Very fast'], [25, 'Fast'], [30, 'Average'], [35, 'Slow'], [45, 'Very slow'], [55, 'Extremely slow']];
+    return steps.find(([limit]) => useTime <= limit)?.[1] || 'Snail';
   }
 
   function buildTriggerChip(trigger) {
@@ -671,8 +695,43 @@
     chip.replaceChildren();
     chip.hidden = !parts;
     if (!parts) return;
-    chip.appendChild(makeEl('span', 'trigger-key', parts.key));
-    if (parts.label) chip.appendChild(makeEl('span', 'trigger-label', parts.label));
+    const key = makeEl('span', 'trigger-key');
+    key.appendChild(keyNodes(parts.key));
+    chip.appendChild(key);
+    if (parts.label) {
+      const label = makeEl('span', 'trigger-label');
+      label.appendChild(keyNodes(parts.label));
+      chip.appendChild(label);
+    }
+  }
+
+  /* A clip does not jump from its last frame to its first: it rests on the
+   * ending, fades out, and starts the next pass. */
+  const END_REST_MS = 1400;
+  function softLoop(video, canPlay) {
+    video.loop = false;
+    let timer = 0;
+    const release = () => {
+      window.clearTimeout(timer);
+      delete video.dataset.holding;
+      video.classList.remove('is-rewinding');
+    };
+    video.addEventListener('ended', () => {
+      release();
+      video.dataset.holding = '1';
+      timer = window.setTimeout(() => {
+        video.classList.add('is-rewinding');
+        timer = window.setTimeout(() => {
+          delete video.dataset.holding;
+          video.currentTime = 0;
+          if (canPlay()) video.play().catch(() => {});
+          video.classList.remove('is-rewinding');
+        }, 260);
+      }, END_REST_MS);
+    });
+    video.addEventListener('play', release);
+    video.addEventListener('emptied', release);
+    video.addEventListener('seeking', () => { if (video.currentTime > 0) release(); });
   }
 
   /* ---------------------------------------------------------------------
@@ -930,13 +989,11 @@
       video.className = staging ? 'media-video is-staging' : 'media-video';
       video.muted = true;
       video.defaultMuted = true;
-      video.loop = true;
       video.playsInline = true;
       video.preload = 'none';
       video.disablePictureInPicture = true;
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
-      video.setAttribute('loop', '');
       const layer = {
         video,
         url: '',
@@ -971,6 +1028,7 @@
       video.addEventListener('play', () => {
         if (layer === p.layer) startTick(layer);
       });
+      softLoop(video, () => layer === p.layer && p.wantPlay && p.ratio >= 0.35 && !p.scrubbing);
       video.addEventListener('error', () => onLayerError(layer));
       return layer;
     }
@@ -1147,7 +1205,7 @@
       if (layer.url) {
         const shouldPlay = p.ratio >= 0.35 && p.wantPlay && !p.scrubbing && !p.broken;
         if (shouldPlay) {
-          if (layer.video.paused) playVideo(layer.video);
+          if (layer.video.paused && !layer.video.dataset.holding) playVideo(layer.video);
         } else {
           layer.video.pause();
           p.staging?.video.pause();
@@ -1287,6 +1345,7 @@
     }
 
     function togglePlay() {
+      delete p.layer.video.dataset.holding;
       state.lastActivePlayer = p;
       if (p.broken) {
         retry();
@@ -1489,12 +1548,17 @@
     copyCol.appendChild(triggerChip);
 
     if (!gallery) {
-      const bullets = makeEl('ul', 'hl-bullets');
-      for (const b of entry.bullets || []) bullets.appendChild(makeEl('li', '', b));
-      copyCol.appendChild(bullets);
+      if (entry.highlights) copyCol.appendChild(buildHighlights(entry));
+      else {
+        const bullets = makeEl('ul', 'hl-bullets');
+        for (const b of entry.bullets || []) bullets.appendChild(makeEl('li', '', b));
+        copyCol.appendChild(bullets);
+      }
+      copyCol.appendChild(buildFacts(item));
     }
 
     const actions = makeEl('div', 'hl-actions');
+    if (!gallery && entry.id === STORY_ID) actions.appendChild(buildStoryButton(article));
     const openBtn = makeEl('a', 'btn btn-secondary');
     openBtn.href = `./#item/${entry.id}`;
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
@@ -1536,8 +1600,24 @@
       // Stable sort retains release and item order for matching dates.
       return b.updatedAt.localeCompare(a.updatedAt);
     });
-    disposePlayersIn(el.animationList);
-    el.animationList.replaceChildren(...entries.map((entry, i) => buildEntry(entry, i, true)));
+    // Tiles are kept and re-ordered, then each one slides from where it was.
+    const before = new Map([...el.animationList.children].map((node) => [node, node.getBoundingClientRect()]));
+    stopPreview();
+    el.animationList.replaceChildren(...entries.map((entry) => {
+      if (!tiles.has(entry.id)) tiles.set(entry.id, buildTile(entry));
+      return tiles.get(entry.id);
+    }));
+    if (before.size) {
+      for (const node of el.animationList.children) {
+        const from = before.get(node);
+        const to = node.getBoundingClientRect();
+        if (to.top > window.innerHeight && (!from || from.top > window.innerHeight)) continue;
+        node.animate(from
+          ? [{ translate: `${from.left - to.left}px ${from.top - to.top}px` }, { translate: '0 0' }]
+          : [{ opacity: 0, scale: '0.9' }, { opacity: 1, scale: '1' }],
+        { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      }
+    }
     const shownClips = entries.reduce((sum, entry) => sum + entry.clips.length, 0);
     const { animated, clipCount } = tallyCounts();
     document.getElementById('animation-count').textContent = activeFilters
@@ -1546,13 +1626,361 @@
     const std = state.showcase.mediaStandard || {};
     el.animationStandard.textContent =
       `Recorded in the ${std.stage || 'Arena'} at ${std.fps || 60} fps with Fancy Lighting ${std.fancyLighting || 'ON'}, no HUD. ` +
-      'Day and Night follow the toggle in the header (D / N).';
+      `Day and Night follow the toggle in the header${finePointer.matches ? ' (D / N)' : ''}.`;
     const empty = document.getElementById('animation-empty');
     empty.hidden = entries.length > 0;
     if (state.recorded.length) {
       empty.querySelector('h2').textContent = 'No matching recordings';
       empty.querySelector('p').textContent = 'Reset the filters to see every recorded item.';
     }
+  }
+
+  /* ---------------------------------------------------------------------
+   * Story chapter: one weapon told by scrolling. The text moves, the stage
+   * stays, and the footage changes to whatever the current step explains.
+   * ------------------------------------------------------------------- */
+  const STORY_ID = 'thresh_death_sentence';
+  const STORY_LASHES = [1.25, 1.95, 2.75]; // seconds into the left-click clip
+  let story = null;
+
+  function buildStory(root, close) {
+    const found = state.showcaseById.get(STORY_ID);
+    const item = state.itemById.get(STORY_ID);
+    const entry = found?.entry;
+    if (!item || !entry?.clips.length || (entry.mechanics || []).length < 3) return false;
+    const [lash, release, armor] = entry.mechanics;
+    const art = './assets/story/thresh-';
+    const armorVariant = (scene) => ({ mp4: `${art}armor-${scene}.mp4`, poster: `${art}armor-${scene}.webp` });
+    const beats = [
+      { key: entry.trigger, title: 'One whip, one lantern', text: entry.bullets.join(' '), variants: entry.clips[0].variants },
+      { key: lash.trigger, title: lash.name, text: lash.text, variants: lash.clip.variants, meter: 'chain' },
+      { key: release.trigger, title: release.name, text: release.text, variants: release.clip.variants },
+      { key: armor.trigger, title: armor.name, text: armor.text, variants: { day: armorVariant('day'), night: armorVariant('night') }, meter: 'timer' },
+    ];
+
+    const back = makeEl('button', 'btn btn-secondary story-close', 'Close');
+    back.type = 'button';
+    back.addEventListener('click', close);
+
+    const stage = makeEl('div', 'story-stage');
+    const screen = makeEl('div', 'story-screen');
+    const videos = beats.map((beat, i) => {
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-label', `${beat.title}: arena footage`);
+      if (beat.meter !== 'timer') softLoop(video, () => i === active && onScreen && !held && !state.dialogOpen);
+      screen.appendChild(video);
+      return video;
+    });
+    const toggle = makeEl('button', 'btn btn-secondary story-toggle', 'Pause');
+    toggle.type = 'button';
+    const rail = makeEl('div', 'story-rail');
+    rail.setAttribute('aria-hidden', 'true');
+    const ticks = beats.map(() => rail.appendChild(makeEl('i')));
+    const bar = makeEl('div', 'story-bar');
+    bar.append(toggle, back);
+    stage.append(screen, rail, bar);
+
+    const list = makeEl('ol', 'story-steps');
+    let links = [];
+    const steps = beats.map((beat) => {
+      const step = makeEl('li', 'story-step');
+      step.appendChild(buildTriggerChip(beat.key));
+      step.appendChild(makeEl('h3', 'story-step-title', beat.title));
+      step.appendChild(makeEl('p', 'story-step-text', beat.text));
+      if (beat.meter === 'chain') {
+        const chain = makeEl('div', 'story-chain');
+        chain.setAttribute('aria-hidden', 'true');
+        links = STORY_LASHES.map(() => chain.appendChild(makeEl('i')));
+        step.appendChild(chain);
+      } else if (beat.meter === 'timer') {
+        const timer = makeEl('div', 'story-timer');
+        timer.setAttribute('aria-hidden', 'true');
+        timer.appendChild(makeEl('i'));
+        step.appendChild(timer);
+      }
+      return list.appendChild(step);
+    });
+    const open = makeEl('a', 'btn btn-primary', 'Open in Wiki');
+    open.href = `./#item/${item.id}`;
+    steps[steps.length - 1].appendChild(open);
+
+    const body = makeEl('div', 'story-body');
+    body.append(list, stage);
+    root.replaceChildren(body);
+    root.classList.add(tierClass(item.tier));
+
+    let active = 0;
+    let onScreen = false;
+    let held = !canAutoplay();
+    const variantOf = (i) => beats[i].variants[state.scene] || Object.values(beats[i].variants)[0];
+    const load = (i) => {
+      const video = videos[i];
+      const next = video && variantOf(i);
+      if (!next || video.dataset.src === next.mp4) return;
+      video.dataset.src = next.mp4;
+      video.poster = next.poster;
+      video.src = next.mp4;
+    };
+    const sync = () => {
+      const run = onScreen && !held && !state.dialogOpen && !document.hidden;
+      videos.forEach((video, i) => {
+        if (i !== active || !run) video.pause();
+        else if (!video.ended) video.play().catch(() => {});
+      });
+      const done = videos[active].ended && active === beats.length - 1;
+      toggle.textContent = done ? 'Replay' : held ? 'Play' : 'Pause';
+    };
+    const show = (i) => {
+      active = i;
+      if (onScreen) { load(i); load(i + 1); }
+      videos.forEach((video, n) => video.classList.toggle('is-live', n === i));
+      steps.forEach((step, n) => step.classList.toggle('is-active', n === i));
+      ticks.forEach((tick, n) => tick.classList.toggle('is-done', n <= i));
+      if (videos[i].readyState) videos[i].currentTime = 0;
+      sync();
+    };
+    videos[1].addEventListener('timeupdate', () => {
+      const t = videos[1].currentTime;
+      links.forEach((link, n) => link.classList.toggle('is-lit', t >= STORY_LASHES[n]));
+    });
+    toggle.addEventListener('click', () => {
+      const video = videos[active];
+      if (video.ended) { held = false; video.currentTime = 0; video.play().catch(() => {}); }
+      else held = !held;
+      sync();
+    });
+    videos[videos.length - 1].addEventListener('ended', sync);
+    videos[videos.length - 1].addEventListener('playing', sync);
+    document.addEventListener('visibilitychange', sync);
+    show(0);
+    load(0);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((records) => {
+        onScreen = records[records.length - 1].isIntersecting;
+        if (onScreen) { root.classList.add('seen'); load(active); load(active + 1); }
+        sync();
+      }, { rootMargin: '0px 0px -15% 0px' }).observe(root);
+      // A step takes over when it crosses the reading line (lower on phones, where the stage sits on top).
+      let spy = null;
+      const watch = () => {
+        spy?.disconnect();
+        const margin = window.matchMedia('(max-width: 720px)').matches ? '-66% 0px -33% 0px' : '-52% 0px -47% 0px';
+        spy = new IntersectionObserver((records) => {
+          for (const record of records) if (record.isIntersecting) show(steps.indexOf(record.target));
+        }, { rootMargin: margin });
+        steps.forEach((step) => spy.observe(step));
+      };
+      window.matchMedia('(max-width: 720px)').addEventListener('change', watch);
+      watch();
+    } else {
+      onScreen = true;
+      root.classList.add('seen');
+      load(0);
+    }
+
+    story = {
+      sync,
+      setScene() { videos.forEach((video, i) => { if (video.dataset.src) load(i); }); sync(); },
+    };
+    return true;
+  }
+
+  /* Devlog rows play in a short order when they scroll in: name, footage, then each line. */
+  let rowObserver = null;
+  function watchRow(article) {
+    if (!('IntersectionObserver' in window)) return;
+    rowObserver ||= new IntersectionObserver((records) => {
+      for (const record of records) {
+        if (!record.isIntersecting) continue;
+        record.target.classList.add('seen');
+        rowObserver.unobserve(record.target);
+      }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    article.classList.add('reveal');
+    rowObserver.observe(article);
+  }
+
+  /* "How it works": the article's footage grows into the stage, and shrinks back on close. */
+  function buildStoryButton(article) {
+    const button = makeEl('button', 'btn btn-primary story-open', 'How it works');
+    button.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    let panel = null;
+    const plate = () => article.querySelector('.media-frame');
+    const screen = () => panel.querySelector('.story-screen');
+    const close = () => {
+      withMotion('story', () => {
+        panel.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        article.scrollIntoView({ block: 'center', behavior: 'instant' });
+        story?.sync();
+      }, [screen, plate]);
+      button.focus({ preventScroll: true });
+    };
+    const open = () => {
+      if (!panel) {
+        panel = makeEl('section', 'story');
+        panel.id = 'devlog-story';
+        panel.setAttribute('aria-label', 'How this weapon works, step by step');
+        panel.hidden = true;
+        article.after(panel);
+        if (!buildStory(panel, close)) return;
+      }
+      withMotion('story', () => {
+        panel.hidden = false;
+        panel.classList.add('seen');
+        button.setAttribute('aria-expanded', 'true');
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+        panel.querySelector('.story-close').focus({ preventScroll: true });
+      }, [plate, screen]);
+    };
+    button.addEventListener('click', () => (panel && !panel.hidden ? close() : open()));
+    return button;
+  }
+
+  /* What a reader scans for first: the few things to remember, then the numbers. */
+  function buildHighlights(entry) {
+    const list = makeEl('ul', 'hl-keys');
+    for (const row of entry.highlights) {
+      const li = makeEl('li');
+      const key = makeEl('span', 'trigger-key');
+      key.appendChild(keyNodes(row.key));
+      li.append(key, makeEl('span', '', row.text));
+      list.appendChild(li);
+    }
+    return list;
+  }
+
+  function buildFacts(item) {
+    const facts = makeEl('dl', 'hl-facts');
+    const add = (label, value, icon, cls = '') => {
+      if (!value) return;
+      const pair = makeEl('div', cls);
+      const dd = makeEl('dd', 'meta-num');
+      dd.append(icon, document.createTextNode(String(value)));
+      pair.append(makeEl('dt', '', label), dd);
+      facts.appendChild(pair);
+    };
+    const { baseDamage, useTime } = item.weapon || {};
+    if (baseDamage) add(`${damageKind(item).replace(/^./, (c) => c.toUpperCase())} damage`, baseDamage, pixelIcon(damageKind(item)), `is-${damageKind(item)}`);
+    if (useTime) add(speedWord(useTime), useTime, pixelIcon('speed'), 'is-speed');
+    if (item.station) {
+      const img = document.createElement('img');
+      img.src = `./assets/stations/${item.station}.png`;
+      img.alt = '';
+      img.className = 'pixel-art station-art';
+      img.loading = 'lazy';
+      add('Crafted at', humanizeStation(item.station), img);
+    }
+    return facts;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Animations: a wall of posters and one stage. A tile previews on hover
+   * with a single shared video; choosing it opens the full player above.
+   * ------------------------------------------------------------------- */
+  const tiles = new Map();
+  let stageId = '';
+  let previewVideo = null;
+  let previewTimer = 0;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const sceneVariant = (entry) => entry.clips[0].variants[state.scene] || Object.values(entry.clips[0].variants)[0];
+
+  function stopPreview() {
+    window.clearTimeout(previewTimer);
+    if (!previewVideo) return;
+    previewVideo.pause();
+    previewVideo.remove();
+  }
+
+  function startPreview(tile) {
+    stopPreview();
+    previewTimer = window.setTimeout(() => {
+      const entry = state.showcaseById.get(tile.dataset.itemId)?.entry;
+      if (!entry) return;
+      if (!previewVideo) {
+        previewVideo = document.createElement('video');
+        previewVideo.muted = true;
+        previewVideo.loop = true;
+        previewVideo.playsInline = true;
+        previewVideo.setAttribute('aria-hidden', 'true');
+      }
+      previewVideo.src = relPath(sceneVariant(entry).mp4);
+      tile.querySelector('.tile-media').appendChild(previewVideo);
+      previewVideo.play().catch(() => {});
+    }, 120);
+  }
+
+  function buildTile(entry) {
+    const item = state.itemById.get(entry.id);
+    const tile = makeEl('a', `anim-tile ${tierClass(item.tier)}`);
+    tile.href = `./#animations/${entry.id}`;
+    tile.id = `tile-${entry.id}`;
+    tile.dataset.itemId = entry.id;
+    const media = makeEl('span', 'tile-media');
+    const poster = document.createElement('img');
+    poster.loading = 'lazy';
+    poster.decoding = 'async';
+    poster.alt = '';
+    poster.src = relPath(sceneVariant(entry).poster);
+    media.appendChild(poster);
+    const caption = makeEl('span', 'tile-caption');
+    caption.append(makeSlot(item, 'md'), makeEl('span', 'tile-name', item.text[0]), makeEl('span', 'stamp stamp-tier', shortTier(item.tier)));
+    tile.append(media, caption);
+    tile.addEventListener('pointerenter', () => { if (finePointer.matches) startPreview(tile); });
+    tile.addEventListener('pointerleave', stopPreview);
+    tile.addEventListener('focus', () => startPreview(tile));
+    tile.addEventListener('blur', stopPreview);
+    return tile;
+  }
+
+  function refreshTiles() {
+    stopPreview();
+    for (const [id, tile] of tiles) {
+      tile.querySelector('img').src = relPath(sceneVariant(state.showcaseById.get(id).entry).poster);
+    }
+  }
+
+  function closeStage() {
+    if (!stageId) return;
+    const stage = document.getElementById('animation-stage');
+    const tile = tiles.get(stageId);
+    stageId = '';
+    withMotion('story', () => {
+      disposePlayersIn(stage);
+      stage.replaceChildren();
+      stage.hidden = true;
+      tile?.classList.remove('is-open');
+      tile?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }, [() => stage.querySelector('.media-frame'), () => tile?.querySelector('.tile-media')]);
+  }
+
+  function openStage(id) {
+    if (id === stageId) return;
+    const found = state.showcaseById.get(id);
+    if (!found?.entry.clips.length) {
+      closeStage();
+      showBanner('No recording is available for this item.');
+      return;
+    }
+    const stage = document.getElementById('animation-stage');
+    const tile = tiles.get(id);
+    stopPreview();
+    tiles.get(stageId)?.classList.remove('is-open');
+    stageId = id;
+    withMotion('story', () => {
+      disposePlayersIn(stage);
+      const back = makeEl('a', 'btn btn-secondary stage-close', 'Close');
+      back.href = './#animations';
+      stage.replaceChildren(back, buildEntry(found.entry, 0, true));
+      stage.hidden = false;
+      tile?.classList.add('is-open');
+      stage.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, [() => tile?.querySelector('.tile-media'), () => stage.querySelector('.media-frame')]);
   }
 
   function renderSlices() {
@@ -1602,7 +2030,8 @@
       const listWrap = makeEl('div', 'wrap hl-list');
       sl.items.forEach((entry, idx) => {
         if (entry === flagshipEntry) return;
-        listWrap.appendChild(buildEntry(entry, idx, false, isWip));
+        const row = listWrap.appendChild(buildEntry(entry, idx, false, isWip));
+        if (row.classList) watchRow(row);
       });
 
       section.appendChild(listWrap);
@@ -1739,6 +2168,69 @@
     return firstLine || 'Passive effect';
   }
 
+  const wikiRows = new Map();
+
+  /* One floating tooltip card for the whole table, on devices with a real pointer. */
+  function setupQuickCard() {
+    const card = makeEl('div', 'qcard');
+    card.setAttribute('aria-hidden', 'true');
+    card.hidden = true;
+    document.body.appendChild(card);
+    let id = '';
+    let timer = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      const { offsetWidth: w, offsetHeight: h } = card;
+      const left = x + 22 + w > window.innerWidth - 8 ? x - w - 18 : x + 22;
+      const top = Math.max(8, Math.min(y - 20, window.innerHeight - h - 8));
+      card.style.translate = `${Math.max(8, left)}px ${top}px`;
+    };
+    const hide = () => {
+      window.clearTimeout(timer);
+      id = '';
+      card.hidden = true;
+    };
+    const fill = (item) => {
+      card.className = `qcard ${tierClass(item.tier)}`;
+      const head = makeEl('div', 'qcard-head');
+      head.append(makeSlot(item, 'md'), makeEl('strong', '', item.text[0]));
+      card.replaceChildren(head, buildFacts(item));
+      if (item.text[1]?.trim()) {
+        const tip = makeEl('p', 'tooltip-text qcard-tip');
+        tip.appendChild(parseTooltipFragment(item.text[1]));
+        card.appendChild(tip);
+      }
+    };
+    el.wikiGrid.addEventListener('pointerover', (ev) => {
+      if (!finePointer.matches) return;
+      const row = ev.target.closest('.wiki-row');
+      if (!row || row.dataset.itemId === id) return;
+      hide();
+      id = row.dataset.itemId;
+      timer = window.setTimeout(() => {
+        fill(state.itemById.get(id));
+        card.hidden = false;
+        place();
+      }, 180);
+    });
+    el.wikiGrid.addEventListener('pointermove', (ev) => {
+      x = ev.clientX;
+      y = ev.clientY;
+      if (!card.hidden && !frame) frame = window.requestAnimationFrame(place);
+    }, { passive: true });
+    el.wikiGrid.addEventListener('pointerleave', hide);
+    el.wikiGrid.addEventListener('click', (ev) => {
+      hide();
+      const row = ev.target.closest('.wiki-row');
+      if (row && !ev.target.closest('a')) window.location.hash = `#item/${row.dataset.itemId}`;
+    });
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('hashchange', hide);
+  }
+
   function renderWikiGrid() {
     const items = getFilteredItems();
     const total = state.catalog.items.length;
@@ -1750,7 +2242,6 @@
     el.resetFilters.disabled = activeCount === 0 && f.sort === 'tier-desc';
 
     if (items.length === 0) {
-      el.wikiGrid.replaceChildren();
       el.wikiTableWrap.hidden = true;
       el.wikiEmpty.hidden = false;
       el.emptyReset.disabled = false;
@@ -1768,10 +2259,8 @@
 
     el.wikiEmpty.hidden = true;
     el.wikiTableWrap.hidden = false;
-    el.wikiGrid.replaceChildren();
-
-    const frag = document.createDocumentFragment();
     for (const item of items) {
+      if (wikiRows.has(item.id)) continue;
       const tr = makeEl('tr', `wiki-row ${tierClass(item.tier)}`);
       tr.dataset.itemId = item.id;
 
@@ -1800,16 +2289,24 @@
 
       const typeText = item.weapon ? `Weapon · ${classLabel(item)}` : SLOT_LABELS[item.slot] || item.slot;
       tr.appendChild(makeEl('td', 'wiki-col-type', typeText));
-      tr.appendChild(makeEl('td', 'wiki-col-stats', keyStatText(item)));
+      const stats = makeEl('td', 'wiki-col-stats');
+      if (item.weapon) {
+        stats.classList.add(`is-${damageKind(item)}`);
+        stats.appendChild(pixelIcon(damageKind(item)));
+      }
+      stats.appendChild(document.createTextNode(keyStatText(item)));
+      tr.appendChild(stats);
       tr.appendChild(makeEl('td', 'wiki-col-src', METHOD_LABELS[item.method] || item.method));
 
-      tr.addEventListener('click', (ev) => {
-        if (ev.target.closest('a')) return;
-        window.location.hash = `#item/${item.id}`;
-      });
-      frag.appendChild(tr);
+      wikiRows.set(item.id, tr);
+      el.wikiGrid.appendChild(tr);
     }
-    el.wikiGrid.appendChild(frag);
+    const shown = new Set(items.map((item) => item.id));
+    for (const [id, row] of wikiRows) row.hidden = !shown.has(id);
+    const current = [...el.wikiGrid.children].filter((row) => !row.hidden);
+    if (current.some((row, i) => row.dataset.itemId !== items[i].id)) {
+      for (const item of items) el.wikiGrid.appendChild(wikiRows.get(item.id));
+    }
   }
 
   function resetAllFilters() {
@@ -1950,6 +2447,7 @@
       const kids = makeEl('div', 'tree-kids');
       for (const c of inputs) {
         const kid = makeEl('div', 'tree-kid');
+        kid.style.setProperty('--d', depth + 1);
         if (c.kind === 'mod') kid.appendChild(buildTreeBranch(state.itemById.get(c.id), c.qty, nextPath, depth + 1, false));
         else kid.appendChild(makeVanillaNode(c.id, c.qty));
         kids.appendChild(kid);
@@ -1968,6 +2466,15 @@
     scroller.tabIndex = 0;
     scroller.appendChild(buildTreeBranch(item, 1, new Set(), 0, true));
     wrap.appendChild(scroller);
+    if ('IntersectionObserver' in window) {
+      wrap.classList.add('will-grow');
+      const watcher = new IntersectionObserver((records) => {
+        if (!records.some((record) => record.isIntersecting)) return;
+        wrap.classList.add('grow');
+        watcher.disconnect();
+      }, { threshold: 0.2 });
+      watcher.observe(scroller);
+    }
 
     const totals = new Map();
     collectBaseMaterials(item, 1, new Set(), 0, totals);
@@ -2357,6 +2864,11 @@
     }
     if (item.station) {
       appendTableRow(tbody, 'Station', humanizeStation(item.station));
+      const art = document.createElement('img');
+      art.src = `./assets/stations/${item.station}.png`;
+      art.alt = '';
+      art.className = 'pixel-art station-art';
+      tbody.lastElementChild.lastElementChild.prepend(art);
     }
     if (sc) {
       appendTableRow(tbody, 'Release', sc.slice.code + (sc.slice.status === 'wip' ? ' (WIP)' : ''));
@@ -2372,6 +2884,17 @@
       for (const [k, label] of Object.entries(WEAPON_LABELS)) {
         if (item.weapon[k] !== undefined && item.weapon[k] !== null) {
           appendTableRow(wtb, label, k === 'damageClass' ? classLabel(item) : String(item.weapon[k]));
+        }
+      }
+      for (const row of wtb.rows) {
+        const name = row.cells[0].textContent;
+        const cell = row.cells[row.cells.length - 1];
+        if (name === WEAPON_LABELS.baseDamage) {
+          row.className = `is-${damageKind(item)}`;
+          cell.prepend(pixelIcon(damageKind(item)));
+        } else if (name === WEAPON_LABELS.useTime) {
+          cell.prepend(pixelIcon('speed'));
+          cell.append(` · ${speedWord(item.weapon.useTime)}`);
         }
       }
       wt.appendChild(wtb);
@@ -2470,21 +2993,21 @@
     }
 
     if (raw === '#animations' || raw.startsWith('#animations/')) {
+      const arriving = state.activeTab !== 'animations' || !tiles.size;
+      const id = decodeURIComponent(raw.slice('#animations/'.length));
       setTab('animations');
-      const id = raw.slice('#animations/'.length);
-      if (id) el.animationForm.reset();
-      renderAnimations();
-      const target = id && document.getElementById(`animation-${id}`);
-      if (target) target.scrollIntoView();
-      else {
+      if (arriving) {
+        if (!tiles.size) renderAnimations();
         window.scrollTo(0, 0);
-        if (id) showBanner('No recording is available for this item.');
       }
+      if (id) openStage(id);
+      else closeStage();
       return;
     }
 
     if (raw === '#wiki') {
       setTab('wiki');
+      if (!wikiRows.size) renderWikiGrid();
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
@@ -2494,9 +3017,18 @@
       const sliceId = decodeURIComponent(raw.slice('#release/'.length));
       const sec = document.getElementById(`slice-${sliceId}`);
       if (sec) {
-        window.requestAnimationFrame(() => {
-          sec.scrollIntoView({ behavior: 'auto', block: 'start' });
-        });
+        // Off-screen sections have an estimated height until drawn, so aim again as they settle.
+        let tries = 0;
+        let last = NaN;
+        const aim = () => {
+          sec.scrollIntoView({ behavior: 'instant', block: 'start' });
+          const top = Math.round(sec.getBoundingClientRect().top);
+          tries = top === last ? tries + 1 : 0;
+          last = top;
+          if (tries < 6 && window.location.hash === raw && performance.now() < until) window.requestAnimationFrame(aim);
+        };
+        const until = performance.now() + 1000;
+        window.requestAnimationFrame(aim);
       } else {
         showBanner(`Release slice "${sliceId}" was not found.`);
       }
@@ -2509,16 +3041,14 @@
   function wireEvents() {
     window.addEventListener('hashchange', routeWithMotion);
     document.addEventListener('click', rememberSlot, true);
-    document.getElementById('motion-toggle').addEventListener('click', toggleMotion);
-    state.reducedMotion.addEventListener('change', applyMotion);
-    el.animationForm.addEventListener('change', () => withMotion('filter', renderAnimations));
+    el.animationForm.addEventListener('change', renderAnimations);
     document.getElementById('animation-reset').addEventListener('click', () => {
       el.animationForm.reset();
-      withMotion('filter', renderAnimations);
+      renderAnimations();
     });
-    for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
-      button.addEventListener('click', () => setGlobalScene(button.dataset.scene));
-    }
+    document.getElementById('sky-switch').addEventListener('click', () => {
+      withMotion('theme', () => setGlobalScene(state.scene === 'day' ? 'night' : 'day'));
+    });
 
     document.addEventListener('keydown', (ev) => {
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -2608,7 +3138,7 @@
   }
 
   async function init() {
-    applyMotion();
+    document.documentElement.dataset.motion = 'on';
     try {
       const [metaRes, catalogRes, showcaseRes] = await Promise.all([
         fetch('./data/meta.json'),
@@ -2653,10 +3183,7 @@
         ? showcase.mediaStandard.defaultScene
         : 'day';
       state.scene = (state.hasDay || state.hasNight) && readStoredScene() ? readStoredScene() : defaultScene;
-      for (const button of document.querySelectorAll('[data-scene-group="global"] .seg-btn')) {
-        button.setAttribute('aria-pressed', String(button.dataset.scene === state.scene));
-        button.prepend(makeIcon(button.dataset.scene === 'day' ? 'sun' : 'moon', 'ic-sm'));
-      }
+      applyTheme(state.scene);
       if (el.devlogSceneNote) {
         const fps = showcase.mediaStandard?.fps || 60;
         const lighting = showcase.mediaStandard?.fancyLighting || 'ON';
@@ -2667,9 +3194,16 @@
       renderMetaAndHero();
       renderSlices();
       populateFilterControls();
-      renderWikiGrid();
+      setupQuickCard();
       wireEvents();
-      applyRoute();
+      // Nothing is on screen to morph from yet, so the first route has no transition.
+      inMotionUpdate = true;
+      try { applyRoute(); } finally { inMotionUpdate = false; }
+      // The table is off screen on the other tabs: build it after the first paint.
+      if (state.activeTab === 'wiki') renderWikiGrid();
+      else (window.requestIdleCallback || window.setTimeout)(() => renderWikiGrid(), { timeout: 1500 });
+      (window.requestIdleCallback || window.setTimeout)(() => { if (!tiles.size) renderAnimations(); }, { timeout: 2500 });
+      if (finePointer.matches) el.wikiSearch.placeholder += '  ( / )';
       playIntro();
     } catch (err) {
       showBanner(`Unable to load League of Terraria data: ${err.message}`);

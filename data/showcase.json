@@ -196,6 +196,11 @@
         },
         {
           "id": "thresh_death_sentence",
+          "highlights": [
+            { "key": "LMB", "text": "Three lashes chain a foe for 12s; while it is chained you take 10% less damage." },
+            { "key": "RMB", "text": "At 20 souls, burst the chained foe: everything hit takes 10% more damage for 6s." },
+            { "key": "8s", "text": "Soul Armor: +15% summon damage, defense and speed, 10% dodge." }
+          ],
           "tag": "Whip · Summon",
           "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
           "bullets": [
@@ -260,27 +265,27 @@
                 "label": "Death Sentence",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-day-v3.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-day-v3-poster.webp",
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-day-v4.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-day-v4-poster.webp",
                     "durationSec": 8.0,
                     "fps": 60,
                     "frames": 480,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-night-v3.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-night-v3-poster.webp",
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-night-v4.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-night-v4-poster.webp",
                     "durationSec": 8.0,
                     "fps": 60,
                     "frames": 480,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }

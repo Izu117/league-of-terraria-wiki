@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-motion="on">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://lot-feedback.alterj1273.workers.dev; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none';">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0e0e0f">
   <meta name="description" content="League of Terraria — devlog, 60 fps arena animations and an item wiki for the tModLoader mod: 176 items plus the Prismatic Anvil.">
   <title>League of Terraria — Devlog, Animations &amp; Wiki</title>
   <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/atkinson-hyperlegible-next-latin.woff2">
+  <script src="./theme.js"></script>
+  <link rel="preload" as="fetch" crossorigin href="./data/catalog.json">
+  <link rel="preload" as="fetch" crossorigin href="./data/showcase.json">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -36,20 +39,10 @@
         </a>
       </nav>
 
-      <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" title="Animations and autoplay">
-        <span class="motion-long">Effects</span><span class="motion-short" aria-hidden="true">FX</span>
+      <button type="button" class="sky-switch" id="sky-switch" role="switch" aria-checked="false" aria-label="Night" title="Day / Night (D, N)">
+        <span class="sky-stars" aria-hidden="true"></span>
+        <span class="sky-orb" aria-hidden="true"></span>
       </button>
-      <div class="scene-switch" role="group" aria-label="Arena lighting" data-scene-group="global">
-        <span class="scene-switch-label" id="scene-switch-label">Arena:</span>
-        <div class="seg seg-scene">
-        <button type="button" class="seg-btn seg-scene-btn" data-scene="day" aria-pressed="true" title="Day (D)">
-          <span>Day</span>
-        </button>
-        <button type="button" class="seg-btn seg-scene-btn" data-scene="night" aria-pressed="false" title="Night (N)">
-          <span>Night</span>
-        </button>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -106,7 +99,7 @@
           <h1>Animations</h1>
           <p class="wiki-count meta-num" id="animation-count" aria-live="polite"></p>
         </div>
-        <p class="page-sub" id="animation-standard">Every clip is recorded in the arena. Day and Night follow the toggle in the header (D / N).</p>
+        <p class="page-sub" id="animation-standard">Every clip is recorded in the arena. Day and Night follow the toggle in the header.</p>
         <form class="filter-ledger filter-bar animation-filters" id="animation-filters" aria-label="Animation filters">
           <div class="filter-field">
             <label class="filter-label" for="af-slice">Release</label>
@@ -128,7 +121,8 @@
             <button class="btn btn-ghost" type="button" id="animation-reset" disabled>Reset</button>
           </div>
         </form>
-        <div id="animation-list" class="hl-list"></div>
+        <div id="animation-stage" class="anim-stage" hidden></div>
+        <div id="animation-list" class="anim-wall"></div>
         <div id="animation-empty" class="empty-state" hidden>
           <h2 class="empty-title">No arena recordings yet</h2>
           <p class="empty-body">New arena recordings are on the way. Check back soon.</p>
@@ -152,7 +146,7 @@
           <div class="filter-search-row">
             <label class="sr-only" for="wiki-search">Search items by name, tooltip, passive, or material</label>
             <span class="search-icon" id="search-icon-slot" aria-hidden="true"></span>
-            <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Search items, tooltips, materials  ( / )">
+            <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Search items, tooltips, materials">
             <select id="filter-sort" class="filter-select" aria-label="Sort entries"></select>
           </div>
           <div class="filter-controls-row filter-bar">

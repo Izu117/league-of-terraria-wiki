@@ -50,9 +50,15 @@ Rarity tints (item names, tier badges, slot borders): T0 `#e6e9ef`, T1 `#9696ff`
 
 - Native only: View Transitions for tab, filter and item dialog changes (item slot morphs into the dialog header); CSS transitions for press, hover, drawer and notes.
 - About 420-560ms in, 300ms or less out, `cubic-bezier(0.16, 1, 0.3, 1)`; blur up to 18px only while something moves. Tabs slide in the travel direction, dialog blocks cascade, rows surface on scroll (Owner asked for clearly visible effects).
-- Effects and autoplay follow the system "reduce motion" setting until the visitor uses the header Effects switch (`data-motion` on `<html>`, stored as `lot-motion`).
+- Effects and autoplay are always on for every visitor; there is no Effects switch (Owner decision, 2026-12-25).
+- Day / Night is one sky switch (sun, moon, stars). It changes the footage and the whole page theme; the change spreads from the switch.
 
 Devlog opening (once per load, under 1s, never blocks input): heading, flagship, copy, then weapon slots. T10 dialogs open with pixel embers in the weapon's own sprite colours; no other tier does.
+
+Story chapter (devlog): closed by default, opened by "How it works" on the article (its footage grows into the stage). Every article first says what to remember and its numbers. One T10 weapon told by scrolling. Sticky stage, text steps beside it (stage on top on phones); the footage changes with the step and nothing hijacks the scroll. Devlog rows reveal in order: name, footage, lines. Do not add a second chapter before the Owner approves the first.
+
+Gaming icons are Terraria's own sprites at native size: class emblem for damage (number coloured by class), Stopwatch for durations, Feral Claws with Terraria's speed word, crafting station. Only the LMB/RMB mouse is drawn, in the emblem palette. Keep a small text label with each icon.
+Animations tab: a poster wall with one shared hover preview and one stage. Wiki: rows never fly in; motion lives in the quick card and the recipe tree.
 
 ## Mechanics section
 
