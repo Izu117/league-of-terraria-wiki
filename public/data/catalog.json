@@ -1030,6 +1030,43 @@
         "knockback": 6,
         "archetype": "melee_swing"
       },
+      "method": "legacy",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        58,
+        58
+      ],
+      "sprite": "assets/items/ultra_hydra.png"
+    },
+    {
+      "id": "darius_wolf_axe",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Darius's Wolf King Axe",
+        "[c/FFD166:Ravenous Cleave]\nCleave nearby foes and heal per extra hit.\n[c/FFD166:Titanic Cleave]\nEach swing sends a piercing cone forward.\nLMB: 3-beat axe combo, mirrored by a war god's axe\nat the cursor (70%). Cleaves, heals and sends\nblood waves. Hits stack Hemorrhage; 5 stacks grant\nNoxian Might.\nRMB: Guillotine leap. With Noxian Might it calls\nthe Wolf King, who breathes a beam.\nQuick mount (R) with Noxian Might: ride the Wolf\nKing for 10s.\n[c/9AA0A6:Scales with Bonus Life, Weapon Damage]",
+        "[c/FFD166:Ravenous Cleave]\nCleave within five tiles for 33% of hit damage\nplus 15% of bonus life. The life bonus softens\nabove 30% of hit damage. Heal 2 life per extra\ntarget within the shared combat healing limit.\n[c/FFD166:Titanic Cleave]\nEach swing sends a piercing shockwave forward in a\ncone. Each splash or wave deals 33% of swing\ndamage plus 15% of bonus life. The life bonus\nsoftens above 30% of swing damage."
+      ],
+      "stats": {},
+      "passive": [
+        "ravenous_cleave",
+        "titanic_cleave"
+      ],
+      "active": null,
+      "score": 700.0,
+      "weapon": {
+        "damageClass": "Melee",
+        "baseDamage": 280,
+        "useTime": 24,
+        "knockback": 6.5,
+        "archetype": "melee_swing"
+      },
       "method": "craft",
       "gold": null,
       "parts": {
@@ -1049,10 +1086,10 @@
       "station": "LunarCraftingStation",
       "upgrades": [],
       "size": [
-        58,
-        58
+        96,
+        92
       ],
-      "sprite": "assets/items/ultra_hydra.png"
+      "sprite": "assets/items/darius_wolf_axe.png"
     },
     {
       "id": "yi_project_blade",
@@ -1259,8 +1296,8 @@
       "rarity": "Red",
       "text": [
         "Yorick's Maiden",
-        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click to fire Mourning Mist.",
-        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click for Mourning Mist. Drain grants up to\n30% summon damage and a 100 HP shield. Allied hits\nburst marks, burning up to three foes and raising\nthree Mist Walkers."
+        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click: Sakura Bloom (12s), else Mist.",
+        "[c/FFD166:Sakura Maiden]\nRecast to empower one Maiden (7 slots).\nRight-click: Sakura Bloom (12s), Mourning Mist\nwhile it recharges. Drain grants up to 30% summon\ndamage and a 100 HP shield. Allied hits burst\nmarks, burning up to three foes and raising three\nMist Walkers."
       ],
       "stats": {},
       "passive": [
@@ -5232,7 +5269,7 @@
       ],
       "station": "MythrilAnvil",
       "upgrades": [
-        "ultra_hydra"
+        "darius_wolf_axe"
       ],
       "size": [
         34,
@@ -5279,7 +5316,7 @@
       ],
       "station": "MythrilAnvil",
       "upgrades": [
-        "ultra_hydra"
+        "darius_wolf_axe"
       ],
       "size": [
         34,

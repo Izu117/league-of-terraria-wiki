@@ -816,6 +816,7 @@
     yorick_maiden: '#d38ac5',
     thresh_death_sentence: '#ee8153',
     azir_sand_soldiers: '#65c3b4',
+    darius_wolf_axe: '#da5a72',
     annie_tibbers: '#ee7453',
     hexbolt_companion: '#73c5ee',
     reality_fracture: '#bb7cee',

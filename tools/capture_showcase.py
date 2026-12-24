@@ -136,6 +136,11 @@ SEQUENCES.update({
                  for n in range(20)]],
     # One cast (another would replace it and reset its stacks), then let it thrust, fire and sacrifice themselves to the Sun Disc.
     "sun_disc": [click(.5, dx=190, dy=0)],
+    # Bleed the pack to Noxian Might, leap to call the Wolf King's beam, then ride him and bite both ways.
+    # Every swing steps forward: cut right, drift out to the left, then leap back so the wolf's beam rakes the pack.
+    "wolf_king": [click(.5, 1900, dx=170), click(2.6, 4100, dx=-170),
+                  click(7.6, 140, 150, button="right"), dict(t=11.6, op="key", key="r", hold_ms=120),
+                  click(12.2, 1500, dx=170), click(14.0, 1500, dx=-170), click(15.8, 1500, dx=170)],
     # Chain and bank twenty souls, release the Soul Armor, keep lashing under it.
     "soul_armor": [click(.5, 11000, dx=170), click(12.0, 140, 170, button="right"), click(13.2, 4400, dx=170)],
 })
@@ -146,6 +151,7 @@ BATCHES: dict[str, list[tuple[str, str, str, int, float, str]]] = {
         ("yorick_maiden", "sakura-maiden", "aoe_multi", 0, 18.0, "maiden"),
         ("azir_sand_soldiers", "sun-disc", "aoe_multi", 0, 17.0, "sun_disc"),
         ("thresh_death_sentence", "soul-armor", "aoe_multi", 0, 18.0, "soul_armor"),
+        ("darius_wolf_axe", "wolf-king", "aoe_multi", 0, 18.0, "wolf_king"),
         ("annie_tibbers", "summon", "aoe_multi", 0, 6.0, "triple"),
         ("azir_sand_soldiers", "summon", "aoe_multi", 0, 6.0, "triple"),
         ("thresh_death_sentence", "whip-box", "aoe_multi", 0, 5.5, "whip"),
