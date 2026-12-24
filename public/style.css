@@ -1361,6 +1361,7 @@ kbd {
 .cover.has-art:hover .cover-play { translate: 0 -3px; }
 .cover:active .cover-play { box-shadow: 0 0 0 4px #0c0a14, inset 0 0 0 rgb(0 0 0 / 0.25); }
 .cover:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.cover-title.is-long { font-size: 6.6cqw; }
 /* opening: the weapon rushes past the viewer and the effect bursts behind it */
 .cover.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
 .cover.is-open .cover-hero { scale: 2.6; opacity: 0; }
@@ -1446,4 +1447,68 @@ kbd {
   .home-slot { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; padding: 7px 2px; font-size: 0.875rem; }
   .home-slot img { width: 32px; height: 32px; }
   .home { --ground: 21%; }
+}
+
+/* ---------- Wiki: chest of parts and early items ---------- */
+.chest { margin-top: 32px; border: 3px solid #0c0a14; background: var(--panel); scroll-margin-top: calc(var(--header-h) + 16px); }
+.chest-lid { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #6b4423; box-shadow: inset 0 3px 0 #94643a, inset 0 -4px 0 #4a2d15; color: #fff; cursor: pointer; list-style: none; }
+.chest-lid::-webkit-details-marker { display: none; }
+.chest-lid:hover { background: #7a4f2a; }
+.chest-lid img { width: 64px; height: 56px; object-fit: contain; transition: translate 260ms var(--spring); }
+.chest-lid:hover img { translate: 0 -4px; }
+.chest-lid strong { display: block; font-size: 1.125rem; }
+.chest-lid small { color: #f3dfc6; font-size: 0.875rem; }
+.chest-count { margin-left: auto; padding: 4px 12px; background: #ffd873; color: #2a1708; font-size: 1.125rem; font-weight: 800; }
+.chest-body { padding: 4px 16px 20px; }
+.chest::details-content { block-size: 0; overflow: clip; transition: block-size 420ms var(--spring), content-visibility 420ms allow-discrete; }
+.chest[open]::details-content { block-size: auto; }
+.chest-title { margin: 18px 0 10px; color: var(--ink-2); font-size: 1rem; }
+.chest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.chest-cell { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.chest-cell .slot { flex: none; }
+.chest-cell:hover { background: var(--panel-hi); color: var(--ink); }
+.chest-cell:hover .slot { scale: 1.12; }
+.chest-cell[hidden] { display: none; }
+.chest-jump { padding: 0; border: 0; background: none; font: 600 0.9375rem/1.4 var(--font-body); cursor: pointer; }
+@media (max-width: 720px) {
+  .chest-body { padding-inline: 8px; }
+  .chest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chest-cell { font-size: 0.875rem; }
+  .chest-jump { min-height: 44px; }
+}
+
+/* ---------- Page headers: the place behind each door of the home page ---------- */
+.biome { position: relative; display: grid; min-height: clamp(190px, 21vw, 290px); overflow: hidden; background: #120e2b; color: #fff; }
+.biome > canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.biome-prop { position: absolute; translate: -50% 0; background-repeat: no-repeat; image-rendering: pixelated; }
+.biome-prop[hidden] { display: none; }
+.biome-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding-block: 18px 30px; }
+.biome-text > * { max-width: 46ch; margin: 0; }
+.biome-text > h1 { max-width: 9.5em; }
+.biome h1 { color: #fff; font: 800 clamp(2rem, 5.4vw, 4.25rem)/1 var(--font-body); letter-spacing: -0.03em; text-wrap: balance; text-shadow: 0 0.06em 0 #0c0a14, 0.03em 0 0 #0c0a14, -0.03em 0 0 #0c0a14, 0 -0.03em 0 #0c0a14; }
+.biome :is(.masthead-summary, .page-sub) { color: #fff; font-size: clamp(0.9375rem, 1.3vw, 1.125rem); font-weight: 600; line-height: 1.4; text-shadow: 0 2px 0 #0c0a14, 2px 0 0 #0c0a14, -2px 0 0 #0c0a14, 0 -2px 0 #0c0a14; }
+.biome :is(.countbar, .wiki-count, .chest-jump) { width: auto; padding: 5px 10px; background: #0c0a14; color: #fff; font-size: 0.875rem; }
+.biome .countbar-strong { color: #fff; }
+.biome-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.biome .chest-jump { border: 0; background: #ffd873; color: #2a1708; font-weight: 700; }
+.biome .chest-jump:hover { background: #ffe6a6; }
+#view-devlog .flagship-wrap { padding-top: 24px; }
+.slice-section .slice-head h2 { font-size: clamp(1.625rem, 3.4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; }
+
+/* ---------- Item page: a landscape in the item's own colours ---------- */
+.dialog-body > .dialog-head { grid-column: 1 / -1; min-height: 188px; gap: clamp(16px, 3vw, 36px); padding: 20px clamp(16px, 4vw, 56px); overflow: hidden; background: #0f0d1a; }
+.dialog-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; animation: vt-fade-in 420ms ease both; }
+.dialog-head > :is(.slot, .dialog-head-text) { position: relative; z-index: 1; }
+.dialog-head .slot-xl { width: 132px; height: 132px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; filter: drop-shadow(4px 0 0 #0c0a14) drop-shadow(-4px 0 0 #0c0a14) drop-shadow(0 4px 0 #0c0a14) drop-shadow(0 -4px 0 #0c0a14); }
+.dialog-head .dialog-head-text { flex-direction: column; align-items: flex-start; gap: 12px; }
+.dialog-head .dialog-item-title { color: #fff; font-size: clamp(1.75rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; text-shadow: 0 0.06em 0 #0c0a14, 0.03em 0 0 #0c0a14, -0.03em 0 0 #0c0a14, 0 -0.03em 0 #0c0a14; }
+.dialog-head .stamp-tier { padding: 5px 10px; border: 0; background: #0c0a14; color: #fff; }
+.dialog-main > :nth-child(n + 2) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+@media (max-width: 720px) {
+  .biome-text > :is(h1, p) { max-width: 66%; }
+  .biome-text > .biome-row { max-width: none; }
+  .dialog-body > .dialog-head { min-height: 148px; padding-block: 14px; }
+  .dialog-head .slot-xl { width: 96px; height: 96px; }
+  @keyframes vt-dialog-in { from { opacity: 0; translate: 0 60px; scale: 0.92; } }
+  @keyframes vt-dialog-out { to { opacity: 0; translate: 0 36px; scale: 0.95; } }
 }

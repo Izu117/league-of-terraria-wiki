@@ -1,75 +1,249 @@
-"""Title cards for reworked items, composed only from the mod's own sprites. Usage: build_covers.py MOD_ROOT"""
-import json,os,sys,numpy as np
+"""Title cards and home sprites, composed only from the mod's own art. Usage: build_covers.py MOD_ROOT
+
+Every card is a 320x180 scene on one pixel grid: sky, hills and ground in the item's colours,
+then an effect, then the item (or, for reworked champions, the champion's own cast).
+"""
+import json, os, sys
+import numpy as np
 from PIL import Image
-W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','')
-M=os.path.join(sys.argv[1],'Assets','Textures','VFX','') if len(sys.argv)>1 else sys.exit('usage: build_covers.py MOD_ROOT')
-A,B=320,180; CX,CY=230,88
-cat={i['id']:i for i in json.load(open(W+'data/catalog.json',encoding='utf-8'))['items']}
-hx=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
-bayer=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16
-def noise(rng,w,h,c):
-    g=rng.random((h//c+3,w//c+3)); y,x=np.mgrid[0:h,0:w]/c; i,j=y.astype(int),x.astype(int); fy,fx=y-i,x-j; fy=fy*fy*(3-2*fy); fx=fx*fx*(3-2*fx)
-    return (g[i,j]*(1-fx)+g[i,j+1]*fx)*(1-fy)+(g[i+1,j]*(1-fx)+g[i+1,j+1]*fx)*fy
-def back(dark,acc,seed):
-    rng=np.random.default_rng(seed); w,h=A//2,B//2; y,x=np.mgrid[0:h,0:w]
-    d=np.hypot((x-CX/2)/1.15,(y-CY/2)); n=noise(rng,w,h,14)*.6+noise(rng,w,h,6)*.4
-    v=1.12-d/70+(n-.5)*.42; v=np.clip(v,0,.999)*4; q=np.floor(v+(bayer[y%4,x%4]-.5)*.42).clip(0,4)
-    D,C=hx(dark),hx(acc); pal=np.array([D*.62,D*.9,D*.8+C*.12,D*.72+C*.24,D*.6+C*.4]).clip(0,255); im=pal[q.astype(int)]
-    for k,(base,amp,c,col) in enumerate([(64,16,26,D*.62+C*.09),(74,9,15,D*.45),(82,3,8,D*.26)]):
-        r=noise(rng,w+40,40,c)[k*7]; top=(base-(r[:w]-.5)*amp*2).astype(int); im[y>=top[None,:]]=col
-    for _ in range(16):
-        a,r=rng.random()*6.28,26+rng.random()*42; px,py=int(CX/2+np.cos(a)*r*1.2),int(CY/2+np.sin(a)*r*.9)
-        if 0<=px<w and 0<=py<70: im[py,px]=C*(.55+.45*rng.random())
-    return Image.fromarray(im.astype(np.uint8)).resize((A,B),0).convert('RGBA')
-def fr(name,cols=1,rows=1,i=0,tint=None,flip=False,rot=0):
-    im=Image.open(M+name+'.png').convert('RGBA'); w,h=im.width//cols,im.height//rows; im=im.crop((i%cols*w,i//cols*h,i%cols*w+w,i//cols*h+h))
-    bb=im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox(); im=im.crop(bb) if bb else im
-    if tint:
-        a=np.array(im).astype(float); l=a[...,:3].mean(2,keepdims=True)/255; t=hx(tint); a[...,:3]=np.where(l<.7,t*l/.7,t+(255-t)*(l-.7)/.3); im=Image.fromarray(a.astype(np.uint8))
-    if flip: im=im.transpose(0)
-    if rot: im=im.rotate(rot,0,True)
+
+if len(sys.argv) < 2:
+    sys.exit('usage: build_covers.py MOD_ROOT')
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', '')
+MOD = os.path.join(sys.argv[1], 'Assets', 'Textures', 'VFX', '')
+W, H, ZOOM = 320, 180, 3
+FLOOR = 158
+CX, CY = 226, 84
+CATALOG = {i['id']: i for i in json.load(open(WEB + 'data/catalog.json', encoding='utf-8'))['items']}
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - .47
+
+
+def rgb(h):
+    return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
+
+
+def noise(rng, n, step):
+    g = rng.random(int(n / step) + 3)
+    x = np.arange(n) / step
+    i = x.astype(int)
+    f = x - i
+    f = f * f * (3 - 2 * f)
+    return g[i] * (1 - f) + g[i + 1] * f
+
+
+def scene(color, seed, shape):
+    """Same recipe as home.js: banded dithered sky, light pool, two ridges, lit ground edge."""
+    c = rgb(color)
+    rng = np.random.default_rng(seed)
+    y, x = np.mgrid[0:H, 0:W]
+    d = BAYER[y % 4, x % 4]
+    top, bottom, light = c * .10 + 8, c * .44 + 6, np.minimum(255, c * .85 + 60)
+    band = np.repeat(np.array([noise(rng, W, 26) for _ in range(H // 5 + 1)]), 5, 0)[:H] - .5
+    step = np.clip(np.round(y / FLOOR * 8 + band * .9 + d * .8), 0, 8)[..., None] / 8
+    im = top + (bottom - top) * step
+    glow = (1 - np.hypot(x - CX, y - CY) / 112) * 4.6 + d * .9
+    lit = np.clip(np.floor(glow), 0, 3)[..., None] + 1
+    im = np.where((glow > .5)[..., None], bottom + (light - bottom) * lit * .14, im)
+    for _ in range(90):
+        im[rng.integers(0, 100), rng.integers(0, W)] = light
+    saw = lambda s: np.abs((np.arange(W) / s + rng.random() * 2) % 2 - 1)
+    ridge = {'round': lambda k: noise(rng, W, 34 * k) * .7 + noise(rng, W, 13 * k) * .3,
+             'jagged': lambda k: saw(19 * k) * .55 + noise(rng, W, 7 * k) * .45,
+             'dune': lambda k: noise(rng, W, 60 * k) * .75 + saw(46 * k) * .25}[shape]
+    for base, amp, k, tone in ((FLOOR, 64, 1, .29), (FLOOR, 34, .8, .19)):
+        line = base - amp * ridge(k)
+        im = np.where((y >= line)[..., None], c * tone + 6, im)
+    edge = FLOOR + np.round(noise(rng, W, 7) * 2)
+    im = np.where((y >= edge)[..., None], c * .11 + 5, im)
+    rim = (y >= edge) & (y < edge + 1 + (rng.random(W) > .6))
+    im = np.where(rim[..., None], np.minimum(255, c * .85 + 10), im)
+    return Image.fromarray(im.clip(0, 255).astype(np.uint8)).convert('RGBA')
+
+
+def trim(im, cut=24):
+    box = im.getchannel('A').point(lambda v: 255 if v > cut else 0).getbbox()
+    return im.crop(box) if box else im
+
+
+def native(im):
+    """Undo a 2x export so that every sprite scales from its real pixels."""
+    if im.width % 2 or im.height % 2:
+        return im
+    a = np.array(im)
+    same = (a[::2, ::2] == a[1::2, 1::2]).all() and (a[::2, ::2] == a[::2, 1::2]).all()
+    return im.resize((im.width // 2, im.height // 2), 0) if same else im
+
+
+def frame(name, cols=1, rows=1, i=0, tint=None, flip=False, height=None):
+    im = Image.open(MOD + name + '.png').convert('RGBA')
+    w, h = im.width // cols, im.height // rows
+    im = trim(im.crop((i % cols * w, i // cols * h, i % cols * w + w, i // cols * h + h)))
+    if tint is not None:
+        a = np.array(im).astype(float)
+        l = a[..., :3].mean(2, keepdims=True) / 255
+        t = rgb(tint)
+        a[..., :3] = np.minimum(255, t * (.35 + .8 * l) + 60 * l ** 3)
+        im = Image.fromarray(a.astype(np.uint8))
+    if flip:
+        im = im.transpose(0)
+    if height:
+        k = height / im.height
+        im = im.resize((max(1, round(im.width * k)), height), Image.BOX if k < 1 else 0)
+        a = np.array(im)                       # keep hard pixel edges after a reduction
+        a[..., 3] = np.round(a[..., 3] / 51.) * 51
+        im = Image.fromarray(a)
     return im
-def put(cv,im,x,y,h=None,dim=1.):
-    if h: k=h/im.height; im=im.resize((max(1,round(im.width*k)),h),0 if k>=1 else Image.BOX)
-    if dim<1: a=np.array(im).astype(float); a[...,:3]*=dim; im=Image.fromarray(a.astype(np.uint8))
-    cv.alpha_composite(Image.new('RGBA',cv.size)) ; t=Image.new('RGBA',(cv.width+800,cv.height+800)); t.paste(im,(400+x-im.width//2,400+y-im.height//2)); cv.alpha_composite(t.crop((400,400,400+cv.width,400+cv.height)))
-def hero(iid,k=None):
-    im=Image.open(W+cat[iid]['sprite'].lstrip('./')).convert('RGBA'); im=im.crop(im.getchannel('A').getbbox())
-    # fall back to the native pixel grid so every hero scales by whole numbers
-    a=np.array(im)
-    if im.width%2==0 and im.height%2==0 and (a[::2,::2]==a[1::2,1::2]).all(): im=im.resize((im.width//2,im.height//2),0)
-    k=k or max(1,min(138//im.height,150//im.width)); im=im.resize((im.width*k,im.height*k),0)
-    p=Image.new('RGBA',(im.width+8,im.height+8)); p.paste(im,(4,4)); a=np.array(p.getchannel('A'))>90; o=a.copy()
-    for dy in range(-3,4):
-        for dx in range(-3,4):
-            if abs(dx)+abs(dy)<=4: o|=np.roll(np.roll(a,dy,0),dx,1)
-    q=np.zeros((*o.shape,4),np.uint8); q[o]=(12,10,20,255); q=Image.fromarray(q); q.alpha_composite(p); return q
-# id: (dark, accent, effect layer, hero scale, hero offset)
-F={
-'azir_sand_soldiers':('#0d2b30','#f5b83d',lambda c:(put(c,fr('vfx_azir_disc_wing_l'),CX-78,CY-6,68,.85),put(c,fr('vfx_azir_disc_wing_r'),CX+78,CY-6,68,.85),put(c,fr('vfx_azir_disc_outer'),CX,CY,166,.8)),None,(0,0)),
-'thresh_death_sentence':('#2a1012','#ff7a26',lambda c:(put(c,fr('vfx_thresh_bull',1,4,1),CX,CY-6,160,.72),put(c,fr('vfx_thresh_ring'),CX,CY+52,72,.9)),None,(0,0)),
-'yorick_maiden':('#19152f','#ee83c5',lambda c:(put(c,fr('vfx_yorick_ring'),CX,CY,174,.8),put(c,fr('vfx_yorick_maiden',1,40,4),CX-12,CY-4,150)),3,(52,26)),
+
+
+def put(card, im, x, y, bottom=False, dim=1.):
+    if dim < 1:
+        a = np.array(im).astype(float)
+        a[..., :3] *= dim
+        im = Image.fromarray(a.astype(np.uint8))
+    layer = Image.new('RGBA', (W + 800, H + 800))
+    layer.paste(im, (400 + x - im.width // 2, 400 + (y - im.height if bottom else y - im.height // 2)))
+    card.alpha_composite(layer.crop((400, 400, 400 + W, 400 + H)))
+
+
+def outline(im, color=(12, 10, 20, 255)):
+    p = Image.new('RGBA', (im.width + 4, im.height + 4))
+    p.paste(im, (2, 2))
+    a = np.array(p.getchannel('A')) > 90
+    o = a.copy()
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+        o |= np.roll(np.roll(a, dy, 0), dx, 1)
+    q = np.zeros((*o.shape, 4), np.uint8)
+    q[o] = color
+    q = Image.fromarray(q)
+    q.alpha_composite(p)
+    return q
+
+
+def item(iid, target=110):
+    im = native(trim(Image.open(WEB + CATALOG[iid]['sprite'].removeprefix('./')).convert('RGBA'), 60))
+    k = max(1, min(round(target / im.height), round(128 / im.width)))
+    return outline(im.resize((im.width * k, im.height * k), 0))
+
+
+def yorick(back, front):
+    put(back, frame('vfx_yorick_tree', 1, 8, 4), 296, FLOOR + 3, True)
+    put(back, native(frame('vfx_yorick_gate', 1, 8, 4)), 236, FLOOR + 2, True)
+    m = native(frame('vfx_yorick_maiden', 1, 40, 2))
+    put(front, m.resize((m.width * 2, m.height * 2), 0), 184, 84)
+
+
+def thresh(back, front):
+    put(back, frame('vfx_thresh_pillar', 1, 3, 1), 146, FLOOR + 2, True)
+    put(back, frame('vfx_thresh_pillar', 1, 3, 0), 300, FLOOR + 2, True)
+    put(front, frame('vfx_thresh_bull', 1, 4, 2), 228, 84)
+
+
+def azir(back, front):
+    put(back, frame('vfx_azir_disc_wing_l'), 160, 62)
+    put(back, frame('vfx_azir_disc_wing_r'), 292, 62)
+    put(back, frame('vfx_azir_disc_outer'), 226, 70)
+    put(back, frame('vfx_azir_disc_inner'), 226, 70)
+    put(front, frame('vfx_azir_soldier', 1, 24, 0), 168, FLOOR + 2, True)
+    put(front, frame('vfx_azir_soldier', 1, 24, 0, flip=True), 284, FLOOR + 2, True)
+
+
+def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, flip=False):
+    return lambda card: put(card, frame(name, cols, rows, i, tint, flip, height), x, y, dim=dim)
+
+
+# id: (colour, hills, effect behind the item or a full cast)
+CARDS = {
+    'yorick_maiden': ('#c06ab0', 'round', yorick),
+    'thresh_death_sentence': ('#e0602a', 'jagged', thresh),
+    'azir_sand_soldiers': ('#3fae9c', 'dune', azir),
+    'annie_tibbers': ('#e0502a', 'jagged', fx('vfx_thresh_pillar', 1, 3, 1, height=150, y=86)),
+    'hexbolt_companion': ('#4fb0e0', 'round', fx('vfx_forge_rune_circle', tint='#4fb0e0', height=144, dim=.6)),
+    'reality_fracture': ('#a45ae0', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 0)),
+    'zzrot_portal': ('#8d4be0', 'jagged', fx('vfx_blackhole_disk', 4, 4, 1, height=120)),
+    'rapid_firecannon': ('#e09a4a', 'dune', fx('vfx_jhin_muzzle_shock', 2, 2, 1, height=120, x=250)),
+    'kraken_slayer': ('#3fa8a4', 'round', fx('vfx_yasuo_slash', 2, 2, 3, tint='#4fd0d0', height=156)),
+    'terminus': ('#d8b868', 'dune', fx('vfx_forge_rune_circle', tint='#f0cc70', height=144, dim=.7)),
+    'reapers_toll': ('#4fc4ae', 'jagged', fx('vfx_forge_smear_circ', tint='#4fc4ae')),
+    'detonation_orb': ('#d65ad0', 'jagged', fx('vfx_prowler_mark', 2, 2, 3, height=156, dim=.8)),
+    'everfrost': ('#6ab8ee', 'jagged', fx('vfx_yasuo_slash', 2, 2, 3, tint='#a8e4ff', height=156)),
+    'ludens_echo': ('#6a8cf0', 'round', fx('vfx_forge_smear_circ', tint='#6a8cf0', flip=True)),
+    'malignance': ('#e0446a', 'jagged', fx('vfx_jhin_lotus', 3, 2, 3, height=150, dim=.7)),
+    'rylais_crystal_scepter': ('#6ac0e8', 'round', fx('vfx_forge_rune_circle', tint='#6ac0e8', height=144, dim=.6)),
+    'lost_chapter': ('#4fb8c4', 'round', fx('vfx_forge_rune_circle', tint='#4fb8c4', height=144, dim=.6)),
+    'amplifying_tome': ('#e08a4a', 'dune', fx('vfx_forge_rune_circle', tint='#e08a4a', height=144, dim=.6)),
+    'yi_project_blade': ('#f08a3a', 'jagged', fx('vfx_ie_crit_wave', 4, 1, 1, height=150, x=236)),
+    'sundered_sky': ('#5ab4ec', 'round', fx('vfx_sundered_lance', 2, 2, 0, height=100)),
+    'infinity_edge': ('#d8a848', 'dune', fx('vfx_ie_crit_wave', 4, 1, 2, height=156, x=238)),
+    'ultra_hydra': ('#ee6a30', 'jagged', fx('vfx_aatrox_slam_fissure', 2, 2, 1, height=140, y=90)),
+    'blade_of_the_ruined_king': ('#46b8a6', 'jagged', fx('vfx_forge_smear_circ', tint='#46b8a6')),
+    'ravenous_hydra': ('#d84a50', 'jagged', fx('vfx_aatrox_slash', 2, 2, 1, height=156, x=240)),
+    'titanic_hydra': ('#c89058', 'dune', fx('vfx_forge_smear_circ', tint='#c89058')),
+    'divine_sunderer': ('#5aa8e8', 'round', fx('darkin_halo_sheet', 4, 4, 0, height=150)),
+    'aatrox_darkin_blade': ('#d83a48', 'jagged', lambda c: (put(c, frame('darkin_wing_ult', 2, 2, 0, height=104), 280, 78, dim=.85), put(c, frame('darkin_wing_ult', 2, 2, 0, flip=True, height=104), 172, 78, dim=.85))),
+    'jhin_whisper': ('#d86a78', 'round', fx('vfx_jhin_lotus_v2', 2, 2, 2, height=132, y=92)),
+    'yasuo_steel_tempest': ('#5a94e0', 'round', fx('vfx_yasuo_tornado_v2', 2, 2, 0, height=150)),
+    'black_hole_gauntlet': ('#a050e0', 'jagged', fx('vfx_black_hole', 6, 7, 3, height=140)),
+    'sunfire_aegis': ('#f0a040', 'dune', fx('darkin_halo_sheet', 4, 4, 0, height=156)),
+    'hollow_radiance': ('#b05ae0', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 0, height=156)),
+    'void_immolation': ('#d048e8', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 1, height=156)),
+    'unending_despair': ('#3ab4a4', 'jagged', fx('vfx_forge_rune_circle', tint='#3ab4a4', height=144, dim=.6)),
+    'frozen_heart': ('#6cc0f0', 'jagged', fx('vfx_frozen_heart_snow', 4, 3, 4, height=156)),
+    'heartsteel': ('#d85060', 'round', fx('vfx_forge_pulse_ring', tint='#e86a70', height=156)),
+    'galeforce': ('#46c4a8', 'round', fx('vfx_galeforce_dash_wake', 2, 2, 0, height=156, x=240)),
+    'prowlers_claw': ('#c45ae0', 'jagged', fx('vfx_prowler_x_rend', 2, 2, 0, height=156)),
 }
-if __name__=='__main__':
-    out=W+'assets/covers/'; os.makedirs(out,exist_ok=True)
-    for n,(d,a,f,k,(ox,oy)) in F.items():
-        b=back(d,a,sum(map(ord,n))); e=Image.new('RGBA',(A,B)); f(e); c=Image.new('RGBA',(A,B)); put(c,hero(n,k),CX+ox,CY+oy)
-        flat=b.copy(); flat.alpha_composite(e); flat.alpha_composite(c)
-        for l,im in (('bg',b),('fx',e),('hero',c),('flat',flat)): im.resize((A*3,B*3),0).save(f'{out}{n}-{l}.webp',lossless=True,method=6)
-        print(n)
-    # Home page sprites: animation strips laid out left to right.
-    home=W+'assets/home/'; os.makedirs(home,exist_ok=True)
-    def strip(name,src,rows,pick,half=False):
-        im=Image.open(M+src+'.png').convert('RGBA'); h=im.height//rows; fs=[im.crop((0,i*h,im.width,i*h+h)) for i in pick]
-        if half: fs=[f.resize((f.width//2,f.height//2),0) for f in fs]
-        w,h=fs[0].size; o=Image.new('RGBA',(w*len(fs),h))
-        for i,f in enumerate(fs): o.paste(f,(i*w,0))
-        o.save(home+name+'.webp',lossless=True,method=6); print(name,len(fs),w,h)
-    strip('maiden','vfx_yorick_maiden',40,range(8),True)
-    strip('tree','vfx_yorick_tree',8,[4])
-    strip('gate','vfx_yorick_gate',8,[4],True)
-    strip('bull','vfx_thresh_bull',4,range(4))
-    strip('pillar','vfx_thresh_pillar',3,range(3))
-    strip('soldier','vfx_azir_soldier',24,range(6))
-    d=Image.new('RGBA',(300,140)); put(d,fr('vfx_azir_disc_wing_l'),82,62); put(d,fr('vfx_azir_disc_wing_r'),218,62); put(d,fr('vfx_azir_disc_outer'),150,70); put(d,fr('vfx_azir_disc_inner'),150,70)
-    d.save(home+'disc.webp',lossless=True,method=6)
+
+
+def save(im, path):
+    im.save(path, lossless=True, method=6)
+
+
+def cards():
+    out = WEB + 'assets/covers/'
+    os.makedirs(out, exist_ok=True)
+    for iid, (color, hills, art) in CARDS.items():
+        back, behind, front = scene(color, sum(map(ord, iid)), hills), Image.new('RGBA', (W, H)), Image.new('RGBA', (W, H))
+        if art.__code__.co_argcount == 2:
+            art(behind, front)
+        else:
+            art(behind)
+            put(front, item(iid), CX, CY)
+        flat = back.copy()
+        flat.alpha_composite(behind)
+        flat.alpha_composite(front)
+        for layer, im in (('bg', back), ('fx', behind), ('hero', front), ('flat', flat)):
+            # Layers are enlarged by the browser on the pixel grid; the flat card is shrunk in tiles.
+            save(im.resize((W * ZOOM, H * ZOOM), 0) if layer == 'flat' else im, f'{out}{iid}-{layer}.webp')
+
+
+def home():
+    out = WEB + 'assets/home/'
+    os.makedirs(out, exist_ok=True)
+
+    def strip(name, src, rows, pick, half=False):
+        im = Image.open(MOD + src + '.png').convert('RGBA')
+        h = im.height // rows
+        fs = [im.crop((0, i * h, im.width, i * h + h)) for i in pick]
+        if half:
+            fs = [f.resize((f.width // 2, f.height // 2), 0) for f in fs]
+        w, h = fs[0].size
+        o = Image.new('RGBA', (w * len(fs), h))
+        for i, f in enumerate(fs):
+            o.paste(f, (i * w, 0))
+        save(o, out + name + '.webp')
+
+    strip('maiden', 'vfx_yorick_maiden', 40, range(8), True)
+    strip('tree', 'vfx_yorick_tree', 8, [4])
+    strip('gate', 'vfx_yorick_gate', 8, [4], True)
+    strip('bull', 'vfx_thresh_bull', 4, range(4))
+    strip('pillar', 'vfx_thresh_pillar', 3, range(3))
+    strip('soldier', 'vfx_azir_soldier', 24, range(6))
+    d = Image.new('RGBA', (300, 140))
+    for name, x, y in (('wing_l', 82, 62), ('wing_r', 218, 62), ('outer', 150, 70), ('inner', 150, 70)):
+        f = frame('vfx_azir_disc_' + name)
+        d.alpha_composite(f, (x - f.width // 2, y - f.height // 2))
+    save(d, out + 'disc.webp')
+
+
+cards()
+home()

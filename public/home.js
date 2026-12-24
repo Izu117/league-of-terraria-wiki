@@ -109,44 +109,68 @@
   }
   const pack = (c) => (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0];
 
+  function paintSky(out, w, h, colors, seed, { cx, cy, floor, stars }) {
+    const [top, bottom, light] = colors;
+    const steps = [];
+    for (let i = 0; i <= 8; i++) steps.push(pack(top.map((v, c) => Math.round(v + (bottom[c] - v) * (i / 8)))));
+    const lit = [];
+    for (let i = 1; i <= 4; i++) lit.push(pack(bottom.map((v, c) => Math.round(v + (light[c] - v) * i * 0.13))));
+    const radius = h * 0.62;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const d = BAYER[(y & 3) * 4 + (x & 3)];
+        const cloud = (wave(x / 26, seed * 40 + Math.floor(y / 5)) - 0.5) * 0.9;
+        let color = steps[clamp(Math.round((y / floor) * 8 + cloud + d * 0.8), 0, 8)];
+        const glow = (1 - Math.hypot(x - cx, y - cy) / radius) * 4.6 + d * 0.9;
+        if (glow > 0.5) color = lit[clamp(Math.floor(glow), 0, 3)];
+        out[y * w + x] = color;
+      }
+    }
+    if (stars) {
+      for (let i = 0; i < w * h / 420; i++) {
+        out[Math.floor(hash(i + seed * 99) * h * 0.6) * w + Math.floor(hash(i * 3.7 + seed) * w)] = pack(light);
+      }
+    }
+  }
+
+  /* Hills: rounded in the graveyard, jagged in the fire, wide dunes in the desert. */
+  const shapes = [
+    (x, k) => wave(x / (34 * k), 3) * 0.7 + wave(x / (13 * k), 9) * 0.3,
+    (x, k) => Math.abs((x / (19 * k)) % 2 - 1) * 0.55 + wave(x / (7 * k), 21) * 0.45,
+    (x, k) => wave(x / (60 * k), 33) * 0.75 + Math.abs((x / (46 * k)) % 2 - 1) * 0.25,
+  ];
+
+  /* A whole still landscape in one canvas: page headers and item pages. */
+  function paintScene(canvas, cssW, cssH, scale, colors, shape, seed, { cx, cy, stars, ground: base }) {
+    const w = Math.ceil(cssW / scale);
+    const h = Math.ceil(cssH / scale);
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(w, h);
+    const out = new Uint32Array(image.data.buffer);
+    const floor = Math.round(h * (1 - base));
+    paintSky(out, w, h, colors, shape, { cx: w * cx, cy: h * cy, floor, stars });
+    const ridge = (top, amp, k, body, edge) => {
+      for (let x = 0; x < w; x++) {
+        const y0 = Math.max(0, Math.round(top - amp * shapes[shape](x + seed, k)));
+        for (let y = y0; y < h; y++) out[y * w + x] = pack(edge && y - y0 < 1 + Math.round(hash(x) * 1.4) ? colors[edge] : colors[body]);
+      }
+    };
+    ridge(floor - 1, h * 0.42, 0.7, 3, 0);
+    ridge(floor, h * 0.24, 0.6, 4, 0);
+    ridge(floor + 1, 2, 0.5, 5, 6);
+    ctx.putImageData(image, 0, 0);
+  }
+
   function draw() {
     const pal = PALETTES[root.dataset.theme === 'dark' ? 'dark' : 'light'].map((p) => p.map(rgb));
     const phone = W < 720;
     const w = Math.ceil(W / px);
     const h = Math.ceil(H / px);
     const floor = Math.round(h * (phone ? 0.79 : 0.8));
-    skies.forEach((canvas, s) => paint(canvas, w, h, (out) => {
-      const [top, bottom, light] = pal[s];
-      const cx = w * (phone ? 0.5 : 0.72);
-      const cy = h * (phone ? 0.58 : 0.45);
-      const steps = [];
-      for (let i = 0; i <= 8; i++) steps.push(pack(top.map((v, c) => Math.round(v + (bottom[c] - v) * (i / 8)))));
-      const lit = [];
-      for (let i = 1; i <= 4; i++) lit.push(pack(bottom.map((v, c) => Math.round(v + (light[c] - v) * i * 0.13))));
-      const radius = h * 0.62;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const d = BAYER[(y & 3) * 4 + (x & 3)];
-          const cloud = (wave(x / 26, s * 40 + Math.floor(y / 5)) - 0.5) * 0.9;
-          let color = steps[clamp(Math.round((y / floor) * 8 + cloud + d * 0.8), 0, 8)];
-          const glow = (1 - Math.hypot(x - cx, y - cy) / radius) * 4.6 + d * 0.9;
-          if (glow > 0.5) color = lit[clamp(Math.floor(glow), 0, 3)];
-          out[y * w + x] = color;
-        }
-      }
-      if (root.dataset.theme === 'dark') {
-        for (let i = 0; i < w * h / 420; i++) {
-          out[Math.floor(hash(i + s * 99) * h * 0.6) * w + Math.floor(hash(i * 3.7 + s) * w)] = pack(light);
-        }
-      }
-    }));
-
-    /* Hills: rounded in the graveyard, jagged in the fire, wide dunes in the desert. */
-    const shapes = [
-      (x, k) => wave(x / (34 * k), 3) * 0.7 + wave(x / (13 * k), 9) * 0.3,
-      (x, k) => Math.abs((x / (19 * k)) % 2 - 1) * 0.55 + wave(x / (7 * k), 21) * 0.45,
-      (x, k) => wave(x / (60 * k), 33) * 0.75 + Math.abs((x / (46 * k)) % 2 - 1) * 0.25,
-    ];
+    skies.forEach((canvas, s) => paint(canvas, w, h, (out) => paintSky(out, w, h, pal[s], s,
+      { cx: w * (phone ? 0.5 : 0.72), cy: h * (phone ? 0.58 : 0.45), floor, stars: root.dataset.theme === 'dark' })));
     const strip = (l, top, amp, k, body, edge) => {
       const lw = Math.ceil((W * (1 + LAST * l.depth)) / px) + 2;
       paint(l.canvas, lw, h, (out) => {
@@ -207,6 +231,68 @@
     draw();
     place();
   }
+
+  /* ---- page headers: each page opens in the place its door led to ---- */
+  const CAST = [
+    [{ name: 'tree', fill: 1.02, x: 87 }, { name: 'gate', fill: 0.3, x: 60 }, { name: 'maiden', fill: 0.76, x: 73, px: 84, lift: 8 }],
+    [{ name: 'pillar', fill: 0.62, x: 59 }, { name: 'bull', fill: 0.98, x: 76, px: 82, lift: 2 }, { name: 'pillar', fill: 0.42, x: 68 }, { name: 'pillar', fill: 0.6, x: 90 }],
+    [{ name: 'disc', fill: 0.94, x: 77, px: 92, lift: 12 }, { name: 'soldier', fill: 0.72, x: 60 }, { name: 'soldier', fill: 0.72, x: 93, flip: true }],
+  ];
+  const biomes = [...document.querySelectorAll('.biome')].map((node) => {
+    const index = Number(node.dataset.biome);
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    node.prepend(canvas);
+    const cast = CAST[index].map((spec) => {
+      const sheet = PROPS.find((p) => p.name === spec.name);
+      const prop = make('div', 'biome-prop', node);
+      prop.style.backgroundImage = `url(./assets/home/${spec.name}.webp)`;
+      if (spec.flip) prop.style.scale = '-1 1';
+      return { ...sheet, ...spec, px: spec.px, node: prop, anim: null };
+    });
+    let seen = '';
+    const biome = {
+      paint(force) {
+        const w = node.offsetWidth;
+        const h = node.offsetHeight;
+        if (!w || (!force && seen === `${w}x${h}`)) return;
+        seen = `${w}x${h}`;
+        const phone = w < 720;
+        const night = root.dataset.theme === 'dark';
+        paintScene(canvas, w, h, phone ? 3 : 4, PALETTES[night ? 'dark' : 'light'][index].map(rgb), index, 40,
+          { cx: phone ? 0.84 : 0.76, cy: 0.45, stars: night, ground: 0.12 });
+        for (const p of cast) {
+          p.node.hidden = phone && !p.px;
+          const k = Math.max(1, Math.round((h * p.fill) / p.h));
+          p.node.style.width = `${p.w * k}px`;
+          p.node.style.height = `${p.h * k}px`;
+          p.node.style.backgroundSize = `${p.w * k * p.n}px ${p.h * k}px`;
+          p.node.style.left = `${phone ? p.px : p.x}%`;
+          p.node.style.bottom = `${p.lift || 10}%`;
+          p.anim?.cancel();
+          p.anim = p.n > 1 ? p.node.animate({ backgroundPosition: ['0 0', `${-p.w * k * p.n}px 0`] },
+            { duration: p.ms, iterations: Infinity, easing: `steps(${p.n})` }) : null;
+        }
+      },
+      play(on) { for (const p of cast) if (p.anim) { if (on) p.anim.play(); else p.anim.pause(); } },
+    };
+    new ResizeObserver(() => biome.paint(false)).observe(node);
+    new IntersectionObserver(([entry]) => biome.play(entry.isIntersecting)).observe(node);
+    return biome;
+  });
+
+  window.LoTWorld = {
+    itemBackdrop(canvas, color, id) {
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      if (!w || !h) return;
+      const tone = (k, lift = 0) => color.map((v) => Math.round(Math.min(255, v * k + lift)));
+      const colors = [tone(0.1, 8), tone(0.42, 6), tone(0.9, 60), tone(0.3, 6), tone(0.2, 6), tone(0.11, 5), tone(0.85, 10), tone(0.05)];
+      let seed = 0;
+      for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) % 997;
+      paintScene(canvas, w, h, w < 720 ? 3 : 4, colors, seed % 3, seed, { cx: w < 720 ? 0.2 : 0.12, cy: 0.5, stars: true, ground: 0.12 });
+    },
+  };
 
   /* ---- camera ---- */
   let pos = 0;
@@ -409,7 +495,7 @@
     }
     sync();
   }).observe(root, { attributes: true, attributeFilter: ['data-tab'] });
-  new MutationObserver(() => { if (W) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => { if (W) draw(); biomes.forEach((b) => b.paint(true)); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('resize', () => { if (root.dataset.tab === 'home') layout(); });
 

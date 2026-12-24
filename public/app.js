@@ -358,7 +358,7 @@
         { duration, delay, easing: spring, fill: 'backwards' });
     };
     const view = document.getElementById('view-devlog');
-    view.querySelectorAll('.masthead > *').forEach((node, i) => enter(node, i * 70, { translate: '-40px 0' }));
+    view.querySelectorAll('.biome-text > *').forEach((node, i) => enter(node, i * 70, { translate: '-40px 0' }));
     enter(el.flagshipWrap.querySelector('.entry-head'), 180, { translate: '0 24px' });
     enter(el.flagshipWrap.querySelector('.entry-main > :not(.entry-head)'), 240, { scale: '0.94', translate: '0 30px' }, 800);
     enter(el.flagshipWrap.querySelector('.entry-copy'), 340, { translate: '48px 0' });
@@ -466,7 +466,7 @@
   let clickedItem = null;
   function rememberSlot(ev) {
     if (!ev.target.closest || el.dialog.contains(ev.target) || comments.ui?.drawer.contains(ev.target)) return;
-    const host = ev.target.closest('.wiki-row, .specimen-cell, article');
+    const host = ev.target.closest('.wiki-row, .specimen-cell, .chest-cell, article');
     clickedSlot = host ? host.querySelector('.slot') || (host.matches('.specimen-cell') ? host : null) : null;
     clickedItem = null;
   }
@@ -811,8 +811,47 @@
     return wrap;
   }
 
-  /* Title cards built by tools/build_covers.py for items reworked from scratch. */
-  const COVERS = { yorick_maiden: '#ee83c5', azir_sand_soldiers: '#f5b83d', thresh_death_sentence: '#ff7a26' };
+  /* Title cards built by tools/build_covers.py: item id and the colour of its play button. */
+  const COVERS = {
+    yorick_maiden: '#d38ac5',
+    thresh_death_sentence: '#ee8153',
+    azir_sand_soldiers: '#65c3b4',
+    annie_tibbers: '#ee7453',
+    hexbolt_companion: '#73c5ee',
+    reality_fracture: '#bb7cee',
+    zzrot_portal: '#a76fee',
+    rapid_firecannon: '#eeb26e',
+    kraken_slayer: '#65bebb',
+    terminus: '#e7cc88',
+    reapers_toll: '#73d6c3',
+    detonation_orb: '#e57ce0',
+    everfrost: '#8accfa',
+    ludens_echo: '#8aa7fc',
+    malignance: '#ee698a',
+    rylais_crystal_scepter: '#8ad3f5',
+    lost_chapter: '#73ccd6',
+    amplifying_tome: '#eea56e',
+    yi_project_blade: '#fca561',
+    sundered_sky: '#7cc9f8',
+    infinity_edge: '#e7be6d',
+    ultra_hydra: '#fa8a58',
+    blade_of_the_ruined_king: '#6bccbd',
+    ravenous_hydra: '#e76e74',
+    titanic_hydra: '#daaa7a',
+    divine_sunderer: '#7cbef5',
+    aatrox_darkin_blade: '#e7616d',
+    jhin_whisper: '#e78a96',
+    yasuo_steel_tempest: '#7cadee',
+    black_hole_gauntlet: '#b874ee',
+    sunfire_aegis: '#fcb866',
+    hollow_radiance: '#c57cee',
+    void_immolation: '#e06df5',
+    unending_despair: '#61c9bb',
+    frozen_heart: '#8bd3fc',
+    heartsteel: '#e77481',
+    galeforce: '#6bd6be',
+    prowlers_claw: '#d67cee',
+  };
   const coverPath = (id, layer) => `./assets/covers/${id}-${layer}.webp`;
 
   /* What stands in for a clip until someone asks to play it. */
@@ -835,7 +874,8 @@
       cover.style.setProperty('--cover', COVERS[item.id]);
       layer('fx', coverPath(item.id, 'fx'));
       layer('hero', coverPath(item.id, 'hero'));
-      cover.appendChild(makeEl('span', 'cover-title', title));
+      const long = title.length > 20 || title.split(/\s+/).some((word) => word.length > 9);
+      cover.appendChild(makeEl('span', `cover-title${long ? ' is-long' : ''}`, title));
       cover.addEventListener('pointermove', (ev) => {
         if (!finePointer.matches) return;
         const box = cover.getBoundingClientRect();
@@ -1586,6 +1626,12 @@
   }
 
   // "Detonation Orb — Solar-Void Supernova" -> "Solar-Void Supernova" once the item name is already in the header.
+  /* A card has room for a short attack name; longer notes stay in the text and the item is named instead. */
+  function coverTitle(entry, item) {
+    const subtitle = subtitleFor(entry, item);
+    return subtitle && subtitle.length <= 24 ? subtitle : item.text[0].split(' — ').pop();
+  }
+
   function subtitleFor(entry, item) {
     const headline = entry.headline || '';
     const idx = headline.indexOf(' — ');
@@ -1617,7 +1663,7 @@
     const item = state.itemById.get(entry.id);
     if (!item) return document.createDocumentFragment();
 
-    const cls = `hl-row${flagship ? ' is-flagship' : ''}${COVERS[entry.id] && !gallery ? ' has-cover' : ''} ${tierClass(item.tier)}`;
+    const cls = `hl-row${flagship ? ' is-flagship' : ''}${COVERS[entry.id] && !gallery && coverTitle(entry, item) === subtitleFor(entry, item) ? ' has-cover' : ''} ${tierClass(item.tier)}`;
     const article = makeEl('article', cls);
     article.dataset.itemId = entry.id;
     article.id = gallery ? `animation-${entry.id}` : `entry-${entry.id}`;
@@ -1629,7 +1675,7 @@
       buildMediaPlate(item, entry, {
         wide: flagship,
         autostart: gallery,
-        title: subtitleFor(entry, item),
+        title: coverTitle(entry, item),
         onTake: (clip) => updateTriggerChip(triggerChip, clip.trigger || entry.trigger),
       })
     );
@@ -2114,9 +2160,7 @@
       titleGroup.appendChild(h2);
 
       const isWip = sl.status === 'wip';
-      titleGroup.appendChild(
-        makeEl('span', isWip ? 'stamp stamp-wip' : 'stamp stamp-ready', isWip ? 'WIP' : 'Ready')
-      );
+      if (isWip) titleGroup.appendChild(makeEl('span', 'stamp stamp-wip', 'WIP'));
       head.appendChild(titleGroup);
       head.appendChild(
         makeEl('span', 'slice-count meta-num', `${sl.items.length} ${sl.items.length === 1 ? 'entry' : 'entries'}`)
@@ -2302,9 +2346,9 @@
         card.appendChild(tip);
       }
     };
-    el.wikiGrid.addEventListener('pointerover', (ev) => {
+    for (const zone of [el.wikiGrid, chest.body]) zone.addEventListener('pointerover', (ev) => {
       if (!finePointer.matches) return;
-      const row = ev.target.closest('.wiki-row');
+      const row = ev.target.closest('[data-item-id]');
       if (!row || row.dataset.itemId === id) return;
       hide();
       id = row.dataset.itemId;
@@ -2314,12 +2358,13 @@
         place();
       }, 180);
     });
-    el.wikiGrid.addEventListener('pointermove', (ev) => {
+    for (const zone of [el.wikiGrid, chest.body]) zone.addEventListener('pointermove', (ev) => {
       x = ev.clientX;
       y = ev.clientY;
       if (!card.hidden && !frame) frame = window.requestAnimationFrame(place);
     }, { passive: true });
-    el.wikiGrid.addEventListener('pointerleave', hide);
+    for (const zone of [el.wikiGrid, chest.body]) zone.addEventListener('pointerleave', hide);
+    chest.body.addEventListener('click', hide);
     el.wikiGrid.addEventListener('click', (ev) => {
       hide();
       const row = ev.target.closest('.wiki-row');
@@ -2329,19 +2374,97 @@
     window.addEventListener('hashchange', hide);
   }
 
+  /* Tier 0-4 items that have not been reworked live in the chest, so the list opens on the real weapons.
+     They keep their pages: recipe trees of later items still link to them. */
+  const CHEST_TIER = 4;
+  const inChest = (item) => item.tier <= CHEST_TIER && !state.showcaseById.has(item.id);
+  const chest = {
+    box: document.getElementById('wiki-chest'),
+    body: document.getElementById('chest-body'),
+    count: document.getElementById('chest-count'),
+    note: document.getElementById('chest-note'),
+    jump: document.getElementById('chest-jump'),
+    cells: new Map(),
+    groups: [],
+    filtered: false,
+  };
+
+  function buildChest() {
+    const needed = new Set();
+    const need = (id) => {
+      for (const part of Object.keys(state.itemById.get(id)?.parts || {})) {
+        if (needed.has(part)) continue;
+        needed.add(part);
+        need(part);
+      }
+    };
+    const stored = [];
+    for (const item of state.catalog.items) {
+      if (inChest(item)) stored.push(item);
+      else need(item.id);
+    }
+    stored.sort((a, b) => b.tier - a.tier || a.text[0].localeCompare(b.text[0]));
+    for (const [title, test] of [
+      ['Used in later recipes', (item) => needed.has(item.id)],
+      ['Early game only', (item) => !needed.has(item.id)],
+    ]) {
+      const group = makeEl('section', 'chest-group');
+      group.appendChild(makeEl('h2', 'chest-title', title));
+      const grid = makeEl('div', 'chest-grid');
+      for (const item of stored.filter(test)) {
+        const cell = makeEl('a', `chest-cell ${tierClass(item.tier)}`);
+        cell.href = `./#item/${item.id}`;
+        cell.dataset.itemId = item.id;
+        cell.append(makeSlot(item, 'md'), makeEl('span', '', item.text[0]));
+        grid.appendChild(cell);
+        chest.cells.set(item.id, cell);
+      }
+      group.appendChild(grid);
+      chest.body.appendChild(group);
+      chest.groups.push(group);
+    }
+    chest.note.textContent = `Tier 0 to ${CHEST_TIER}: recipe parts and starter gear`;
+    chest.jump.addEventListener('click', () => {
+      chest.box.open = true;
+      const aim = () => chest.box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      aim();
+      // The page is too short to reach the lid until the chest has finished opening.
+      window.setTimeout(aim, 460);
+      chest.box.querySelector('summary').focus({ preventScroll: true });
+    });
+  }
+
+  function renderChest(items, filtering) {
+    if (!chest.cells.size) buildChest();
+    const shown = new Set(items.map((item) => item.id));
+    for (const [id, cell] of chest.cells) cell.hidden = !shown.has(id);
+    for (const group of chest.groups) group.hidden = !group.querySelector('.chest-cell:not([hidden])');
+    chest.box.hidden = !items.length;
+    chest.count.textContent = String(items.length);
+    chest.jump.textContent = `${items.length} parts & early items`;
+    chest.jump.hidden = !items.length;
+    // A search opens the chest to show its matches, and closes it again afterwards.
+    if (filtering) chest.box.open = true;
+    else if (chest.filtered) chest.box.open = false;
+    chest.filtered = filtering;
+  }
+
   function renderWikiGrid() {
-    const items = getFilteredItems();
-    const total = state.catalog.items.length;
+    const found = getFilteredItems();
+    const stored = found.filter(inChest);
+    const items = found.filter((item) => !inChest(item));
+    const total = state.catalog.items.filter((item) => !inChest(item)).length;
     const f = state.filters;
     const activeCount = [f.q.trim(), f.tier, f.slot, f.method, f.v2Only, f.clipOnly].filter(Boolean).length;
     el.wikiCount.textContent =
-      `${items.length} of ${total} entries` +
+      `${items.length} of ${total} items` +
       (activeCount ? ` · ${activeCount} ${activeCount === 1 ? 'filter' : 'filters'} active` : '');
     el.resetFilters.disabled = activeCount === 0 && f.sort === 'tier-desc';
+    renderChest(stored, activeCount > 0);
 
     if (items.length === 0) {
       el.wikiTableWrap.hidden = true;
-      el.wikiEmpty.hidden = false;
+      el.wikiEmpty.hidden = stored.length > 0;
       el.emptyReset.disabled = false;
       if (state.filters.clipOnly && !state.recorded.length) {
         el.emptyTitle.textContent = 'No arena clips published yet';
@@ -2902,6 +3025,19 @@
     return block;
   }
 
+  /* Every item opens in a landscape made from its own sprite colours. */
+  const itemColors = new Map();
+  function paintItemBackdrop(canvas, item, img) {
+    if (!window.LoTWorld || !img) return;
+    img.loading = 'eager';
+    img.decode().catch(() => {}).then(() => window.requestAnimationFrame(() => {
+      if (!canvas.isConnected) return;
+      if (!itemColors.has(item.id)) itemColors.set(item.id, spriteColors(img));
+      const color = (itemColors.get(item.id)[0]?.match(/\d+/g) || [150, 165, 205]).map(Number);
+      window.LoTWorld.itemBackdrop(canvas, color, item.id);
+    }));
+  }
+
   function openItemDialog(itemId) {
     const item = state.itemById.get(itemId);
     if (!item) {
@@ -2931,14 +3067,17 @@
     // Left main column: header, tooltip, crafting, then the compact clip preview
     const mainCol = makeEl('div', 'dialog-main');
     const head = makeEl('div', 'dialog-head');
-    head.appendChild(makeSlot(item, 'lg'));
+    head.classList.add(tierClass(item.tier));
+    const backdrop = makeEl('canvas', 'dialog-backdrop');
+    backdrop.setAttribute('aria-hidden', 'true');
+    head.append(backdrop, makeSlot(item, 'xl'));
     const headText = makeEl('div', 'dialog-head-text');
     const h2 = makeEl('h2', 'dialog-item-title', item.text[0]);
     h2.id = 'dialog-title';
     headText.appendChild(h2);
     headText.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
     head.appendChild(headText);
-    mainCol.appendChild(head);
+    paintItemBackdrop(backdrop, item, head.querySelector('.slot img'));
     if (Number(item.tier) >= 10 && motionOn()) emberBurst(head);
 
     if (item.text[1] && item.text[1].trim()) {
@@ -2959,12 +3098,13 @@
       mediaBlock.appendChild(
         buildMediaPlate(item, sc.entry, {
           inDialog: true,
+          title: coverTitle(sc.entry, item),
           onTake: (clip) => updateTriggerChip(dialogChip, clip.trigger || sc.entry.trigger),
         })
       );
       mediaBlock.appendChild(dialogChip);
       // The footage goes first, directly under the item name.
-      head.after(mediaBlock);
+      mainCol.prepend(mediaBlock);
       const mechanics = buildMechanics(item, sc.entry);
       if (mechanics) mediaBlock.after(mechanics);
     }
@@ -2996,11 +3136,6 @@
     // Right infobox
     const aside = makeEl('aside', 'dialog-aside');
     aside.setAttribute('aria-label', 'Item infobox');
-    const spritePlate = makeEl('div', `infobox-sprite-plate ${tierClass(item.tier)}`);
-    const bigSprite = makeSprite(item, 96, 2, 4);
-    bigSprite.loading = 'eager';
-    spritePlate.appendChild(bigSprite);
-    aside.appendChild(spritePlate);
 
     const table = makeEl('table', 'infobox-table');
     const tbody = document.createElement('tbody');
@@ -3038,6 +3173,7 @@
       aside.appendChild(st);
     }
 
+    el.dialogBody.appendChild(head);
     el.dialogBody.appendChild(mainCol);
     el.dialogBody.appendChild(aside);
 

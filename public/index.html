@@ -79,7 +79,7 @@
     </section>
 
     <section id="view-devlog" class="view-panel" aria-label="Devlog" hidden>
-      <div class="wrap masthead">
+      <header class="biome" data-biome="0"><div class="wrap biome-text">
         <h1 id="hero-title" tabindex="-1">Devlog</h1>
         <p class="masthead-summary" id="hero-summary"></p>
         <p class="countbar" aria-label="Release metadata">
@@ -89,7 +89,7 @@
           <span class="meta-num" id="ledger-clips">—</span>
           <span class="meta-num" id="devlog-scene-note">Day · 60 fps</span>
         </p>
-      </div>
+      </div></header>
 
       <div class="wrap flagship-wrap" id="devlog-hero"></div>
 
@@ -121,12 +121,12 @@
     </section>
 
     <section id="view-animations" class="view-panel" aria-label="Animations" hidden>
-      <div class="wrap wiki-wrap">
-        <div class="wiki-head">
-          <h1>Animations</h1>
-          <p class="wiki-count meta-num" id="animation-count" aria-live="polite"></p>
-        </div>
+      <header class="biome" data-biome="1"><div class="wrap biome-text">
+        <h1>Animations</h1>
         <p class="page-sub" id="animation-standard">Every clip is recorded in the arena. Day and Night follow the toggle in the header.</p>
+        <p class="wiki-count meta-num" id="animation-count" aria-live="polite"></p>
+      </div></header>
+      <div class="wrap wiki-wrap">
         <form class="filter-ledger filter-bar animation-filters" id="animation-filters" aria-label="Animation filters">
           <div class="filter-field">
             <label class="filter-label" for="af-slice">Release</label>
@@ -162,12 +162,13 @@
     </section>
 
     <section id="view-wiki" class="view-panel" aria-label="Item Wiki" hidden>
+      <header class="biome" data-biome="2"><div class="wrap biome-text">
+        <h1 id="wiki-title" tabindex="-1">Item Wiki</h1>
+        <p class="page-sub">Damage and use time for every weapon, key stats for every accessory. Names use Terraria rarity colors.</p>
+        <p class="biome-row"><span class="wiki-count meta-num" id="wiki-count" aria-live="polite">177 items</span>
+          <button type="button" class="chest-jump" id="chest-jump">Parts &amp; early items</button></p>
+      </div></header>
       <div class="wrap wiki-wrap">
-        <div class="wiki-head">
-          <h1 id="wiki-title" tabindex="-1">Item Wiki</h1>
-          <p class="wiki-count meta-num" id="wiki-count" aria-live="polite">173 of 173 entries</p>
-        </div>
-        <p class="page-sub">Every item in the mod: weapons show damage and use time, accessories show their key stats. Names use Terraria rarity colors.</p>
 
         <div class="filter-ledger" role="region" aria-label="Wiki filters">
           <div class="filter-search-row">
@@ -222,6 +223,15 @@
             <tbody id="wiki-grid"></tbody>
           </table>
         </div>
+
+        <details class="chest" id="wiki-chest">
+          <summary class="chest-lid">
+            <img class="pixel-art" src="./assets/icons/chest.png" alt="">
+            <span><strong>Parts &amp; early items</strong><small id="chest-note"></small></span>
+            <span class="chest-count meta-num" id="chest-count"></span>
+          </summary>
+          <div class="chest-body" id="chest-body"></div>
+        </details>
       </div>
     </section>
   </main>
