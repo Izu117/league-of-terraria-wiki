@@ -143,7 +143,6 @@
         },
         {
           "id": "azir_sand_soldiers",
-          "page": "./azir.html",
           "tag": "Sentry · Summon",
           "headline": "Azir's Sand Soldiers — Sun Disc",
           "bullets": [
@@ -197,7 +196,6 @@
         },
         {
           "id": "thresh_death_sentence",
-          "page": "./thresh.html",
           "tag": "Whip · Summon",
           "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
           "bullets": [

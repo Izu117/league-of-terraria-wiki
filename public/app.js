@@ -365,6 +365,7 @@
     motionPref = motionOn() ? 'off' : 'on';
     try { window.localStorage.setItem(MOTION_KEY, motionPref); } catch { /* storage blocked */ }
     applyMotion();
+    playIntro();
     for (const player of state.players) {
       if (!player.inDialog || player.autoLoop) player.wantPlay = motionOn() && canAutoplay();
     }
@@ -372,6 +373,86 @@
   }
 
   let motionRun = 0;
+
+  /* Devlog opening: heading, flagship, then the weapon slots arrive in one short beat. */
+  function playIntro() {
+    if (!motionOn() || state.activeTab !== 'devlog' || el.dialog.open) return;
+    const spring = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const enter = (node, delay, from, duration = 620) => {
+      node?.animate([{ opacity: 0, ...from }, { opacity: 1, translate: '0 0', scale: '1' }],
+        { duration, delay, easing: spring, fill: 'backwards' });
+    };
+    const view = document.getElementById('view-devlog');
+    view.querySelectorAll('.masthead > *').forEach((node, i) => enter(node, i * 70, { translate: '-40px 0' }));
+    enter(el.flagshipWrap.querySelector('.entry-head'), 180, { translate: '0 24px' });
+    enter(el.flagshipWrap.querySelector('.entry-main > :not(.entry-head)'), 240, { scale: '0.94', translate: '0 30px' }, 800);
+    enter(el.flagshipWrap.querySelector('.entry-copy'), 340, { translate: '48px 0' });
+    el.specimenTray.querySelectorAll('.specimen-cell').forEach((node, i) => enter(node, 420 + i * 60, { translate: '0 -28px', scale: '0.6' }, 480));
+  }
+
+  /* The weapon's own brightest sprite colours, so every T10 opens in its own light. */
+  function spriteColors(img) {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 24;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, 24, 24);
+      const data = ctx.getImageData(0, 0, 24, 24).data;
+      const buckets = new Map();
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b, a] = data.subarray(i, i + 4);
+        const max = Math.max(r, g, b);
+        const spread = max - Math.min(r, g, b);
+        if (a < 200 || max < 130 || spread < 60) continue;
+        const key = `${r >> 5},${g >> 5},${b >> 5}`;
+        const hit = buckets.get(key) || { n: 0, color: `rgb(${r} ${g} ${b})` };
+        hit.n++;
+        buckets.set(key, hit);
+      }
+      return [...buckets.values()].sort((a, b) => b.n - a.n).slice(0, 3).map((hit) => hit.color);
+    } catch {
+      return [];
+    }
+  }
+
+  /* Pixel embers from the icon when a T10 weapon opens. Removed as soon as they fade. */
+  function emberBurst(head) {
+    const slot = head.querySelector('.slot');
+    const img = slot?.querySelector('img');
+    if (!img) return;
+    img.decode().catch(() => {}).then(() => {
+      if (!slot.isConnected || !motionOn()) return;
+      const colors = spriteColors(img);
+      if (!colors.length) colors.push('var(--rarity)');
+      const layer = makeEl('span', 'ember-layer');
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.left = `${slot.offsetLeft + slot.offsetWidth / 2}px`;
+      layer.style.top = `${slot.offsetTop + slot.offsetHeight / 2}px`;
+      const ring = makeEl('i', 'ember-ring');
+      ring.style.borderColor = colors[0];
+      layer.appendChild(ring);
+      const runs = [ring.animate([{ opacity: 1, scale: '0.3' }, { opacity: 0, scale: '3.4' }],
+        { duration: 700, delay: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' })];
+      for (let i = 0; i < 44; i++) {
+        const ember = makeEl('i', 'ember');
+        const size = 6 + (i % 3) * 3;
+        ember.style.width = ember.style.height = `${size}px`;
+        ember.style.backgroundColor = ember.style.color = colors[i % colors.length];
+        layer.appendChild(ember);
+        const angle = (i / 44) * Math.PI * 2 + (i % 5) * 0.13;
+        const reach = 70 + ((i * 37) % 150);
+        const x = Math.cos(angle) * reach;
+        const y = Math.sin(angle) * reach * 0.7;
+        runs.push(ember.animate([
+          { opacity: 1, translate: '0 0' },
+          { opacity: 1, translate: `${x}px ${y}px`, offset: 0.55 },
+          { opacity: 0, translate: `${x * 1.15}px ${y - 50}px` },
+        ], { duration: 900 + (i % 7) * 90, delay: 380 + (i % 4) * 40, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)', fill: 'both' }));
+      }
+      head.appendChild(layer);
+      Promise.allSettled(runs.map((run) => run.finished)).then(() => layer.remove());
+    });
+  }
 
   /* Runs a DOM update inside a view transition when the browser and the visitor allow it. */
   function withMotion(kind, update, names = []) {
@@ -1377,13 +1458,6 @@
     return head;
   }
 
-  function buildPageLink(entry) {
-    const link = makeEl('a', 'btn btn-primary');
-    link.href = entry.page;
-    link.append(makeEl('span', '', 'Try the weapon'), makeIcon('arrow', 'ic-sm'));
-    return link;
-  }
-
   function buildEntry(entry, idx, gallery, isWip = false, flagship = false) {
     const item = state.itemById.get(entry.id);
     if (!item) return document.createDocumentFragment();
@@ -1426,8 +1500,6 @@
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
     openBtn.appendChild(makeIcon('arrow', 'ic-sm'));
     actions.appendChild(openBtn);
-
-    if (entry.page) actions.appendChild(buildPageLink(entry));
 
     const copyBtn = makeEl('button', 'btn btn-ghost');
     copyBtn.type = 'button';
@@ -2212,6 +2284,7 @@
     headText.appendChild(makeEl('span', 'stamp stamp-tier', tierLabel(item.tier)));
     head.appendChild(headText);
     mainCol.appendChild(head);
+    if (Number(item.tier) >= 10 && motionOn()) emberBurst(head);
 
     if (item.text[1] && item.text[1].trim()) {
       const tipBlock = makeEl('div', 'dialog-main-block');
@@ -2235,7 +2308,6 @@
         })
       );
       mediaBlock.appendChild(dialogChip);
-      if (sc.entry.page) mediaBlock.appendChild(buildPageLink(sc.entry));
       // The footage goes first, directly under the item name.
       head.after(mediaBlock);
       const mechanics = buildMechanics(item, sc.entry);
@@ -2598,6 +2670,7 @@
       renderWikiGrid();
       wireEvents();
       applyRoute();
+      playIntro();
     } catch (err) {
       showBanner(`Unable to load League of Terraria data: ${err.message}`);
     }

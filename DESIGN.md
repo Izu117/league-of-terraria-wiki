@@ -52,13 +52,12 @@ Rarity tints (item names, tier badges, slot borders): T0 `#e6e9ef`, T1 `#9696ff`
 - About 420-560ms in, 300ms or less out, `cubic-bezier(0.16, 1, 0.3, 1)`; blur up to 18px only while something moves. Tabs slide in the travel direction, dialog blocks cascade, rows surface on scroll (Owner asked for clearly visible effects).
 - Effects and autoplay follow the system "reduce motion" setting until the visitor uses the header Effects switch (`data-motion` on `<html>`, stored as `lot-motion`).
 
+Devlog opening (once per load, under 1s, never blocks input): heading, flagship, copy, then weapon slots. T10 dialogs open with pixel embers in the weapon's own sprite colours; no other tier does.
+
 ## Mechanics section
 
 - Optional `mechanics` list on a showcase entry: name, trigger, short text and an optional looping clip. Only attach footage that visibly shows that ability.
 
-## Weapon pages
+## One site
 
-- A featured T10 item may get its own page (`thresh.html`, linked by `page` in showcase data). It does not reuse the wiki look: the grounds come from that weapon's in-game fire or trail ramp, and the art is its real sprites at integer scale.
-- Thresh: char `#2c1812`, oxblood `#96220e`, noon `#e85812`, flame `#fff6c4`, whole sections in one colour. Jacquard 24 (pixel blackletter) for headings only; Atkinson for everything read or pressed.
-- One signature interaction: the visitor uses the weapon's real inputs and each input plays the matching stretch of recorded footage. No simulated combat. Numbers come from the mod code the footage was built from.
-- Azir (`azir.html`): lapis `#21409c`, sand `#e9b85c`, night `#121a45`, vermilion `#ad2418`, jade `#0d5c4a`. Centred winged sun over a dune, never the Thresh split. Headings use Solar Slab, our own pixel face (`tools/build_solar_font.py`), at 16 × a whole number of pixels. One click places the soldier and the recording runs itself; timestamps live in the `CUT` block of `azir.js`.
+- The wiki and devblog are the only site. No separate weapon landing pages (Owner decision, 2026-12-24).
