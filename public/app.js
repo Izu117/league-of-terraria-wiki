@@ -867,7 +867,7 @@
 
   /* What stands in for a clip until someone asks to play it. */
   /* The rebuilt champions have a cast that moves, exported as animated images. */
-  const MOVING_COVERS = new Set(['yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers']);
+  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers']);
 
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');
@@ -1644,7 +1644,7 @@
     if (!plan) return;
     document.getElementById('roadmap-intro').textContent = plan.intro;
     if (face) {
-      const sprite = makeSprite(face, 176, 1, 8);
+      const sprite = makeSprite(face, 200, 1, 8);
       document.getElementById('roadmap-emblem').replaceChildren(sprite);
       paintItemBackdrop(document.getElementById('roadmap-backdrop'), face, sprite.matches('img') ? sprite : sprite.querySelector('img'));
     }

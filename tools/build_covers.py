@@ -140,6 +140,7 @@ def reel(name, rows, picks, scale=1, flip=False):
 
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
+    'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
     'yorick_maiden': {'hero': (1100, lambda: [(reel('vfx_yorick_maiden', 40, range(8), 2), 184, 84, False)])},
     'thresh_death_sentence': {
         'fx': (420, lambda: [(reel('vfx_thresh_pillar', 3, (1, 2, 0)), 146, FLOOR + 2, True),
@@ -272,7 +273,7 @@ def share():
     """The picture a chat app shows for a link to the site: the three champions side by side."""
     w, h = 320, 168
     out = Image.new('RGBA', (w, h))
-    for i, (iid, dx) in enumerate((('yorick_maiden', 156), ('thresh_death_sentence', 174), ('azir_sand_soldiers', 172))):
+    for i, (iid, dx) in enumerate((('yorick_maiden', 156), ('darius_wolf_axe', 146), ('azir_sand_soldiers', 172))):
         card = Image.open(f'{WEB}assets/covers/{iid}-flat.webp').convert('RGBA').resize((W, H), 0)
         x = [0, 107, 214][i]
         out.paste(card.crop((dx, 6, dx + 106, 6 + h)), (x, 0))
