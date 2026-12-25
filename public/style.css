@@ -448,6 +448,16 @@ a:hover { color: #ffd089; }
 }
 .media-status:empty { display: none; }
 
+/* A clip on its way: Terraria's iron pickaxe breaks a block of stone. */
+.dig {
+  position: absolute; left: 50%; top: 50%; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  translate: -50% -50%; color: #fff; font: 700 1rem/1.2 var(--font-body); white-space: nowrap; pointer-events: none;
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000, 1.5px 1.5px #000, -1.5px 1.5px #000, 1.5px -1.5px #000, -1.5px -1.5px #000;
+}
+.dig[hidden] { display: none; }
+.dig-art { width: 120px; height: 92px; background: url("./assets/load/dig.webp") 0 0 / 2280px 92px no-repeat; image-rendering: pixelated; animation: dig 1.3s steps(19) infinite; }
+@keyframes dig { to { background-position-x: -2280px; } }
+
 .media-controls {
   display: flex;
   flex-wrap: nowrap;
@@ -464,7 +474,7 @@ a:hover { color: #ffd089; }
   min-width: 56px;
   height: 24px;
   margin: 0;
-  background: transparent;
+  background: linear-gradient(var(--link) 0 0) 0 calc(50% + 8px) / var(--loaded, 0%) 3px no-repeat;
   accent-color: var(--link);
   cursor: pointer;
 }
@@ -1367,6 +1377,9 @@ kbd {
 .cover:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
 .cover-title.is-long { font-size: 6.6cqw; }
 /* opening: the weapon rushes past the viewer and the effect bursts behind it */
+.cover:is(.is-waiting, .is-open) .cover-play { opacity: 0; }
+/* On a drawn cover the pickaxe takes the play button's place, clear of the character. */
+.media-frame:has(> .cover.has-art.is-waiting) > .dig { left: 6%; top: auto; bottom: 9%; translate: none; align-items: flex-start; }
 .cover.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
 .cover.is-open .cover-hero { scale: 2.6; opacity: 0; }
 .cover.is-open .cover-fx { scale: 1.7; opacity: 0; }

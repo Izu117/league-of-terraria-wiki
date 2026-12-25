@@ -765,6 +765,37 @@
     video.addEventListener('seeking', () => { if (video.currentTime > 0) release(); });
   }
 
+  /* A pickaxe digs over a clip that is still on its way. It waits a moment first, so a clip that
+   * starts at once never flashes it. `busy` reads the video itself; every media event asks again. */
+  const DIG_WAIT_MS = 350;
+  const digArt = new Image(); // fetched ahead (2 KB), so the pickaxe never arrives after its own words
+  function buildDig(host, busy) {
+    if (!digArt.src) digArt.src = './assets/load/dig.webp';
+    const dig = makeEl('div', 'dig');
+    dig.setAttribute('role', 'status');
+    dig.hidden = true;
+    host.appendChild(dig);
+    let timer = 0;
+    const check = () => {
+      if (!busy()) {
+        window.clearTimeout(timer);
+        timer = 0;
+        dig.hidden = true;
+        dig.replaceChildren();
+      } else if (!timer) {
+        timer = window.setTimeout(() => {
+          if (!busy()) { check(); return; }
+          dig.append(makeEl('i', 'dig-art'), makeEl('span', '', 'Loading video'));
+          dig.hidden = false;
+        }, DIG_WAIT_MS);
+      }
+    };
+    const watch = (video) => {
+      for (const type of ['loadstart', 'loadeddata', 'canplay', 'playing', 'play', 'pause', 'waiting', 'seeking', 'seeked', 'ended', 'emptied', 'error']) video.addEventListener(type, check);
+    };
+    return { check, watch };
+  }
+
   /* ---------------------------------------------------------------------
    * Media plate helpers
    * ------------------------------------------------------------------- */
@@ -1039,6 +1070,7 @@
     function settle(layer, ok) {
       window.clearTimeout(layer.timer);
       if (ok) layer.ready = true;
+      if (ok && layer === p.layer && p.started) liftCover();
       for (const resolve of layer.waiters.splice(0)) resolve(ok);
     }
 
@@ -1073,6 +1105,7 @@
     }
 
     function detach(layer) {
+      if (layer === p.layer) scrub.style.removeProperty('--loaded');
       layer.token += 1;
       layer.detaching = true;
       layer.url = '';
@@ -1099,6 +1132,21 @@
         video.requestVideoFrameCallback(step);
       };
       video.requestVideoFrameCallback(step);
+    }
+
+    const dig = buildDig(frame, () => {
+      const video = p.layer?.video;
+      if (!video || !p.started || p.broken || !p.layer.url || video.ended) return false;
+      return Boolean(p.staging) || video.readyState < (p.wantPlay ? 3 : 2);
+    });
+
+    /* A thin line under the scrubber: how much of the clip is here. It leaves once all of it is. */
+    function showLoaded() {
+      const { buffered, duration, currentTime } = p.layer.video;
+      let end = 0;
+      for (let i = 0; i < buffered.length; i++) if (buffered.start(i) <= currentTime + 0.1) end = Math.max(end, buffered.end(i));
+      const share = duration > 0 ? end / duration : 0;
+      scrub.style.setProperty('--loaded', share > 0.985 ? '0%' : `${(share * 100).toFixed(1)}%`);
     }
 
     function makeLayer(staging) {
@@ -1145,6 +1193,9 @@
       video.addEventListener('play', () => {
         if (layer === p.layer) startTick(layer);
       });
+      dig.watch(video);
+      video.addEventListener('progress', () => { if (layer === p.layer) showLoaded(); });
+      video.addEventListener('canplaythrough', () => { if (layer === p.layer) showLoaded(); });
       softLoop(video, () => layer === p.layer && p.wantPlay && p.ratio >= 0.35 && !p.scrubbing, () => { if (layer === p.layer) p.rest(); });
       video.addEventListener('error', () => onLayerError(layer));
       return layer;
@@ -1181,6 +1232,8 @@
         return;
       }
       p.broken = true;
+      setPoster(layer.video, variant());
+      liftCover();
       // Reset the failed resource so the poster is visible even after a mid-stream error.
       detach(layer);
       fallback.hidden = false;
@@ -1217,11 +1270,18 @@
       if (!hasArt && variant().poster) coverBase.src = relPath(variant().poster);
     };
 
+    function liftCover() {
+      cover.classList.remove('is-waiting');
+      cover.classList.add('is-open');
+    }
+
     /* Open the card into the clip. One clip plays at a time. */
     function begin() {
       if (p.started) return;
       p.started = true;
-      cover.classList.add('is-open');
+      // The card stays up, with the pickaxe over it, until the clip has a first frame to show.
+      if (p.layer.ready) liftCover();
+      else cover.classList.add('is-waiting');
       cover.tabIndex = -1;
       if (document.activeElement === cover) playBtn.focus({ preventScroll: true });
       for (const other of state.players) if (other !== p) other.rest();
@@ -1233,7 +1293,7 @@
       p.started = false;
       p.wantPlay = false;
       p.savedTime = 0;
-      cover.classList.remove('is-open');
+      cover.classList.remove('is-open', 'is-waiting');
       cover.tabIndex = 0;
       p.sync();
       p.savedTime = 0;
@@ -1319,7 +1379,7 @@
       if (layer.url || p.broken) return;
       const v = variant();
       layer.scene = resolvedScene();
-      setPoster(layer.video, v);
+      if (cover.classList.contains('is-open')) setPoster(layer.video, v); // under a closed card it would only slow the clip down
       open(layer, relPath(v.mp4), p.savedTime).then((ok) => {
         if (ok && layer === p.layer) p.sync();
       });
@@ -1368,6 +1428,7 @@
         }
       }
       updateControls();
+      dig.check();
     };
 
     p.dispose = () => {
@@ -1460,6 +1521,7 @@
       p.staging = null;
       next.video.classList.remove('is-staging');
       p.layer = next;
+      if (p.started) liftCover();
       p.savedTime = start;
       p.broken = false;
       hideFallback();
@@ -1484,7 +1546,7 @@
       if (!p.layer.url) {
         p.broken = false;
         hideFallback();
-        setPoster(p.layer.video, toV);
+        if (p.started) setPoster(p.layer.video, toV); // a closed card shows its cover; mount() sets the poster
         syncTime();
         p.sync();
         return;
@@ -1582,7 +1644,6 @@
     });
 
     /* ---- Boot ---- */
-    setPoster(p.layer.video, variant());
     paintCover();
     renderTakeUI();
     updateControls();
@@ -1853,6 +1914,11 @@
       screen.appendChild(video);
       return video;
     });
+    const dig = buildDig(screen, () => {
+      const video = videos[active];
+      return onScreen && !video.paused && !video.ended && video.readyState < 3;
+    });
+    videos.forEach(dig.watch);
     const toggle = makeEl('button', 'btn btn-secondary story-toggle', 'Pause');
     toggle.type = 'button';
     const rail = makeEl('div', 'story-rail');
@@ -1906,8 +1972,20 @@
       video.dataset.src = next.mp4;
       video.poster = next.poster;
       video.src = next.mp4;
-      if (videos[i + 1]) warmClip(variantOf(i + 1).mp4);
     };
+    // The clip on stage has the line to itself: the next one starts only once this one runs,
+    // and one left behind before it could play stops loading.
+    const loadStage = () => {
+      videos.forEach((video, i) => {
+        if (i === active || !video.dataset.src || video.readyState >= 3) return;
+        delete video.dataset.src;
+        video.removeAttribute('src');
+        video.load();
+      });
+      load(active);
+      if (videos[active].readyState >= 4) load(active + 1);
+    };
+    videos.forEach((video, i) => video.addEventListener('canplaythrough', () => { if (i === active && onScreen) load(i + 1); }));
     const sync = () => {
       const run = onScreen && !held && !state.dialogOpen && !document.hidden;
       videos.forEach((video, i) => {
@@ -1916,10 +1994,11 @@
       });
       const done = videos[active].ended && active === beats.length - 1;
       toggle.textContent = done ? 'Replay' : held ? 'Play' : 'Pause';
+      dig.check();
     };
     const show = (i) => {
       active = i;
-      if (onScreen) { load(i); load(i + 1); }
+      if (onScreen) loadStage();
       videos.forEach((video, n) => video.classList.toggle('is-live', n === i));
       steps.forEach((step, n) => step.classList.toggle('is-active', n === i));
       ticks.forEach((tick, n) => tick.classList.toggle('is-done', n <= i));
@@ -1941,7 +2020,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((records) => {
         onScreen = records[records.length - 1].isIntersecting;
-        if (onScreen) { root.classList.add('seen'); load(active); load(active + 1); }
+        if (onScreen) { root.classList.add('seen'); loadStage(); }
         sync();
       }, { rootMargin: '0px 0px -15% 0px' }).observe(root);
       // A step takes over when it crosses the reading line (lower on phones, where the stage sits on top).
@@ -1964,7 +2043,7 @@
 
     const story = {
       sync,
-      setScene() { videos.forEach((video, i) => { if (video.dataset.src) load(i); }); sync(); },
+      setScene() { if (onScreen) loadStage(); sync(); },
     };
     stories.add(story);
     return story;
@@ -2025,6 +2104,7 @@
         button.setAttribute('aria-expanded', 'true');
         panel.scrollIntoView({ block: 'start', behavior: 'instant' });
         panel.querySelector('.story-close').focus({ preventScroll: true });
+        for (const player of state.players) player.rest(); // the article's own clip gives way
       }, [plate, screen]);
     };
     button.addEventListener('click', () => (panel && !panel.hidden ? close() : open()));
