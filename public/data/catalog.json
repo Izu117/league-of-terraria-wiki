@@ -7438,6 +7438,38 @@
         58
       ],
       "sprite": "assets/items/prismatic_anvil.png"
+    },
+    {
+      "id": "vayne_project_crossbow",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Vayne's PROJECT Crossbow",
+        "[c/FFD166:Third Shot]\nThree shots seal a foe. Every third hit after\nthat strikes harder and ignores armor.\n[c/FFD166:PROJECT Armor]\nA seal calls the armor for 12s.\nRMB: Roll. The next shot is empowered.\nQuick mount (R): call the motorcycle.",
+        "[c/FFD166:Third Shot]\nThree shots seal a foe for 8s and bolts bend\ntoward it. On a sealed foe every third shot\nignores armor and deals 1.3x damage plus 1.8% of\nits max life, up to 1.55x in total.\n[c/FFD166:PROJECT Armor]\nLasts 12s, then recharges for 20s. Run 25%\nfaster, shoot 20% faster and jump higher."
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": null,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 275,
+        "useTime": 30
+      },
+      "method": "soon",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        42,
+        32
+      ],
+      "sprite": "assets/items/vayne_project_crossbow.png"
     }
   ]
 }

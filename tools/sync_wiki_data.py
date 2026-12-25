@@ -321,6 +321,18 @@ def audit_video(path: Path) -> None:
             raise ValueError(f"Media audit failed for {path.name}: expected {key}={value}")
 
 
+def add_previews(catalog: dict, path: Path, out_dir: Path) -> int:
+    """Weapons shown before the mod ships them. Their sprites are kept in public/assets/items by hand."""
+    items = read_json(path)["items"] if path.is_file() else []
+    known = {item["id"] for item in catalog["items"]}
+    for item in items:
+        if item["id"] in known:
+            raise ValueError(f"'{item['id']}' is in the mod now: remove it from {path.name}")
+        read_png_checked(out_dir / item["sprite"], f"preview:{item['id']}")
+    catalog["items"].extend(items)
+    return len(items)
+
+
 def validate_mechanics(entry: dict, item_id: str, out_dir: Path, audit_media: bool) -> None:
     """Per-ability notes on an item; their clips are extra cuts and are not counted as takes."""
     seen: set[str] = set()
@@ -458,6 +470,7 @@ def main() -> int:
     build_info = parse_build_txt(mod_root / "build.txt")
     legal_line = parse_legal_line(mod_root / "description.txt")
     catalog, icon_blobs, weapon_count = build_catalog(mod_root)
+    previews = add_previews(catalog, showcase_path.parent / "previews.json", out_dir)
     valid_ids = {item["id"] for item in catalog["items"]}
 
     brand_blobs: list[tuple[str, bytes]] = []
@@ -475,15 +488,15 @@ def main() -> int:
         "locale": "en-US",
         "legalLine": legal_line,
         "syncDate": args.build_date,
-        "totalItems": len(catalog["items"]) - 1,
-        "catalogCount": len(catalog["items"]),
+        "totalItems": len(catalog["items"]) - 1 - previews,
+        "catalogCount": len(catalog["items"]) - previews,
         "weapons": weapon_count,
         **counts,
     }
 
     catalog_bytes = dump_json_bytes(catalog)
     # Keep the website catalog (including the Anvil) and expose enabled items separately.
-    items_bytes = dump_json_bytes({"items": [i for i in catalog["items"] if i["id"] != ANVIL]})
+    items_bytes = dump_json_bytes({"items": [i for i in catalog["items"] if i["id"] != ANVIL and i["method"] != "soon"]})
     showcase_bytes = dump_json_bytes(showcase)
     meta_path = out_dir / "data/meta.json"
     meta_bytes = dump_json_bytes(meta)

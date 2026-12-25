@@ -25,6 +25,7 @@
     shop: 'NPC Shop',
     moonlord_relic: 'Moon Lord Relic',
     drop: 'Boss Drop',
+    soon: 'Not in the mod yet',
     legacy: 'Legacy',
   };
 
@@ -871,6 +872,7 @@
     thresh_death_sentence: '#ee8153',
     azir_sand_soldiers: '#65c3b4',
     darius_wolf_axe: '#da5a72',
+    vayne_project_crossbow: '#a78af2',
     annie_tibbers: '#ee7453',
     hexbolt_companion: '#73c5ee',
     reality_fracture: '#bb7cee',
@@ -911,7 +913,7 @@
 
   /* What stands in for a clip until someone asks to play it. */
   /* The rebuilt champions have a cast that moves, exported as animated images. */
-  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers']);
+  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow']);
 
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');
@@ -1658,7 +1660,7 @@
 
   function tallyCounts() {
     const clipCount = state.recorded.reduce((sum, entry) => sum + entry.clips.length, 0);
-    const stations = Math.max(0, state.catalog.items.length - state.meta.totalItems);
+    const stations = Math.max(0, state.meta.catalogCount - state.meta.totalItems);
     return { animated: state.recorded.length, clipCount, stations };
   }
 
@@ -1788,6 +1790,7 @@
     const copyCol = makeEl('div', 'entry-copy');
     const metaBits = [];
     if (isWip) metaBits.push('Work in progress');
+    if (item.method === 'soon') metaBits.push('Not in the mod yet');
     if (gallery) metaBits.push(`Updated ${entry.updatedAt}`, entry.version.toUpperCase());
     if (!flagship || gallery) copyCol.appendChild(makeEl('p', 'entry-headline', subtitleFor(entry, item)));
     else copyCol.appendChild(makeEl('h3', 'entry-headline', subtitleFor(entry, item)));

@@ -5,7 +5,7 @@ then an effect, then the item (or, for reworked champions, the champion's own ca
 """
 import json, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 if len(sys.argv) < 2:
     sys.exit('usage: build_covers.py MOD_ROOT')
@@ -138,6 +138,13 @@ def reel(name, rows, picks, scale=1, flip=False):
     return [f.transpose(0) for f in fs] if flip else fs
 
 
+def rider():
+    """Vayne at full speed: eight frames built from the mod's motorcycle, armour and crossbow sprites."""
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art', 'vayne_rider.png')).convert('RGBA')
+    h = im.height // 8
+    return [im.crop((0, i * h, im.width, i * h + h)).resize((im.width * 2, h * 2), 0) for i in range(8)]
+
+
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
     'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
@@ -148,6 +155,7 @@ MOVES = {
         'hero': (1300, lambda: [(reel('vfx_thresh_bull', 4, range(4)), 228, 84, False)])},
     'azir_sand_soldiers': {'hero': (900, lambda: [(reel('vfx_azir_soldier', 24, range(6)), 168, FLOOR + 2, True),
                                                   (reel('vfx_azir_soldier', 24, range(6), flip=True), 284, FLOOR + 2, True)])},
+    'vayne_project_crossbow': {'hero': (560, lambda: [(rider(), 208, FLOOR + 3, True)])},
 }
 
 
@@ -179,6 +187,20 @@ def darius(back, front):
     put(front, head, 226, 80)
 
 
+def vayne(back, front):
+    # The seal that closes round a target: a rhombus of four bevelled bars, with brackets at its corners.
+    d = ImageDraw.Draw(back)
+    x, y, r = 238, 76, 58
+    for size, color, width in ((r, '#3a0e80', 9), (r, '#8b3df0', 5), (r - 1, '#e182ff', 1)):
+        for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            d.line((x + sx * 9, y + sy * (size - 9), x + sx * (size - 9), y + sy * 9), fill=color, width=width)
+    for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        tip = (x + sx * (r + 9), y + sy * (r + 9))
+        for side in (1, -1):
+            d.line((*tip, tip[0] - sx * 7 + sy * 7 * side, tip[1] - sy * 7 + sx * 7 * side), fill='#bff4ff', width=2)
+    put(front, rider()[0], 208, FLOOR + 3, True)
+
+
 def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, flip=False):
     return lambda card: put(card, frame(name, cols, rows, i, tint, flip, height), x, y, dim=dim)
 
@@ -189,6 +211,7 @@ CARDS = {
     'thresh_death_sentence': ('#e0602a', 'jagged', thresh),
     'azir_sand_soldiers': ('#3fae9c', 'dune', azir),
     'darius_wolf_axe': ('#c8324e', 'jagged', darius),
+    'vayne_project_crossbow': ('#8a63e8', 'jagged', vayne),
     'annie_tibbers': ('#e0502a', 'jagged', fx('vfx_thresh_pillar', 1, 3, 1, height=150, y=86)),
     'hexbolt_companion': ('#4fb0e0', 'round', fx('vfx_forge_rune_circle', tint='#4fb0e0', height=144, dim=.6)),
     'reality_fracture': ('#a45ae0', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 0)),
