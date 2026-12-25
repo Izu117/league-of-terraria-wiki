@@ -19,13 +19,21 @@
   <meta property="og:image:alt" content="Yorick's Maiden, Darius's Wolf King and Azir's Sun Disc in a pixel landscape">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/brand/icon_small.png">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/atkinson-hyperlegible-next-latin.woff2">
+  <!-- The loading screen comes first; everything heavy waits behind it. -->
   <script src="./theme.js"></script>
-  <link rel="preload" as="fetch" crossorigin href="./data/catalog.json">
-  <link rel="preload" as="fetch" crossorigin href="./data/showcase.json">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./loader.css">
+  <link rel="preload" as="script" href="./loader.js" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/load/world.webp" fetchpriority="high">
+  <link rel="preload" as="style" href="./style.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/atkinson-hyperlegible-next-latin.woff2">
+  <link rel="preload" as="fetch" crossorigin href="./data/catalog.json" fetchpriority="low">
+  <link rel="preload" as="fetch" crossorigin href="./data/showcase.json" fetchpriority="low">
 </head>
 <body>
+  <!-- The loading screen paints first; style.css holds back everything below it. -->
+  <div id="loader" class="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><canvas aria-hidden="true"></canvas><p class="loader-text"></p></div>
+  <script src="./loader.js"></script>
+  <link rel="stylesheet" href="./style.css">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">

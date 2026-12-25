@@ -3612,8 +3612,9 @@
       else (window.requestIdleCallback || window.setTimeout)(() => renderWikiGrid(), { timeout: 1500 });
       (window.requestIdleCallback || window.setTimeout)(() => { if (!tiles.size) renderAnimations(); }, { timeout: 2500 });
       if (finePointer.matches) el.wikiSearch.placeholder += '  ( / )';
-      playIntro();
+      if (window.LoTLoad) window.LoTLoad.done(playIntro); else playIntro();
     } catch (err) {
+      window.LoTLoad?.fail();
       showBanner(`Unable to load League of Terraria data: ${err.message}`);
     }
   }
