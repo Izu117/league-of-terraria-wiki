@@ -640,7 +640,7 @@
 
   function setDialogOpen(open) {
     state.dialogOpen = open;
-    if (open) window.LoTRoadmap.rest();
+    window.LoTRoadmap.rest(open);
     syncAllPlayers();
   }
 
@@ -1657,7 +1657,7 @@
         const move = MOVING_COVERS.has(id) && motionOn() && !state.reducedMotion.matches ? '-move' : '';
         return [coverPath(id, 'bg'), coverPath(id, `fx${move}`), coverPath(id, `hero${move}`)];
       },
-      clip: (id) => (canAutoplay() ? relPath(sceneVariant(state.showcaseById.get(id).entry).mp4) : ''),
+      clip: (id, asked) => (asked || canAutoplay() ? relPath(sceneVariant(state.showcaseById.get(id).entry).mp4) : ''),
     });
   }
 

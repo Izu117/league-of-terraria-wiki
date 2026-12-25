@@ -61,7 +61,7 @@
   });
 
   /* One canvas of fog. `clear` 0..1 opens a hole that shows the shape; `ghost` keeps a little of it visible. */
-  function createMist(canvas, { color, shape, ghost = 0, mark = true, veil = false, thin = null, aimY = 0.34, big = false, eyes = false }) {
+  function createMist(canvas, { color, shape, ghost = 0, mark = true, far = 0, veil = false, thin = null, aimY = 0.34, big = false, eyes = false }) {
     const tones = ramp(color);
     const ctx = canvas.getContext('2d');
     let w = 0;
@@ -72,7 +72,7 @@
     let form;
     let art = null;
     let span = 74;
-    const mist = { canvas, on: false, clear: 0, goal: 0, x: 0.5, y: aimY, tx: 0.5, ty: aimY, view: 1, drift: Math.random() * 90, done: null };
+    const mist = { canvas, on: false, clear: 0, goal: 0, x: 0.5, y: aimY, tx: 0.5, ty: aimY, box: null, drift: Math.random() * 90, done: null };
 
     function build() {
       const cssW = canvas.offsetWidth;
@@ -92,12 +92,16 @@
       pad.height = h;
       const g = pad.getContext('2d', { willReadFrequently: true });
       glyph = null;
-      if (mark) {
-        g.font = `800 ${big ? Math.round(Math.min(h * 0.5, 84)) : phone.matches ? 24 : 40}px "Atkinson Hyperlegible Next", sans-serif`;
+      if (mark && (mark !== 'shape' || art)) {
+        g.font = `800 ${big ? Math.round(Math.min(h * 0.5, 84)) : phone.matches ? 24 : 42 - far * 3}px "Atkinson Hyperlegible Next", sans-serif`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.filter = 'blur(1.2px)';
-        g.fillText('?', w / 2, h * aimY);
+        if (mark === 'shape') {
+          const k = Math.min(23 / art.width, (phone.matches ? 17 : 30) / art.height);
+          g.filter = 'blur(0.4px)';
+          g.drawImage(art, w / 2 - (art.width * k) / 2, h * aimY - (art.height * k) / 2, art.width * k, art.height * k);
+        } else g.fillText('?', w / 2, h * aimY);
         const data = g.getImageData(0, 0, w, h).data;
         glyph = new Float32Array(w * h);
         for (let i = 0; i < glyph.length; i++) glyph[i] = data[i * 4 + 3] / 255;
@@ -106,7 +110,8 @@
       }
       form = null;
       if (art) {
-        const fit = Math.max(1, Math.min(Math.floor((w * 0.94) / art.width), Math.floor((h * 0.72) / art.height)));
+        const room = Math.min((w * 0.9) / art.width, (h * 0.64) / art.height);
+        const fit = room < 1 ? room : Math.floor(room);
         const aw = art.width * fit;
         const ah = art.height * fit;
         span = Math.max(74, aw * 0.62);
@@ -141,9 +146,12 @@
       const shut = eyes && time % 5600 < 170;
       const scatter = 5 + mist.clear * 60;
       // A closed column only shows its middle, so only that much is worth drawing.
-      const from = Math.max(0, Math.floor(w * (1 - mist.view) / 2) - 1);
-      const to = Math.min(w, w - from);
-      for (let y = 0; y < h; y++) {
+      const [l, r, u, b] = mist.box || [0, 1, 0, 1];
+      const from = Math.max(0, Math.floor(w * l) - 1);
+      const to = Math.min(w, Math.ceil(w * r) + 1);
+      const up = Math.max(0, Math.floor(h * u) - 1);
+      const down = Math.min(h, Math.ceil(h * b) + 1);
+      for (let y = up; y < down; y++) {
         const low = y / h;
         const shade = low < 0.5 ? 1 : 1 - (low - 0.5) * 1.35;
         for (let x = from; x < to; x++) {
@@ -164,7 +172,7 @@
           if (glyph && mist.clear < 0.98) {
             const sx = Math.round(x + (n - 0.5) * scatter);
             const sy = Math.round(y + (noise[((y + bx) & 127) * SIZE + ((x - ay) & 127)] - 0.5) * scatter);
-            if (sx >= 0 && sy >= 0 && sx < w && sy < h) fog += glyph[sy * w + sx] * (1.2 + n * 2.6) * (1 - mist.clear);
+            if (sx >= 0 && sy >= 0 && sx < w && sy < h) fog += glyph[sy * w + sx] * (1.2 + n * 2.6) * (1 - far * 0.09) * (1 - mist.clear);
           }
           const seen = Math.max(open, form ? ghost * clamp(1.5 - n, 0, 1) : 0);
           if (thin) {
@@ -178,7 +186,7 @@
           out[i] = tones[clamp(Math.round(tone), 0, 6)];
         }
       }
-      ctx.putImageData(image, 0, 0);
+      ctx.putImageData(image, 0, 0, from, up, to - from, down - up);
     };
     mist.step = (dt) => {
       const k = still.matches ? 1 : 1 - Math.exp(-dt / (veil ? 520 : 190));
@@ -231,6 +239,10 @@
   const fogCanvas = document.getElementById('road-fog');
   const postList = document.getElementById('road-posts');
   const body = document.getElementById('road-body');
+  const axe = document.getElementById('road-axe');
+  const cut = document.getElementById('road-cut');
+  const titleBox = document.getElementById('road-title');
+  const barBox = document.getElementById('road-bar');
   const RED = ['#160810', '#7a2038', '#ff9a7a', '#4d1428', '#33101f', '#1a0a12', '#d2385a', '#0d0308'].map(rgb);
   const LANDMARKS = [['pillar', 0.55, 0.42], ['soldier', 0.42, 0.5], ['bull', 0.62, 0.6], ['tree', 0.9, 0.62], ['gate', 0.34, 0.5]];
   const MARKS = {};
@@ -277,13 +289,117 @@
     posts = [...postList.querySelectorAll('.road-post')];
     roadMist = createMist(fogCanvas, { color: '#b77a92', mark: false, thin: (x) => clamp((x - 0.12) * 1.25, 0, 1), aimY: 0.6 });
     roadMist.goal = 0.55;
-    new ResizeObserver(() => { paintRoad(); once(); }).observe(head);
+    new ResizeObserver(() => { paintRoad(); if (!flight) placeAxe(); once(); }).observe(head);
+  }
+
+  /* ---- Darius's axe marks the open phase: it is thrown there, and the fog parts where it lands ---- */
+  const REST = 82;
+  const blade = { x: spotOf(0), y: 0, turn: REST };
+  let flight = 0;
+  function spotOf(index) { return (index + (index ? 0.2 : 0.34)) / 6; }
+  function placeAxe() {
+    const w = head.offsetWidth;
+    const h = scene.offsetHeight;
+    axe.style.setProperty('transform', `translate(${(blade.x * w).toFixed(1)}px, ${(h * 0.9 + blade.y * h).toFixed(1)}px) rotate(${blade.turn.toFixed(1)}deg)`);
+  }
+  function throwAxe(index, instant) {
+    cancelAnimationFrame(flight);
+    flight = 0;
+    const to = spotOf(index);
+    const ctx = cut.getContext('2d');
+    ctx.clearRect(0, 0, cut.width, cut.height);
+    if (instant || still.matches || to === blade.x) {
+      Object.assign(blade, { x: to, y: 0, turn: REST });
+      placeAxe();
+      roadMist.aim(to + 0.05, 0.62);
+      roadMist.goal = 0.5;
+      return;
+    }
+    const from = { ...blade, turn: blade.turn % 360 };
+    const dir = Math.sign(to - from.x);
+    const far = Math.abs(to - from.x);
+    const time = 460 + far * 420;
+    const turn = REST + dir * 360 * (far > 0.4 ? 3 : 2);
+    const start = performance.now();
+    const px = 4;
+    const w = Math.ceil(head.offsetWidth / px);
+    const h = Math.ceil(scene.offsetHeight / px);
+    cut.width = w;
+    cut.height = h;
+    const bits = Array.from({ length: 16 }, (_, i) => ({ vx: (Math.random() - 0.5) * 1.7 + dir * 0.4, vy: -0.6 - Math.random() * 1.5, s: i % 4 ? 1 : 2 }));
+    const size = axe.offsetWidth / px;
+    const trail = [];
+    let landed = false;
+    roadMist.goal = 0.34;
+    const tick = (now) => {
+      const t = clamp((now - start) / time, 0, 1);
+      const after = now - start - time;
+      ctx.clearRect(0, 0, w, h);
+      if (t < 1) {
+        const go = t < 0.5 ? 2 * t * t : 1 - ((2 - 2 * t) ** 2) / 2;
+        blade.x = from.x + (to - from.x) * (go * 0.55 + t * 0.45);
+        blade.y = from.y * (1 - t) - Math.sin(Math.PI * t) * 0.36;
+        blade.turn = from.turn + (turn - from.turn) * t;
+        trail.push([blade.x * w, (0.9 + blade.y) * h - size * 0.1, now]);
+        roadMist.x = blade.x;
+        roadMist.y = 0.9 + blade.y;
+        roadMist.aim(blade.x, 0.9 + blade.y);
+      } else if (!landed) {
+        landed = true;
+        Object.assign(blade, { x: to, y: 0, turn: REST });
+        roadMist.aim(to + 0.05, 0.62);
+        roadMist.goal = 0.78;
+      }
+      placeAxe();
+      // The path of the blade: a ribbon that thins out behind it.
+      for (let i = 1; i < trail.length; i++) {
+        const age = (now - trail[i][2]) / 260;
+        if (age >= 1) continue;
+        const [x0, y0] = trail[i - 1];
+        const [x1, y1] = trail[i];
+        const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+        const thick = Math.max(1, Math.round(Math.sin(Math.PI * Math.min(1, age * 0.86 + 0.14)) * size * 0.3));
+        for (let s = 0; s < steps; s++) {
+          const x = Math.round(x0 + ((x1 - x0) * s) / steps);
+          const y = Math.round(y0 + ((y1 - y0) * s) / steps);
+          ctx.fillStyle = age < 0.3 ? '#ff9a7a' : age < 0.65 ? '#d2385a' : '#7a2038';
+          ctx.fillRect(x, y - (thick >> 1), 1, thick);
+        }
+      }
+      if (after >= 0) {
+        // One clean cut across the fog, then grit from the ground.
+        const cx = to * w;
+        const k = clamp(after / 400, 0, 1);
+        const lead = Math.min(1, k * 2.4);
+        const tail = Math.max(0, (k - 0.3) / 0.7) ** 1.4;
+        const r = h * 0.8;
+        const mid = cx + dir * h * 0.1;
+        for (let a = 0; a < 200 && k < 1; a++) {
+          const p = a / 200;
+          if (p > lead || p < tail) continue;
+          const ang = -Math.PI * 0.92 + p * Math.PI * 0.86;
+          const fat = Math.sin(Math.PI * clamp((p - tail) / (lead - tail || 1), 0, 1)) * h * 0.2 * (1 - k * 0.6);
+          for (let q = 0; q < fat; q++) {
+            ctx.fillStyle = q < fat * 0.3 ? '#fff2e6' : q < fat * 0.62 ? '#ff9a7a' : '#d2385a';
+            ctx.fillRect(Math.round(mid + dir * Math.cos(ang) * (r - q)), Math.round(h * 0.92 + Math.sin(ang) * (r - q)), 2, 2);
+          }
+        }
+        const f = after / 16.7;
+        ctx.fillStyle = '#d2385a';
+        for (const bit of bits) {
+          const y = h * 0.9 + bit.vy * f + 0.055 * f * f;
+          if (y < h * 0.91) ctx.fillRect(Math.round(cx + bit.vx * f), Math.round(y), bit.s, bit.s);
+        }
+      }
+      if (after > 760) { ctx.clearRect(0, 0, w, h); roadMist.goal = 0.5; flight = 0; } else flight = requestAnimationFrame(tick);
+    };
+    flight = requestAnimationFrame(tick);
   }
 
   const entriesOf = (item) => (item.groups || []).flatMap((group) => group.entries);
   function noteFor(item) {
     const all = entriesOf(item);
-    if (item.state === 'hidden') return 'In the fog';
+    if (item.state === 'hidden') return 'Hidden for now';
     const done = all.filter((entry) => entry.state === 'done').length;
     return done ? `${done} of ${all.length} done` : `${all.length} planned`;
   }
@@ -296,6 +412,10 @@
   let opened = null;
   let hoverTimer = 0;
   let filmTimer = 0;
+  let filmDue = 0;
+  let asked = false;
+  let inView = false;
+  let covered = false;
 
   function buildBar(all) {
     const done = all.filter((entry) => entry.state === 'done').length;
@@ -314,6 +434,13 @@
       bar.appendChild(cell);
     });
     box.append(label, bar);
+    const next = all.find((entry) => entry.note);
+    if (now.length || next) {
+      const line = el('p', 'boss-next');
+      if (now.length) line.append('Now: ', el('strong', '', now.map((entry) => entry.name).join(', ')));
+      if (next) line.append(now.length ? ', then ' : 'Next: ', el('strong', '', next.name));
+      box.appendChild(line);
+    }
     return box;
   }
   const rank = (entry) => ({ done: 0, now: 1 }[entry.state] ?? 2);
@@ -336,7 +463,7 @@
     li.style.setProperty('--c', entry.color);
     const stage = el('div', 'slat-stage');
     stage.setAttribute('aria-hidden', 'true');
-    const home = entry.wide ? 0.38 : entry.state === 'now' ? 0.29 : 0.32;
+    const home = entry.wide ? 0.36 : 0.3;
     const slat = { entry, li, stage, home, mist: null, video: null };
     if (done) {
       const art = el('div', 'slat-art');
@@ -359,7 +486,7 @@
       const canvas = el('canvas');
       stage.appendChild(canvas);
       slat.mist = createMist(canvas, {
-        color: entry.color, shape: entry.shape, ghost: entry.state === 'now' ? 0.62 : 0, mark: entry.state !== 'now' && entry.shape !== 'eyes', aimY: home, big: Boolean(entry.wide), eyes: entry.shape === 'eyes',
+        color: entry.color, shape: entry.shape, mark: entry.shape === 'eyes' ? false : entry.state === 'now' || entry.note ? 'shape' : true, far: entry.far || 0, aimY: home, big: Boolean(entry.wide), eyes: entry.shape === 'eyes',
       });
     }
     const name = item && !entry.name ? item.text[0].split(' — ')[0] : entry.name;
@@ -367,10 +494,12 @@
     button.type = 'button';
     button.setAttribute('aria-expanded', 'false');
     button.append(el('span', 'slat-tag', name));
+    const badge = entry.state === 'now' ? plan.steps[entry.at].name : entry.note;
+    if (badge) button.append(el('span', 'slat-badge', badge));
     const info = el('div', 'slat-info');
     info.id = `road-${phase}-${slats.length}`;
     button.setAttribute('aria-controls', info.id);
-    info.append(el('p', 'slat-state', done ? 'Rebuilt' : entry.state === 'now' ? 'In the workshop' : entry.note || 'In the fog'), el('h3', '', name), el('p', 'slat-line', entry.line));
+    info.append(el('p', 'slat-state', done ? 'Finished' : entry.state === 'now' ? 'In progress' : entry.note || entry.label || 'Not started'), el('h3', '', name), el('p', 'slat-line', entry.line));
     if (entry.state === 'now') info.append(buildSteps(entry), el('p', 'road-now', `Right now: ${plan.steps[entry.at].now.toLowerCase()}.`));
     if (done) {
       const link = el('a', 'btn btn-primary', 'See how it works');
@@ -379,7 +508,7 @@
     }
     li.append(stage, button, info);
     slats.push(slat);
-    button.addEventListener('click', () => open(slat, true));
+    button.addEventListener('click', () => { if (opened === slat) { asked = true; syncFilm(); } else open(slat, true); });
     li.addEventListener('pointerenter', () => {
       if (!fine.matches) return;
       clearTimeout(hoverTimer);
@@ -406,8 +535,8 @@
     slat.li.classList.remove('is-playing');
   }
   function startFilm(slat) {
-    const src = kit.clip(slat.entry.id);
-    if (!src || !live()) return;
+    const src = kit.clip(slat.entry.id, asked);
+    if (!src || slat.video) return;
     const video = el('video', 'slat-film');
     video.muted = true;
     video.loop = true;
@@ -419,11 +548,29 @@
     video.play().catch(() => {});
   }
 
+  /* Footage runs only while its card is open, on screen and not covered by an item page. */
+  const filmWatch = 'IntersectionObserver' in window && new IntersectionObserver((records) => {
+    for (const record of records) if (record.target === opened?.li) inView = record.isIntersecting && record.intersectionRatio >= 0.45;
+    syncFilm();
+  }, { threshold: [0, 0.45] });
+  function syncFilm() {
+    clearTimeout(filmTimer);
+    const slat = opened;
+    if (slat?.entry.state !== 'done') return;
+    if (!live() || !inView || covered || (still.matches && !asked)) { slat.video?.pause(); return; }
+    if (slat.video) slat.video.play().catch(() => {});
+    else filmTimer = setTimeout(() => startFilm(slat), Math.max(120, filmDue - performance.now()));
+  }
   function open(slat, byHand = false) {
-    if (opened === slat) return;
+    if (opened === slat || !slats.includes(slat)) return;
     const from = opened;
     stopFilm(from);
     opened = slat;
+    asked = byHand;
+    inView = !filmWatch;
+    filmDue = performance.now() + (from || byHand ? 520 : 1900);
+    if (from && filmWatch) filmWatch.unobserve(from.li);
+    if (filmWatch) filmWatch.observe(slat.li);
     for (const other of slats) {
       const on = other === slat;
       other.li.classList.toggle('is-open', on);
@@ -431,24 +578,55 @@
       other.li.querySelector('.slat-info').inert = !on;
       if (other.mist && other.entry.state !== 'done') {
         other.mist.goal = on ? 1 : 0;
-        other.mist.view = 1;
         if (!on) other.mist.aim(0.5, other.home);
       }
     }
+    for (const moving of [slat, from]) if (moving?.mist) moving.mist.box = null;
     clearTimeout(viewTimer);
     viewTimer = setTimeout(trimViews, 620);
     once();
-    if (slat.entry.state === 'done' && (from || byHand)) filmTimer = setTimeout(() => startFilm(slat), 520);
-    if (byHand && phone.matches) setTimeout(() => slat.li.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }), 420);
+    syncFilm();
+    if (byHand && phone.matches) holdRow(slat.li);
+  }
+  /* On phones a row above may close while this one opens. Steer the scroll so the tapped row glides straight to its place. */
+  let holding = 0;
+  function letGo() { cancelAnimationFrame(holding); holding = 0; }
+  for (const type of ['touchstart', 'wheel']) window.addEventListener(type, letGo, { passive: true });
+  function holdRow(li) {
+    letGo();
+    const top = document.querySelector('.site-header').getBoundingClientRect().bottom + 12;
+    const from = li.getBoundingClientRect().top;
+    const tall = parseFloat(getComputedStyle(li).getPropertyValue('--open-h')) || 440;
+    const to = Math.max(top, Math.min(from, innerHeight - tall - 12));
+    const start = performance.now();
+    const time = still.matches ? 1 : 500;
+    const tick = (now) => {
+      if (!live() || !li.isConnected) { holding = 0; return; }
+      const t = clamp((now - start) / time, 0, 1);
+      const want = from + (to - from) * (1 - (1 - t) ** 3);
+      window.scrollBy({ top: li.getBoundingClientRect().top - want, behavior: 'instant' });
+      holding = t < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    holding = requestAnimationFrame(tick);
   }
   let viewTimer = 0;
   function trimViews() {
-    for (const slat of slats) if (slat.mist) slat.mist.view = clamp(slat.li.offsetWidth / slat.stage.offsetWidth, 0, 1);
+    for (const { mist, li, stage } of slats) {
+      if (!mist || !stage.offsetWidth) continue;
+      const a = li.getBoundingClientRect();
+      const b = stage.getBoundingClientRect();
+      const part = (v, from, size) => clamp((v - from) / size, 0, 1);
+      mist.box = [part(a.left, b.left, b.width), part(a.right, b.left, b.width), part(a.top, b.top, b.height), part(a.bottom, b.top, b.height)];
+    }
   }
 
   function show(index) {
     if (index === phase) return;
     const first = phase < 0;
+    const dir = index > phase ? 1 : -1;
+    letGo();
+    clearTimeout(hoverTimer);
+    if (filmWatch) filmWatch.disconnect();
     stopFilm(opened);
     for (const slat of slats) slat.mist?.free();
     slats = [];
@@ -456,19 +634,17 @@
     phase = index;
     const item = plan.phases[index];
     posts.forEach((post, i) => { if (i === index) post.setAttribute('aria-current', 'step'); else post.removeAttribute('aria-current'); });
-    roadMist.aim((index + 0.5) / posts.length, 0.6);
+    if (!first) document.getElementById('road-say').textContent = `${item.name}. ${noteFor(item)}.`;
+    throwAxe(index, first);
     once();
 
     const all = entriesOf(item);
     const seen = readSeen();
-    const intro = el('header', 'phase-head');
-    const words = el('div');
     const title = el('h2', '', item.name);
     title.id = 'phase-title';
     title.tabIndex = -1;
-    words.append(title, el('p', '', item.line));
-    intro.appendChild(words);
-    if (item.unit) intro.appendChild(buildBar(all));
+    titleBox.replaceChildren(title, el('p', '', item.line));
+    barBox.replaceChildren(...(item.unit ? [buildBar(all)] : []));
     const armory = el('div', `armory${item.state === 'hidden' ? ' is-vista' : ''}`);
     armory.dataset.n = all.length;
     armory.style.setProperty('--n', all.length);
@@ -481,9 +657,30 @@
       section.appendChild(list);
       armory.appendChild(section);
     }
-    body.replaceChildren(intro, armory);
-    if (!first && !still.matches) body.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-    const start = slats.find((slat) => slat.entry.state === 'now') || slats[0];
+    // The old phase leaves the way you came from; the new one arrives from the way you are heading.
+    const old = body.querySelector('.armory:not(.is-leaving)');
+    body.querySelector('.is-leaving')?.remove();
+    body.prepend(armory);
+    if (first || still.matches) old?.remove();
+    else {
+      const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const slide = (node, x, delay, duration) => node.animate([{ opacity: 0, translate: `${x * dir}px 0` }, { opacity: 1, translate: '0 0' }], { duration, delay, easing: ease, fill: 'backwards' });
+      // Interrupted half way in: leave from where it is, not from its finished place.
+      const held = [...old.children].map((rack) => { const { opacity, translate } = getComputedStyle(rack); return [rack, opacity, translate]; });
+      for (const [rack, opacity, translate] of held) {
+        for (const move of rack.getAnimations()) if (!(move instanceof CSSTransition)) move.cancel();
+        rack.style.setProperty('opacity', opacity);
+        rack.style.setProperty('translate', translate);
+      }
+      old.classList.add('is-leaving');
+      old.inert = true;
+      old.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-120 * dir}px 0` }], { duration: 150, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }).onfinish = () => old.remove();
+      const racks = [...armory.children];
+      (dir > 0 ? racks : racks.reverse()).forEach((rack, i) => slide(rack, 160, 130 + i * 50, 540));
+      slide(titleBox, 48, 0, 460);
+      slide(barBox, 48, 60, 460);
+    }
+    const start = slats[0];
     open(start);
     // Finished cards burn out of the fog the first time a visitor meets them, in step with the bar.
     slats.filter((slat) => slat.mist && slat.entry.state === 'done').forEach((slat, i) => setTimeout(() => { if (slat.mist) { slat.mist.goal = 1; once(); } }, 260 + i * 170));
@@ -497,16 +694,15 @@
     if (wide) once();
   };
   new ResizeObserver(() => { measure(); clearTimeout(viewTimer); viewTimer = setTimeout(trimViews, 200); }).observe(body);
-  document.addEventListener('visibilitychange', wake);
-  new MutationObserver(() => { if (live()) wake(); else stopFilm(opened); }).observe(root, { attributes: true, attributeFilter: ['data-tab'] });
-  new MutationObserver(() => stopFilm(opened)).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('visibilitychange', () => { wake(); syncFilm(); });
+  new MutationObserver(() => { if (live()) wake(); else { letGo(); clearTimeout(hoverTimer); } syncFilm(); }).observe(root, { attributes: true, attributeFilter: ['data-tab'] });
+  new MutationObserver(() => { stopFilm(opened); filmDue = performance.now() + 500; syncFilm(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   window.LoTRoadmap = {
     /* `tools` gives this page the item data, card layers and footage that app.js already knows. */
     init(data, tools) {
       plan = data;
       kit = tools;
-      document.getElementById('road-intro').textContent = plan.intro;
       document.getElementById('road-date').textContent = plan.updated;
       buildRoad();
     },
@@ -515,6 +711,6 @@
       const wanted = Number(number) - 1;
       show(plan.phases[wanted] ? wanted : Math.max(0, phase));
     },
-    rest() { stopFilm(opened); },
+    rest(on) { covered = on; if (on) letGo(); syncFilm(); },
   };
 })();

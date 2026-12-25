@@ -95,16 +95,17 @@
     <section id="view-roadmap" class="view-panel" aria-label="Roadmap" hidden>
       <header class="road-head" id="road-head">
         <canvas class="road-scene" id="road-scene" aria-hidden="true"></canvas>
-        <img class="pixel-art road-axe" src="./assets/items/darius_wolf_axe.png" alt="">
+        <img class="pixel-art road-axe" id="road-axe" src="./assets/items/darius_wolf_axe.png" alt="">
         <canvas class="road-scene road-fog" id="road-fog" aria-hidden="true"></canvas>
-        <div class="road-title">
-          <h1 tabindex="-1">Roadmap</h1>
-          <p id="road-intro"></p>
-        </div>
-        <p class="road-date" id="road-date"></p>
+        <canvas class="road-scene road-cut" id="road-cut" aria-hidden="true"></canvas>
+        <h1 class="sr-only" tabindex="-1">Roadmap</h1>
+        <div class="road-title" id="road-title"></div>
+        <p class="sr-only" id="road-say" role="status"></p>
         <nav aria-label="Phases"><ol class="road-posts" id="road-posts"></ol></nav>
+        <div class="road-bar" id="road-bar"></div>
       </header>
       <div class="road-body" id="road-body"></div>
+      <p class="road-date" id="road-date"></p>
     </section>
 
     <section id="view-devlog" class="view-panel" aria-label="Devlog" hidden>

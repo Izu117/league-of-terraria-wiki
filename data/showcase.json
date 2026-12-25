@@ -2579,7 +2579,6 @@
   },
   "roadmap": {
     "updated": "Updated Dec 25",
-    "intro": "What is finished, what is on the bench, and what is still a shape in the fog.",
     "steps": [
       {
         "name": "Idea",
@@ -2594,7 +2593,7 @@
         "now": "Wiring it into the mod"
       },
       {
-        "name": "Approved",
+        "name": "Playtest",
         "now": "Playing it until it feels right"
       },
       {
@@ -2606,8 +2605,8 @@
       {
         "name": "Tier 10 arsenal",
         "state": "now",
-        "unit": "weapons rebuilt",
-        "line": "Three weapons for every class at the top of the game, each rebuilt around one champion.",
+        "unit": "weapons finished",
+        "line": "Three weapons for every class at the top of the game, each built around one champion.",
         "groups": [
           {
             "name": "Melee",
@@ -2625,14 +2624,18 @@
                 "state": "next",
                 "shape": "yi",
                 "color": "#e0a24a",
-                "line": "The blade is in the mod today. A full rework comes last, because melee is already well armed."
+                "line": "The blade is in the mod today. A full rework comes last, because melee is already well armed.",
+                "far": 5,
+                "label": "Rework planned"
               },
               {
                 "name": "Sundered Sky",
                 "state": "next",
                 "shape": "sundered",
                 "color": "#6fb4e8",
-                "line": "In the mod today, waiting for the same full rework."
+                "line": "In the mod today, waiting for the same full rework.",
+                "far": 6,
+                "label": "Rework planned"
               }
             ]
           },
@@ -2652,14 +2655,16 @@
                 "state": "next",
                 "shape": "jinx",
                 "color": "#e85fa0",
-                "line": "Two guns. Neither of them is quiet."
+                "line": "Two guns. Neither of them is quiet.",
+                "far": 2
               },
               {
                 "name": "Caitlyn",
                 "state": "next",
                 "shape": "caitlyn",
                 "color": "#6d8fe0",
-                "line": "One shot, from very far away."
+                "line": "One shot, from very far away.",
+                "far": 3
               }
             ]
           },
@@ -2679,14 +2684,16 @@
                 "state": "next",
                 "shape": "swain",
                 "color": "#d0405a",
-                "line": "The ravens arrive before he does."
+                "line": "The ravens arrive before he does.",
+                "far": 1
               },
               {
                 "name": "Ryze",
                 "state": "next",
                 "shape": "ryze",
                 "color": "#4f9be8",
-                "line": "A scroll that was better left closed."
+                "line": "A scroll that was better left closed.",
+                "far": 4
               }
             ]
           },
@@ -2724,7 +2731,7 @@
       {
         "name": "The climb",
         "state": "next",
-        "unit": "weapons rebuilt",
+        "unit": "weapons finished",
         "line": "Champion weapons for the tiers below, so every class has something to grow into.",
         "groups": [
           {
