@@ -635,7 +635,7 @@
 
   function syncAllPlayers() {
     for (const player of state.players) player.sync();
-    story?.sync();
+    for (const story of stories) story.sync();
   }
 
   function setDialogOpen(open) {
@@ -664,7 +664,7 @@
     }
     for (const player of state.players) player.setScene(scene);
     refreshTiles();
-    story?.setScene();
+    for (const story of stories) story.setScene();
   }
 
   /* ---------------------------------------------------------------------
@@ -1744,7 +1744,7 @@
     }
 
     const actions = makeEl('div', 'hl-actions');
-    if (!gallery && entry.id === STORY_ID) actions.appendChild(buildStoryButton(article));
+    if (!gallery && entry.story) actions.appendChild(buildStoryButton(article, item, entry));
     const openBtn = makeEl('a', 'btn btn-secondary');
     openBtn.href = `./#item/${entry.id}`;
     openBtn.appendChild(makeEl('span', '', 'Open in Wiki'));
@@ -1825,23 +1825,15 @@
    * Story chapter: one weapon told by scrolling. The text moves, the stage
    * stays, and the footage changes to whatever the current step explains.
    * ------------------------------------------------------------------- */
-  const STORY_ID = 'thresh_death_sentence';
-  const STORY_LASHES = [1.25, 1.95, 2.75]; // seconds into the left-click clip
-  let story = null;
+  const stories = new Set();
 
-  function buildStory(root, close) {
-    const found = state.showcaseById.get(STORY_ID);
-    const item = state.itemById.get(STORY_ID);
-    const entry = found?.entry;
-    if (!item || !entry?.clips.length || (entry.mechanics || []).length < 3) return false;
-    const [lash, release, armor] = entry.mechanics;
-    const art = './assets/story/thresh-';
-    const armorVariant = (scene) => ({ mp4: `${art}armor-${scene}.mp4`, poster: `${art}armor-${scene}.webp` });
+  function buildStory(root, item, entry, close) {
     const beats = [
-      { key: entry.trigger, title: 'One whip, one lantern', text: entry.bullets.join(' '), variants: entry.clips[0].variants },
-      { key: lash.trigger, title: lash.name, text: lash.text, variants: lash.clip.variants, meter: 'chain' },
-      { key: release.trigger, title: release.name, text: release.text, variants: release.clip.variants },
-      { key: armor.trigger, title: armor.name, text: armor.text, variants: { day: armorVariant('day'), night: armorVariant('night') }, meter: 'timer' },
+      { key: entry.trigger, title: entry.story, text: entry.bullets.join(' '), variants: entry.clips[0].variants },
+      ...entry.mechanics.map((part) => ({
+        key: part.trigger, title: part.name, text: part.text, note: part.note, meter: part.meter,
+        variants: part.stage || part.clip.variants, square: Boolean(part.stage),
+      })),
     ];
 
     const back = makeEl('button', 'btn btn-secondary story-close', 'Close');
@@ -1856,7 +1848,8 @@
       video.playsInline = true;
       video.preload = 'none';
       video.setAttribute('aria-label', `${beat.title}: arena footage`);
-      if (beat.meter !== 'timer') softLoop(video, () => i === active && onScreen && !held && !state.dialogOpen);
+      if (beat.square) video.classList.add('is-square');
+      if (beat.meter?.type !== 'timer') softLoop(video, () => i === active && onScreen && !held && !state.dialogOpen);
       screen.appendChild(video);
       return video;
     });
@@ -1870,18 +1863,22 @@
     stage.append(screen, rail, bar);
 
     const list = makeEl('ol', 'story-steps');
-    let links = [];
-    const steps = beats.map((beat) => {
+    const steps = beats.map((beat, i) => {
       const step = makeEl('li', 'story-step');
       step.appendChild(buildTriggerChip(beat.key));
       step.appendChild(makeEl('h3', 'story-step-title', beat.title));
       step.appendChild(makeEl('p', 'story-step-text', beat.text));
-      if (beat.meter === 'chain') {
-        const chain = makeEl('div', 'story-chain');
-        chain.setAttribute('aria-hidden', 'true');
-        links = STORY_LASHES.map(() => chain.appendChild(makeEl('i')));
-        step.appendChild(chain);
-      } else if (beat.meter === 'timer') {
+      if (beat.note) step.appendChild(makeEl('p', 'mech-note', beat.note));
+      if (beat.meter?.at) {
+        // One mark per hit, lit at the second it lands in the footage.
+        const row = makeEl('div', beat.meter.type === 'links' ? 'story-chain' : 'story-pips');
+        row.setAttribute('aria-hidden', 'true');
+        const marks = beat.meter.at.map(() => row.appendChild(makeEl('i')));
+        videos[i].addEventListener('timeupdate', () => {
+          marks.forEach((mark, n) => mark.classList.toggle('is-lit', videos[i].currentTime >= beat.meter.at[n]));
+        });
+        step.appendChild(row);
+      } else if (beat.meter?.type === 'timer') {
         const timer = makeEl('div', 'story-timer');
         timer.setAttribute('aria-hidden', 'true');
         timer.appendChild(makeEl('i'));
@@ -1929,10 +1926,6 @@
       if (videos[i].readyState) videos[i].currentTime = 0;
       sync();
     };
-    videos[1].addEventListener('timeupdate', () => {
-      const t = videos[1].currentTime;
-      links.forEach((link, n) => link.classList.toggle('is-lit', t >= STORY_LASHES[n]));
-    });
     toggle.addEventListener('click', () => {
       const video = videos[active];
       if (video.ended) { held = false; video.currentTime = 0; video.play().catch(() => {}); }
@@ -1969,11 +1962,12 @@
       load(0);
     }
 
-    story = {
+    const story = {
       sync,
       setScene() { videos.forEach((video, i) => { if (video.dataset.src) load(i); }); sync(); },
     };
-    return true;
+    stories.add(story);
+    return story;
   }
 
   /* Devlog rows play in a short order when they scroll in: name, footage, then each line. */
@@ -1992,32 +1986,40 @@
   }
 
   /* "How it works": the article's footage grows into the stage, and shrinks back on close. */
-  function buildStoryButton(article) {
+  let openStory = null;
+  function buildStoryButton(article, item, entry) {
     const button = makeEl('button', 'btn btn-primary story-open', 'How it works');
     button.type = 'button';
     button.setAttribute('aria-expanded', 'false');
     let panel = null;
+    let story = null;
     const plate = () => article.querySelector('.media-frame');
     const screen = () => panel.querySelector('.story-screen');
+    const fold = () => {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      openStory = null;
+    };
     const close = () => {
       withMotion('story', () => {
-        panel.hidden = true;
-        button.setAttribute('aria-expanded', 'false');
+        fold();
         article.scrollIntoView({ block: 'center', behavior: 'instant' });
-        story?.sync();
+        story.sync();
       }, [screen, plate]);
       button.focus({ preventScroll: true });
     };
     const open = () => {
       if (!panel) {
         panel = makeEl('section', 'story');
-        panel.id = 'devlog-story';
+        panel.id = `story-${entry.id}`;
         panel.setAttribute('aria-label', 'How this weapon works, step by step');
         panel.hidden = true;
         article.after(panel);
-        if (!buildStory(panel, close)) return;
+        story = buildStory(panel, item, entry, close);
       }
       withMotion('story', () => {
+        openStory?.(); // one chapter at a time
+        openStory = fold;
         panel.hidden = false;
         panel.classList.add('seen');
         button.setAttribute('aria-expanded', 'true');
@@ -3101,6 +3103,7 @@
         copy.appendChild(chip);
       }
       copy.appendChild(makeEl('p', 'mech-text', part.text));
+      if (part.note) copy.appendChild(makeEl('p', 'mech-note', part.note));
       row.appendChild(copy);
       list.appendChild(row);
     }

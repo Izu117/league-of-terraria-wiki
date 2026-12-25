@@ -100,30 +100,38 @@
                 "label": "Blood combo",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v6-poster.webp",
                     "durationSec": 6.6,
                     "fps": 60,
                     "frames": 396,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v6-poster.webp",
                     "durationSec": 6.6,
                     "fps": 60,
                     "frames": 396,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
+              },
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.3,
+                  0.75,
+                  1.35
+                ]
               }
             },
             {
@@ -139,27 +147,27 @@
                 "label": "Guillotine leap",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v6-poster.webp",
                     "durationSec": 4.4,
                     "fps": 60,
                     "frames": 264,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v6-poster.webp",
                     "durationSec": 4.4,
                     "fps": 60,
                     "frames": 264,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -178,34 +186,35 @@
                 "label": "Ride the Wolf King",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v6-poster.webp",
                     "durationSec": 6.3,
                     "fps": 60,
                     "frames": 378,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v5.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v5-poster.webp",
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v6-poster.webp",
                     "durationSec": 6.3,
                     "fps": 60,
                     "frames": 378,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v5",
+                    "tag": "v6",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
               }
             }
           ],
-          "updatedAt": "2026-12-25"
+          "updatedAt": "2026-12-25",
+          "story": "Three beats, one wolf"
         },
         {
           "id": "yorick_maiden",
@@ -255,6 +264,166 @@
                   "fancyLighting": true,
                   "tag": "v5",
                   "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "story": "One Maiden, one Mist Walker",
+          "mechanics": [
+            {
+              "id": "soul-drain",
+              "name": "Soul drain",
+              "trigger": {
+                "key": "LMB",
+                "label": "Summon her once"
+              },
+              "text": "The Maiden drains up to three foes at once. Each drain feeds you up to 30% summon damage and holds a 100 HP shield on you. Cast again to make her stronger, up to 7 slots.",
+              "note": "Shown at half speed.",
+              "clip": {
+                "id": "drain",
+                "label": "Soul drain",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yorick_maiden-mech-drain-day-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-drain-day-v5-poster.webp",
+                    "durationSec": 3.5,
+                    "fps": 60,
+                    "frames": 210,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yorick_maiden-mech-drain-night-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-drain-night-v5-poster.webp",
+                    "durationSec": 3.5,
+                    "fps": 60,
+                    "frames": 210,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "sakura-bloom",
+              "name": "Sakura Bloom",
+              "trigger": {
+                "key": "RMB",
+                "label": "Every 12s"
+              },
+              "text": "She dashes to your cursor, pulls the petals in and blooms for triple damage. Every foe in the flower burns and carries a seal your next hit breaks.",
+              "clip": {
+                "id": "bloom",
+                "label": "Sakura Bloom",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yorick_maiden-mech-bloom-day-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-bloom-day-v5-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yorick_maiden-mech-bloom-night-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-bloom-night-v5-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "mist-walker",
+              "name": "The Mist Walker",
+              "trigger": {
+                "key": "Any ally hit",
+                "label": "On a sealed foe"
+              },
+              "text": "A broken seal burns foes and opens a grave. The Mist Walker climbs out, pounces and keeps clawing at your side.",
+              "clip": {
+                "id": "walker",
+                "label": "The Mist Walker",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yorick_maiden-mech-walker-day-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-walker-day-v5-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yorick_maiden-mech-walker-night-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-walker-night-v5-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "last-blossom",
+              "name": "Last blossom",
+              "trigger": {
+                "key": "Any ally hit",
+                "label": "Break another seal"
+              },
+              "text": "The next broken seal charges the Mist Walker for 6s. Then it blows up in petals, and foes caught in it take 10% more summon damage for 5s.",
+              "clip": {
+                "id": "burst",
+                "label": "Last blossom",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yorick_maiden-mech-burst-day-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-burst-day-v5-poster.webp",
+                    "durationSec": 2.9,
+                    "fps": 60,
+                    "frames": 174,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yorick_maiden-mech-burst-night-v5.mp4",
+                    "poster": "./assets/media/yorick_maiden-mech-burst-night-v5-poster.webp",
+                    "durationSec": 2.9,
+                    "fps": 60,
+                    "frames": 174,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
                 }
               }
             }
@@ -364,6 +533,176 @@
                 }
               }
             }
+          ],
+          "story": "A soldier, then a sun",
+          "mechanics": [
+            {
+              "id": "sand-lance",
+              "name": "Three thrusts",
+              "trigger": {
+                "key": "LMB",
+                "label": "Place the soldier"
+              },
+              "text": "The soldier climbs out of the sand and thrusts three times. Each lance leaps on through up to five foes and loses 15% damage per leap.",
+              "meter": {
+                "type": "pips",
+                "at": [
+                  2.3,
+                  2.7,
+                  3.1
+                ]
+              },
+              "clip": {
+                "id": "lance",
+                "label": "Three thrusts",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-lance-day-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-lance-day-v5-poster.webp",
+                    "durationSec": 3.4,
+                    "fps": 60,
+                    "frames": 204,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-lance-night-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-lance-night-v5-poster.webp",
+                    "durationSec": 3.4,
+                    "fps": 60,
+                    "frames": 204,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "solar-ray",
+              "name": "Solar ray",
+              "trigger": {
+                "key": "Auto",
+                "label": "After the third thrust"
+              },
+              "text": "He holds a ray for 2s. It bends through up to five foes and burns them five times a second.",
+              "clip": {
+                "id": "ray",
+                "label": "Solar ray",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-ray-day-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-ray-day-v5-poster.webp",
+                    "durationSec": 2.5,
+                    "fps": 60,
+                    "frames": 150,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-ray-night-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-ray-night-v5-poster.webp",
+                    "durationSec": 2.5,
+                    "fps": 60,
+                    "frames": 150,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "sun-disc",
+              "name": "The Sun Disc",
+              "trigger": {
+                "key": "Auto",
+                "label": "After 5 landed thrusts"
+              },
+              "text": "Every landed thrust makes him 5% faster. At five, all your soldiers turn into the Sun Disc. It burns for 3s and cuts defense, damage and speed by 15%. It can rise again after 20s.",
+              "clip": {
+                "id": "disc",
+                "label": "The Sun Disc",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-disc-day-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-disc-day-v5-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-disc-night-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-disc-night-v5-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "ascended",
+              "name": "Ascended",
+              "trigger": {
+                "key": "Auto",
+                "label": "Lasts 8s"
+              },
+              "text": "While the disc rises, you grow wings: 20% more summon damage, 50% faster, and a shield that blocks one whole hit. Your soldiers rise again where they stood.",
+              "meter": {
+                "type": "timer"
+              },
+              "clip": {
+                "id": "ascend",
+                "label": "Ascended",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-ascend-day-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-ascend-day-v5-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/azir_sand_soldiers-mech-ascend-night-v5.mp4",
+                    "poster": "./assets/media/azir_sand_soldiers-mech-ascend-night-v5-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
           ]
         },
         {
@@ -470,6 +809,14 @@
                     "lighting": "Sky Arena · Brick"
                   }
                 }
+              },
+              "meter": {
+                "type": "links",
+                "at": [
+                  1.25,
+                  1.95,
+                  2.75
+                ]
               }
             },
             {
@@ -518,9 +865,23 @@
                 "key": "RMB",
                 "label": "Lasts 8s"
               },
-              "text": "+15% summon damage, defense and speed, 10% dodge, and your lashes inflict Soul Burn."
+              "text": "+15% summon damage, defense and speed, 10% dodge, and your lashes inflict Soul Burn.",
+              "meter": {
+                "type": "timer"
+              },
+              "stage": {
+                "day": {
+                  "mp4": "./assets/story/thresh-armor-day.mp4",
+                  "poster": "./assets/story/thresh-armor-day.webp"
+                },
+                "night": {
+                  "mp4": "./assets/story/thresh-armor-night.mp4",
+                  "poster": "./assets/story/thresh-armor-night.webp"
+                }
+              }
             }
-          ]
+          ],
+          "story": "One whip, one lantern"
         },
         {
           "id": "hexbolt_companion",
