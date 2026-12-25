@@ -36,187 +36,6 @@
       "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Five ranged weapons reward steady aim with charged shots and finishing strikes.",
       "items": [
         {
-          "id": "darius_wolf_axe",
-          "tag": "Axe · Melee",
-          "headline": "Darius's Wolf King Axe — Wolf King",
-          "bullets": [
-            "Cut, spin and chop while a war god's axe copies every swing at your cursor.",
-            "Bleed a foe to five stacks for Noxian Might, then leap to call the Wolf King, or ride him."
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB + RMB",
-            "label": "Wolf King"
-          },
-          "clips": [
-            {
-              "id": "wolf-king",
-              "label": "Wolf King",
-              "trigger": {
-                "key": "LMB + RMB",
-                "label": "Wolf King"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-day-v5.mp4",
-                  "poster": "./assets/media/darius_wolf_axe-wolf-king-day-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-night-v5.mp4",
-                  "poster": "./assets/media/darius_wolf_axe-wolf-king-night-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ],
-          "mechanics": [
-            {
-              "id": "blood-combo",
-              "name": "Blood combo",
-              "trigger": {
-                "key": "LMB",
-                "label": "3 beats"
-              },
-              "text": "Cut, spin, chop. A war god's axe repeats each swing at your cursor for 70% damage. Hits stack Hemorrhage; five stacks grant Noxian Might.",
-              "clip": {
-                "id": "combo",
-                "label": "Blood combo",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v6-poster.webp",
-                    "durationSec": 6.6,
-                    "fps": 60,
-                    "frames": 396,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v6-poster.webp",
-                    "durationSec": 6.6,
-                    "fps": 60,
-                    "frames": 396,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              },
-              "meter": {
-                "type": "pips",
-                "at": [
-                  0.3,
-                  0.75,
-                  1.35
-                ]
-              }
-            },
-            {
-              "id": "guillotine",
-              "name": "Guillotine leap",
-              "trigger": {
-                "key": "RMB",
-                "label": "Leap to the cursor"
-              },
-              "text": "Leap and slam. With Noxian Might the landing calls the Wolf King, who breathes a beam across the field.",
-              "clip": {
-                "id": "leap",
-                "label": "Guillotine leap",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v6-poster.webp",
-                    "durationSec": 4.4,
-                    "fps": 60,
-                    "frames": 264,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v6-poster.webp",
-                    "durationSec": 4.4,
-                    "fps": 60,
-                    "frames": 264,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "ride",
-              "name": "Ride the Wolf King",
-              "trigger": {
-                "key": "R",
-                "label": "With Noxian Might"
-              },
-              "text": "Quick mount calls the wolf for 10s. He lunges and bites with every swing, and his time only drains while nothing bleeds.",
-              "clip": {
-                "id": "ride",
-                "label": "Ride the Wolf King",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v6-poster.webp",
-                    "durationSec": 6.3,
-                    "fps": 60,
-                    "frames": 378,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v6-poster.webp",
-                    "durationSec": 6.3,
-                    "fps": 60,
-                    "frames": 378,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            }
-          ],
-          "updatedAt": "2026-12-25",
-          "story": "Three beats, one wolf"
-        },
-        {
           "id": "vayne_project_crossbow",
           "tag": "Crossbow · Ranged",
           "headline": "Vayne's PROJECT Crossbow — Seal and hunt",
@@ -552,6 +371,187 @@
               }
             }
           ]
+        },
+        {
+          "id": "darius_wolf_axe",
+          "tag": "Axe · Melee",
+          "headline": "Darius's Wolf King Axe — Wolf King",
+          "bullets": [
+            "Cut, spin and chop while a war god's axe copies every swing at your cursor.",
+            "Bleed a foe to five stacks for Noxian Might, then leap to call the Wolf King, or ride him."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Wolf King"
+          },
+          "clips": [
+            {
+              "id": "wolf-king",
+              "label": "Wolf King",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Wolf King"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-day-v5.mp4",
+                  "poster": "./assets/media/darius_wolf_axe-wolf-king-day-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-night-v5.mp4",
+                  "poster": "./assets/media/darius_wolf_axe-wolf-king-night-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "blood-combo",
+              "name": "Blood combo",
+              "trigger": {
+                "key": "LMB",
+                "label": "3 beats"
+              },
+              "text": "Cut, spin, chop. A war god's axe repeats each swing at your cursor for 70% damage. Hits stack Hemorrhage; five stacks grant Noxian Might.",
+              "clip": {
+                "id": "combo",
+                "label": "Blood combo",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v6-poster.webp",
+                    "durationSec": 6.6,
+                    "fps": 60,
+                    "frames": 396,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v6-poster.webp",
+                    "durationSec": 6.6,
+                    "fps": 60,
+                    "frames": 396,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              },
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.3,
+                  0.75,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "guillotine",
+              "name": "Guillotine leap",
+              "trigger": {
+                "key": "RMB",
+                "label": "Leap to the cursor"
+              },
+              "text": "Leap and slam. With Noxian Might the landing calls the Wolf King, who breathes a beam across the field.",
+              "clip": {
+                "id": "leap",
+                "label": "Guillotine leap",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v6-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v6-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "ride",
+              "name": "Ride the Wolf King",
+              "trigger": {
+                "key": "R",
+                "label": "With Noxian Might"
+              },
+              "text": "Quick mount calls the wolf for 10s. He lunges and bites with every swing, and his time only drains while nothing bleeds.",
+              "clip": {
+                "id": "ride",
+                "label": "Ride the Wolf King",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v6-poster.webp",
+                    "durationSec": 6.3,
+                    "fps": 60,
+                    "frames": 378,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v6-poster.webp",
+                    "durationSec": 6.3,
+                    "fps": 60,
+                    "frames": 378,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ],
+          "updatedAt": "2026-12-25",
+          "story": "Three beats, one wolf"
         },
         {
           "id": "yorick_maiden",
