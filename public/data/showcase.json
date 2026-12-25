@@ -767,59 +767,6 @@
           ]
         },
         {
-          "id": "annie_tibbers",
-          "tag": "Minion · Summon",
-          "headline": "Annie's Tibbers — Ember Roar",
-          "bullets": [
-            "Summon Tibbers to slam nearby enemies and throw fireballs at distant ones.",
-            "Cast again to spend another minion slot strengthening the same bear."
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "updatedAt": "2026-12-21",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB",
-            "label": "Ember Roar"
-          },
-          "clips": [
-            {
-              "id": "summon",
-              "label": "Ember Roar",
-              "trigger": {
-                "key": "LMB",
-                "label": "Ember Roar"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/annie_tibbers-summon-day-v3.mp4",
-                  "poster": "./assets/media/annie_tibbers-summon-day-v3-poster.webp",
-                  "durationSec": 6.0,
-                  "fps": 60,
-                  "frames": 360,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/annie_tibbers-summon-night-v3.mp4",
-                  "poster": "./assets/media/annie_tibbers-summon-night-v3-poster.webp",
-                  "durationSec": 6.0,
-                  "fps": 60,
-                  "frames": 360,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ]
-        },
-        {
           "id": "azir_sand_soldiers",
           "tag": "Sentry · Summon",
           "headline": "Azir's Sand Soldiers — Sun Disc",
@@ -1219,6 +1166,59 @@
             }
           ],
           "story": "One whip, one lantern"
+        },
+        {
+          "id": "annie_tibbers",
+          "tag": "Minion · Summon",
+          "headline": "Annie's Tibbers — Ember Roar",
+          "bullets": [
+            "Summon Tibbers to slam nearby enemies and throw fireballs at distant ones.",
+            "Cast again to spend another minion slot strengthening the same bear."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-21",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB",
+            "label": "Ember Roar"
+          },
+          "clips": [
+            {
+              "id": "summon",
+              "label": "Ember Roar",
+              "trigger": {
+                "key": "LMB",
+                "label": "Ember Roar"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/annie_tibbers-summon-day-v3.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-day-v3-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v3",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/annie_tibbers-summon-night-v3.mp4",
+                  "poster": "./assets/media/annie_tibbers-summon-night-v3-poster.webp",
+                  "durationSec": 6.0,
+                  "fps": 60,
+                  "frames": 360,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v3",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
         },
         {
           "id": "hexbolt_companion",
@@ -3149,56 +3149,6 @@
       "summary": "Galeforce sends wind seekers along a dash. Prowler’s Claw slips behind a target and leaves a mark that detonates.",
       "items": [
         {
-          "id": "galeforce",
-          "tag": "Accessory · Dash",
-          "clipScript": null,
-          "headline": "Supersonic dash with 4 homing wind seekers",
-          "bullets": [
-            "Wind's Fury fires up to two secondary Jester arrows for 35% damage on ranged shots.",
-            "Double-tap A/D or press LoL Dash to dash 19.4 tiles and launch 4 piercing seekers.",
-            "1.2s base cooldown, scaling down to a 0.75s floor with Ability Haste."
-          ],
-          "category": "Active",
-          "updatedAt": "2026-12-18",
-          "version": "v2-s2",
-          "trigger": {
-            "key": "X / A·A / D·D",
-            "label": "Cloudburst Dash"
-          },
-          "clips": [
-            {
-              "id": "cloudburst",
-              "label": "Cloudburst Dash",
-              "variants": {
-                "night": {
-                  "mp4": "./assets/media/galeforce-cloudburst-night-v3.mp4",
-                  "poster": "./assets/media/galeforce-cloudburst-night-v3-poster.webp",
-                  "durationSec": 4.0,
-                  "fps": 60,
-                  "frames": 240,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 832,
-                  "height": 468,
-                  "tag": "v3"
-                },
-                "day": {
-                  "mp4": "./assets/media/galeforce-cloudburst-day-v3.mp4",
-                  "poster": "./assets/media/galeforce-cloudburst-day-v3-poster.webp",
-                  "durationSec": 4.0,
-                  "fps": 60,
-                  "frames": 240,
-                  "fancyLighting": true,
-                  "lighting": "Glass sky",
-                  "width": 832,
-                  "height": 468,
-                  "tag": "v3"
-                }
-              }
-            }
-          ]
-        },
-        {
           "id": "prowlers_claw",
           "tag": "Active · Dash Mark",
           "clipScript": null,
@@ -3243,6 +3193,56 @@
                   "fancyLighting": true,
                   "tag": "v3",
                   "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "galeforce",
+          "tag": "Accessory · Dash",
+          "clipScript": null,
+          "headline": "Supersonic dash with 4 homing wind seekers",
+          "bullets": [
+            "Wind's Fury fires up to two secondary Jester arrows for 35% damage on ranged shots.",
+            "Double-tap A/D or press LoL Dash to dash 19.4 tiles and launch 4 piercing seekers.",
+            "1.2s base cooldown, scaling down to a 0.75s floor with Ability Haste."
+          ],
+          "category": "Active",
+          "updatedAt": "2026-12-18",
+          "version": "v2-s2",
+          "trigger": {
+            "key": "X / A·A / D·D",
+            "label": "Cloudburst Dash"
+          },
+          "clips": [
+            {
+              "id": "cloudburst",
+              "label": "Cloudburst Dash",
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/galeforce-cloudburst-night-v3.mp4",
+                  "poster": "./assets/media/galeforce-cloudburst-night-v3-poster.webp",
+                  "durationSec": 4.0,
+                  "fps": 60,
+                  "frames": 240,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 832,
+                  "height": 468,
+                  "tag": "v3"
+                },
+                "day": {
+                  "mp4": "./assets/media/galeforce-cloudburst-day-v3.mp4",
+                  "poster": "./assets/media/galeforce-cloudburst-day-v3-poster.webp",
+                  "durationSec": 4.0,
+                  "fps": 60,
+                  "frames": 240,
+                  "fancyLighting": true,
+                  "lighting": "Glass sky",
+                  "width": 832,
+                  "height": 468,
+                  "tag": "v3"
                 }
               }
             }
