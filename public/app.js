@@ -512,6 +512,18 @@
     }
   }
 
+  /* The host drops a clip from its cache after ten minutes, and the next visitor waits seconds for it.
+     Asking for two bytes makes it fetch the whole file again, so do that before anyone presses play. */
+  const WARM_MS = 9 * 60 * 1000;
+  const warmed = new Map();
+  function warmClip(src) {
+    if (!src || Date.now() - (warmed.get(src) || -WARM_MS) < WARM_MS) return;
+    warmed.set(src, Date.now());
+    fetch(src, { headers: { Range: 'bytes=0-1' }, cache: 'no-store', priority: 'low' })
+      .then((res) => (res.status === 206 ? res.arrayBuffer() : res.body?.cancel()))
+      .catch(() => {});
+  }
+
   function canAutoplay() {
     if (!motionOn()) return false;
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -1337,6 +1349,7 @@
       const suspended = state.dialogOpen && !p.inDialog;
       // Leaving the screen returns to the card; a player that has not been seen yet is still arriving.
       if (p.near) p.seen = true;
+      if (p.near && !p.started) warmClip(relPath(variant().mp4));
       if (p.started && p.seen && !p.near) {
         p.rest();
         return;
@@ -1919,6 +1932,7 @@
       video.dataset.src = next.mp4;
       video.poster = next.poster;
       video.src = next.mp4;
+      if (videos[i + 1]) warmClip(variantOf(i + 1).mp4);
     };
     const sync = () => {
       const run = onScreen && !held && !state.dialogOpen && !document.hidden;
@@ -2111,6 +2125,13 @@
     }, 120);
   }
 
+  const tileWatcher = 'IntersectionObserver' in window && new IntersectionObserver((records) => {
+    for (const { isIntersecting, target } of records) {
+      const entry = isIntersecting && state.showcaseById.get(target.dataset.itemId)?.entry;
+      if (entry) warmClip(relPath(sceneVariant(entry).mp4));
+    }
+  });
+
   function buildTile(entry) {
     const item = state.itemById.get(entry.id);
     const tile = makeEl('a', `anim-tile ${tierClass(item.tier)}`);
@@ -2129,6 +2150,7 @@
     tile.append(media, caption);
     tile.addEventListener('pointerenter', () => { if (finePointer.matches) startPreview(tile); });
     tile.addEventListener('pointerleave', stopPreview);
+    if (tileWatcher && finePointer.matches) tileWatcher.observe(tile);
     tile.addEventListener('focus', () => startPreview(tile));
     tile.addEventListener('blur', stopPreview);
     return tile;
