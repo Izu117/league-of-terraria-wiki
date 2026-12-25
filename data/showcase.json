@@ -53,27 +53,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v1.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-day-v1-poster.webp",
-                  "durationSec": 16.75,
+                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v2.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-day-v2-poster.webp",
+                  "durationSec": 17.45,
                   "fps": 60,
-                  "frames": 1005,
+                  "frames": 1047,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v2",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v1.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-night-v1-poster.webp",
-                  "durationSec": 16.75,
+                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v2.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-night-v2-poster.webp",
+                  "durationSec": 17.45,
                   "fps": 60,
-                  "frames": 1005,
+                  "frames": 1047,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v2",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -338,33 +338,33 @@
                 "key": "R",
                 "label": "Quick mount"
               },
-              "text": "It drives in from behind and she jumps on. Nothing in the mod rides faster. From the saddle she fires volleys of three seeking bolts and climbs steps seven tiles high.",
+              "text": "It drives in from behind and the suit flies on as she jumps up, just for the ride. Nothing in the mod is faster. Every 4s she can fire three lances that seek a foe and run through two more behind it.",
               "clip": {
                 "id": "bike",
                 "label": "The motorcycle",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v2.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v2-poster.webp",
+                    "durationSec": 8.05,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 483,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Open road"
                   },
                   "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v2.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v2-poster.webp",
+                    "durationSec": 8.05,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 483,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Open road"
                   }
                 }
