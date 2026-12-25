@@ -281,5 +281,11 @@
   if (seen) window.setTimeout(show, 450); else show();
   // If app.js never reports back, do not lock the page behind this screen.
   window.addEventListener('load', () => window.setTimeout(() => { if (!ready) finish(); }, 4000));
-  window.setTimeout(() => { if (!ready) finish(); }, 30000);
+  // A slow line keeps the screen for as long as files still arrive; 30 s without a new one counts as a failure.
+  let had = -1; let since = 0;
+  const watch = window.setInterval(() => {
+    if (over || ready) { window.clearInterval(watch); return; }
+    look();
+    if (loaded.size !== had) { had = loaded.size; since = 0; } else if ((since += 1) >= 30) finish();
+  }, 1000);
 })();
