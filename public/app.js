@@ -1653,11 +1653,13 @@
   function renderRoadmap() {
     window.LoTRoadmap.init(state.showcase.roadmap, {
       item: (id) => state.itemById.get(id),
-      cover: (id) => {
-        const move = MOVING_COVERS.has(id) && motionOn() && !state.reducedMotion.matches ? '-move' : '';
-        return [coverPath(id, 'bg'), coverPath(id, `fx${move}`), coverPath(id, `hero${move}`)];
+      // Still layers only: four moving cards at once cost more than they show, and the clip follows anyway.
+      cover: (id) => (COVERS[id] ? ['bg', 'fx', 'hero'].map((layer) => coverPath(id, layer)) : []),
+      clip: (id, asked) => {
+        const entry = state.showcaseById.get(id)?.entry;
+        return entry?.clips?.length && (asked || canAutoplay()) ? relPath(sceneVariant(entry).mp4) : '';
       },
-      clip: (id, asked) => (asked || canAutoplay() ? relPath(sceneVariant(state.showcaseById.get(id).entry).mp4) : ''),
+      warm: warmClip,
     });
   }
 
@@ -3456,15 +3458,19 @@
       }
       const key = ev.key.toLowerCase();
       if (key === 'd') {
-        setGlobalScene('day');
+        if (state.scene !== 'day') setGlobalScene('day');
       } else if (key === 'n') {
-        setGlobalScene('night');
+        if (state.scene !== 'night') setGlobalScene('night');
       } else if (ev.key === '/') {
         ev.preventDefault();
         if (el.dialog.open) closeItemDialog(true, false);
         if (state.activeTab !== 'wiki') window.location.hash = '#wiki';
         window.requestAnimationFrame(() => el.wikiSearch.focus());
       } else if (ev.key === ' ' && t.tagName !== 'BUTTON' && t.tagName !== 'A' && t.tagName !== 'SUMMARY') {
+        if (!state.dialogOpen && state.activeTab === 'roadmap') {
+          if (window.LoTRoadmap.toggle()) ev.preventDefault();
+          return;
+        }
         let targetPlayer = null;
         if (state.dialogOpen) {
           for (const pl of state.players) {

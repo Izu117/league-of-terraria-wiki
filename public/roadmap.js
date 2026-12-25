@@ -53,9 +53,10 @@
   };
 
   const mists = new Set();
+  const loaded = new Map();
   const loadImage = (src) => new Promise((resolve) => {
     const img = new Image();
-    img.onload = () => resolve(img);
+    img.onload = () => { loaded.set(src, img); resolve(img); };
     img.onerror = () => resolve(null);
     img.src = src;
   });
@@ -70,7 +71,9 @@
     let out;
     let glyph;
     let form;
-    let art = null;
+    const source = `./assets/road/${shape}.png`;
+    let art = (shape && loaded.get(source)) || null;
+    let small = phone.matches;
     let span = 74;
     const mist = { canvas, on: false, clear: 0, goal: 0, x: 0.5, y: aimY, tx: 0.5, ty: aimY, box: null, drift: Math.random() * 90, done: null };
 
@@ -80,7 +83,9 @@
       if (!cssW || !cssH) return false;
       const nw = Math.ceil(cssW / PX);
       const nh = Math.ceil(cssH / PX);
-      if (nw === w && nh === h) return true;
+      if (nw === w && nh === h && small === phone.matches) return true;
+      if (w) mist.box = null;
+      small = phone.matches;
       w = nw;
       h = nh;
       canvas.width = w;
@@ -160,7 +165,7 @@
             + noise[((y * 2 - by) & 127) * SIZE + ((x * 2 - bx) & 127)] * 0.38;
           const d = BAYER[(y & 3) * 4 + (x & 3)];
           let open = 0;
-          if (reach > 0.5) open = clamp((reach - Math.hypot(x - cx, y - cy)) / 16 + (n - 0.5) * 3.4, 0, 1);
+          if (reach > 0.5 && Math.abs(x - cx) < reach + 28 && Math.abs(y - cy) < reach + 28) open = clamp((reach - Math.hypot(x - cx, y - cy)) / 16 + (n - 0.5) * 3.4, 0, 1);
           if (veil) {
             // A finished card: the fog burns away and the art below stays.
             const edge = open + d * 0.3;
@@ -198,7 +203,7 @@
     };
     mist.aim = (x, y) => { mist.tx = x; mist.ty = y; };
     mist.free = () => { watcher?.unobserve(canvas); mists.delete(mist); };
-    mist.ready = shape ? loadImage(`./assets/road/${shape}.png`).then((img) => { art = img; w = 0; once(); }) : Promise.resolve();
+    if (shape && !art) loadImage(source).then((img) => { art = img; w = 0; once(); });
     canvas.mist = mist;
     mists.add(mist);
     watcher?.observe(canvas);
@@ -219,7 +224,7 @@
     if (!live()) return;
     for (const mist of mists) if (!mist.drawn && mist.canvas.isConnected) { mist.draw(now); mist.drawn = true; }
     const dt = now - last;
-    if (dt >= 38) {
+    if (still.matches || dt >= 38) {
       last = now;
       for (const mist of mists) if (mist.on) { mist.step(Math.min(dt, 120)); mist.draw(now); }
     }
@@ -227,7 +232,8 @@
   }
   function wake() { if (!raf && live()) raf = requestAnimationFrame(frame); }
   // Without motion the fog is a picture, redrawn only when something changes.
-  function once() { if (still.matches) { last = 0; wake(); } }
+  function once() { if (still.matches) wake(); }
+  still.addEventListener('change', () => { wake(); syncFilm(); });
 
   /* ---- the road ---- */
   let plan;
@@ -247,12 +253,13 @@
   const LANDMARKS = [['pillar', 0.55, 0.42], ['soldier', 0.42, 0.5], ['bull', 0.62, 0.6], ['tree', 0.9, 0.62], ['gate', 0.34, 0.5]];
   const MARKS = {};
 
+  const loadMarks = () => Promise.all(LANDMARKS.map(async ([name]) => { MARKS[name] ||= await loadImage(`./assets/home/${name}.webp`); }));
   async function paintRoad() {
     const w = head.offsetWidth;
     const h = scene.offsetHeight;
     if (!w || !h) return;
     const scale = phone.matches ? 3 : 4;
-    await Promise.all(LANDMARKS.map(async ([name]) => { MARKS[name] ||= await loadImage(`./assets/home/${name}.webp`); }));
+    if (LANDMARKS.some(([name]) => !(name in MARKS))) await loadMarks();
     paintScene(scene, w, h, scale, RED, 1, 12, { cx: 0.1, cy: 0.62, stars: true, ground: 0.1 });
     const ctx = scene.getContext('2d');
     const floor = Math.round(scene.height * 0.9) + 1;
@@ -296,9 +303,10 @@
   const REST = 82;
   const blade = { x: spotOf(0), y: 0, turn: REST };
   let flight = 0;
-  function spotOf(index) { return (index + (index ? 0.2 : 0.34)) / 6; }
+  function spotOf(index) { return (index + (index ? 0.2 : phone.matches ? 0.6 : 0.34)) / 6; }
   function placeAxe() {
     const w = head.offsetWidth;
+    if (!w) return;
     const h = scene.offsetHeight;
     axe.style.setProperty('transform', `translate(${(blade.x * w).toFixed(1)}px, ${(h * 0.9 + blade.y * h).toFixed(1)}px) rotate(${blade.turn.toFixed(1)}deg)`);
   }
@@ -332,6 +340,7 @@
     let landed = false;
     roadMist.goal = 0.34;
     const tick = (now) => {
+      if (!live()) { flight = 0; throwAxe(index, true); return; }
       const t = clamp((now - start) / time, 0, 1);
       const after = now - start - time;
       ctx.clearRect(0, 0, w, h);
@@ -372,13 +381,13 @@
         const k = clamp(after / 400, 0, 1);
         const lead = Math.min(1, k * 2.4);
         const tail = Math.max(0, (k - 0.3) / 0.7) ** 1.4;
-        const r = h * 0.8;
-        const mid = cx + dir * h * 0.1;
+        const r = Math.min(h * 0.74, w * 0.24);
+        const mid = cx + dir * r * 0.2;
         for (let a = 0; a < 200 && k < 1; a++) {
           const p = a / 200;
           if (p > lead || p < tail) continue;
           const ang = -Math.PI * 0.92 + p * Math.PI * 0.86;
-          const fat = Math.sin(Math.PI * clamp((p - tail) / (lead - tail || 1), 0, 1)) * h * 0.2 * (1 - k * 0.6);
+          const fat = Math.sin(Math.PI * clamp((p - tail) / (lead - tail || 1), 0, 1)) * r * 0.26 * (1 - k * 0.6);
           for (let q = 0; q < fat; q++) {
             ctx.fillStyle = q < fat * 0.3 ? '#fff2e6' : q < fat * 0.62 ? '#ff9a7a' : '#d2385a';
             ctx.fillRect(Math.round(mid + dir * Math.cos(ang) * (r - q)), Math.round(h * 0.92 + Math.sin(ang) * (r - q)), 2, 2);
@@ -416,6 +425,7 @@
   let asked = false;
   let inView = false;
   let covered = false;
+  let held = false;
 
   function buildBar(all) {
     const done = all.filter((entry) => entry.state === 'done').length;
@@ -430,7 +440,7 @@
     order.forEach((entry, i) => {
       const cell = el('i', `is-${entry.state}`);
       cell.style.setProperty('--i', i);
-      if (entry.state === 'now') cell.style.setProperty('--part', `${(entry.at / plan.steps.length) * 100}%`);
+      if (entry.state === 'now') cell.style.setProperty('--part', `${Math.max(18, (entry.at / plan.steps.length) * 100)}%`);
       bar.appendChild(cell);
     });
     box.append(label, bar);
@@ -450,6 +460,7 @@
     plan.steps.forEach((step, i) => {
       const li = el('li', i < entry.at ? 'is-done' : i === entry.at ? 'is-now' : '');
       li.append(el('i'), el('span', '', step.name));
+      if (i < entry.at) li.append(el('b', 'sr-only', '(done)'));
       if (i === entry.at) li.setAttribute('aria-current', 'step');
       list.appendChild(li);
     });
@@ -480,7 +491,7 @@
         const canvas = el('canvas');
         stage.appendChild(canvas);
         slat.mist = createMist(canvas, { color: entry.color, mark: false, veil: true, aimY: 0.45 });
-        slat.mist.done = () => { slat.mist.free(); slat.mist = null; canvas.remove(); };
+        slat.mist.done = () => { saveSeen([...new Set([...readSeen(), entry.id])]); slat.mist.free(); slat.mist = null; canvas.remove(); };
       }
     } else {
       const canvas = el('canvas');
@@ -495,11 +506,14 @@
     button.setAttribute('aria-expanded', 'false');
     button.append(el('span', 'slat-tag', name));
     const badge = entry.state === 'now' ? plan.steps[entry.at].name : entry.note;
-    if (badge) button.append(el('span', 'slat-badge', badge));
+    if (badge || done) button.append(el('span', 'slat-badge', badge || 'Finished'));
+    // A phase with one card has nothing to expand.
+    button.hidden = plan.phases[phase].state === 'hidden';
     const info = el('div', 'slat-info');
     info.id = `road-${phase}-${slats.length}`;
     button.setAttribute('aria-controls', info.id);
-    info.append(el('p', 'slat-state', done ? 'Finished' : entry.state === 'now' ? 'In progress' : entry.note || entry.label || 'Not started'), el('h3', '', name), el('p', 'slat-line', entry.line));
+    if (!button.hidden) info.append(el('p', 'slat-state', done ? 'Finished' : entry.state === 'now' ? 'In progress' : entry.note || entry.label || 'Not started'));
+    info.append(el('h3', '', name), el('p', 'slat-line', entry.line));
     if (entry.state === 'now') info.append(buildSteps(entry), el('p', 'road-now', `Right now: ${plan.steps[entry.at].now.toLowerCase()}.`));
     if (done) {
       const link = el('a', 'btn btn-primary', 'See how it works');
@@ -508,10 +522,11 @@
     }
     li.append(stage, button, info);
     slats.push(slat);
-    button.addEventListener('click', () => { if (opened === slat) { asked = true; syncFilm(); } else open(slat, true); });
+    button.addEventListener('click', () => { if (opened === slat) toggleFilm(); else open(slat, true); });
     li.addEventListener('pointerenter', () => {
       if (!fine.matches) return;
       clearTimeout(hoverTimer);
+      if (done) kit.warm(kit.clip(entry.id));
       hoverTimer = setTimeout(() => open(slat), 90);
     });
     li.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); if (slat.mist && !done) slat.mist.aim(0.5, slat.home); });
@@ -557,9 +572,19 @@
     clearTimeout(filmTimer);
     const slat = opened;
     if (slat?.entry.state !== 'done') return;
-    if (!live() || !inView || covered || (still.matches && !asked)) { slat.video?.pause(); return; }
+    // Away from the page the decoder is let go; off screen the clip only waits.
+    if (!live() || covered) { stopFilm(slat); return; }
+    if (!inView || held || (still.matches && !asked)) { slat.video?.pause(); return; }
     if (slat.video) slat.video.play().catch(() => {});
     else filmTimer = setTimeout(() => startFilm(slat), Math.max(120, filmDue - performance.now()));
+  }
+  function toggleFilm() {
+    if (opened?.entry.state !== 'done') return false;
+    held = Boolean(opened.video && !opened.video.paused);
+    asked = true;
+    filmDue = 0;
+    syncFilm();
+    return true;
   }
   function open(slat, byHand = false) {
     if (opened === slat || !slats.includes(slat)) return;
@@ -567,8 +592,10 @@
     stopFilm(from);
     opened = slat;
     asked = byHand;
+    held = false;
+    if (slat.entry.state === 'done') kit.warm(kit.clip(slat.entry.id, byHand));
     inView = !filmWatch;
-    filmDue = performance.now() + (from || byHand ? 520 : 1900);
+    filmDue = performance.now() + (from || byHand ? 520 : 1300);
     if (from && filmWatch) filmWatch.unobserve(from.li);
     if (filmWatch) filmWatch.observe(slat.li);
     for (const other of slats) {
@@ -618,6 +645,7 @@
       const part = (v, from, size) => clamp((v - from) / size, 0, 1);
       mist.box = [part(a.left, b.left, b.width), part(a.right, b.left, b.width), part(a.top, b.top, b.height), part(a.bottom, b.top, b.height)];
     }
+    once();
   }
 
   function show(index) {
@@ -677,6 +705,7 @@
       old.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-120 * dir}px 0` }], { duration: 150, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }).onfinish = () => old.remove();
       const racks = [...armory.children];
       (dir > 0 ? racks : racks.reverse()).forEach((rack, i) => slide(rack, 160, 130 + i * 50, 540));
+      for (const box of [titleBox, barBox]) for (const move of box.getAnimations()) move.cancel();
       slide(titleBox, 48, 0, 460);
       slide(barBox, 48, 60, 460);
     }
@@ -684,7 +713,8 @@
     open(start);
     // Finished cards burn out of the fog the first time a visitor meets them, in step with the bar.
     slats.filter((slat) => slat.mist && slat.entry.state === 'done').forEach((slat, i) => setTimeout(() => { if (slat.mist) { slat.mist.goal = 1; once(); } }, 260 + i * 170));
-    saveSeen([...new Set([...seen, ...all.filter((entry) => entry.state === 'done').map((entry) => entry.id)])]);
+    // Paint before the tab transition takes its picture of the page.
+    if (live()) { paintRoad(); for (const mist of mists) { mist.draw(performance.now()); mist.drawn = true; } }
     wake();
   }
 
@@ -705,12 +735,17 @@
       kit = tools;
       document.getElementById('road-date').textContent = plan.updated;
       buildRoad();
+      const ahead = () => { loadMarks(); for (const entry of entriesOf(plan.phases[0])) if (entry.shape) loadImage(`./assets/road/${entry.shape}.png`); };
+      if ('requestIdleCallback' in window) requestIdleCallback(ahead, { timeout: 3000 }); else setTimeout(ahead, 1500);
     },
     open(number) {
       if (!plan) return;
       const wanted = Number(number) - 1;
       show(plan.phases[wanted] ? wanted : Math.max(0, phase));
+      // Coming back by the bare tab link keeps the open phase, so the address says which one.
+      if (wanted !== phase && phase > 0) history.replaceState(history.state, '', `#roadmap/${phase + 1}`);
     },
+    toggle: () => live() && toggleFilm(),
     rest(on) { covered = on; if (on) letGo(); syncFilm(); },
   };
 })();
