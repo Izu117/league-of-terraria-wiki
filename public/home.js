@@ -282,6 +282,9 @@
   });
 
   window.LoTWorld = {
+    BAYER,
+    rgb,
+    paintScene,
     itemBackdrop(canvas, color, id) {
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;

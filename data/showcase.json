@@ -2578,52 +2578,309 @@
     ]
   },
   "roadmap": {
-    "emblem": "darius_wolf_axe",
-    "intro": "Tier 10 champions are being rebuilt from scratch, one at a time. An entry moves up when it is ready.",
-    "groups": [
+    "updated": "Updated Dec 25",
+    "intro": "What is finished, what is on the bench, and what is still a shape in the fog.",
+    "steps": [
       {
-        "name": "Rebuilt",
-        "state": "done",
-        "entries": [
-          {
-            "id": "darius_wolf_axe"
-          },
-          {
-            "id": "yorick_maiden"
-          },
-          {
-            "id": "azir_sand_soldiers"
-          },
-          {
-            "id": "thresh_death_sentence"
-          }
-        ]
+        "name": "Idea",
+        "now": "Working out how it plays"
       },
       {
-        "name": "In the workshop",
+        "name": "Art",
+        "now": "Drawing it"
+      },
+      {
+        "name": "In game",
+        "now": "Wiring it into the mod"
+      },
+      {
+        "name": "Approved",
+        "now": "Playing it until it feels right"
+      },
+      {
+        "name": "Filmed",
+        "now": "Recording it at 60 fps"
+      }
+    ],
+    "phases": [
+      {
+        "name": "Tier 10 arsenal",
         "state": "now",
-        "entries": [
+        "unit": "weapons rebuilt",
+        "line": "Three weapons for every class at the top of the game, each rebuilt around one champion.",
+        "groups": [
           {
-            "name": "PROJECT: Vayne",
-            "note": "A wrist crossbow that brings its own suit of light"
+            "name": "Melee",
+            "entries": [
+              {
+                "id": "darius_wolf_axe",
+                "state": "done",
+                "color": "#c8324e",
+                "focus": 0.68,
+                "line": "A war god swings with you. Five bleeds call the Wolf King.",
+                "film": 0.47
+              },
+              {
+                "name": "Yi",
+                "state": "next",
+                "shape": "yi",
+                "color": "#e0a24a",
+                "line": "The blade is in the mod today. A full rework comes last, because melee is already well armed."
+              },
+              {
+                "name": "Sundered Sky",
+                "state": "next",
+                "shape": "sundered",
+                "color": "#6fb4e8",
+                "line": "In the mod today, waiting for the same full rework."
+              }
+            ]
+          },
+          {
+            "name": "Ranged",
+            "entries": [
+              {
+                "name": "Vayne",
+                "state": "now",
+                "at": 3,
+                "shape": "vayne",
+                "color": "#8a63e8",
+                "line": "A crossbow worn on the wrist that brings its own suit of light."
+              },
+              {
+                "name": "Jinx",
+                "state": "next",
+                "shape": "jinx",
+                "color": "#e85fa0",
+                "line": "Two guns. Neither of them is quiet."
+              },
+              {
+                "name": "Caitlyn",
+                "state": "next",
+                "shape": "caitlyn",
+                "color": "#6d8fe0",
+                "line": "One shot, from very far away."
+              }
+            ]
+          },
+          {
+            "name": "Magic",
+            "entries": [
+              {
+                "name": "Aurelion Sol",
+                "state": "next",
+                "shape": "asol",
+                "color": "#5f7df0",
+                "line": "A crown with stars that never leave it.",
+                "note": "Up next"
+              },
+              {
+                "name": "Swain",
+                "state": "next",
+                "shape": "swain",
+                "color": "#d0405a",
+                "line": "The ravens arrive before he does."
+              },
+              {
+                "name": "Ryze",
+                "state": "next",
+                "shape": "ryze",
+                "color": "#4f9be8",
+                "line": "A scroll that was better left closed."
+              }
+            ]
+          },
+          {
+            "name": "Summon",
+            "entries": [
+              {
+                "id": "yorick_maiden",
+                "state": "done",
+                "color": "#e08ac0",
+                "focus": 0.63,
+                "line": "A maiden who drains souls and blooms into a cherry tree.",
+                "film": 0.4
+              },
+              {
+                "id": "azir_sand_soldiers",
+                "state": "done",
+                "color": "#3fb59a",
+                "focus": 0.71,
+                "line": "Sand soldiers hold the line under a burning sun disc.",
+                "film": 0.46
+              },
+              {
+                "id": "thresh_death_sentence",
+                "state": "done",
+                "color": "#e8762c",
+                "focus": 0.69,
+                "line": "Chain a foe, bank twenty souls, then wear them.",
+                "film": 0.48
+              }
+            ]
           }
         ]
       },
       {
-        "name": "Up next",
+        "name": "The climb",
         "state": "next",
-        "entries": [
+        "unit": "weapons rebuilt",
+        "line": "Champion weapons for the tiers below, so every class has something to grow into.",
+        "groups": [
           {
-            "id": "yi_project_blade",
-            "note": "Full rework"
+            "name": "Melee",
+            "entries": [
+              {
+                "name": "Xin Zhao",
+                "state": "next",
+                "shape": "xinzhao",
+                "color": "#e0b04a",
+                "line": "Three thrusts, and the third one lifts."
+              },
+              {
+                "name": "Draven",
+                "state": "next",
+                "shape": "draven",
+                "color": "#d8662e",
+                "line": "Catch the axe and it hits harder."
+              },
+              {
+                "name": "Sivir",
+                "state": "next",
+                "shape": "sivir",
+                "color": "#8fc04a",
+                "line": "It always comes back."
+              }
+            ]
           },
           {
-            "id": "sundered_sky",
-            "note": "Full rework"
+            "name": "Ranged",
+            "entries": [
+              {
+                "name": "Tristana",
+                "state": "next",
+                "shape": "tristana",
+                "color": "#5fb0d8",
+                "line": "A cannon bigger than its owner. It grows into Jinx."
+              },
+              {
+                "name": "Rumble",
+                "state": "next",
+                "shape": "rumble",
+                "color": "#e8862c",
+                "line": "Runs hot. Too hot is the plan."
+              }
+            ]
           },
           {
-            "name": "Aurelion Sol",
-            "note": "A crown for mages, new to the mod"
+            "name": "Magic",
+            "entries": [
+              {
+                "name": "Jayce",
+                "state": "next",
+                "shape": "jayce",
+                "color": "#d8b45a",
+                "line": "A hammer, until it is a cannon."
+              },
+              {
+                "name": "Twisted Fate",
+                "state": "next",
+                "shape": "fate",
+                "color": "#6a9ae8",
+                "line": "Pick a card."
+              },
+              {
+                "name": "Viktor",
+                "state": "next",
+                "shape": "viktor",
+                "color": "#a08ad8",
+                "line": "The third arm does the work."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Gear",
+        "state": "next",
+        "unit": "sets finished",
+        "line": "Something to wear once the weapons are in place.",
+        "groups": [
+          {
+            "entries": [
+              {
+                "name": "Tier 10 accessories",
+                "state": "next",
+                "shape": "accessory",
+                "color": "#a070e0",
+                "line": "The last tier has weapons and one pair of boots. Accessories come next.",
+                "wide": true
+              },
+              {
+                "name": "The first armor sets",
+                "state": "next",
+                "shape": "armor",
+                "color": "#e8702c",
+                "line": "The mod has no armor yet. Each class gets one set.",
+                "wide": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "The first boss",
+        "state": "hidden",
+        "line": "Tier 10 needs something worth pointing it at.",
+        "groups": [
+          {
+            "entries": [
+              {
+                "name": "Something is awake",
+                "state": "next",
+                "shape": "eyes",
+                "color": "#58c0a0",
+                "line": "One fight after the Moon Lord. You will meet it when it can hit back.",
+                "wide": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "The first region",
+        "state": "hidden",
+        "line": "A place of its own, with everything that lives there.",
+        "groups": [
+          {
+            "entries": [
+              {
+                "name": "Somewhere new to walk into",
+                "state": "next",
+                "shape": "region",
+                "color": "#6aa8b8",
+                "line": "Land, creatures, materials and a boss, all in one release.",
+                "wide": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Beyond",
+        "state": "hidden",
+        "line": "One place at a time, each finished before the next begins.",
+        "groups": [
+          {
+            "entries": [
+              {
+                "name": "Too far to see",
+                "state": "next",
+                "color": "#8a86a8",
+                "line": "No promises about what is out here.",
+                "wide": true
+              }
+            ]
           }
         ]
       }

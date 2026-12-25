@@ -499,14 +499,14 @@
       withMotion('close', applyRoute, [dialogSlot, listSlot]);
       return;
     }
-    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : raw === '#home' ? 'home' : 'devlog';
+    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : raw === '#home' ? 'home' : raw.startsWith('#roadmap') ? 'roadmap' : 'devlog';
     if (tab === state.activeTab) applyRoute();
     else {
       if (tab === 'home' || state.activeTab === 'home') {
         withMotion(tab === 'home' ? 'exit' : 'enter', applyRoute);
         return;
       }
-      const order = ['devlog', 'animations', 'wiki'];
+      const order = ['devlog', 'animations', 'wiki', 'roadmap'];
       document.documentElement.dataset.vtDir = order.indexOf(tab) < order.indexOf(state.activeTab) ? 'back' : 'forward';
       withMotion('tab', applyRoute);
     }
@@ -640,6 +640,7 @@
 
   function setDialogOpen(open) {
     state.dialogOpen = open;
+    if (open) window.LoTRoadmap.rest();
     syncAllPlayers();
   }
 
@@ -1650,40 +1651,14 @@
   }
 
   function renderRoadmap() {
-    const plan = state.showcase.roadmap;
-    const box = document.getElementById('roadmap');
-    const face = plan && state.itemById.get(plan.emblem);
-    box.hidden = !plan;
-    if (!plan) return;
-    document.getElementById('roadmap-intro').textContent = plan.intro;
-    if (face) {
-      const sprite = makeSprite(face, 200, 1, 8);
-      document.getElementById('roadmap-emblem').replaceChildren(sprite);
-      paintItemBackdrop(document.getElementById('roadmap-backdrop'), face, sprite.matches('img') ? sprite : sprite.querySelector('img'));
-    }
-    const groups = plan.groups.map((group) => {
-      const section = makeEl('section', `road-group is-${group.state}`);
-      section.appendChild(makeEl('h3', '', group.name));
-      const list = makeEl('ul', 'road-list');
-      for (const entry of group.entries) {
-        const item = state.itemById.get(entry.id);
-        if (entry.id && !item) continue;
-        const row = makeEl('li', item ? tierClass(item.tier) : 'is-unseen');
-        const face = item ? makeSlot(item, 'md') : makeEl('span', 'slot slot-md road-unknown', '?');
-        if (!item) face.setAttribute('aria-hidden', 'true');
-        const text = makeEl('span', 'road-text');
-        const name = makeEl(item ? 'a' : 'span', 'road-name', item ? item.text[0] : entry.name);
-        if (item) name.href = `./#item/${item.id}`;
-        text.appendChild(name);
-        const note = entry.note || (item && classLabel(item));
-        if (note) text.appendChild(makeEl('span', 'road-note', note));
-        row.append(face, text);
-        list.appendChild(row);
-      }
-      section.appendChild(list);
-      return section;
+    window.LoTRoadmap.init(state.showcase.roadmap, {
+      item: (id) => state.itemById.get(id),
+      cover: (id) => {
+        const move = MOVING_COVERS.has(id) && motionOn() && !state.reducedMotion.matches ? '-move' : '';
+        return [coverPath(id, 'bg'), coverPath(id, `fx${move}`), coverPath(id, `hero${move}`)];
+      },
+      clip: (id) => (canAutoplay() ? relPath(sceneVariant(state.showcaseById.get(id).entry).mp4) : ''),
     });
-    document.getElementById('roadmap-groups').replaceChildren(...groups);
   }
 
   function normalizeName(text) {
@@ -3417,6 +3392,14 @@
       return;
     }
 
+    if (raw === '#roadmap' || raw.startsWith('#roadmap/')) {
+      const arriving = state.activeTab !== 'roadmap';
+      setTab('roadmap');
+      window.LoTRoadmap.open(raw.slice('#roadmap/'.length));
+      if (arriving) window.scrollTo(0, 0);
+      return;
+    }
+
     if (raw === '#home') {
       setTab('home');
       window.scrollTo(0, 0);
@@ -3424,9 +3407,9 @@
     }
 
     setTab('devlog');
-    if (raw.startsWith('#release/') || raw === '#roadmap') {
+    if (raw.startsWith('#release/')) {
       const sliceId = decodeURIComponent(raw.slice('#release/'.length));
-      const sec = document.getElementById(raw === '#roadmap' ? 'roadmap' : `slice-${sliceId}`);
+      const sec = document.getElementById(`slice-${sliceId}`);
       if (sec) {
         // Off-screen sections have an estimated height until drawn, so aim again as they settle.
         let tries = 0;
