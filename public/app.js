@@ -26,6 +26,7 @@
     moonlord_relic: 'Moon Lord Relic',
     drop: 'Boss Drop',
     soon: 'Not in the mod yet',
+    tbd: 'Coming later',
     legacy: 'Legacy',
   };
 
@@ -2148,6 +2149,7 @@
       img.loading = 'lazy';
       add('Crafted at', humanizeStation(item.station), img);
     }
+    if (item.method === 'tbd') add('How to get it', METHOD_LABELS.tbd, '');
     return facts;
   }
 

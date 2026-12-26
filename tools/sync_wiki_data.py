@@ -14,6 +14,7 @@ import struct
 import sys
 
 ANVIL = "prismatic_anvil"
+UNANNOUNCED = {"yi_project_blade"}
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 WIN_DRIVE_PATH_RE = re.compile(
     r"(?<![A-Za-z0-9])[A-Za-z]:[/\\]+(?:Users|Windows|Program Files|[A-Za-z0-9._-]+[/\\]+)",
@@ -208,6 +209,12 @@ def build_catalog(mod_root: Path) -> tuple[dict, list[tuple[str, bytes]], int]:
             raise ValueError(f"Asymmetric upgradesInto for item '{key}'")
         if not rows.keys() >= row["parts"].keys():
             raise ValueError(f"Unresolved component link for item '{key}'")
+
+    # The Owner has not decided how these are obtained; publish no recipe until they do.
+    for key in UNANNOUNCED & set(rows):
+        for part in rows[key]["parts"]:
+            rows[part]["upgrades"].remove(key)
+        rows[key].update(method="tbd", parts={}, mats=[], station="")
 
     anvil_text = ["Prismatic Anvil", "Dropped by Moon Lord. Use to choose one relic below.", ""]
     entry = en_loc.get("PrismaticAnvilItem")

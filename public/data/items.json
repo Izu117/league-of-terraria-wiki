@@ -999,22 +999,11 @@
         "knockback": 5.5,
         "archetype": "melee_swing"
       },
-      "method": "craft",
+      "method": "tbd",
       "gold": null,
-      "parts": {
-        "infinity_edge": 1
-      },
-      "mats": [
-        {
-          "item": "InfluxWaver",
-          "count": 1
-        },
-        {
-          "item": "LunarBar",
-          "count": 10
-        }
-      ],
-      "station": "LunarCraftingStation",
+      "parts": {},
+      "mats": [],
+      "station": "",
       "upgrades": [],
       "size": [
         64,
@@ -5291,9 +5280,7 @@
         }
       ],
       "station": "LunarCraftingStation",
-      "upgrades": [
-        "yi_project_blade"
-      ],
+      "upgrades": [],
       "size": [
         96,
         96
