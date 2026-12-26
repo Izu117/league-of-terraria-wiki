@@ -888,7 +888,7 @@
     rylais_crystal_scepter: '#8ad3f5',
     lost_chapter: '#73ccd6',
     amplifying_tome: '#eea56e',
-    yi_project_blade: '#fca561',
+    yi_project_blade: '#f2a24a',
     sundered_sky: '#7cc9f8',
     infinity_edge: '#e7be6d',
     ultra_hydra: '#fa8a58',
@@ -913,7 +913,7 @@
 
   /* What stands in for a clip until someone asks to play it. */
   /* The rebuilt champions have a cast that moves, exported as animated images. */
-  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow']);
+  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow', 'yi_project_blade']);
 
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');

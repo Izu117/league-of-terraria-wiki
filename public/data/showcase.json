@@ -6,14 +6,14 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapons in action at 60 fps and explore all 177 items, their recipes and the Prismatic Anvil.",
     "specimens": [
+      "yi_project_blade",
+      "vayne_project_crossbow",
       "darius_wolf_axe",
       "yorick_maiden",
       "azir_sand_soldiers",
       "thresh_death_sentence",
       "annie_tibbers",
-      "hexbolt_companion",
-      "rapid_firecannon",
-      "kraken_slayer"
+      "hexbolt_companion"
     ],
     "caption": "From the latest release"
   },
@@ -35,6 +35,305 @@
       "status": "ready",
       "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Five ranged weapons reward steady aim with charged shots and finishing strikes.",
       "items": [
+        {
+          "id": "yi_project_blade",
+          "tag": "Sword · Melee",
+          "headline": "Inkshadow Yi — Alpha Blade",
+          "bullets": [
+            "Three cuts, a twin cut with his ink shadow, then Alpha Strike.",
+            "Every hit leaves a mark that grows. Twelve cuts later, the ground opens under all of them."
+          ],
+          "clips": [
+            {
+              "id": "ink",
+              "label": "Ink Bagua and Highlander",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Ink and gold"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/yi_project_blade-ink-day-v1.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-day-v1-poster.webp",
+                  "durationSec": 10.95,
+                  "fps": 60,
+                  "frames": 657,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v1",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/yi_project_blade-ink-night-v1.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-night-v1-poster.webp",
+                  "durationSec": 10.95,
+                  "fps": 60,
+                  "frames": 657,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v1",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Ink and gold"
+          },
+          "updatedAt": "2026-12-26",
+          "story": "Cut, mark, open the bagua",
+          "mechanics": [
+            {
+              "id": "combo",
+              "name": "The ink combo",
+              "trigger": {
+                "key": "LMB",
+                "label": "4 beats"
+              },
+              "text": "Two cuts, then a full ring that throws a wave of ink. The fourth beat is a twin cut: an ink shadow strikes with him for half damage.",
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.45,
+                  1.8,
+                  2.95,
+                  4.75
+                ]
+              },
+              "clip": {
+                "id": "combo",
+                "label": "The ink combo",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-combo-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-combo-day-v1-poster.webp",
+                    "durationSec": 5.5,
+                    "fps": 60,
+                    "frames": 330,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-combo-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-combo-night-v1-poster.webp",
+                    "durationSec": 5.5,
+                    "fps": 60,
+                    "frames": 330,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "alpha",
+              "name": "Alpha Strike",
+              "trigger": {
+                "key": "LMB",
+                "label": "After the twin cut"
+              },
+              "text": "Yi vanishes and cuts four times, then steps out and puts the sword away. The screen holds its breath, and all four strokes burst at once.",
+              "clip": {
+                "id": "alpha",
+                "label": "Alpha Strike",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-alpha-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-alpha-day-v1-poster.webp",
+                    "durationSec": 3.0,
+                    "fps": 60,
+                    "frames": 180,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-alpha-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-alpha-night-v1-poster.webp",
+                    "durationSec": 3.0,
+                    "fps": 60,
+                    "frames": 180,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "marks",
+              "name": "Ink marks",
+              "trigger": {
+                "key": "Auto",
+                "label": "On every hit"
+              },
+              "text": "A hit leaves a mark for 6s. It poisons, and grows after 2s and again after 4s. Cut one marked foe and the others take 20%, 35% or 50% of it. Each mark, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage.",
+              "clip": {
+                "id": "marks",
+                "label": "Ink marks",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v1-poster.webp",
+                    "durationSec": 7.3,
+                    "fps": 60,
+                    "frames": 438,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v1-poster.webp",
+                    "durationSec": 7.3,
+                    "fps": 60,
+                    "frames": 438,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "bagua",
+              "name": "Ink Bagua",
+              "trigger": {
+                "key": "Auto",
+                "label": "12 cuts on marked foes"
+              },
+              "text": "A bagua opens under every marked foe within 40 tiles. Half a second later each one fires a pillar of ink for 1s, and leaves the mark fully grown. Ready again after 5s.",
+              "clip": {
+                "id": "bagua",
+                "label": "Ink Bagua",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-bagua-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-bagua-day-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-bagua-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-bagua-night-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "meditate",
+              "name": "Meditate",
+              "trigger": {
+                "key": "RMB",
+                "label": "20s cooldown"
+              },
+              "text": "Yi sits in the ink for 1s. He heals 30% of his life and takes 75% less damage. Jump to leave early.",
+              "clip": {
+                "id": "meditate",
+                "label": "Meditate",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-meditate-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-meditate-day-v1-poster.webp",
+                    "durationSec": 3.2,
+                    "fps": 60,
+                    "frames": 192,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-meditate-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-meditate-night-v1-poster.webp",
+                    "durationSec": 3.2,
+                    "fps": 60,
+                    "frames": 192,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "highlander",
+              "name": "Highlander",
+              "trigger": {
+                "key": "Auto",
+                "label": "After Meditate"
+              },
+              "text": "For 10s the ink burns gold: 30% attack speed, 50% damage, 50% move speed, and every cut reaches further.",
+              "clip": {
+                "id": "highlander",
+                "label": "Highlander",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-highlander-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-highlander-day-v1-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-highlander-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-highlander-night-v1-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ]
+        },
         {
           "id": "vayne_project_crossbow",
           "tag": "Crossbow · Ranged",
@@ -1594,7 +1893,7 @@
       ],
       "title": "V2-S6B · Summons & Ranged Weapons",
       "tag": "v2-s6b",
-      "date": "2026-12-25"
+      "date": "2026-12-26"
     },
     {
       "id": "v2-s6a",
@@ -2046,96 +2345,8 @@
       "code": "V2-S5",
       "title": "Late-game Melee",
       "status": "ready",
-      "summary": "Seven late-game melee weapons (T8–T10) get new swing trails and combo finishers, and PROJECT: Yi adds a layered armor set that appears on you while you hold the blade.",
+      "summary": "Seven late-game melee weapons (T8–T10) get new swing trails and combo finishers.",
       "items": [
-        {
-          "id": "yi_project_blade",
-          "tag": "Cyber Katana · Melee",
-          "headline": "PROJECT: Yi — Alpha Strike & Highlander Overdrive",
-          "bullets": [
-            "While held, the full PROJECT: Yi cyber-armor appears on your character: visor helm, torso, legs and a flowing plasma scarf.",
-            "Left-click chains a three-beat plasma katana combo that ends in a Double Strike. Right-click vanishes into a multi-target Alpha Strike zig-zag, then starts 5 seconds of Highlander Overdrive with wider slashes and real-damage Judgment Cuts.",
-            "Replaces the old Deathblade, which stays in the game as a Legacy item so existing saves keep working."
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "updatedAt": "2026-12-21",
-          "version": "v2-s5",
-          "trigger": {
-            "key": "RMB → LMB",
-            "label": "Alpha Strike & Overdrive"
-          },
-          "clips": [
-            {
-              "id": "overdrive",
-              "label": "Alpha Strike + Overdrive",
-              "trigger": {
-                "key": "RMB → LMB",
-                "label": "Highlander Overdrive"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-day-v3.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-day-v3-poster.webp",
-                  "durationSec": 4.583,
-                  "fps": 60,
-                  "frames": 275,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/yi_project_blade-overdrive-night-v3.mp4",
-                  "poster": "./assets/media/yi_project_blade-overdrive-night-v3-poster.webp",
-                  "durationSec": 4.583,
-                  "fps": 60,
-                  "frames": 275,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            },
-            {
-              "id": "lmb",
-              "label": "LMB 3-Beat + Double Strike",
-              "trigger": {
-                "key": "LMB Hold",
-                "label": "Wuju Combo"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-day-v3.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-day-v3-poster.webp",
-                  "durationSec": 4.0,
-                  "fps": 60,
-                  "frames": 240,
-                  "width": 1216,
-                  "height": 684,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/yi_project_blade-lmb-night-v3.mp4",
-                  "poster": "./assets/media/yi_project_blade-lmb-night-v3-poster.webp",
-                  "durationSec": 4.0,
-                  "fps": 60,
-                  "frames": 240,
-                  "width": 1216,
-                  "height": 684,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ]
-        },
         {
           "id": "sundered_sky",
           "tag": "Lightshield Lance · Melee",
@@ -3318,13 +3529,13 @@
                 "film": 0.47
               },
               {
-                "name": "Yi",
-                "state": "next",
-                "shape": "yi",
-                "color": "#e0a24a",
-                "line": "The blade is in the mod today. A full rework comes last, because melee is already well armed.",
-                "far": 5,
-                "label": "Rework planned"
+                "id": "yi_project_blade",
+                "name": "Inkshadow Yi",
+                "state": "done",
+                "color": "#e8892c",
+                "focus": 0.7,
+                "line": "Ink on the blade, a bagua under every foe he marked.",
+                "film": 0.47
               },
               {
                 "name": "Sundered Sky",
@@ -3332,7 +3543,7 @@
                 "shape": "sundered",
                 "color": "#6fb4e8",
                 "line": "In the mod today, waiting for the same full rework.",
-                "far": 6,
+                "far": 5,
                 "label": "Rework planned"
               }
             ]

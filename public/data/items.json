@@ -984,14 +984,12 @@
       "tierId": "T10_MoonLord",
       "rarity": "Red",
       "text": [
-        "PROJECT: Yi — Alpha Blade",
-        "[c/FFD166:Perfection]\nCritical strikes deal 25% more damage.",
-        "[c/FFD166:Perfection]\nIncreases Critical Strike Damage by +25%."
+        "Inkshadow Yi — Alpha Blade",
+        "LMB — Three cuts, a twin cut, then Alpha Strike.\nCut three sends an ink wave.\nHits leave ink marks (6s) that poison, grow twice\nand pass damage on. Each mark, up to 5: 15% crit\nchance, 15% attack speed, 5% melee damage.\n12 hits on marked foes — Ink Bagua: a beam under\neach one (5s cooldown).\nRMB — Meditate 1s: heal 30%, take 75% less damage.\nThen Highlander 10s: 30% attack speed, 50% damage,\n50% move speed, more reach (20s cooldown).",
+        ""
       ],
       "stats": {},
-      "passive": [
-        "infinity_crit"
-      ],
+      "passive": [],
       "active": null,
       "score": 1050.0,
       "weapon": {
@@ -1019,8 +1017,8 @@
       "station": "LunarCraftingStation",
       "upgrades": [],
       "size": [
-        96,
-        96
+        64,
+        64
       ],
       "sprite": "assets/items/yi_project_blade.png"
     },

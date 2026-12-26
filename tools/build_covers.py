@@ -145,6 +145,42 @@ def rider():
     return [im.crop((0, i * h, im.width, i * h + h)).resize((im.width * 2, h * 2), 0) for i in range(8)]
 
 
+def ink(name, rows, cell, size, angle=0):
+    """One painted ink shape in black with a thin gold edge, on the cover's pixel grid."""
+    im = Image.open(MOD + name + '.png').convert('RGBA')
+    w, h = im.width // 2, im.height // rows
+    a = im.crop((0, cell * h, w, cell * h + h)).getchannel('A').rotate(angle, Image.BICUBIC)
+    body = np.array(a.resize((size, round(size * h / w)), Image.BOX)) > 102
+    edge = body.copy()
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        edge |= np.roll(np.roll(body, dy, 0), dx, 1)
+    out = np.zeros((*body.shape, 4), np.uint8)
+    out[edge] = (255, 186, 84, 255)
+    out[body] = (20, 14, 16, 255)
+    return Image.fromarray(out)
+
+
+def bagua(turn=0):
+    """Yi's Ink Bagua seen from the front: the brush ring, the yin-yang and the eight trigrams."""
+    out = Image.new('RGBA', (170, 170))
+    disc = Image.new('RGBA', out.size)
+    ImageDraw.Draw(disc).ellipse((41, 41, 129, 129), fill=(250, 226, 184, 255))
+    out.alpha_composite(disc)
+    seal = ink('vfx_yi_ink_marks', 3, 2, 170, turn)
+    out.alpha_composite(seal, ((170 - seal.width) // 2, (170 - seal.height) // 2))
+    return out
+
+
+def blade():
+    im = trim(Image.open(os.path.join(sys.argv[1], 'Assets', 'Textures', 'Items', 'yi_project_blade.png')).convert('RGBA'), 60)
+    return outline(im.resize((im.width * 2, im.height * 2), 0))
+
+
+def yi(back, front):
+    put(back, bagua(), 226, 82)
+    put(front, blade(), 226, 86)
+
+
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
     'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
@@ -155,6 +191,7 @@ MOVES = {
         'hero': (1300, lambda: [(reel('vfx_thresh_bull', 4, range(4)), 228, 84, False)])},
     'azir_sand_soldiers': {'hero': (900, lambda: [(reel('vfx_azir_soldier', 24, range(6)), 168, FLOOR + 2, True),
                                                   (reel('vfx_azir_soldier', 24, range(6), flip=True), 284, FLOOR + 2, True)])},
+    'yi_project_blade': {'fx': (6480, lambda: [([bagua(-i * 10) for i in range(36)], 226, 82, False)])},
     'vayne_project_crossbow': {'hero': (560, lambda: [(rider(), 208, FLOOR + 3, True)])},
 }
 
@@ -227,7 +264,7 @@ CARDS = {
     'rylais_crystal_scepter': ('#6ac0e8', 'round', fx('vfx_forge_rune_circle', tint='#6ac0e8', height=144, dim=.6)),
     'lost_chapter': ('#4fb8c4', 'round', fx('vfx_forge_rune_circle', tint='#4fb8c4', height=144, dim=.6)),
     'amplifying_tome': ('#e08a4a', 'dune', fx('vfx_forge_rune_circle', tint='#e08a4a', height=144, dim=.6)),
-    'yi_project_blade': ('#f08a3a', 'jagged', fx('vfx_ie_crit_wave', 4, 1, 1, height=150, x=236)),
+    'yi_project_blade': ('#e8892c', 'jagged', yi),
     'sundered_sky': ('#5ab4ec', 'round', fx('vfx_sundered_lance', 2, 2, 0, height=100)),
     'infinity_edge': ('#d8a848', 'dune', fx('vfx_ie_crit_wave', 4, 1, 2, height=156, x=238)),
     'ultra_hydra': ('#ee6a30', 'jagged', fx('vfx_aatrox_slam_fissure', 2, 2, 1, height=140, y=90)),
