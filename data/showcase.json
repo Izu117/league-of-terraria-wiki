@@ -53,27 +53,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v2.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-day-v2-poster.webp",
+                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v3.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-day-v3-poster.webp",
                   "durationSec": 17.45,
                   "fps": 60,
                   "frames": 1047,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v2.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-night-v2-poster.webp",
+                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v3.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-night-v3-poster.webp",
                   "durationSec": 17.45,
                   "fps": 60,
                   "frames": 1047,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -344,27 +344,27 @@
                 "label": "The motorcycle",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v2.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v2-poster.webp",
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v3.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v3-poster.webp",
                     "durationSec": 8.05,
                     "fps": 60,
                     "frames": 483,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v2",
+                    "tag": "v3",
                     "lighting": "Open road"
                   },
                   "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v2.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v2-poster.webp",
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v3.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v3-poster.webp",
                     "durationSec": 8.05,
                     "fps": 60,
                     "frames": 483,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v2",
+                    "tag": "v3",
                     "lighting": "Open road"
                   }
                 }
