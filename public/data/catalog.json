@@ -1099,7 +1099,7 @@
       "rarity": "Red",
       "text": [
         "Inkshadow Yi — Alpha Blade",
-        "LMB — Three cuts, a twin cut, then Alpha Strike.\nCut three sends an ink wave.\nHits leave ink marks (6s) that poison, grow twice\nand pass damage on. Each mark, up to 5: 15% crit\nchance, 15% attack speed, 5% melee damage.\n12 hits on marked foes — Ink Bagua: a beam under\neach one (5s cooldown).\nRMB — Meditate 1s: heal 30%, take 75% less damage.\nThen Highlander 10s: 30% attack speed, 50% damage,\n50% move speed, more reach (20s cooldown).",
+        "LMB — Three cuts, a twin cut, then Alpha Strike.\nCut three sends an ink wave.\nHits leave ink marks (6s) that pass damage on and\ngrow at 2s and 4s: 1, 2, 3 stacks, poison 20, 50,\n100% of sword damage a second. Each stack, up to\n5: 15% crit chance, 15% attack speed, 5% melee\ndamage.\n12 hits on marked foes — Ink Bagua: a beam under\neach one (5s cooldown).\nRMB — Meditate 1s: heal 30%, take 75% less damage.\nThen Highlander 10s: 30% attack speed, 50% damage,\n50% move speed, more reach (20s cooldown).",
         ""
       ],
       "stats": {},

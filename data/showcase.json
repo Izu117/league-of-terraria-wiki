@@ -183,33 +183,33 @@
                 "key": "Auto",
                 "label": "On every hit"
               },
-              "text": "A hit leaves a mark for 6s. It poisons, and grows after 2s and again after 4s. Cut one marked foe and the others take 20%, 35% or 50% of it. Each mark, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage.",
+              "text": "A hit leaves a mark for 6s. It grows after 2s and again after 4s, counting as 1, 2, then 3 stacks. Its poison grows too: 20%, 50%, then 100% of sword damage a second. Each stack, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage. Cut one marked foe and the others take 20%, 35% or 50% of it.",
               "clip": {
                 "id": "marks",
                 "label": "Ink marks",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v1-poster.webp",
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v2.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v2-poster.webp",
                     "durationSec": 7.3,
                     "fps": 60,
                     "frames": 438,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v1-poster.webp",
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v2.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v2-poster.webp",
                     "durationSec": 7.3,
                     "fps": 60,
                     "frames": 438,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
