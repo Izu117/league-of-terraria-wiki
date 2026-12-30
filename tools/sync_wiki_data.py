@@ -57,6 +57,12 @@ def parse_legal_line(path: Path) -> str:
     return DEFAULT_LEGAL
 
 
+def plain_dashes(text: str) -> str:
+    """The site does not print long dashes; game strings are reworded on the way in."""
+    text = re.sub(r"(?m)^((?:LMB|RMB)(?: Hold)?) — ", r"\1: ", text)
+    return text.replace(" — ", ", ")
+
+
 def parse_localization_en(mod_root: Path) -> dict[str, list[str]]:
     path = mod_root / "Localization/en-US_Mods.LeagueOfItemsReborn.hjson"
     raw = path.read_text(encoding="utf-8-sig")
@@ -83,7 +89,7 @@ def parse_localization_en(mod_root: Path) -> dict[str, list[str]]:
             if lines and "hold shift" in lines[-1].lower():
                 lines = lines[:-1]
             tip = "\n".join(lines).strip()
-        result[key] = [fields.get("DisplayName", key), tip, detail]
+        result[key] = [fields.get("DisplayName", key).replace(" — ", ": "), plain_dashes(tip), plain_dashes(detail)]
     return result
 
 

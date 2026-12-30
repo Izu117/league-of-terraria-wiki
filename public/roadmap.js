@@ -500,7 +500,7 @@
         color: entry.color, shape: entry.shape, mark: entry.shape === 'eyes' ? false : entry.state === 'now' || entry.note ? 'shape' : true, far: entry.far || 0, aimY: home, big: Boolean(entry.wide), eyes: entry.shape === 'eyes',
       });
     }
-    const name = item && !entry.name ? item.text[0].split(' — ')[0] : entry.name;
+    const name = item && !entry.name ? item.text[0].split(': ')[0] : entry.name;
     const button = el('button', 'slat-open');
     button.type = 'button';
     button.setAttribute('aria-expanded', 'false');

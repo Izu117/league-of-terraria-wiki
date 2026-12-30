@@ -313,7 +313,7 @@
   }
 
   function formatNumber(n) {
-    if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return 'n/a';
     return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
 
@@ -1731,20 +1731,20 @@
     return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
   }
 
-  // "Detonation Orb — Solar-Void Supernova" -> "Solar-Void Supernova" once the item name is already in the header.
+  // "Detonation Orb: Solar-Void Supernova" -> "Solar-Void Supernova" once the item name is already in the header.
   /* A card has room for a short attack name; longer notes stay in the text and the item is named instead. */
   function coverTitle(entry, item) {
     const subtitle = subtitleFor(entry, item);
-    return subtitle && subtitle.length <= 24 ? subtitle : item.text[0].split(' — ').pop();
+    return subtitle && subtitle.length <= 24 ? subtitle : item.text[0].split(': ').pop();
   }
 
   function subtitleFor(entry, item) {
     const headline = entry.headline || '';
-    const idx = headline.indexOf(' — ');
+    const idx = headline.indexOf(': ');
     if (idx > 0) {
       const left = normalizeName(headline.slice(0, idx));
       const name = normalizeName(item.text[0]);
-      if (left && (name.includes(left) || left.includes(name))) return headline.slice(idx + 3);
+      if (left && (name.includes(left) || left.includes(name))) return headline.slice(idx + 2);
     }
     return headline;
   }

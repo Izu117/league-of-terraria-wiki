@@ -984,8 +984,8 @@
       "tierId": "T10_MoonLord",
       "rarity": "Red",
       "text": [
-        "Inkshadow Yi — Alpha Blade",
-        "LMB — Three cuts, a twin cut, then Alpha Strike.\nCut three sends an ink wave.\nHits leave ink marks (6s) that pass damage on and\ngrow at 2s and 4s: 1, 2, 3 stacks, poison 20, 50,\n100% of sword damage a second. Each stack, up to\n5: 15% crit chance, 15% attack speed, 5% melee\ndamage.\n12 hits on marked foes — Ink Bagua: a beam under\neach one (5s cooldown).\nRMB — Meditate 1s: heal 30%, take 75% less damage.\nThen Highlander 10s: 30% attack speed, 50% damage,\n50% move speed, more reach (20s cooldown).",
+        "Inkshadow Yi: Alpha Blade",
+        "LMB: Three cuts, a twin cut, then Alpha Strike.\nCut three sends an ink wave.\nHits leave ink marks (6s) that pass damage on and\ngrow at 2s and 4s: 1, 2, 3 stacks, poison 20, 50,\n100% of sword damage a second. Each stack, up to\n5: 15% crit chance, 15% attack speed, 5% melee\ndamage.\n12 hits on marked foes, Ink Bagua: a beam under\neach one (5s cooldown).\nRMB: Meditate 1s: heal 30%, take 75% less damage.\nThen Highlander 10s: 30% attack speed, 50% damage,\n50% move speed, more reach (20s cooldown).",
         ""
       ],
       "stats": {},
@@ -1019,7 +1019,7 @@
       "rarity": "Red",
       "text": [
         "Thresh's Death Sentence",
-        "LMB — Death Sentence: 3 lashes chain a foe to you\nfor 12s. Chained: minion hits heal you and you\ntake 10% less damage. Lashes bank souls (max 20).\nRMB — Soul Armor (20 souls, chained): 20 souls\nstrike the chained foe, then burst: all take 10%\nmore damage for 6s. Soul armor 8s: +15% summon\ndamage, defense and speed, 10% dodge, lashes\ninflict Soul Burn.",
+        "LMB: Death Sentence: 3 lashes chain a foe to you\nfor 12s. Chained: minion hits heal you and you\ntake 10% less damage. Lashes bank souls (max 20).\nRMB: Soul Armor (20 souls, chained): 20 souls\nstrike the chained foe, then burst: all take 10%\nmore damage for 6s. Soul armor 8s: +15% summon\ndamage, defense and speed, 10% dodge, lashes\ninflict Soul Burn.",
         ""
       ],
       "stats": {},

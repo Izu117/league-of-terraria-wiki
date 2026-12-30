@@ -38,7 +38,7 @@
         {
           "id": "yi_project_blade",
           "tag": "Sword · Melee",
-          "headline": "Inkshadow Yi — Alpha Blade",
+          "headline": "Inkshadow Yi: Alpha Blade",
           "bullets": [
             "Three cuts, a twin cut with his ink shadow, then Alpha Strike.",
             "Every hit leaves a mark that grows. Twelve cuts later, the ground opens under all of them."
@@ -87,7 +87,7 @@
             "label": "Ink and gold"
           },
           "updatedAt": "2026-12-26",
-          "story": "Cut, mark, open the bagua",
+          "story": "Mark them and open the bagua",
           "mechanics": [
             {
               "id": "combo",
@@ -337,7 +337,7 @@
         {
           "id": "vayne_project_crossbow",
           "tag": "Crossbow · Ranged",
-          "headline": "Vayne's PROJECT Crossbow — Seal and hunt",
+          "headline": "Vayne's PROJECT Crossbow: Seal and hunt",
           "bullets": [
             "Three shots seal a foe and call a suit of light, piece by piece.",
             "Roll, shatter the seal into glass, then ride out on her motorcycle."
@@ -386,7 +386,7 @@
             "label": "Seal and roll"
           },
           "updatedAt": "2026-12-26",
-          "story": "Seal, suit up, ride",
+          "story": "Seal a foe, then suit up",
           "mechanics": [
             {
               "id": "seal",
@@ -674,7 +674,7 @@
         {
           "id": "darius_wolf_axe",
           "tag": "Axe · Melee",
-          "headline": "Darius's Wolf King Axe — Wolf King",
+          "headline": "Darius's Wolf King Axe: Wolf King",
           "bullets": [
             "Cut, spin and chop while a war god's axe copies every swing at your cursor.",
             "Bleed a foe to five stacks for Noxian Might, then leap to call the Wolf King, or ride him."
@@ -850,12 +850,12 @@
             }
           ],
           "updatedAt": "2026-12-25",
-          "story": "Three beats, one wolf"
+          "story": "Bleed them and call the wolf"
         },
         {
           "id": "yorick_maiden",
           "tag": "Minion · Summon",
-          "headline": "Yorick's Maiden — Sakura Maiden",
+          "headline": "Yorick's Maiden: Sakura Maiden",
           "bullets": [
             "The Maiden drains souls while Mourning Mist marks enemies and raises the Mist Walker.",
             "The Mist Walker claws, empowers and finally self-destructs into a giant sakura blossom."
@@ -904,7 +904,7 @@
               }
             }
           ],
-          "story": "One Maiden, one Mist Walker",
+          "story": "The Maiden and her Mist Walker",
           "mechanics": [
             {
               "id": "soul-drain",
@@ -1068,7 +1068,7 @@
         {
           "id": "azir_sand_soldiers",
           "tag": "Sentry · Summon",
-          "headline": "Azir's Sand Soldiers — Sun Disc",
+          "headline": "Azir's Sand Soldiers: Sun Disc",
           "bullets": [
             "The Sand Soldier throws ricocheting sand lances, then burns enemies with a solar ray.",
             "At full attack speed the soldier gives itself to the Sun Disc, which pours sun fire and grants you Ascended."
@@ -1117,7 +1117,7 @@
               }
             }
           ],
-          "story": "A soldier, then a sun",
+          "story": "The soldier becomes a sun",
           "mechanics": [
             {
               "id": "sand-lance",
@@ -1305,7 +1305,7 @@
             }
           ],
           "tag": "Whip · Summon",
-          "headline": "Thresh's Death Sentence — Soul Chain & High Noon",
+          "headline": "Thresh's Death Sentence: Soul Chain & High Noon",
           "bullets": [
             "Three lashes chain a foe to you while each lash banks souls.",
             "With 20 souls, right-click to loose them on the chained foe and take up Soul Armor."
@@ -1464,12 +1464,12 @@
               }
             }
           ],
-          "story": "One whip, one lantern"
+          "story": "Chain them and take their souls"
         },
         {
           "id": "annie_tibbers",
           "tag": "Minion · Summon",
-          "headline": "Annie's Tibbers — Ember Roar",
+          "headline": "Annie's Tibbers: Ember Roar",
           "bullets": [
             "Summon Tibbers to slam nearby enemies and throw fireballs at distant ones.",
             "Cast again to spend another minion slot strengthening the same bear."
@@ -1522,7 +1522,7 @@
         {
           "id": "hexbolt_companion",
           "tag": "Minion · Summon",
-          "headline": "Hexbolt Companion — Runaan Bolts",
+          "headline": "Hexbolt Companion: Runaan Bolts",
           "bullets": [
             "Summon a flying drone that fires every half second.",
             "Against a group, two extra bolts can strike nearby enemies."
@@ -1575,7 +1575,7 @@
         {
           "id": "reality_fracture",
           "tag": "Sentry · Summon",
-          "headline": "Reality Fracture — Void Swarm",
+          "headline": "Reality Fracture: Void Swarm",
           "bullets": [
             "Open a rift that sends Voidspawn after nearby enemies.",
             "Right-click to call reinforcements at the cursor while the swarm has room."
@@ -1628,7 +1628,7 @@
         {
           "id": "zzrot_portal",
           "tag": "Sentry · Summon",
-          "headline": "Zz'Rot Portal — Void Gate",
+          "headline": "Zz'Rot Portal: Void Gate",
           "bullets": [
             "Place a gate on a floor or platform to summon a steady stream of Voidspawn.",
             "Right-click to send more into the fight, up to the swarm limit."
@@ -1681,7 +1681,7 @@
         {
           "id": "rapid_firecannon",
           "tag": "Ranged · Energized Railgun",
-          "headline": "Rapid Firecannon — Energized Railgun",
+          "headline": "Rapid Firecannon: Energized Railgun",
           "bullets": [
             "Hold left-click to fire down the line.",
             "When the cannon recharges, the next shot travels faster and hits harder."
@@ -1734,7 +1734,7 @@
         {
           "id": "kraken_slayer",
           "tag": "Ranged · Trident Strike",
-          "headline": "Kraken Slayer — Trident Strike",
+          "headline": "Kraken Slayer: Trident Strike",
           "bullets": [
             "Land three hits to bring down the trident.",
             "The third hit deals extra damage based on the target's maximum life."
@@ -1787,7 +1787,7 @@
         {
           "id": "terminus",
           "tag": "Ranged · Eclipse",
-          "headline": "Terminus — Eclipse",
+          "headline": "Terminus: Eclipse",
           "bullets": [
             "Alternate light and dark shots to build three stacks of each.",
             "Right-click at full stacks to fire a pair of converging shots."
@@ -1840,7 +1840,7 @@
         {
           "id": "reapers_toll",
           "tag": "Ranged · Soul Siphon",
-          "headline": "Reaper's Toll — Soul Siphon",
+          "headline": "Reaper's Toll: Soul Siphon",
           "bullets": [
             "Keep firing to build attack speed. Every third hit releases a soul siphon.",
             "Reap deals extra damage based on the enemy's current and missing life."
@@ -1905,7 +1905,7 @@
         {
           "id": "detonation_orb",
           "tag": "Stacking · Magic",
-          "headline": "Detonation Orb — Stack and Detonate",
+          "headline": "Detonation Orb: Stack and Detonate",
           "bullets": [
             "Left-click casts rapid arcane orbs. Each hit adds a stack to the target, shown as a ring around it.",
             "Right-click detonates all stored stacks at once, dealing area damage around each stacked target."
@@ -1992,7 +1992,7 @@
         {
           "id": "everfrost",
           "tag": "Glacial Prism · Magic",
-          "headline": "Everfrost — Glacial Fan & Shatter Cone",
+          "headline": "Everfrost: Glacial Fan & Shatter Cone",
           "bullets": [
             "Left-click launches a volley of frost prisms that shatter across targets in layered ice spikes and frost bursts.",
             "Right-click unleashes Glaciate, a sweeping glacial breath cone that freezes and marks every target in the firing lane."
@@ -2079,7 +2079,7 @@
         {
           "id": "ludens_echo",
           "tag": "Arcane Lightning · Magic",
-          "headline": "Luden's Echo — 3-Layer Storm Discharge",
+          "headline": "Luden's Echo: 3-Layer Storm Discharge",
           "bullets": [
             "Star bolts split into three lightning layers that chain between nearby enemies.",
             "Every bounce deals full Magic damage to the next target in range."
@@ -2132,7 +2132,7 @@
         {
           "id": "malignance",
           "tag": "Hatefog · Magic",
-          "headline": "Malignance — Crimson Hatefog & Cursed Skull",
+          "headline": "Malignance: Crimson Hatefog & Cursed Skull",
           "bullets": [
             "Impacts ignite ground-hugging crimson Hatefog pools, complete with grasping hands and a glowing golden-eyed cursed skull sigil.",
             "The fog sits low on the ground so the fight stays readable."
@@ -2185,7 +2185,7 @@
         {
           "id": "rylais_crystal_scepter",
           "tag": "Frost Control · Magic",
-          "headline": "Rylai's Crystal Scepter — Tri-Shard Snowburst",
+          "headline": "Rylai's Crystal Scepter: Tri-Shard Snowburst",
           "bullets": [
             "Fires crystal lances that shatter into snowflakes and three crystal streaks on impact."
           ],
@@ -2237,7 +2237,7 @@
         {
           "id": "lost_chapter",
           "tag": "Early Tome · Magic",
-          "headline": "Lost Chapter — Glyph-Page Arcane Bolts",
+          "headline": "Lost Chapter: Glyph-Page Arcane Bolts",
           "bullets": [
             "Channels rune-page bolts that create an impact ring on hit. Low mana cost suits early game."
           ],
@@ -2289,7 +2289,7 @@
         {
           "id": "amplifying_tome",
           "tag": "Starter Tome · Magic",
-          "headline": "Amplifying Tome — Emerald Sigil Spark",
+          "headline": "Amplifying Tome: Emerald Sigil Spark",
           "bullets": [
             "A tier 0 starter magic tome. Bolts leave a sigil trail and spark on impact."
           ],
@@ -2350,7 +2350,7 @@
         {
           "id": "sundered_sky",
           "tag": "Lightshield Lance · Melee",
-          "headline": "Sundered Sky — Lightshield Strike & DNA Laser",
+          "headline": "Sundered Sky: Lightshield Strike & DNA Laser",
           "bullets": [
             "A straight lunging lance thrust leaves five afterimages, then erupts into a hexagonal barrier burst and a screen-piercing DNA-helix healing beam.",
             "Smooth, stepped trail ribbons follow every strike."
@@ -2403,7 +2403,7 @@
         {
           "id": "infinity_edge",
           "tag": "Runic Greatsword · Melee",
-          "headline": "Infinity Edge — Three-Plane Runic Cleave",
+          "headline": "Infinity Edge: Three-Plane Runic Cleave",
           "bullets": [
             "A golden-emerald runic greatsword that alternates between three swing planes: overhead, uppercut and horizontal cleave.",
             "Each swing fires a different rune beam: a vertical rune pillar, twin helix ribbons, and a six-rune starburst finisher."
@@ -2456,7 +2456,7 @@
         {
           "id": "ultra_hydra",
           "tag": "Volcanic Greataxe · Melee",
-          "headline": "Ultra Hydra — Volcanic Flame Pillars & Smoke",
+          "headline": "Ultra Hydra: Volcanic Flame Pillars & Smoke",
           "bullets": [
             "A continuous melee channel that blends Ravenous cleaves with Titanic shockwaves, erupting into volcanic flame pillars and thick smoke."
           ],
@@ -2508,7 +2508,7 @@
         {
           "id": "blade_of_the_ruined_king",
           "tag": "Shadow Isles · Melee",
-          "headline": "Blade of The Ruined King — Ruined Mist & Crown Mark",
+          "headline": "Blade of The Ruined King: Ruined Mist & Crown Mark",
           "bullets": [
             "Sweeping teal Shadow Isles sickle trails mix with drifting mist, and floating Ruined Crown curse marks appear on enemies you hit."
           ],
@@ -2560,7 +2560,7 @@
         {
           "id": "ravenous_hydra",
           "tag": "Crimson Cleave · Melee",
-          "headline": "Ravenous Hydra — 300° Crimson Crescent",
+          "headline": "Ravenous Hydra: 300° Crimson Crescent",
           "bullets": [
             "A wide 300-degree crimson crescent smear leaves lingering embers and a radial lifesteal cleave across grouped enemies."
           ],
@@ -2612,7 +2612,7 @@
         {
           "id": "titanic_hydra",
           "tag": "Earthshaker · Melee",
-          "headline": "Titanic Hydra — Serrated Ground Shockwave",
+          "headline": "Titanic Hydra: Serrated Ground Shockwave",
           "bullets": [
             "A heavy, serrated shockwave tears forward along the ground, throwing up rocky debris on impact."
           ],
@@ -2664,7 +2664,7 @@
         {
           "id": "divine_sunderer",
           "tag": "Halberd · Melee",
-          "headline": "Divine Sunderer — Three-Strike Combo",
+          "headline": "Divine Sunderer: Three-Strike Combo",
           "bullets": [
             "Hold left-click to chain three halberd strikes. Aim through a group to cleave several enemies at once.",
             "The final slam sends a golden spire up from the ground, scattering blue and gold shards."
@@ -2724,7 +2724,7 @@
           "id": "aatrox_darkin_blade",
           "tag": "Transformation · Melee",
           "clipScript": "data/clips/aatrox_darkin_blade.example.json",
-          "headline": "The Darkin Blade — World Ender PA3",
+          "headline": "The Darkin Blade: World Ender PA3",
           "bullets": [
             "Transforming into World Ender adds a porcelain-white Iconoclast helm, torso armor, a 16-frame halo and 24-frame articulated upper and lower wings.",
             "An attack or dash cancels the 36-tick transformation cleanly.",
@@ -2814,7 +2814,7 @@
           "id": "jhin_whisper",
           "tag": "Ranged · Four shots",
           "clipScript": null,
-          "headline": "Whisper — Curtain Call V2",
+          "headline": "Whisper: Curtain Call V2",
           "bullets": [
             "A kneeling sniper pose holds for 14 ticks after the fourth shot.",
             "A seamless smoke ribbon trails each shot as left-click attacks progress from 1 to 4.",
@@ -2902,7 +2902,7 @@
           "id": "yasuo_steel_tempest",
           "tag": "Wind · Dash",
           "clipScript": null,
-          "headline": "Steel Tempest — Choreography V2",
+          "headline": "Steel Tempest: Choreography V2",
           "bullets": [
             "Wind slashes chain from Wind Rise into Wind Cleave, Spiral Thrust and Spin across three passes.",
             "The Q3 tornado travels 45 tiles through walls. EQ and EQ3 spins stay locked to the horizontal axis.",
