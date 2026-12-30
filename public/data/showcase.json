@@ -4,7 +4,7 @@
   "stamp": "V2-S6B",
   "hero": {
     "title": "V2 Combat Overhaul Devlog",
-    "summary": "Watch weapons in action at 60 fps and explore all 177 items, their recipes and the Prismatic Anvil.",
+    "summary": "Watch weapon clips at 60 fps, or look up all 177 items, their recipes and the Prismatic Anvil.",
     "specimens": [
       "yi_project_blade",
       "vayne_project_crossbow",
@@ -33,7 +33,7 @@
       "id": "v2-s6b",
       "code": "V2-S6B",
       "status": "ready",
-      "summary": "Call in a blazing bear, command a line of sand soldiers or tear open a portal. Five ranged weapons reward steady aim with charged shots and finishing strikes.",
+      "summary": "Summon Tibbers or sand soldiers, or open a portal for Voidspawn. There are also five ranged weapons with charged shots and finishers that reward good aim.",
       "items": [
         {
           "id": "yi_project_blade",
@@ -41,7 +41,7 @@
           "headline": "Inkshadow Yi: Alpha Blade",
           "bullets": [
             "Three cuts, a twin cut with his ink shadow, then Alpha Strike.",
-            "Every hit leaves a mark that grows. Twelve cuts later, the ground opens under all of them."
+            "Hits leave marks that grow over time. After twelve cuts on marked enemies, a bagua opens under each one."
           ],
           "clips": [
             {
@@ -144,7 +144,7 @@
                 "key": "LMB",
                 "label": "After the twin cut"
               },
-              "text": "Yi vanishes and cuts four times, then steps out and puts the sword away. The screen holds its breath, and all four strokes burst at once.",
+              "text": "Yi vanishes, cuts four times and puts his sword away. A moment later all four hits go off together.",
               "clip": {
                 "id": "alpha",
                 "label": "Alpha Strike",
@@ -300,7 +300,7 @@
                 "key": "Auto",
                 "label": "After Meditate"
               },
-              "text": "For 10s the ink burns gold: 30% attack speed, 50% damage, 50% move speed, and every cut reaches further.",
+              "text": "The ink turns gold for 10s. You get 30% attack speed, 50% damage, 50% move speed and longer reach.",
               "clip": {
                 "id": "highlander",
                 "label": "Highlander",
@@ -339,8 +339,8 @@
           "tag": "Crossbow · Ranged",
           "headline": "Vayne's PROJECT Crossbow: Seal and hunt",
           "bullets": [
-            "Three shots seal a foe and call a suit of light, piece by piece.",
-            "Roll, shatter the seal into glass, then ride out on her motorcycle."
+            "Three shots seal an enemy and put the armor on you one piece at a time.",
+            "Roll and land the third hit to shatter the seal into glass. Then you can ride her motorcycle."
           ],
           "clips": [
             {
@@ -442,7 +442,7 @@
                 "key": "Auto",
                 "label": "On a seal"
               },
-              "text": "Locking a foe calls the suit, piece by piece. The frame on your screen is its timer: 12s of faster shots, faster feet and higher jumps. It leaves early if nothing is marked for 3s.",
+              "text": "Sealing an enemy puts the armor on one piece at a time. The frame on your screen shows how much of its 12s is left. You shoot faster, run faster and jump higher. It comes off early if nothing is marked for 3s.",
               "clip": {
                 "id": "armor",
                 "label": "PROJECT armor",
@@ -481,7 +481,7 @@
                 "key": "LMB",
                 "label": "In armor"
               },
-              "text": "A lock opens with one second of triple-speed lances, then 5s of extra damage while you face your prey. In armor, every third hit also fires three more lances.",
+              "text": "Sealing an enemy gives you one second of triple-speed lances, then 5s of extra damage while you face it. In armor, every third hit fires three more lances.",
               "clip": {
                 "id": "hunt",
                 "label": "The hunt",
@@ -637,7 +637,7 @@
                 "key": "R",
                 "label": "Quick mount"
               },
-              "text": "It drives in from behind and the suit flies on for show; its power still takes a seal. Nothing in the mod is faster. Every 4s she can fire three lances that seek a foe and pierce two more behind it for half damage.",
+              "text": "It drives in from behind and the armor flies onto you, but that's only the look. You still need a seal for the armor's bonuses. It's the fastest mount in the mod. Every 4s she can fire three lances that seek a foe and pierce two more behind it for half damage.",
               "clip": {
                 "id": "bike",
                 "label": "The motorcycle",
@@ -676,8 +676,8 @@
           "tag": "Axe · Melee",
           "headline": "Darius's Wolf King Axe: Wolf King",
           "bullets": [
-            "Cut, spin and chop while a war god's axe copies every swing at your cursor.",
-            "Bleed a foe to five stacks for Noxian Might, then leap to call the Wolf King, or ride him."
+            "A war god's axe copies your cuts, spins and chops at the cursor.",
+            "Five bleed stacks give you Noxian Might. Then you can leap to summon the Wolf King, or ride him."
           ],
           "wide": true,
           "category": "Weapon",
@@ -858,7 +858,7 @@
           "headline": "Yorick's Maiden: Sakura Maiden",
           "bullets": [
             "The Maiden drains souls while Mourning Mist marks enemies and raises the Mist Walker.",
-            "The Mist Walker claws, empowers and finally self-destructs into a giant sakura blossom."
+            "The Mist Walker claws enemies. Once it's empowered, it ends by blowing up into a giant sakura blossom."
           ],
           "trigger": {
             "key": "LMB + RMB",
@@ -913,7 +913,7 @@
                 "key": "LMB",
                 "label": "Summon her once"
               },
-              "text": "The Maiden drains up to three foes at once. Each drain feeds you up to 30% summon damage and holds a 100 HP shield on you. Cast again to make her stronger, up to 7 slots.",
+              "text": "The Maiden drains up to three foes at once. Each drain gives you up to 30% summon damage and keeps a 100 HP shield on you. Cast again to make her stronger, up to 7 slots.",
               "note": "Shown at half speed.",
               "clip": {
                 "id": "drain",
@@ -953,7 +953,7 @@
                 "key": "RMB",
                 "label": "Every 12s"
               },
-              "text": "She dashes to your cursor, pulls the petals in and blooms for triple damage. Every foe in the flower burns and carries a seal your next hit breaks.",
+              "text": "She dashes to your cursor, draws the petals in and blooms for triple damage. Enemies inside burn and get a seal that your next hit breaks.",
               "clip": {
                 "id": "bloom",
                 "label": "Sakura Bloom",
@@ -992,7 +992,7 @@
                 "key": "Any ally hit",
                 "label": "On a sealed foe"
               },
-              "text": "A broken seal burns foes and opens a grave. The Mist Walker climbs out, pounces and keeps clawing at your side.",
+              "text": "Breaking a seal burns the enemy and opens a grave. The Mist Walker climbs out, pounces and keeps fighting next to you.",
               "clip": {
                 "id": "walker",
                 "label": "The Mist Walker",
@@ -1071,7 +1071,7 @@
           "headline": "Azir's Sand Soldiers: Sun Disc",
           "bullets": [
             "The Sand Soldier throws ricocheting sand lances, then burns enemies with a solar ray.",
-            "At full attack speed the soldier gives itself to the Sun Disc, which pours sun fire and grants you Ascended."
+            "At full attack speed, the soldier is used up to raise the Sun Disc. The disc fires sun fire and gives you Ascended."
           ],
           "wide": true,
           "category": "Weapon",
@@ -1900,7 +1900,7 @@
       "code": "V2-S6A",
       "title": "Magic Weapons",
       "status": "ready",
-      "summary": "Seven magic weapons get new spell effects: stacking orbs that detonate, glacial prisms, storm lightning and creeping cursed fog, each with its own impact visuals.",
+      "summary": "Seven magic weapons have new spell and hit effects, like orbs that stack and explode, ice prisms, lightning and cursed fog.",
       "items": [
         {
           "id": "detonation_orb",
@@ -1994,8 +1994,8 @@
           "tag": "Glacial Prism · Magic",
           "headline": "Everfrost: Glacial Fan & Shatter Cone",
           "bullets": [
-            "Left-click launches a volley of frost prisms that shatter across targets in layered ice spikes and frost bursts.",
-            "Right-click unleashes Glaciate, a sweeping glacial breath cone that freezes and marks every target in the firing lane."
+            "Left-click fires frost prisms that break into ice spikes and bursts of frost when they hit.",
+            "Right-click casts Glaciate, a cone of icy breath that freezes and marks every enemy in its path."
           ],
           "wide": true,
           "category": "Weapon",
@@ -2134,7 +2134,7 @@
           "tag": "Hatefog · Magic",
           "headline": "Malignance: Crimson Hatefog & Cursed Skull",
           "bullets": [
-            "Impacts ignite ground-hugging crimson Hatefog pools, complete with grasping hands and a glowing golden-eyed cursed skull sigil.",
+            "Hits leave red pools of Hatefog on the ground, with hands reaching out and a cursed skull with gold eyes.",
             "The fog sits low on the ground so the fight stays readable."
           ],
           "wide": false,
@@ -2352,8 +2352,8 @@
           "tag": "Lightshield Lance · Melee",
           "headline": "Sundered Sky: Lightshield Strike & DNA Laser",
           "bullets": [
-            "A straight lunging lance thrust leaves five afterimages, then erupts into a hexagonal barrier burst and a screen-piercing DNA-helix healing beam.",
-            "Smooth, stepped trail ribbons follow every strike."
+            "The lance thrusts straight ahead and leaves five afterimages, then a hexagonal barrier bursts and a DNA-helix healing beam crosses the screen.",
+            "Each strike leaves a smooth, stepped trail."
           ],
           "wide": true,
           "category": "Weapon",
@@ -2405,7 +2405,7 @@
           "tag": "Runic Greatsword · Melee",
           "headline": "Infinity Edge: Three-Plane Runic Cleave",
           "bullets": [
-            "A golden-emerald runic greatsword that alternates between three swing planes: overhead, uppercut and horizontal cleave.",
+            "A gold and green runic greatsword that cycles through an overhead swing, an uppercut and a horizontal cleave.",
             "Each swing fires a different rune beam: a vertical rune pillar, twin helix ribbons, and a six-rune starburst finisher."
           ],
           "wide": false,
@@ -2458,7 +2458,7 @@
           "tag": "Volcanic Greataxe · Melee",
           "headline": "Ultra Hydra: Volcanic Flame Pillars & Smoke",
           "bullets": [
-            "A continuous melee channel that blends Ravenous cleaves with Titanic shockwaves, erupting into volcanic flame pillars and thick smoke."
+            "Hold to mix Ravenous cleaves with Titanic shockwaves, with pillars of volcanic fire and thick smoke."
           ],
           "wide": false,
           "category": "Weapon",
@@ -2510,7 +2510,7 @@
           "tag": "Shadow Isles · Melee",
           "headline": "Blade of The Ruined King: Ruined Mist & Crown Mark",
           "bullets": [
-            "Sweeping teal Shadow Isles sickle trails mix with drifting mist, and floating Ruined Crown curse marks appear on enemies you hit."
+            "The sickle leaves teal trails and mist, and enemies you hit get a floating Ruined Crown curse mark."
           ],
           "wide": false,
           "category": "Weapon",
@@ -2562,7 +2562,7 @@
           "tag": "Crimson Cleave · Melee",
           "headline": "Ravenous Hydra: 300° Crimson Crescent",
           "bullets": [
-            "A wide 300-degree crimson crescent smear leaves lingering embers and a radial lifesteal cleave across grouped enemies."
+            "The attack sweeps a 300-degree red crescent that leaves embers behind and steals life from nearby enemies."
           ],
           "wide": false,
           "category": "Weapon",
@@ -2614,7 +2614,7 @@
           "tag": "Earthshaker · Melee",
           "headline": "Titanic Hydra: Serrated Ground Shockwave",
           "bullets": [
-            "A heavy, serrated shockwave tears forward along the ground, throwing up rocky debris on impact."
+            "A jagged shockwave travels along the ground and kicks up rocks when it hits."
           ],
           "wide": false,
           "category": "Weapon",
@@ -2718,7 +2718,7 @@
       "id": "v2-s4",
       "code": "V2-S4",
       "status": "ready",
-      "summary": "World Ender gains articulated wings, Curtain Call builds to a fourth-shot crescendo, and Steel Tempest links wind slashes into dash spins.",
+      "summary": "World Ender gets jointed wings. Curtain Call saves its biggest effect for the fourth shot. Steel Tempest now turns wind slashes into spinning dashes.",
       "items": [
         {
           "id": "aatrox_darkin_blade",
@@ -2728,7 +2728,7 @@
           "bullets": [
             "Transforming into World Ender adds a porcelain-white Iconoclast helm, torso armor, a 16-frame halo and 24-frame articulated upper and lower wings.",
             "An attack or dash cancels the 36-tick transformation cleanly.",
-            "Three tiers of filigree slashes mark the ultimate, with a 4-tick echo and visual hitstop. Q3 draws a 12-petal sigil inside a four-corner frame.",
+            "The ultimate has three levels of patterned slashes, a 4-tick echo and a short visual freeze. Q3 draws a 12-petal sigil inside a four-corner frame.",
             "The World Ender sky effect plays locally and yields to the Black Hole sky."
           ],
           "wide": true,
@@ -2817,7 +2817,7 @@
           "headline": "Whisper: Curtain Call V2",
           "bullets": [
             "A kneeling sniper pose holds for 14 ticks after the fourth shot.",
-            "A seamless smoke ribbon trails each shot as left-click attacks progress from 1 to 4.",
+            "Left-click shots 1 to 4 each leave an unbroken smoke trail.",
             "Numerals I–IV glow brighter as the pitch rises and lotuses bloom. Shot four adds a four-point star and a double shockwave."
           ],
           "category": "Weapon",
@@ -3004,7 +3004,7 @@
           "clipScript": "data/clips/black_hole_gauntlet.example.json",
           "headline": "Black Hole Gauntlet: sky fade & shockwave finisher",
           "bullets": [
-            "A custom black-hole effect darkens the sky and crackles with lightning tethers.",
+            "The black hole darkens the sky and throws out lightning tethers.",
             "Pulls NPCs inward, deflects normal hostile projectiles, and tethers bosses within 24 tiles (-8% damage).",
             "Finishes with a shockwave burst after 3.5s active duration (12s cooldown)."
           ],
@@ -3055,7 +3055,7 @@
           "headline": "Seamless 2D Immolate ring with combat fade",
           "bullets": [
             "The aura is now a seamless ring with dynamic ground lighting.",
-            "Fades to 0% out of combat so traversal and building stay uncluttered.",
+            "Fades to 0% outside combat so it stays out of the way while you move or build.",
             "Burns enemies within 7 tiles every second with a 2.5s Hellfire debuff."
           ],
           "category": "Aura",
@@ -3254,7 +3254,7 @@
           "clipScript": null,
           "headline": "22-tile chill aura with ambient snow VFX",
           "bullets": [
-            "A frost-toned aura ring layered with drifting snow particles around the player.",
+            "A frosty ring surrounds the player, with snow drifting around it.",
             "Slows non-boss enemies inside a 22-tile radius by 15%.",
             "Reduces contact and projectile damage taken from chilled enemies by 8%."
           ],
@@ -3302,9 +3302,9 @@
           "id": "heartsteel",
           "tag": "Stack Proc · CLANG!",
           "clipScript": null,
-          "headline": "Signature CLANG! stack proc preserved",
+          "headline": "CLANG! and health stacking still work",
           "bullets": [
-            "Retains the CLANG! activation punch and permanent health stacking feedback.",
+            "You still hear the CLANG! when it goes off and still see your permanent health go up.",
             "Charges for 3s within 20 tiles; next close hit adds damage scaling with bonus life and defense.",
             "Per-target cooldown: 12s against bosses, 15s against ordinary enemies."
           ],
@@ -3470,7 +3470,7 @@
     "entries": [
       {
         "tag": "V2-S1",
-        "text": "Shader and render-target pipeline groundwork shared across LoLAuraRing.fx, CustomSky darkening, and Bézier trail draw paths."
+        "text": "LoLAuraRing.fx, the CustomSky darkening and the Bézier trails now share shader and render-target code."
       },
       {
         "tag": "MP4 Spec",
@@ -3482,7 +3482,7 @@
       },
       {
         "tag": "Wave 1",
-        "text": "HUD-less arena captures with FancyLighting ON under the glass sky at night."
+        "text": "Night clips recorded in the glass arena with FancyLighting on and the HUD hidden."
       }
     ]
   },
@@ -3515,7 +3515,7 @@
         "name": "Tier 10 arsenal",
         "state": "now",
         "unit": "weapons finished",
-        "line": "The mod is playable today. These twelve weapons are its endgame, three for every class.",
+        "line": "You can already play the mod. We're planning twelve endgame weapons, three for each class.",
         "groups": [
           {
             "name": "Melee",
@@ -3525,7 +3525,7 @@
                 "state": "done",
                 "color": "#c8324e",
                 "focus": 0.68,
-                "line": "A war god swings with you. Five bleeds call the Wolf King.",
+                "line": "A war god's axe copies your swings. Five bleed stacks let you call the Wolf King.",
                 "film": 0.47
               },
               {
@@ -3534,7 +3534,7 @@
                 "state": "done",
                 "color": "#e8892c",
                 "focus": 0.7,
-                "line": "Ink on the blade, a bagua under every foe he marked.",
+                "line": "Yi's blade leaves ink marks, and a bagua opens under every marked enemy.",
                 "film": 0.47
               },
               {
@@ -3557,7 +3557,7 @@
                 "state": "done",
                 "color": "#8a63e8",
                 "focus": 0.72,
-                "line": "Seal a foe, wear a suit of light, leave on a motorcycle.",
+                "line": "Seal an enemy to get the armor. She has a motorcycle too.",
                 "film": 0.5
               },
               {
@@ -3565,7 +3565,7 @@
                 "state": "next",
                 "shape": "jinx",
                 "color": "#e85fa0",
-                "line": "Two guns. Neither of them is quiet.",
+                "line": "Two very loud guns.",
                 "far": 2
               },
               {
@@ -3573,7 +3573,7 @@
                 "state": "next",
                 "shape": "caitlyn",
                 "color": "#6d8fe0",
-                "line": "One shot, from very far away.",
+                "line": "A single long-range shot.",
                 "far": 3
               }
             ]
@@ -3586,7 +3586,7 @@
                 "state": "next",
                 "shape": "asol",
                 "color": "#5f7df0",
-                "line": "A crown with stars that never leave it.",
+                "line": "A crown with stars that stay around it.",
                 "note": "Up next"
               },
               {
@@ -3594,7 +3594,7 @@
                 "state": "next",
                 "shape": "swain",
                 "color": "#d0405a",
-                "line": "The ravens arrive before he does.",
+                "line": "His ravens show up first.",
                 "far": 1
               },
               {
@@ -3602,7 +3602,7 @@
                 "state": "next",
                 "shape": "ryze",
                 "color": "#4f9be8",
-                "line": "A scroll that was better left closed.",
+                "line": "A scroll you probably shouldn't open.",
                 "far": 4
               }
             ]
@@ -3615,7 +3615,7 @@
                 "state": "done",
                 "color": "#e08ac0",
                 "focus": 0.63,
-                "line": "A maiden who drains souls and blooms into a cherry tree.",
+                "line": "The Maiden drains souls and turns into a cherry tree.",
                 "film": 0.4
               },
               {
@@ -3623,7 +3623,7 @@
                 "state": "done",
                 "color": "#3fb59a",
                 "focus": 0.71,
-                "line": "Sand soldiers hold the line under a burning sun disc.",
+                "line": "Sand soldiers fight under a burning sun disc.",
                 "film": 0.46
               },
               {
@@ -3631,7 +3631,7 @@
                 "state": "done",
                 "color": "#e8762c",
                 "focus": 0.69,
-                "line": "Chain a foe, bank twenty souls, then wear them.",
+                "line": "Chain an enemy and collect twenty souls for Soul Armor.",
                 "film": 0.48
               }
             ]
