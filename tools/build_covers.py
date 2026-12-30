@@ -181,8 +181,62 @@ def yi(back, front):
     put(front, blade(), 226, 86)
 
 
+def gate(turn=0):
+    """Asol's storm gate: the mod's spiral cloud, cut into three blue bands on the cover's pixel grid."""
+    gw, gh = 150, 176
+    im = Image.open(MOD + 'vfx_asol_cloud.png').convert('L').rotate(turn, Image.BICUBIC)
+    a = np.array(im.resize((gw, gh), Image.BOX)).astype(float) / 255
+    out = np.zeros((gh, gw, 4), np.uint8)
+    for cut, tone in ((.10, (30, 40, 120, 225)), (.30, (44, 110, 214, 255)), (.62, (128, 208, 255, 255))):
+        out[a > cut] = tone
+    y, x = np.mgrid[0:gh, 0:gw]
+    r = np.hypot((x - gw / 2) / (gw / 2), (y - gh / 2) / (gh / 2))
+    out[r > .98] = 0
+    out[r < .30] = (10, 10, 30, 255)
+    return Image.fromarray(out)
+
+
+def dragon(i=0):
+    """The head breathing lightning to the left, under the space the title takes."""
+    heads = [Image.open(f'{MOD}vfx_asol_head_f{n}.png').convert('RGBA').transpose(0) for n in range(8)]
+    boxes = [h.getbbox() for h in heads]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    a = np.array(heads[i].crop(box))
+    # The neck ends inside the gate: dither it away so no straight cut shows.
+    fade = np.clip((a.shape[0] - np.arange(a.shape[0])) / 18, 0, 1)[:, None] - .5
+    a[..., 3] *= (fade + np.tile(BAYER, (a.shape[0] // 4 + 1, a.shape[1] // 4 + 1))[:a.shape[0], :a.shape[1]] > 0)
+    head = Image.fromarray(a)
+    out = Image.new('RGBA', (W, H))
+    at = (184, 36)
+    mouth = (at[0] + 12, at[1] + head.height * 62 // 100)
+    d = ImageDraw.Draw(out)
+    rng = np.random.default_rng(i + 7)
+
+    def bolt(start, end, steps, jit, widths):
+        xs = np.linspace(start[0], end[0], steps)
+        ys = np.linspace(start[1], end[1], steps) + np.concatenate(([0], rng.integers(-jit, jit + 1, steps - 1)))
+        path = [(int(x), int(y)) for x, y in zip(xs, ys)]
+        for width, color in widths:
+            d.line(path, fill=color, width=width, joint='curve')
+        return path
+
+    blue = ((36, 84, 200, 255), (96, 190, 255, 255), (240, 252, 255, 255))
+    main = bolt(mouth, (-8, 146), 14, 6, ((17, blue[0]), (10, blue[1]), (4, blue[2])))
+    for k, (dx, dy) in ((3, (-42, -26)), (6, (-48, 24)), (9, (-36, -18))):
+        bolt(main[k], (main[k][0] + dx, main[k][1] + dy), 5, 4, ((3, blue[1]), (1, blue[2])))
+    out.alpha_composite(head, at)
+    return out
+
+
+def asol(back, front):
+    put(back, gate(), 254, 86)
+    front.alpha_composite(dragon(6))
+
+
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
+    'asol_stormdragon_crown': {'fx': (3600, lambda: [([gate(i * 10) for i in range(36)], 254, 86, False)]),
+                               'hero': (960, lambda: [([dragon(i) for i in range(8)], W // 2, H // 2, False)])},
     'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
     'yorick_maiden': {'hero': (1100, lambda: [(reel('vfx_yorick_maiden', 40, range(8), 2), 184, 84, False)])},
     'thresh_death_sentence': {
@@ -244,6 +298,7 @@ def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, fl
 
 # id: (colour, hills, effect behind the item or a full cast)
 CARDS = {
+    'asol_stormdragon_crown': ('#4f7cf0', 'round', asol),
     'yorick_maiden': ('#c06ab0', 'round', yorick),
     'thresh_death_sentence': ('#e0602a', 'jagged', thresh),
     'azir_sand_soldiers': ('#3fae9c', 'dune', azir),

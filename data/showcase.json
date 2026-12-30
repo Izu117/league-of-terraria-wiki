@@ -38,7 +38,7 @@
         {
           "id": "asol_stormdragon_crown",
           "tag": "Crown · Magic",
-          "headline": "Stormdragon Crown",
+          "headline": "Stormdragon Crown: Ride the storm",
           "story": "Hold on, then fly",
           "bullets": [
             "Hold, and a dragon breathes lightning from a storm gate. Keep holding, and you ride it.",
@@ -3828,7 +3828,7 @@
                 "name": "Aurelion Sol",
                 "state": "done",
                 "color": "#5f7df0",
-                "focus": 0.5,
+                "focus": 0.74,
                 "line": "A crown, a storm gate and a dragon you can ride.",
                 "film": 0.45
               },

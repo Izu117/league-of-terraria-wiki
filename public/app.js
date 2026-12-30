@@ -869,6 +869,7 @@
 
   /* Title cards built by tools/build_covers.py: item id and the colour of its play button. */
   const COVERS = {
+    asol_stormdragon_crown: '#8aa7fc',
     yorick_maiden: '#d38ac5',
     thresh_death_sentence: '#ee8153',
     azir_sand_soldiers: '#65c3b4',
@@ -914,7 +915,7 @@
 
   /* What stands in for a clip until someone asks to play it. */
   /* The rebuilt champions have a cast that moves, exported as animated images. */
-  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow', 'yi_project_blade']);
+  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow', 'yi_project_blade', 'asol_stormdragon_crown']);
 
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');
