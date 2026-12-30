@@ -62,15 +62,15 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/asol_stormdragon_crown-storm-day-v3.mp4",
-                  "poster": "./assets/media/asol_stormdragon_crown-storm-day-v3-poster.webp",
-                  "durationSec": 12.3,
+                  "mp4": "./assets/media/asol_stormdragon_crown-storm-day-v4.mp4",
+                  "poster": "./assets/media/asol_stormdragon_crown-storm-day-v4-poster.webp",
+                  "durationSec": 26.0,
                   "fps": 60,
-                  "frames": 738,
+                  "frames": 1560,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v3",
+                  "tag": "v4",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -90,15 +90,15 @@
                 "label": "The storm gate",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/asol_stormdragon_crown-mech-gate-day-v3.mp4",
-                    "poster": "./assets/media/asol_stormdragon_crown-mech-gate-day-v3-poster.webp",
-                    "durationSec": 4.45,
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-gate-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-gate-day-v4-poster.webp",
+                    "durationSec": 4.8,
                     "fps": 60,
-                    "frames": 267,
+                    "frames": 288,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -117,15 +117,42 @@
                 "label": "Take the reins",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/asol_stormdragon_crown-mech-ride-day-v3.mp4",
-                    "poster": "./assets/media/asol_stormdragon_crown-mech-ride-day-v3-poster.webp",
-                    "durationSec": 3.0,
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-ride-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-ride-day-v4-poster.webp",
+                    "durationSec": 7.8,
                     "fps": 60,
-                    "frames": 180,
+                    "frames": 468,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "sling",
+              "name": "Slingshot",
+              "trigger": {
+                "key": "LMB",
+                "label": "Fly into the hole"
+              },
+              "text": "Ride straight through your own black hole while it’s still feeding and it throws you out the far side, much faster than the dragon can fly.",
+              "clip": {
+                "id": "sling",
+                "label": "Slingshot",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-sling-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-sling-day-v4-poster.webp",
+                    "durationSec": 3.2,
+                    "fps": 60,
+                    "frames": 192,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -144,15 +171,15 @@
                 "label": "Black hole",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/asol_stormdragon_crown-mech-hole-day-v3.mp4",
-                    "poster": "./assets/media/asol_stormdragon_crown-mech-hole-day-v3-poster.webp",
-                    "durationSec": 5.7,
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-hole-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-hole-day-v4-poster.webp",
+                    "durationSec": 5.1,
                     "fps": 60,
-                    "frames": 342,
+                    "frames": 306,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -171,18 +198,26 @@
                 "label": "Meteor",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v3.mp4",
-                    "poster": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v3-poster.webp",
-                    "durationSec": 2.4,
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v4-poster.webp",
+                    "durationSec": 3.5,
                     "fps": 60,
-                    "frames": 144,
+                    "frames": 210,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
+              },
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.15,
+                  0.4,
+                  0.65
+                ]
               }
             },
             {
@@ -198,15 +233,15 @@
                 "label": "Then the sky",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/asol_stormdragon_crown-mech-sky-day-v3.mp4",
-                    "poster": "./assets/media/asol_stormdragon_crown-mech-sky-day-v3-poster.webp",
-                    "durationSec": 4.0,
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-sky-day-v4.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-sky-day-v4-poster.webp",
+                    "durationSec": 4.7,
                     "fps": 60,
-                    "frames": 240,
+                    "frames": 282,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v3",
+                    "tag": "v4",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
