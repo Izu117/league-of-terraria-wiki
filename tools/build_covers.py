@@ -181,62 +181,114 @@ def yi(back, front):
     put(front, blade(), 226, 86)
 
 
-def gate(turn=0):
-    """Asol's storm gate: the mod's spiral cloud, cut into three blue bands on the cover's pixel grid."""
-    gw, gh = 150, 176
-    im = Image.open(MOD + 'vfx_asol_cloud.png').convert('L').rotate(turn, Image.BICUBIC)
-    a = np.array(im.resize((gw, gh), Image.BOX)).astype(float) / 255
-    out = np.zeros((gh, gw, 4), np.uint8)
-    for cut, tone in ((.10, (30, 40, 120, 225)), (.30, (44, 110, 214, 255)), (.62, (128, 208, 255, 255))):
-        out[a > cut] = tone
-    y, x = np.mgrid[0:gh, 0:gw]
-    r = np.hypot((x - gw / 2) / (gw / 2), (y - gh / 2) / (gh / 2))
-    out[r > .98] = 0
-    out[r < .30] = (10, 10, 30, 255)
-    return Image.fromarray(out)
-
-
-def dragon(i=0):
-    """The head breathing lightning to the left, under the space the title takes."""
-    heads = [Image.open(f'{MOD}vfx_asol_head_f{n}.png').convert('RGBA').transpose(0) for n in range(8)]
-    boxes = [h.getbbox() for h in heads]
-    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
-    a = np.array(heads[i].crop(box))
-    # The neck ends inside the gate: dither it away so no straight cut shows.
-    fade = np.clip((a.shape[0] - np.arange(a.shape[0])) / 18, 0, 1)[:, None] - .5
-    a[..., 3] *= (fade + np.tile(BAYER, (a.shape[0] // 4 + 1, a.shape[1] // 4 + 1))[:a.shape[0], :a.shape[1]] > 0)
-    head = Image.fromarray(a)
-    out = Image.new('RGBA', (W, H))
-    at = (184, 36)
-    mouth = (at[0] + 12, at[1] + head.height * 62 // 100)
-    d = ImageDraw.Draw(out)
-    rng = np.random.default_rng(i + 7)
-
-    def bolt(start, end, steps, jit, widths):
-        xs = np.linspace(start[0], end[0], steps)
-        ys = np.linspace(start[1], end[1], steps) + np.concatenate(([0], rng.integers(-jit, jit + 1, steps - 1)))
-        path = [(int(x), int(y)) for x, y in zip(xs, ys)]
-        for width, color in widths:
-            d.line(path, fill=color, width=width, joint='curve')
-        return path
-
-    blue = ((36, 84, 200, 255), (96, 190, 255, 255), (240, 252, 255, 255))
-    main = bolt(mouth, (-8, 146), 14, 6, ((17, blue[0]), (10, blue[1]), (4, blue[2])))
-    for k, (dx, dy) in ((3, (-42, -26)), (6, (-48, 24)), (9, (-36, -18))):
-        bolt(main[k], (main[k][0] + dx, main[k][1] + dy), 5, 4, ((3, blue[1]), (1, blue[2])))
-    out.alpha_composite(head, at)
+# Asol's cover follows what the game draws: pixel-art head, but a smooth shader beam and storm gate.
+# So its effect layers are painted at the full ZOOM size instead of on the 320x180 grid.
+def paint(layers):
+    """Stack (rgb, alpha) arrays, bottom first, into one RGBA picture."""
+    out = Image.new('RGBA', (W * ZOOM, H * ZOOM))
+    for color, alpha in layers:
+        a = np.empty((*alpha.shape, 4), np.uint8)
+        a[..., :3] = color
+        a[..., 3] = (np.clip(alpha, 0, 1) * 255).astype(np.uint8)
+        out.alpha_composite(Image.fromarray(a))
     return out
 
 
-def asol(back, front):
-    put(back, gate(), 254, 86)
-    front.alpha_composite(dragon(6))
+def asol_gate(turn=0):
+    """The storm gate: the mod's spiral cloud, tinted and squashed, with a dark throat."""
+    y, x = np.mgrid[0:H * ZOOM, 0:W * ZOOM].astype(float)
+    cx, cy, rx, ry = 254 * ZOOM, 86 * ZOOM, 62 * ZOOM, 82 * ZOOM
+    cloud = Image.open(MOD + 'vfx_asol_cloud.png').convert('L').rotate(turn, Image.BICUBIC).resize((int(rx * 2), int(ry * 2)), Image.BICUBIC)
+    full = Image.new('L', (W * ZOOM, H * ZOOM))
+    full.paste(cloud, (int(cx - rx), int(cy - ry)))
+    c = np.array(full).astype(float) / 255
+    r = np.hypot((x - cx) / rx, (y - cy) / ry)
+    edge = np.clip((1 - r) * 4, 0, 1)
+    arms = np.clip(c * 1.35, 0, 1) ** .7
+    return paint([((8, 12, 40), np.clip((.75 - r) * 2.5, 0, .95)),
+                  ((40, 96, 226), np.clip(arms * 1.5, 0, 1) * edge),
+                  ((110, 196, 255), np.clip(arms * 2 - .8, 0, 1) * edge),
+                  ((228, 250, 255), np.clip(arms * 4 - 3.2, 0, 1) * edge)])
+
+
+def asol_beam(i=0, frames=8):
+    """A white-hot laser wrapped in thin, winding lightning, from the mouth down to the left edge."""
+    y, x = np.mgrid[0:H * ZOOM, 0:W * ZOOM].astype(float)
+    mx, my = 197 * ZOOM, 93 * ZOOM
+    t = np.clip((mx - x) / mx, 0, 1)                       # 0 at the mouth, 1 at the left edge
+    axis = my + (128 * ZOOM - my) * t
+    d = np.abs(y - axis)
+    past = np.hypot(np.maximum(x - mx, 0), y - my)          # rounds the beam off inside the mouth
+    d = np.where(x > mx, past, d)
+    grow = .45 + .55 * np.clip(t * 2.5, 0, 1)
+    layers = [((24, 70, 200), np.exp(-(d / (27 * ZOOM * grow)) ** 2) * .8),
+              ((70, 160, 255), np.exp(-(d / (12 * ZOOM * grow)) ** 2))]
+    cols = np.arange(W * ZOOM)
+    tc = np.clip((mx - cols) / mx, 0, 1)
+    base = my + (128 * ZOOM - my) * tc
+    rng = np.random.default_rng(31 + i)                    # lightning jumps to a new shape every frame
+
+    def crackle(amp, step):
+        """Uneven kinks with rounded corners: random points, eased between."""
+        xs = np.cumsum(rng.uniform(.35, 1.65, int(W / step * 2) + 4) * step * ZOOM) - step * ZOOM
+        ys = rng.uniform(-amp, amp, len(xs)) * ZOOM
+        at = np.clip(np.searchsorted(xs, cols) - 1, 0, len(xs) - 2)
+        u = np.clip((cols - xs[at]) / (xs[at + 1] - xs[at]), 0, 1)
+        u = u * .5 + u * u * (3 - 2 * u) * .5
+        return ys[at] * (1 - u) + ys[at + 1] * u
+
+    def strand(line, thick, start, end):
+        dist = np.abs(y - line[None, :]) / np.sqrt(1 + np.gradient(line) ** 2)[None, :]
+        dist = np.where((x > end) | (x < start), 1e6, dist)
+        w = thick * ZOOM
+        return [((60, 150, 255), np.exp(-(dist / (w * 3.4)) ** 2) * .65), ((206, 246, 255), np.clip(w - dist + .5, 0, 1))]
+
+    open_up = np.clip(tc * 3.5, 0, 1)
+    for amp, thick in ((17, .9), (13, .75), (21, .55)):
+        line = base + (crackle(amp, 26) + crackle(amp * .34, 8) + crackle(1.2, 3)) * open_up
+        layers += strand(line, thick, -1, mx)
+        for _ in range(2):                                 # short forks splitting off the strand
+            x0 = int(rng.uniform(.12, .72) * mx)
+            reach = int(rng.uniform(24, 46) * ZOOM)
+            away = np.clip((x0 - cols) / reach, 0, 1) * rng.choice((-1, 1)) * rng.uniform(14, 26) * ZOOM
+            layers += strand(line + away + crackle(3, 6) * np.clip((x0 - cols) / reach * 3, 0, 1), thick * .5, x0 - reach, x0)
+    core = d / (ZOOM * grow)
+    layers += [((150, 225, 255), np.exp(-(core / 7.5) ** 4)), ((255, 255, 255), np.exp(-(core / 4.4) ** 4))]
+    ball = np.hypot(x - mx, y - my) / ZOOM
+    layers += [((120, 205, 255), np.exp(-(ball / 9) ** 2) * .9), ((255, 255, 255), np.exp(-(ball / 4) ** 2))]
+    return paint(layers)
+
+
+def asol_hero(i=0):
+    """The head, on its own pixels, with the breath pouring out of its mouth."""
+    heads = [Image.open(f'{MOD}vfx_asol_head_f{n}.png').convert('RGBA').transpose(0) for n in range(8)]
+    boxes = [h.getbbox() for h in heads]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    head = heads[i].crop(box)
+    a = np.array(head.resize((head.width * ZOOM, head.height * ZOOM), 0)).astype(float)
+    a[..., 3] *= np.clip((a.shape[0] - np.arange(a.shape[0])) / (18 * ZOOM), 0, 1)[:, None]   # neck fades into the gate
+    out = Image.new('RGBA', (W * ZOOM, H * ZOOM))
+    out.alpha_composite(Image.fromarray(a.astype(np.uint8)), (184 * ZOOM, 36 * ZOOM))
+    out.alpha_composite(asol_beam(i))
+    return out
+
+
+def asol_layers():
+    path = WEB + 'assets/covers/asol_stormdragon_crown'
+    gates = [asol_gate(k * 15) for k in range(24)]
+    casts = [asol_hero(k) for k in range(8)]
+    for name, stills, loop in (('fx', gates, 2400), ('hero', casts, 720)):
+        stills[0].save(f'{path}-{name}.webp', quality=92, method=6)
+        stills[0].save(f'{path}-{name}-move.webp', save_all=True, append_images=stills[1:], duration=loop // len(stills),
+                       loop=0, quality=86, method=6)
+    flat = Image.open(path + '-bg.webp').convert('RGBA').resize((W * ZOOM, H * ZOOM), 0)
+    flat.alpha_composite(gates[0])
+    flat.alpha_composite(casts[6])
+    flat.save(path + '-flat.webp', quality=94, method=6)
 
 
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
-    'asol_stormdragon_crown': {'fx': (3600, lambda: [([gate(i * 10) for i in range(36)], 254, 86, False)]),
-                               'hero': (960, lambda: [([dragon(i) for i in range(8)], W // 2, H // 2, False)])},
     'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
     'yorick_maiden': {'hero': (1100, lambda: [(reel('vfx_yorick_maiden', 40, range(8), 2), 184, 84, False)])},
     'thresh_death_sentence': {
@@ -298,7 +350,7 @@ def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, fl
 
 # id: (colour, hills, effect behind the item or a full cast)
 CARDS = {
-    'asol_stormdragon_crown': ('#4f7cf0', 'round', asol),
+    'asol_stormdragon_crown': ('#4f7cf0', 'round', lambda card: None),  # painted by asol_layers()
     'yorick_maiden': ('#c06ab0', 'round', yorick),
     'thresh_death_sentence': ('#e0602a', 'jagged', thresh),
     'azir_sand_soldiers': ('#3fae9c', 'dune', azir),
@@ -430,3 +482,4 @@ cards()
 moves()
 share()
 home()
+asol_layers()
