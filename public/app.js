@@ -1718,7 +1718,12 @@
     window.LoTRoadmap.init(state.showcase.roadmap, {
       item: (id) => state.itemById.get(id),
       // Still layers only: four moving cards at once cost more than they show, and the clip follows anyway.
-      cover: (id) => (COVERS[id] ? ['bg', 'fx', 'hero'].map((layer) => coverPath(id, layer)) : []),
+      cover: (id) => {
+        if (COVERS[id]) return ['bg', 'fx', 'hero'].map((layer) => coverPath(id, layer));
+        // No drawn cover yet: a frame of its own footage stands in.
+        const entry = state.showcaseById.get(id)?.entry;
+        return entry?.clips?.length ? [relPath(sceneVariant(entry).poster)] : [];
+      },
       clip: (id, asked) => {
         const entry = state.showcaseById.get(id)?.entry;
         return entry?.clips?.length && (asked || canAutoplay()) ? relPath(sceneVariant(entry).mp4) : '';

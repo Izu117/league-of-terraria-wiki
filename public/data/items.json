@@ -7281,6 +7281,37 @@
         54
       ],
       "sprite": "assets/items/titans_resolve.png"
+    },
+    {
+      "id": "asol_stormdragon_crown",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Stormdragon Crown",
+        "Hold left click: a storm gate opens and the dragon\nbreathes wherever you point.\nKeep holding: the gauntlets form and you ride.\nRMB: a black hole. Feed it until it becomes a star.\nWith three stars, RMB calls down a meteor."
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": null,
+      "weapon": {
+        "damageClass": "Magic",
+        "baseDamage": 270,
+        "useTime": 20
+      },
+      "method": "tbd",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        36,
+        30
+      ],
+      "sprite": "assets/items/asol_stormdragon_crown.png"
     }
   ]
 }

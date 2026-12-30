@@ -6,14 +6,14 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapon clips at 60 fps, or look up all 177 items, their recipes and the Prismatic Anvil.",
     "specimens": [
+      "asol_stormdragon_crown",
       "yi_project_blade",
       "vayne_project_crossbow",
       "darius_wolf_axe",
       "yorick_maiden",
       "azir_sand_soldiers",
       "thresh_death_sentence",
-      "annie_tibbers",
-      "hexbolt_companion"
+      "annie_tibbers"
     ],
     "caption": "From the latest release"
   },
@@ -35,6 +35,212 @@
       "status": "ready",
       "summary": "Summon Tibbers or sand soldiers, or open a portal for Voidspawn. There are also five ranged weapons with charged shots and finishers that reward good aim.",
       "items": [
+        {
+          "id": "asol_stormdragon_crown",
+          "tag": "Crown · Magic",
+          "headline": "Stormdragon Crown",
+          "story": "Hold on, then fly",
+          "bullets": [
+            "Hold, and a dragon breathes lightning from a storm gate. Keep holding, and you ride it.",
+            "Punch out black holes, turn them into stars, then spend three on a meteor."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Ride the storm"
+          },
+          "updatedAt": "2026-12-30",
+          "clips": [
+            {
+              "id": "storm",
+              "label": "The dragon",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Ride the storm"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/asol_stormdragon_crown-storm-day-v3.mp4",
+                  "poster": "./assets/media/asol_stormdragon_crown-storm-day-v3-poster.webp",
+                  "durationSec": 12.3,
+                  "fps": 60,
+                  "frames": 738,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v3",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "gate",
+              "name": "The storm gate",
+              "trigger": {
+                "key": "LMB",
+                "label": "Hold"
+              },
+              "text": "A storm gate opens behind you. A dragon’s head pushes through and breathes lightning wherever you point. It costs mana, and stops when you run dry.",
+              "clip": {
+                "id": "gate",
+                "label": "The storm gate",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-gate-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-gate-day-v3-poster.webp",
+                    "durationSec": 4.45,
+                    "fps": 60,
+                    "frames": 267,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "ride",
+              "name": "Take the reins",
+              "trigger": {
+                "key": "LMB",
+                "label": "Keep holding"
+              },
+              "text": "Once the breath is charged, storm gauntlets form on your hands and the dragon takes you up. Your move keys fly it, bolts from the gauntlets hunt enemies, and the breath costs less mana.",
+              "clip": {
+                "id": "ride",
+                "label": "Take the reins",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-ride-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-ride-day-v3-poster.webp",
+                    "durationSec": 3.0,
+                    "fps": 60,
+                    "frames": 180,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "hole",
+              "name": "Black hole",
+              "trigger": {
+                "key": "RMB",
+                "label": "With gauntlets on"
+              },
+              "text": "Punch out a black hole that drags enemies in. Feed it with the breath until it bursts into a star. Each star widens the breath, and three give you 50% more magic damage.",
+              "clip": {
+                "id": "hole",
+                "label": "Black hole",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-hole-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-hole-day-v3-poster.webp",
+                    "durationSec": 5.7,
+                    "fps": 60,
+                    "frames": 342,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "meteor",
+              "name": "Meteor",
+              "trigger": {
+                "key": "RMB",
+                "label": "With three stars"
+              },
+              "text": "Spend the stars to call a meteor on the nearest foe. It leaves two golden stars behind.",
+              "clip": {
+                "id": "meteor",
+                "label": "Meteor",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-meteor-day-v3-poster.webp",
+                    "durationSec": 2.4,
+                    "fps": 60,
+                    "frames": 144,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "sky",
+              "name": "Then the sky",
+              "trigger": {
+                "key": "RMB",
+                "label": "Gold stars, one more hole"
+              },
+              "text": "Feed one more black hole and the next call brings down something far bigger, with a shockwave.",
+              "clip": {
+                "id": "sky",
+                "label": "Then the sky",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-sky-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-sky-day-v3-poster.webp",
+                    "durationSec": 4.0,
+                    "fps": 60,
+                    "frames": 240,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "home",
+              "name": "Going home",
+              "trigger": {
+                "key": "LMB",
+                "label": "Let go"
+              },
+              "text": "Three seconds after you let go, the dragon opens another hole in the sky and flies into it.",
+              "clip": {
+                "id": "home",
+                "label": "Going home",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/asol_stormdragon_crown-mech-home-day-v3.mp4",
+                    "poster": "./assets/media/asol_stormdragon_crown-mech-home-day-v3-poster.webp",
+                    "durationSec": 2.15,
+                    "fps": 60,
+                    "frames": 129,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v3",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ]
+        },
         {
           "id": "yi_project_blade",
           "tag": "Sword · Melee",
@@ -1893,7 +2099,7 @@
       ],
       "title": "V2-S6B · Summons & Ranged Weapons",
       "tag": "v2-s6b",
-      "date": "2026-12-26"
+      "date": "2026-12-30"
     },
     {
       "id": "v2-s6a",
@@ -3487,7 +3693,7 @@
     ]
   },
   "roadmap": {
-    "updated": "Updated Dec 26",
+    "updated": "Updated Dec 30",
     "steps": [
       {
         "name": "Idea",
@@ -3566,7 +3772,8 @@
                 "shape": "jinx",
                 "color": "#e85fa0",
                 "line": "Two very loud guns.",
-                "far": 2
+                "far": 2,
+                "note": "Up next"
               },
               {
                 "name": "Caitlyn",
@@ -3582,12 +3789,13 @@
             "name": "Magic",
             "entries": [
               {
+                "id": "asol_stormdragon_crown",
                 "name": "Aurelion Sol",
-                "state": "next",
-                "shape": "asol",
+                "state": "done",
                 "color": "#5f7df0",
-                "line": "A crown with stars that stay around it.",
-                "note": "Up next"
+                "focus": 0.5,
+                "line": "A crown, a storm gate and a dragon you can ride.",
+                "film": 0.45
               },
               {
                 "name": "Swain",
