@@ -244,7 +244,7 @@ def asol_beam(i=0, frames=8):
         return [((60, 150, 255), np.exp(-(dist / (w * 3.4)) ** 2) * .65), ((206, 246, 255), np.clip(w - dist + .5, 0, 1))]
 
     open_up = np.clip(tc * 3.5, 0, 1)
-    for amp, thick in ((17, .9), (13, .75), (21, .55)):
+    for amp, thick in ((17, 1.45), (13, 1.2), (21, .9)):
         line = base + (crackle(amp, 26) + crackle(amp * .34, 8) + crackle(1.2, 3)) * open_up
         layers += strand(line, thick, -1, mx)
         for _ in range(2):                                 # short forks splitting off the strand

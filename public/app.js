@@ -937,6 +937,8 @@
       const moving = MOVING_COVERS.has(item.id) && motionOn() && !state.reducedMotion.matches ? '-move' : '';
       layer('fx', coverPath(item.id, `fx${moving}`));
       layer('hero', coverPath(item.id, `hero${moving}`));
+      // Asol's beam and gate are painted smooth; drawn as hard pixels its thin lightning drops out.
+      if (item.id === 'asol_stormdragon_crown') cover.querySelectorAll('img').forEach((img, n) => { if (n) img.style.imageRendering = 'auto'; });
       const long = title.length > 20 || title.split(/\s+/).some((word) => word.length > 9);
       cover.appendChild(makeEl('span', `cover-title${long ? ' is-long' : ''}`, title));
       cover.addEventListener('pointermove', (ev) => {
