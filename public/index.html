@@ -59,6 +59,9 @@
           <img class="pixel-art nav-axe" src="./assets/items/darius_wolf_axe.png" width="24" height="23" alt="">
           <span>Roadmap</span>
         </a>
+        <a class="nav-tab" href="./#lore" id="tab-lore" data-tab="lore">
+          <span>Lore</span>
+        </a>
       </nav>
 
       <button type="button" class="sky-switch" id="sky-switch" role="switch" aria-checked="false" aria-label="Night" title="Day / Night (D, N)">
@@ -116,6 +119,76 @@
       <p class="road-date" id="road-date"></p>
     </section>
 
+    <section id="view-lore" class="view-panel lore" aria-label="Lore" data-act="top" hidden>
+      <canvas class="lore-sky" aria-hidden="true"></canvas>
+      <header class="lore-top">
+        <h1 tabindex="-1">The Dream Beneath the Ice</h1>
+        <p class="lore-planned">Work in progress. None of the regions or bosses on this page is in the mod yet, and anything may change.</p>
+        <div class="lore-premise"><p>Ryze hid a World Rune somewhere no one in Runeterra could reach: your world. He borrowed an old seal that was already there to lock it away.</p><p>Then you broke the seal. You had no idea it was his.</p><p>Now the Rune hums, and pieces of Runeterra bleed through: their land, their skies, their creatures and their grief. Those who want something badly enough hear the hum first.</p></div>
+      </header>
+      <div class="lore-dream">
+        <div class="lore-dream-stick">
+          <p class="lore-below">And far below the ice, something that should never wake has started to dream about it.</p>
+          <p class="lore-question">Who is dreaming?</p>
+        </div>
+      </div>
+      <nav class="lore-rail" aria-label="Chapters"><ol><li><a href="./#lore/rules" data-to="rules">Rules</a></li><li><a href="./#lore/prologue" data-to="prologue">Story</a></li><li><a href="./#lore/regions" data-to="regions">Regions</a></li><li><a href="./#lore/night" data-to="night">Nights</a></li><li><a href="./#lore/people" data-to="people">People</a></li><li><a href="./#lore/journal" data-to="journal">Journal</a></li><li><a href="./#lore/bestiary" data-to="bestiary">Creatures</a></li></ol></nav>
+      <section class="lore-part " id="lore-rules" data-act="top" aria-labelledby="lore-rules-h">
+        <h2 id="lore-rules-h" class="lore-in" tabindex="-1">Four rules of the overlap</h2>
+        <ol class="lore-rules lore-in"><li><span><strong>Overlap, not replacement.</strong> A piece of Runeterra settles over a piece of your world. The old world is still there.</span></li><li><span><strong>Longing hears first.</strong> A king hears his queen. A mage hears a throne. A dragon hears freedom.</span></li><li><span><strong>Winning closes a door.</strong> Defeating what came through shuts it or sends it home. Not everything dies.</span></li><li><span><strong>Dreams leak.</strong> What spills out of this dream is fear, and some things eat fear.</span></li></ol>
+      </section>
+      <section class="lore-part lore-act" id="lore-prologue" data-act="prologue" aria-labelledby="lore-prologue-h">
+        <h2 id="lore-prologue-h" class="lore-in" tabindex="-1">Prologue — The Hum</h2>
+        <div class="lore-events lore-in"><p>Bells at night where there are no bells. The lock is old, and your digging has worn it thin. A tired mage walks into your village to patch it.</p><p>He believes he has time. The only thing that can break the lock is someone willing to drop their own Guide into lava.</p></div>
+        <div class="lore-in"><blockquote><p>"No, I am not telling you to stop. I am telling you to dig carefully."</p></blockquote></div>
+      </section>
+      <section class="lore-part lore-act" id="lore-act-1" data-act="act-1" aria-labelledby="lore-act-1-h">
+        <h2 id="lore-act-1-h" class="lore-in" tabindex="-1">Act I — The Broken Lock</h2>
+        <div class="lore-events lore-in"><p>The Wall of Flesh falls, and the lock falls with it. Black Mist creeps across the land and opens a way to islands hanging in the sky. Under the desert, an empire stirs. In the clouds, a young drake is fleeing something much larger.</p></div>
+        <div class="lore-in"><blockquote><p>"I borrowed that lock. I assumed no one would throw their Guide into the lava. I assumed wrong, and that mistake is mine, not yours."</p></blockquote></div>
+      </section>
+      <section class="lore-part lore-act" id="lore-act-2" data-act="act-2" aria-labelledby="lore-act-2-h">
+        <h2 id="lore-act-2-h" class="lore-in" tabindex="-1">Act II — Three Who Keep the Night</h2>
+        <div class="lore-events lore-in"><p>Fear is leaking from the dream, and things that feed on fear have noticed. They hide inside nights that were already dangerous. Far in the future, a machine city overlaps your sky.</p></div>
+      </section>
+      <section class="lore-part lore-act" id="lore-act-3" data-act="act-3" aria-labelledby="lore-act-3-h">
+        <h2 id="lore-act-3-h" class="lore-in" tabindex="-1">Act III — The Crown and the King</h2>
+        <div class="lore-events lore-in"><p>The Moon Lord's fall cracks the Rune. Fragments scatter, and two hands close on them: a star-forging dragon on a leash, and a king who will not let his queen stay dead. What stays inside your weapon is only an echo of a Fragment, enough to wake its full memory.</p></div>
+      </section>
+      <section class="lore-part lore-act" id="lore-act-4" data-act="act-4" aria-labelledby="lore-act-4-h">
+        <h2 id="lore-act-4-h" class="lore-in" tabindex="-1">Act IV — The Flood</h2>
+        <div class="lore-events lore-in"><p>When the mist withdraws it leaves an empty place, and the Void fills empty places. At the end of it, someone offers you help. You should not trust her.</p></div>
+      </section>
+      <section class="lore-part " id="lore-regions" data-act="act-1" aria-labelledby="lore-regions-h">
+        <h2 id="lore-regions-h" class="lore-in" tabindex="-1">Regions</h2>
+        <div class="lore-regions lore-in"><details class="lore-region" name="lore-region" data-tone="0"><summary><h3>Spirit Blossom Festival</h3><span class="lore-hook">Lanterns are the key: light them, and the spirits come close.</span><span class="lore-when">Planned &middot; before Hardmode</span></summary><div class="lore-more"><p>A corner of an Ionian village arrived in the middle of its festival, without the living. Lanterns burn themselves, offerings are laid out, and no one sits down. Spirits search for family in a world where they never lived. Those who cannot find anyone slowly turn bitter. Deep in the grove stands the Hollow Mother Tree, which adopted every lost child until it rotted through.</p><blockquote><p>Soraka: "Have you lost someone? Don't answer. Just light one more."</p></blockquote><p>Master Yi waits at the bridge and does not join. No one lights lanterns for his village either.</p></div></details><details class="lore-region" name="lore-region" data-tone="1"><summary><h3>Shurima</h3><span class="lore-hook">Azir was betrayed by Xerath at the moment of Ascension, and the capital fell.</span><span class="lore-when">Planned &middot; Hardmode</span></summary><div class="lore-more"><p>Nasus and Renekton sealed the traitor away, at a terrible cost to Renekton. Now your desert is rising with statues, dry wells and blades of sunlight. Beneath the sand, Xerath is turning a tomb into a furnace: he means to drink the hum so that no chain can ever hold him again.</p><p>On one wall of the tomb the same slave's name is carved three times in three hands, each angrier than the last. It is Xerath, learning to write it.</p><blockquote><p>Xerath: "I hear the stone singing. I also hear something else listening, from under the ice."</p></blockquote></div></details><details class="lore-region" name="lore-region" data-tone="2"><summary><h3>Shadow Isles</h3><span class="lore-hook">The longer you stay, the higher the mist rises. Greed pays, then bites.</span><span class="lore-when">Planned &middot; after the Wall of Flesh</span></summary><div class="lore-more"><p>Helia was a city of scholars until a king brought an army to claim the Waters of Life. The Ruination followed. Its islands now hang in your sky: a drowned dock with Camavor's ships, a forest where Vilemaw keeps everything that falls, and a Great Library where the dead still copy books, a little more wrong each year.</p><p>The Head Librarian hid his notes about the Rune before the king asked for them, then forgot where. He has been looking ever since. The last page reads: "Do not give it to the king. Do not give it to anyone in mourning."</p><blockquote><p>Yorick: "The mist fears things with names. The lamps remember names for me."</p></blockquote></div></details><details class="lore-region" name="lore-region" data-tone="3"><summary><h3>PROJECT City</h3><span class="lore-hook">A district of a possible future fell through with its lights and cameras on and nobody home.</span><span class="lore-when">Planned &middot; after Golem, in a later update</span></summary><div class="lore-more"><p>The Program, once a security algorithm, has read the Rune as if it were data. Ashe leads the last resistance cell. Ekko lives in the pipes and insists he has met you twice already.</p><p>In the empty apartments, screens still play a goodnight message that the Program revises every evening, to optimise sleep for people who are gone.</p><blockquote><p>Ashe: "It doesn't hate us. It is just rounding off."</p></blockquote></div></details><details class="lore-region" name="lore-region" data-tone="4"><summary><h3>Mount Targon</h3><span class="lore-hook">Aurelion Sol made stars.</span><span class="lore-when">Planned &middot; after the Moon Lord</span></summary><div class="lore-more"><p>The Aspects tricked him into wearing a crown and have steered him by it ever since. After the Moon Lord, a band of stars runs backwards across your sky: Targon has sent its dragon to fetch a Fragment. He does not want to go. To beat him is to break the crown.</p><p>Leona asks you to leave it whole, for the sake of order. Diana tells you to ask whose order. Zoe interrupts both, asks if there is cake, and lets slip exactly where the crown is weak.</p></div></details><details class="lore-region" name="lore-region" data-tone="5"><summary><h3>The Void</h3><span class="lore-hook">Empty land remembers nothing, and the Void likes it that way.</span><span class="lore-when">Planned &middot; late</span></summary><div class="lore-more"><p>Tunnels open under Rek'Sai, a mouth widens with Baron Nashor, and Bel'Veth watches to see whether you are worth using. Icathia tried to wield this once.</p><p>Broken Icathian walls drift in the rift, carved with the names of children waiting to be taken into a tower. A few names are crossed out: the ones Zilean got to in time.</p><blockquote><p>Kai'Sa: "She'll keep her word exactly as long as it's useful. Work out how long that is."</p></blockquote></div></details></div>
+      </section>
+      <section class="lore-part lore-night" id="lore-night" data-act="dream" aria-labelledby="lore-night-h">
+        <h2 id="lore-night-h" class="lore-in" tabindex="-1">Three Who Keep the Night</h2>
+        <p class="lore-lead lore-in">Not on any map. Watch your nights.</p>
+        <ul class="lore-three"><li class="lore-in"><h3>The scarecrow that knows your name.</h3><p>On one harvest night, something calls to you from the fields in the voice of a friend. Your friend is indoors.</p></li><li class="lore-in"><h3>The one that swims in the dark.</h3><p>When the sun goes out, a nightmare follows the leak upstream. It does not like what it finds at the source.</p></li><li class="lore-in"><h3>The woman made of ice.</h3><p>On the coldest night, she comes looking for whoever carries the smell of the Rune. She has been singing something to sleep for a very long time.</p></li></ul>
+      </section>
+      <section class="lore-part " id="lore-people" data-act="act-3" aria-labelledby="lore-people-h">
+        <h2 id="lore-people-h" class="lore-in" tabindex="-1">Who you will meet</h2>
+        <ul class="lore-people"><li class="lore-in"><h3>Ryze</h3><dl><dt>What they want</dt><dd>that no one ever uses a Rune</dd><dt>Their trouble</dt><dd>he brought this one here</dd></dl></li><li class="lore-in"><h3>Aurelion Sol</h3><dl><dt>What they want</dt><dd>to be free</dd><dt>Their trouble</dt><dd>a crown that is not his</dd></dl></li><li class="lore-in"><h3>Viego</h3><dl><dt>What they want</dt><dd>Isolde</dd><dt>Their trouble</dt><dd>he has never listened to her answer</dd></dl></li><li class="lore-in"><h3>Kalista</h3><dl><dt>What they want</dt><dd>that betrayal be paid for</dd><dt>Their trouble</dt><dd>she is the only witness</dd></dl></li><li class="lore-in"><h3>Xerath</h3><dl><dt>What they want</dt><dd>never to be bound again</dd><dt>Their trouble</dt><dd>he will burn anything to get there</dd></dl></li><li class="lore-in"><h3>Yorick</h3><dl><dt>What they want</dt><dd>to end the curse</dd><dt>Their trouble</dt><dd>he is the last one who knows the graves</dd></dl></li><li class="lore-in"><h3>Bel'Veth</h3><dl><dt>What they want</dt><dd>to remake everything in her image</dd><dt>Their trouble</dt><dd>she needs you for one thing first</dd></dl></li></ul>
+      </section>
+      <section class="lore-part " id="lore-journal" data-act="act-2" aria-labelledby="lore-journal-h">
+        <h2 id="lore-journal-h" class="lore-in" tabindex="-1">Ryze's journal</h2>
+        <ol class="lore-journal"><li class="lore-in"><h3>Before</h3><p>&ldquo;The lock is thinner than I remember. Someone here digs well. I will patch it and leave.&rdquo;</p></li><li class="lore-in"><h3>The festival</h3><p>&ldquo;Blossoms on the graves. Even the dead are leaking through. I told that child to dig carefully. I should have said why.&rdquo;</p></li><li class="lore-in"><h3>The break</h3><p>&ldquo;It's split. I count three wounds. The fault lies with whoever set the lock.&rdquo;</p></li><li class="lore-in"><h3>The drake</h3><p>&ldquo;It did not attack me. It was running. I looked where it was running from and wished I hadn't.&rdquo;</p></li><li class="lore-in"><h3>The night</h3><p>&ldquo;Things that eat fear do not hunt where fear is thin. Something is feeding them.&rdquo;</p></li><li class="lore-in"><h3>The city</h3><p>&ldquo;A machine reached my conclusion ten years faster than I did. It advises against waking anything. I find myself agreeing with a machine.&rdquo;</p></li><li class="lore-in"><h3>The crown</h3><p>&ldquo;The dragon looked at me as at someone else who holds a leash. He is not wrong.&rdquo;</p></li><li class="lore-in"><h3>The king</h3><p>&ldquo;I once wanted to keep someone with a Rune. No, I won't write the name. That child did what I find hard: told a grieving man no.&rdquo;</p></li><li class="lore-in"><h3>The offer</h3><p>&ldquo;She told the truth. That is the frightening part.&rdquo;</p></li></ol>
+      </section>
+      <section class="lore-part " id="lore-bestiary" data-act="act-4" aria-labelledby="lore-bestiary-h">
+        <h2 id="lore-bestiary-h" class="lore-in" tabindex="-1">Bestiary</h2>
+        <dl class="lore-beasts lore-in"><div><dt>Wandering Akana</dt><dd>Looking for home in a world that never had hers.</dd></div><div><dt>Lantern Wraith</dt><dd>Keeps a light for people who stopped coming.</dd></div><div><dt>Xer'Sai</dt><dd>They do not hunt by sight. Standing still may not save you.</dd></div><div><dt>Sand Sentinel</dt><dd>Still on guard for a dynasty that ended.</dd></div><div><dt>Mistwraith</dt><dd>The mist gathers what refuses to fade. Enough of them remember having hands.</dd></div><div><dt>Spiderling</dt><dd>One is timid. There is never only one.</dd></div><div><dt>Drowned Sailor</dt><dd>Still waiting for the order to weigh anchor.</dd></div><div><dt>Ghost Archivist</dt><dd>Mid-sentence. Keep your voice down.</dd></div><div><dt>Patrol Drone</dt><dd>It logged your face before you saw it.</dd></div><div><dt>Iron Hound</dt><dd>Someone once gave it a name.</dd></div><div><dt>Voidling</dt><dd>Does not know fear yet. It is learning from you.</dd></div></dl>
+      </section>
+      <section class="lore-part " id="lore-village" data-act="prologue" aria-labelledby="lore-village-h">
+        <h2 id="lore-village-h" class="lore-in" tabindex="-1">Words from the village</h2>
+        <ul class="lore-village"><li class="lore-in"><p>&ldquo;I dreamed of ice last night. I'm the Guide, and in the dream I didn't know the way out.&rdquo;</p><p class="lore-when">Guide</p></li><li class="lore-in"><p>&ldquo;The whole town is asking for the same thing: something to sleep. I'm taking it too.&rdquo;</p><p class="lore-when">Nurse</p></li><li class="lore-in"><p>&ldquo;Dreamed of a great big eye. That's not something you can blow up. I did the sums.&rdquo;</p><p class="lore-when">Demolitionist</p></li><li class="lore-in"><p>&ldquo;Someone was singing lullabies in my dream. Terrible. Completely hoarse.&rdquo;</p><p class="lore-when">Party Girl</p></li></ul>
+      </section>
+      <footer class="lore-end">
+        <p class="lore-legal">Fan fiction built on League of Legends lore, retold in our own words. Not endorsed by Riot Games.</p>
+      </footer>
+    </section>
+
     <section id="view-devlog" class="view-panel" aria-label="Devlog" hidden>
       <header class="biome" data-biome="0"><div class="wrap biome-text">
         <h1 id="hero-title" tabindex="-1">Devlog</h1>
@@ -129,6 +202,15 @@
         </p>
         <p class="biome-row"><a class="chest-jump" href="./#roadmap">Roadmap</a></p>
       </div></header>
+
+      <div class="wrap">
+        <a class="lore-news" href="./#lore">
+          <time datetime="2026-12-30">30 Dec 2026</time>
+          <strong>New: the story has its own page</strong>
+          <span>The Dream Beneath the Ice. Who is dreaming?</span>
+          <span class="lore-news-go">Read the lore</span>
+        </a>
+      </div>
 
       <div class="wrap flagship-wrap" id="devlog-hero"></div>
 
@@ -321,6 +403,7 @@
 
   <script src="./home.js" defer></script>
   <script src="./roadmap.js" defer></script>
+  <script src="./lore.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

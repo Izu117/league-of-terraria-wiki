@@ -501,14 +501,14 @@
       withMotion('close', applyRoute, [dialogSlot, listSlot]);
       return;
     }
-    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : raw === '#home' ? 'home' : raw.startsWith('#roadmap') ? 'roadmap' : 'devlog';
+    const tab = raw.startsWith('#animations') ? 'animations' : raw === '#wiki' ? 'wiki' : raw === '#home' ? 'home' : raw.startsWith('#roadmap') ? 'roadmap' : raw.startsWith('#lore') ? 'lore' : 'devlog';
     if (tab === state.activeTab) applyRoute();
     else {
       if (tab === 'home' || state.activeTab === 'home') {
         withMotion(tab === 'home' ? 'exit' : 'enter', applyRoute);
         return;
       }
-      const order = ['devlog', 'animations', 'wiki', 'roadmap'];
+      const order = ['devlog', 'animations', 'wiki', 'roadmap', 'lore'];
       document.documentElement.dataset.vtDir = order.indexOf(tab) < order.indexOf(state.activeTab) ? 'back' : 'forward';
       withMotion('tab', applyRoute);
     }
@@ -3487,6 +3487,13 @@
       setTab('roadmap');
       window.LoTRoadmap.open(raw.slice('#roadmap/'.length));
       if (arriving) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (raw === '#lore' || raw.startsWith('#lore/')) {
+      const arriving = state.activeTab !== 'lore';
+      setTab('lore');
+      window.LoTLore.open(raw.slice('#lore/'.length), arriving);
       return;
     }
 
