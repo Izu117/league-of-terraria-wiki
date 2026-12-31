@@ -3669,6 +3669,9 @@
       for (const item of catalog.items) {
         state.itemById.set(item.id, item);
       }
+      // Older releases stay in the data but are off the page: only finished weapons are shown.
+      for (const sl of showcase.slices) sl.items = sl.items.filter((entry) => !entry.retired);
+      showcase.slices = showcase.slices.filter((sl) => sl.items.length);
       for (const sl of showcase.slices) {
         el.animationForm.elements.slice.add(new Option(releaseName(sl), sl.id));
         for (const entry of sl.items) {
@@ -3682,6 +3685,11 @@
           if (entry.clips.length) state.recorded.push(entry);
           state.showcaseById.set(entry.id, { slice: sl, entry });
         }
+      }
+
+      // A category nothing on the page belongs to would only lead to an empty wall.
+      for (const option of [...el.animationForm.elements.category.options]) {
+        if (option.value && !state.recorded.some((entry) => entry.category === option.value)) option.remove();
       }
 
       el.footerLegal.textContent = meta.legalLine;

@@ -12,8 +12,7 @@
       "darius_wolf_axe",
       "yorick_maiden",
       "azir_sand_soldiers",
-      "thresh_death_sentence",
-      "annie_tibbers"
+      "thresh_death_sentence"
     ],
     "caption": "From the latest release"
   },
@@ -33,7 +32,7 @@
       "id": "v2-s6b",
       "code": "V2-S6B",
       "status": "ready",
-      "summary": "Summon Tibbers or sand soldiers, or open a portal for Voidspawn. There are also five ranged weapons with charged shots and finishers that reward good aim.",
+      "summary": "These are the weapons that are done so far. Each one has its own clip and notes on how it plays.",
       "items": [
         {
           "id": "asol_stormdragon_crown",
@@ -1709,6 +1708,7 @@
         },
         {
           "id": "annie_tibbers",
+          "retired": true,
           "tag": "Minion · Summon",
           "headline": "Annie's Tibbers: Ember Roar",
           "bullets": [
@@ -1762,6 +1762,7 @@
         },
         {
           "id": "hexbolt_companion",
+          "retired": true,
           "tag": "Minion · Summon",
           "headline": "Hexbolt Companion: Runaan Bolts",
           "bullets": [
@@ -1815,6 +1816,7 @@
         },
         {
           "id": "reality_fracture",
+          "retired": true,
           "tag": "Sentry · Summon",
           "headline": "Reality Fracture: Void Swarm",
           "bullets": [
@@ -1868,6 +1870,7 @@
         },
         {
           "id": "zzrot_portal",
+          "retired": true,
           "tag": "Sentry · Summon",
           "headline": "Zz'Rot Portal: Void Gate",
           "bullets": [
@@ -1921,6 +1924,7 @@
         },
         {
           "id": "rapid_firecannon",
+          "retired": true,
           "tag": "Ranged · Energized Railgun",
           "headline": "Rapid Firecannon: Energized Railgun",
           "bullets": [
@@ -1974,6 +1978,7 @@
         },
         {
           "id": "kraken_slayer",
+          "retired": true,
           "tag": "Ranged · Trident Strike",
           "headline": "Kraken Slayer: Trident Strike",
           "bullets": [
@@ -2027,6 +2032,7 @@
         },
         {
           "id": "terminus",
+          "retired": true,
           "tag": "Ranged · Eclipse",
           "headline": "Terminus: Eclipse",
           "bullets": [
@@ -2080,6 +2086,7 @@
         },
         {
           "id": "reapers_toll",
+          "retired": true,
           "tag": "Ranged · Soul Siphon",
           "headline": "Reaper's Toll: Soul Siphon",
           "bullets": [
@@ -2132,7 +2139,7 @@
           ]
         }
       ],
-      "title": "V2-S6B · Summons & Ranged Weapons",
+      "title": "Finished Tier 10 weapons",
       "tag": "v2-s6b",
       "date": "2026-12-30"
     },
@@ -2145,6 +2152,7 @@
       "items": [
         {
           "id": "detonation_orb",
+          "retired": true,
           "tag": "Stacking · Magic",
           "headline": "Detonation Orb: Stack and Detonate",
           "bullets": [
@@ -2232,6 +2240,7 @@
         },
         {
           "id": "everfrost",
+          "retired": true,
           "tag": "Glacial Prism · Magic",
           "headline": "Everfrost: Glacial Fan & Shatter Cone",
           "bullets": [
@@ -2319,6 +2328,7 @@
         },
         {
           "id": "ludens_echo",
+          "retired": true,
           "tag": "Arcane Lightning · Magic",
           "headline": "Luden's Echo: 3-Layer Storm Discharge",
           "bullets": [
@@ -2372,6 +2382,7 @@
         },
         {
           "id": "malignance",
+          "retired": true,
           "tag": "Hatefog · Magic",
           "headline": "Malignance: Crimson Hatefog & Cursed Skull",
           "bullets": [
@@ -2425,6 +2436,7 @@
         },
         {
           "id": "rylais_crystal_scepter",
+          "retired": true,
           "tag": "Frost Control · Magic",
           "headline": "Rylai's Crystal Scepter: Tri-Shard Snowburst",
           "bullets": [
@@ -2477,6 +2489,7 @@
         },
         {
           "id": "lost_chapter",
+          "retired": true,
           "tag": "Early Tome · Magic",
           "headline": "Lost Chapter: Glyph-Page Arcane Bolts",
           "bullets": [
@@ -2529,6 +2542,7 @@
         },
         {
           "id": "amplifying_tome",
+          "retired": true,
           "tag": "Starter Tome · Magic",
           "headline": "Amplifying Tome: Emerald Sigil Spark",
           "bullets": [
@@ -2590,6 +2604,7 @@
       "items": [
         {
           "id": "sundered_sky",
+          "retired": true,
           "tag": "Lightshield Lance · Melee",
           "headline": "Sundered Sky: Lightshield Strike & DNA Laser",
           "bullets": [
@@ -2643,6 +2658,7 @@
         },
         {
           "id": "infinity_edge",
+          "retired": true,
           "tag": "Runic Greatsword · Melee",
           "headline": "Infinity Edge: Three-Plane Runic Cleave",
           "bullets": [
@@ -2696,6 +2712,7 @@
         },
         {
           "id": "ultra_hydra",
+          "retired": true,
           "tag": "Volcanic Greataxe · Melee",
           "headline": "Ultra Hydra: Volcanic Flame Pillars & Smoke",
           "bullets": [
@@ -2748,6 +2765,7 @@
         },
         {
           "id": "blade_of_the_ruined_king",
+          "retired": true,
           "tag": "Shadow Isles · Melee",
           "headline": "Blade of The Ruined King: Ruined Mist & Crown Mark",
           "bullets": [
@@ -2800,6 +2818,7 @@
         },
         {
           "id": "ravenous_hydra",
+          "retired": true,
           "tag": "Crimson Cleave · Melee",
           "headline": "Ravenous Hydra: 300° Crimson Crescent",
           "bullets": [
@@ -2852,6 +2871,7 @@
         },
         {
           "id": "titanic_hydra",
+          "retired": true,
           "tag": "Earthshaker · Melee",
           "headline": "Titanic Hydra: Serrated Ground Shockwave",
           "bullets": [
@@ -2904,6 +2924,7 @@
         },
         {
           "id": "divine_sunderer",
+          "retired": true,
           "tag": "Halberd · Melee",
           "headline": "Divine Sunderer: Three-Strike Combo",
           "bullets": [
@@ -2963,6 +2984,7 @@
       "items": [
         {
           "id": "aatrox_darkin_blade",
+          "retired": true,
           "tag": "Transformation · Melee",
           "clipScript": "data/clips/aatrox_darkin_blade.example.json",
           "headline": "The Darkin Blade: World Ender PA3",
@@ -3053,6 +3075,7 @@
         },
         {
           "id": "jhin_whisper",
+          "retired": true,
           "tag": "Ranged · Four shots",
           "clipScript": null,
           "headline": "Whisper: Curtain Call V2",
@@ -3141,6 +3164,7 @@
         },
         {
           "id": "yasuo_steel_tempest",
+          "retired": true,
           "tag": "Wind · Dash",
           "clipScript": null,
           "headline": "Steel Tempest: Choreography V2",
@@ -3240,6 +3264,7 @@
       "items": [
         {
           "id": "black_hole_gauntlet",
+          "retired": true,
           "wide": true,
           "tag": "Shader · CustomSky",
           "clipScript": "data/clips/black_hole_gauntlet.example.json",
@@ -3291,6 +3316,7 @@
         },
         {
           "id": "sunfire_aegis",
+          "retired": true,
           "tag": "LoLAuraRing.fx · Fire",
           "clipScript": null,
           "headline": "Seamless 2D Immolate ring with combat fade",
@@ -3341,6 +3367,7 @@
         },
         {
           "id": "hollow_radiance",
+          "retired": true,
           "tag": "LoLAuraRing.fx · Ember",
           "clipScript": null,
           "headline": "Hollow Radiance aura & ember blast on kill",
@@ -3391,6 +3418,7 @@
         },
         {
           "id": "void_immolation",
+          "retired": true,
           "tag": "LoLAuraRing.fx · Bézier",
           "clipScript": null,
           "headline": "13-tile Void aura with Bézier soul-drain wisps",
@@ -3441,6 +3469,7 @@
         },
         {
           "id": "unending_despair",
+          "retired": true,
           "tag": "LoLAuraRing.fx · Bézier",
           "clipScript": null,
           "headline": "4-second Anguish pulse with Bézier soul-drain wisps",
@@ -3491,6 +3520,7 @@
         },
         {
           "id": "frozen_heart",
+          "retired": true,
           "tag": "LoLAuraRing.fx · Snow",
           "clipScript": null,
           "headline": "22-tile chill aura with ambient snow VFX",
@@ -3541,6 +3571,7 @@
         },
         {
           "id": "heartsteel",
+          "retired": true,
           "tag": "Stack Proc · CLANG!",
           "clipScript": null,
           "headline": "CLANG! and health stacking still work",
@@ -3602,6 +3633,7 @@
       "items": [
         {
           "id": "prowlers_claw",
+          "retired": true,
           "tag": "Active · Dash Mark",
           "clipScript": null,
           "headline": "Sandswipe dash behind target & detonating mark",
@@ -3652,6 +3684,7 @@
         },
         {
           "id": "galeforce",
+          "retired": true,
           "tag": "Accessory · Dash",
           "clipScript": null,
           "headline": "Supersonic dash with 4 homing wind seekers",
