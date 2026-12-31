@@ -35,6 +35,343 @@
       "summary": "These are the weapons that are done so far. Each one has its own clip and notes on how it plays.",
       "items": [
         {
+          "id": "vayne_project_crossbow",
+          "tag": "Crossbow · Ranged",
+          "headline": "Vayne's PROJECT Crossbow: Seal and hunt",
+          "bullets": [
+            "Three shots seal an enemy and put the armor on you one piece at a time.",
+            "Roll and land the third hit to shatter the seal into glass. Then you can ride her motorcycle."
+          ],
+          "clips": [
+            {
+              "id": "project",
+              "label": "PROJECT armor",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Seal and roll"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v4.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-day-v4-poster.webp",
+                  "durationSec": 17.167,
+                  "fps": 60,
+                  "frames": 1030,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v4",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v4.mp4",
+                  "poster": "./assets/media/vayne_project_crossbow-project-night-v4-poster.webp",
+                  "durationSec": 17.683,
+                  "fps": 60,
+                  "frames": 1061,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v4",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Seal and roll"
+          },
+          "updatedAt": "2026-12-31",
+          "story": "Seal a foe, then suit up",
+          "mechanics": [
+            {
+              "id": "seal",
+              "name": "The seal",
+              "trigger": {
+                "key": "LMB",
+                "label": "3 shots"
+              },
+              "text": "Each shot closes another side of the frame. The third locks it for 8s. Bolts now bend toward that foe, and every third hit strikes harder and ignores armor.",
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.95,
+                  2.6,
+                  4.2
+                ]
+              },
+              "clip": {
+                "id": "seal",
+                "label": "The seal",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-seal-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-seal-day-v4-poster.webp",
+                    "durationSec": 6.633,
+                    "fps": 60,
+                    "frames": 398,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-seal-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-seal-night-v4-poster.webp",
+                    "durationSec": 6.633,
+                    "fps": 60,
+                    "frames": 398,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "armor",
+              "name": "PROJECT armor",
+              "trigger": {
+                "key": "Auto",
+                "label": "On a seal"
+              },
+              "text": "Sealing an enemy puts the armor on one piece at a time. The frame on your screen shows how much of its 12s is left. You shoot faster, run faster and jump higher. It comes off early if nothing is marked for 3s. After that it needs 10s, then comes back on its own if you are still shooting a sealed enemy.",
+              "clip": {
+                "id": "armor",
+                "label": "PROJECT armor",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-armor-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-armor-day-v4-poster.webp",
+                    "durationSec": 8.133,
+                    "fps": 60,
+                    "frames": 488,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-armor-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-armor-night-v4-poster.webp",
+                    "durationSec": 8.133,
+                    "fps": 60,
+                    "frames": 488,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "hunt",
+              "name": "The hunt",
+              "trigger": {
+                "key": "LMB",
+                "label": "In armor"
+              },
+              "text": "Sealing an enemy gives you one second of triple-speed lances, then 5s of extra damage while you face it. In armor, every third hit fires three more lances.",
+              "clip": {
+                "id": "hunt",
+                "label": "The hunt",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-hunt-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-hunt-day-v4-poster.webp",
+                    "durationSec": 7.15,
+                    "fps": 60,
+                    "frames": 429,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-hunt-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-hunt-night-v4-poster.webp",
+                    "durationSec": 6.633,
+                    "fps": 60,
+                    "frames": 398,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "roll",
+              "name": "Roll and shatter",
+              "trigger": {
+                "key": "RMB",
+                "label": "Roll, then shoot"
+              },
+              "text": "The shot after a roll hits 50% harder and runs through two foes behind. Make it the third hit and the seal breaks into glass that flies at every other sealed foe nearby.",
+              "clip": {
+                "id": "stack",
+                "label": "Roll and shatter",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-stack-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-stack-day-v4-poster.webp",
+                    "durationSec": 4.65,
+                    "fps": 60,
+                    "frames": 279,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-stack-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-stack-night-v4-poster.webp",
+                    "durationSec": 5.133,
+                    "fps": 60,
+                    "frames": 308,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "shield",
+              "name": "Hologram shield",
+              "trigger": {
+                "key": "RMB",
+                "label": "Roll in armor"
+              },
+              "text": "Roll into a hit while the suit is on and a shield blocks all of it. It is ready again after 5s.",
+              "clip": {
+                "id": "shield",
+                "label": "Hologram shield",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-shield-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-shield-day-v4-poster.webp",
+                    "durationSec": 2.8,
+                    "fps": 60,
+                    "frames": 168,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-shield-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-shield-night-v4-poster.webp",
+                    "durationSec": 2.8,
+                    "fps": 60,
+                    "frames": 168,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leap",
+              "name": "Leaping bolt",
+              "trigger": {
+                "key": "Auto",
+                "label": "On a kill in armor"
+              },
+              "text": "A bolt that kills jumps to the next foe, up to three times.",
+              "clip": {
+                "id": "leap",
+                "label": "Leaping bolt",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-leap-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-leap-day-v4-poster.webp",
+                    "durationSec": 3.633,
+                    "fps": 60,
+                    "frames": 218,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-leap-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-leap-night-v4-poster.webp",
+                    "durationSec": 4.133,
+                    "fps": 60,
+                    "frames": 248,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "bike",
+              "name": "The motorcycle",
+              "trigger": {
+                "key": "R",
+                "label": "Quick mount"
+              },
+              "text": "It drives in from behind and the armor flies onto you, but that's only the look. You still need a seal for the armor's bonuses. It's the fastest mount in the mod. Every 4s she can fire three lances that seek a foe and pierce two more behind it for half damage.",
+              "clip": {
+                "id": "bike",
+                "label": "The motorcycle",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v4-poster.webp",
+                    "durationSec": 9.633,
+                    "fps": 60,
+                    "frames": 578,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v4.mp4",
+                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v4-poster.webp",
+                    "durationSec": 9.65,
+                    "fps": 60,
+                    "frames": 579,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v4",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
           "id": "asol_stormdragon_crown",
           "tag": "Crown · Magic",
           "headline": "Stormdragon Crown: Ride the storm",
@@ -568,343 +905,6 @@
                     "fancyLighting": true,
                     "tag": "v1",
                     "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "vayne_project_crossbow",
-          "tag": "Crossbow · Ranged",
-          "headline": "Vayne's PROJECT Crossbow: Seal and hunt",
-          "bullets": [
-            "Three shots seal an enemy and put the armor on you one piece at a time.",
-            "Roll and land the third hit to shatter the seal into glass. Then you can ride her motorcycle."
-          ],
-          "clips": [
-            {
-              "id": "project",
-              "label": "PROJECT armor",
-              "trigger": {
-                "key": "LMB + RMB",
-                "label": "Seal and roll"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-day-v3.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-day-v3-poster.webp",
-                  "durationSec": 17.45,
-                  "fps": 60,
-                  "frames": 1047,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/vayne_project_crossbow-project-night-v3.mp4",
-                  "poster": "./assets/media/vayne_project_crossbow-project-night-v3-poster.webp",
-                  "durationSec": 17.45,
-                  "fps": 60,
-                  "frames": 1047,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v3",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB + RMB",
-            "label": "Seal and roll"
-          },
-          "updatedAt": "2026-12-26",
-          "story": "Seal a foe, then suit up",
-          "mechanics": [
-            {
-              "id": "seal",
-              "name": "The seal",
-              "trigger": {
-                "key": "LMB",
-                "label": "3 shots"
-              },
-              "text": "Each shot closes another side of the frame. The third locks it for 8s. Bolts now bend toward that foe, and every third hit strikes harder and ignores armor.",
-              "meter": {
-                "type": "pips",
-                "at": [
-                  0.6,
-                  2.26,
-                  3.84
-                ]
-              },
-              "clip": {
-                "id": "seal",
-                "label": "The seal",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-seal-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-seal-day-v1-poster.webp",
-                    "durationSec": 5.2,
-                    "fps": 60,
-                    "frames": 312,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-seal-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-seal-night-v1-poster.webp",
-                    "durationSec": 5.2,
-                    "fps": 60,
-                    "frames": 312,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "armor",
-              "name": "PROJECT armor",
-              "trigger": {
-                "key": "Auto",
-                "label": "On a seal"
-              },
-              "text": "Sealing an enemy puts the armor on one piece at a time. The frame on your screen shows how much of its 12s is left. You shoot faster, run faster and jump higher. It comes off early if nothing is marked for 3s.",
-              "clip": {
-                "id": "armor",
-                "label": "PROJECT armor",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-armor-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-armor-day-v1-poster.webp",
-                    "durationSec": 5.4,
-                    "fps": 60,
-                    "frames": 324,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-armor-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-armor-night-v1-poster.webp",
-                    "durationSec": 5.4,
-                    "fps": 60,
-                    "frames": 324,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "hunt",
-              "name": "The hunt",
-              "trigger": {
-                "key": "LMB",
-                "label": "In armor"
-              },
-              "text": "Sealing an enemy gives you one second of triple-speed lances, then 5s of extra damage while you face it. In armor, every third hit fires three more lances.",
-              "clip": {
-                "id": "hunt",
-                "label": "The hunt",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-hunt-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-hunt-day-v1-poster.webp",
-                    "durationSec": 4.5,
-                    "fps": 60,
-                    "frames": 270,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-hunt-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-hunt-night-v1-poster.webp",
-                    "durationSec": 4.5,
-                    "fps": 60,
-                    "frames": 270,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "roll",
-              "name": "Roll and shatter",
-              "trigger": {
-                "key": "RMB",
-                "label": "Roll, then shoot"
-              },
-              "text": "The shot after a roll hits 50% harder and runs through two foes behind. Make it the third hit and the seal breaks into glass that flies at every other sealed foe nearby.",
-              "clip": {
-                "id": "stack",
-                "label": "Roll and shatter",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-stack-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-stack-day-v1-poster.webp",
-                    "durationSec": 4.5,
-                    "fps": 60,
-                    "frames": 270,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-stack-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-stack-night-v1-poster.webp",
-                    "durationSec": 4.5,
-                    "fps": 60,
-                    "frames": 270,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "shield",
-              "name": "Hologram shield",
-              "trigger": {
-                "key": "RMB",
-                "label": "Roll in armor"
-              },
-              "text": "Roll into a hit while the suit is on and a shield blocks all of it. It is ready again after 5s.",
-              "clip": {
-                "id": "shield",
-                "label": "Hologram shield",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-shield-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-shield-day-v1-poster.webp",
-                    "durationSec": 4.0,
-                    "fps": 60,
-                    "frames": 240,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-shield-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-shield-night-v1-poster.webp",
-                    "durationSec": 4.0,
-                    "fps": 60,
-                    "frames": 240,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "leap",
-              "name": "Leaping bolt",
-              "trigger": {
-                "key": "Auto",
-                "label": "On a kill in armor"
-              },
-              "text": "A bolt that kills jumps to the next foe, up to three times.",
-              "clip": {
-                "id": "leap",
-                "label": "Leaping bolt",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-leap-day-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-leap-day-v1-poster.webp",
-                    "durationSec": 3.2,
-                    "fps": 60,
-                    "frames": 192,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-leap-night-v1.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-leap-night-v1-poster.webp",
-                    "durationSec": 3.2,
-                    "fps": 60,
-                    "frames": 192,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "bike",
-              "name": "The motorcycle",
-              "trigger": {
-                "key": "R",
-                "label": "Quick mount"
-              },
-              "text": "It drives in from behind and the armor flies onto you, but that's only the look. You still need a seal for the armor's bonuses. It's the fastest mount in the mod. Every 4s she can fire three lances that seek a foe and pierce two more behind it for half damage.",
-              "clip": {
-                "id": "bike",
-                "label": "The motorcycle",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-day-v3.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-day-v3-poster.webp",
-                    "durationSec": 8.05,
-                    "fps": 60,
-                    "frames": 483,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v3",
-                    "lighting": "Open road"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/vayne_project_crossbow-mech-bike-night-v3.mp4",
-                    "poster": "./assets/media/vayne_project_crossbow-mech-bike-night-v3-poster.webp",
-                    "durationSec": 8.05,
-                    "fps": 60,
-                    "frames": 483,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v3",
-                    "lighting": "Open road"
                   }
                 }
               }
