@@ -6,14 +6,14 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapon clips at 60 fps, or look up all 151 items, their recipes and the Prismatic Anvil.",
     "specimens": [
-      "asol_stormdragon_crown",
       "jinx_pow_pow_kuro",
+      "asol_stormdragon_crown",
       "yi_project_blade",
       "vayne_project_crossbow",
-      "darius_wolf_axe",
       "yorick_maiden",
-      "azir_sand_soldiers",
-      "thresh_death_sentence"
+      "thresh_death_sentence",
+      "darius_wolf_axe",
+      "azir_sand_soldiers"
     ],
     "caption": "From the latest release"
   },
@@ -245,7 +245,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-31T16:00"
         },
         {
           "id": "asol_stormdragon_crown",
@@ -516,7 +517,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-30T14:47"
         },
         {
           "id": "yi_project_blade",
@@ -815,7 +817,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-26T18:34"
         },
         {
           "id": "vayne_project_crossbow",
@@ -1152,7 +1155,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-26T00:54"
         },
         {
           "id": "darius_wolf_axe",
@@ -1333,7 +1337,8 @@
             }
           ],
           "updatedAt": "2026-12-25",
-          "story": "Bleed them and call the wolf"
+          "story": "Bleed them and call the wolf",
+          "finishedAt": "2026-12-24T11:16"
         },
         {
           "id": "yorick_maiden",
@@ -1546,7 +1551,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-25T01:03"
         },
         {
           "id": "azir_sand_soldiers",
@@ -1769,7 +1775,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-24T10:16"
         },
         {
           "id": "thresh_death_sentence",
@@ -1947,7 +1954,8 @@
               }
             }
           ],
-          "story": "Chain them and take their souls"
+          "story": "Chain them and take their souls",
+          "finishedAt": "2026-12-24T16:14"
         },
         {
           "id": "annie_tibbers",

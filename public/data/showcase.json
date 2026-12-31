@@ -6,14 +6,14 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapon clips at 60 fps, or look up all 151 items, their recipes and the Prismatic Anvil.",
     "specimens": [
-      "asol_stormdragon_crown",
       "jinx_pow_pow_kuro",
+      "asol_stormdragon_crown",
       "yi_project_blade",
       "vayne_project_crossbow",
-      "darius_wolf_axe",
       "yorick_maiden",
-      "azir_sand_soldiers",
-      "thresh_death_sentence"
+      "thresh_death_sentence",
+      "darius_wolf_axe",
+      "azir_sand_soldiers"
     ],
     "caption": "From the latest release"
   },
@@ -35,6 +35,219 @@
       "status": "ready",
       "summary": "These are the weapons that are done so far. Each one has its own clip and notes on how it plays.",
       "items": [
+        {
+          "id": "jinx_pow_pow_kuro",
+          "tag": "Minigun · Ranged",
+          "headline": "Jinx's Pow-Pow & Kuro: Feed the pet",
+          "bullets": [
+            "Spin up the minigun, then call Kuro and fire into its mouth.",
+            "Every swallowed bolt comes back as a star. After 40 it takes one giant bite."
+          ],
+          "clips": [
+            {
+              "id": "guardian",
+              "label": "Pow-Pow & Kuro",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Fire and feed"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2-poster.webp",
+                  "durationSec": 26.0,
+                  "fps": 60,
+                  "frames": 1560,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v2",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2-poster.webp",
+                  "durationSec": 26.0,
+                  "fps": 60,
+                  "frames": 1560,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v2",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Fire and feed"
+          },
+          "updatedAt": "2026-12-31",
+          "story": "Feed the pet, get the bite",
+          "mechanics": [
+            {
+              "id": "spin",
+              "name": "Spin up",
+              "trigger": {
+                "key": "LMB",
+                "label": "Hold"
+              },
+              "text": "Hold left click and the minigun spins up in just under a second, firing faster with bigger bolts. At full spin every 12th shot is a heavy round that deals 2.2x damage. Let go and click again before the barrel stops and it keeps the speed. Two shots out of three cost no bullet.",
+              "clip": {
+                "id": "spin",
+                "label": "Spin up",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "call",
+              "name": "Call Kuro",
+              "trigger": {
+                "key": "RMB",
+                "label": "Call, then send"
+              },
+              "text": "Right click to call Kuro out. Right click again and it dashes to your cursor and stays there for 6s.",
+              "clip": {
+                "id": "call",
+                "label": "Call Kuro",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feed",
+              "name": "Feed Kuro",
+              "trigger": {
+                "key": "LMB",
+                "label": "Into its mouth"
+              },
+              "text": "Fire into Kuro. Every bolt it swallows comes back as a homing star, and every 8 bolts add a volley of 6 rockets.",
+              "clip": {
+                "id": "feed",
+                "label": "Feed Kuro",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1-poster.webp",
+                    "durationSec": 7.6,
+                    "fps": 60,
+                    "frames": 456,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1-poster.webp",
+                    "durationSec": 7.6,
+                    "fps": 60,
+                    "frames": 456,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "bite",
+              "name": "The big bite",
+              "trigger": {
+                "key": "Auto",
+                "label": "After 40 bolts"
+              },
+              "text": "Kuro finishes its rockets, grows huge and bites. It bursts into a star, more stars rain down, then it burps and flies home. After that it needs 6s.",
+              "clip": {
+                "id": "bite",
+                "label": "The big bite",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ],
+          "finishedAt": "2026-12-31T16:00"
+        },
         {
           "id": "asol_stormdragon_crown",
           "tag": "Crown · Magic",
@@ -304,47 +517,48 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-30T14:47"
         },
         {
-          "id": "jinx_pow_pow_kuro",
-          "tag": "Minigun · Ranged",
-          "headline": "Jinx's Pow-Pow & Kuro: Feed the pet",
+          "id": "yi_project_blade",
+          "tag": "Sword · Melee",
+          "headline": "Inkshadow Yi: Alpha Blade",
           "bullets": [
-            "Spin up the minigun, then call Kuro and fire into its mouth.",
-            "Every swallowed bolt comes back as a star. After 40 it takes one giant bite."
+            "Three cuts, a twin cut with his ink shadow, then Alpha Strike.",
+            "Hits leave marks that grow over time. After twelve cuts on marked enemies, a bagua opens under each one."
           ],
           "clips": [
             {
-              "id": "guardian",
-              "label": "Pow-Pow & Kuro",
+              "id": "ink",
+              "label": "Ink Bagua and Highlander",
               "trigger": {
                 "key": "LMB + RMB",
-                "label": "Fire and feed"
+                "label": "Ink and gold"
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2.mp4",
-                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2-poster.webp",
-                  "durationSec": 26.0,
+                  "mp4": "./assets/media/yi_project_blade-ink-day-v1.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-day-v1-poster.webp",
+                  "durationSec": 10.95,
                   "fps": 60,
-                  "frames": 1560,
+                  "frames": 657,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2",
+                  "tag": "v1",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2.mp4",
-                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2-poster.webp",
-                  "durationSec": 26.0,
+                  "mp4": "./assets/media/yi_project_blade-ink-night-v1.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-night-v1-poster.webp",
+                  "durationSec": 10.95,
                   "fps": 60,
-                  "frames": 1560,
+                  "frames": 657,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v2",
+                  "tag": "v1",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -355,29 +569,38 @@
           "version": "v2-s6b",
           "trigger": {
             "key": "LMB + RMB",
-            "label": "Fire and feed"
+            "label": "Ink and gold"
           },
-          "updatedAt": "2026-12-31",
-          "story": "Feed the pet, get the bite",
+          "updatedAt": "2026-12-26",
+          "story": "Mark them and open the bagua",
           "mechanics": [
             {
-              "id": "spin",
-              "name": "Spin up",
+              "id": "combo",
+              "name": "The ink combo",
               "trigger": {
                 "key": "LMB",
-                "label": "Hold"
+                "label": "4 beats"
               },
-              "text": "Hold left click and the minigun spins up in just under a second, firing faster with bigger bolts. At full spin every 12th shot is a heavy round that deals 2.2x damage. Let go and click again before the barrel stops and it keeps the speed. Two shots out of three cost no bullet.",
+              "text": "Two cuts, then a full ring that throws a wave of ink. The fourth beat is a twin cut: an ink shadow strikes with him for half damage.",
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.45,
+                  1.8,
+                  2.95,
+                  4.75
+                ]
+              },
               "clip": {
-                "id": "spin",
-                "label": "Spin up",
+                "id": "combo",
+                "label": "The ink combo",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1-poster.webp",
-                    "durationSec": 5.2,
+                    "mp4": "./assets/media/yi_project_blade-mech-combo-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-combo-day-v1-poster.webp",
+                    "durationSec": 5.5,
                     "fps": 60,
-                    "frames": 312,
+                    "frames": 330,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -385,11 +608,11 @@
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1-poster.webp",
-                    "durationSec": 5.2,
+                    "mp4": "./assets/media/yi_project_blade-mech-combo-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-combo-night-v1-poster.webp",
+                    "durationSec": 5.5,
                     "fps": 60,
-                    "frames": 312,
+                    "frames": 330,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -400,62 +623,23 @@
               }
             },
             {
-              "id": "call",
-              "name": "Call Kuro",
-              "trigger": {
-                "key": "RMB",
-                "label": "Call, then send"
-              },
-              "text": "Right click to call Kuro out. Right click again and it dashes to your cursor and stays there for 6s.",
-              "clip": {
-                "id": "call",
-                "label": "Call Kuro",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1-poster.webp",
-                    "durationSec": 4.2,
-                    "fps": 60,
-                    "frames": 252,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1-poster.webp",
-                    "durationSec": 4.2,
-                    "fps": 60,
-                    "frames": 252,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "feed",
-              "name": "Feed Kuro",
+              "id": "alpha",
+              "name": "Alpha Strike",
               "trigger": {
                 "key": "LMB",
-                "label": "Into its mouth"
+                "label": "After the twin cut"
               },
-              "text": "Fire into Kuro. Every bolt it swallows comes back as a homing star, and every 8 bolts add a volley of 6 rockets.",
+              "text": "Yi vanishes, cuts four times and puts his sword away. A moment later all four hits go off together.",
               "clip": {
-                "id": "feed",
-                "label": "Feed Kuro",
+                "id": "alpha",
+                "label": "Alpha Strike",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/yi_project_blade-mech-alpha-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-alpha-day-v1-poster.webp",
+                    "durationSec": 3.0,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 180,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -463,11 +647,11 @@
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/yi_project_blade-mech-alpha-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-alpha-night-v1-poster.webp",
+                    "durationSec": 3.0,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 180,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -478,23 +662,62 @@
               }
             },
             {
-              "id": "bite",
-              "name": "The big bite",
+              "id": "marks",
+              "name": "Ink marks",
               "trigger": {
                 "key": "Auto",
-                "label": "After 40 bolts"
+                "label": "On every hit"
               },
-              "text": "Kuro finishes its rockets, grows huge and bites. It bursts into a star, more stars rain down, then it burps and flies home. After that it needs 6s.",
+              "text": "A hit leaves a mark for 6s. It grows after 2s and again after 4s, counting as 1, 2, then 3 stacks. Its poison grows too: 20%, 50%, then 100% of sword damage a second. Each stack, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage. Cut one marked foe and the others take 20%, 35% or 50% of it.",
               "clip": {
-                "id": "bite",
-                "label": "The big bite",
+                "id": "marks",
+                "label": "Ink marks",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1-poster.webp",
-                    "durationSec": 5.4,
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v2.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v2-poster.webp",
+                    "durationSec": 7.3,
                     "fps": 60,
-                    "frames": 324,
+                    "frames": 438,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v2",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v2.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v2-poster.webp",
+                    "durationSec": 7.3,
+                    "fps": 60,
+                    "frames": 438,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v2",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "bagua",
+              "name": "Ink Bagua",
+              "trigger": {
+                "key": "Auto",
+                "label": "12 cuts on marked foes"
+              },
+              "text": "A bagua opens under every marked foe within 40 tiles. Half a second later each one fires a pillar of ink for 1s, and leaves the mark fully grown. Ready again after 5s.",
+              "clip": {
+                "id": "bagua",
+                "label": "Ink Bagua",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-bagua-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-bagua-day-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -502,11 +725,89 @@
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1-poster.webp",
-                    "durationSec": 5.4,
+                    "mp4": "./assets/media/yi_project_blade-mech-bagua-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-bagua-night-v1-poster.webp",
+                    "durationSec": 5.2,
                     "fps": 60,
-                    "frames": 324,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "meditate",
+              "name": "Meditate",
+              "trigger": {
+                "key": "RMB",
+                "label": "20s cooldown"
+              },
+              "text": "Yi sits in the ink for 1s. He heals 30% of his life and takes 75% less damage. Jump to leave early.",
+              "clip": {
+                "id": "meditate",
+                "label": "Meditate",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-meditate-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-meditate-day-v1-poster.webp",
+                    "durationSec": 3.2,
+                    "fps": 60,
+                    "frames": 192,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-meditate-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-meditate-night-v1-poster.webp",
+                    "durationSec": 3.2,
+                    "fps": 60,
+                    "frames": 192,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "highlander",
+              "name": "Highlander",
+              "trigger": {
+                "key": "Auto",
+                "label": "After Meditate"
+              },
+              "text": "The ink turns gold for 10s. You get 30% attack speed, 50% damage, 50% move speed and longer reach.",
+              "clip": {
+                "id": "highlander",
+                "label": "Highlander",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/yi_project_blade-mech-highlander-day-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-highlander-day-v1-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/yi_project_blade-mech-highlander-night-v1.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-highlander-night-v1-poster.webp",
+                    "durationSec": 5.6,
+                    "fps": 60,
+                    "frames": 336,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
@@ -516,7 +817,8 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-26T18:34"
         },
         {
           "id": "vayne_project_crossbow",
@@ -853,487 +1155,8 @@
                 }
               }
             }
-          ]
-        },
-        {
-          "id": "yi_project_blade",
-          "tag": "Sword · Melee",
-          "headline": "Inkshadow Yi: Alpha Blade",
-          "bullets": [
-            "Three cuts, a twin cut with his ink shadow, then Alpha Strike.",
-            "Hits leave marks that grow over time. After twelve cuts on marked enemies, a bagua opens under each one."
           ],
-          "clips": [
-            {
-              "id": "ink",
-              "label": "Ink Bagua and Highlander",
-              "trigger": {
-                "key": "LMB + RMB",
-                "label": "Ink and gold"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/yi_project_blade-ink-day-v1.mp4",
-                  "poster": "./assets/media/yi_project_blade-ink-day-v1-poster.webp",
-                  "durationSec": 10.95,
-                  "fps": 60,
-                  "frames": 657,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v1",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/yi_project_blade-ink-night-v1.mp4",
-                  "poster": "./assets/media/yi_project_blade-ink-night-v1-poster.webp",
-                  "durationSec": 10.95,
-                  "fps": 60,
-                  "frames": 657,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v1",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB + RMB",
-            "label": "Ink and gold"
-          },
-          "updatedAt": "2026-12-26",
-          "story": "Mark them and open the bagua",
-          "mechanics": [
-            {
-              "id": "combo",
-              "name": "The ink combo",
-              "trigger": {
-                "key": "LMB",
-                "label": "4 beats"
-              },
-              "text": "Two cuts, then a full ring that throws a wave of ink. The fourth beat is a twin cut: an ink shadow strikes with him for half damage.",
-              "meter": {
-                "type": "pips",
-                "at": [
-                  0.45,
-                  1.8,
-                  2.95,
-                  4.75
-                ]
-              },
-              "clip": {
-                "id": "combo",
-                "label": "The ink combo",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-combo-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-combo-day-v1-poster.webp",
-                    "durationSec": 5.5,
-                    "fps": 60,
-                    "frames": 330,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-combo-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-combo-night-v1-poster.webp",
-                    "durationSec": 5.5,
-                    "fps": 60,
-                    "frames": 330,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "alpha",
-              "name": "Alpha Strike",
-              "trigger": {
-                "key": "LMB",
-                "label": "After the twin cut"
-              },
-              "text": "Yi vanishes, cuts four times and puts his sword away. A moment later all four hits go off together.",
-              "clip": {
-                "id": "alpha",
-                "label": "Alpha Strike",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-alpha-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-alpha-day-v1-poster.webp",
-                    "durationSec": 3.0,
-                    "fps": 60,
-                    "frames": 180,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-alpha-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-alpha-night-v1-poster.webp",
-                    "durationSec": 3.0,
-                    "fps": 60,
-                    "frames": 180,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "marks",
-              "name": "Ink marks",
-              "trigger": {
-                "key": "Auto",
-                "label": "On every hit"
-              },
-              "text": "A hit leaves a mark for 6s. It grows after 2s and again after 4s, counting as 1, 2, then 3 stacks. Its poison grows too: 20%, 50%, then 100% of sword damage a second. Each stack, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage. Cut one marked foe and the others take 20%, 35% or 50% of it.",
-              "clip": {
-                "id": "marks",
-                "label": "Ink marks",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v2.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v2-poster.webp",
-                    "durationSec": 7.3,
-                    "fps": 60,
-                    "frames": 438,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v2",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v2.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v2-poster.webp",
-                    "durationSec": 7.3,
-                    "fps": 60,
-                    "frames": 438,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v2",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "bagua",
-              "name": "Ink Bagua",
-              "trigger": {
-                "key": "Auto",
-                "label": "12 cuts on marked foes"
-              },
-              "text": "A bagua opens under every marked foe within 40 tiles. Half a second later each one fires a pillar of ink for 1s, and leaves the mark fully grown. Ready again after 5s.",
-              "clip": {
-                "id": "bagua",
-                "label": "Ink Bagua",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-bagua-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-bagua-day-v1-poster.webp",
-                    "durationSec": 5.2,
-                    "fps": 60,
-                    "frames": 312,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-bagua-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-bagua-night-v1-poster.webp",
-                    "durationSec": 5.2,
-                    "fps": 60,
-                    "frames": 312,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "meditate",
-              "name": "Meditate",
-              "trigger": {
-                "key": "RMB",
-                "label": "20s cooldown"
-              },
-              "text": "Yi sits in the ink for 1s. He heals 30% of his life and takes 75% less damage. Jump to leave early.",
-              "clip": {
-                "id": "meditate",
-                "label": "Meditate",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-meditate-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-meditate-day-v1-poster.webp",
-                    "durationSec": 3.2,
-                    "fps": 60,
-                    "frames": 192,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-meditate-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-meditate-night-v1-poster.webp",
-                    "durationSec": 3.2,
-                    "fps": 60,
-                    "frames": 192,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "highlander",
-              "name": "Highlander",
-              "trigger": {
-                "key": "Auto",
-                "label": "After Meditate"
-              },
-              "text": "The ink turns gold for 10s. You get 30% attack speed, 50% damage, 50% move speed and longer reach.",
-              "clip": {
-                "id": "highlander",
-                "label": "Highlander",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-highlander-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-highlander-day-v1-poster.webp",
-                    "durationSec": 5.6,
-                    "fps": 60,
-                    "frames": 336,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-highlander-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-highlander-night-v1-poster.webp",
-                    "durationSec": 5.6,
-                    "fps": 60,
-                    "frames": 336,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "darius_wolf_axe",
-          "tag": "Axe · Melee",
-          "headline": "Darius's Wolf King Axe: Wolf King",
-          "bullets": [
-            "A war god's axe copies your cuts, spins and chops at the cursor.",
-            "Five bleed stacks give you Noxian Might. Then you can leap to summon the Wolf King, or ride him."
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB + RMB",
-            "label": "Wolf King"
-          },
-          "clips": [
-            {
-              "id": "wolf-king",
-              "label": "Wolf King",
-              "trigger": {
-                "key": "LMB + RMB",
-                "label": "Wolf King"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-day-v5.mp4",
-                  "poster": "./assets/media/darius_wolf_axe-wolf-king-day-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-night-v5.mp4",
-                  "poster": "./assets/media/darius_wolf_axe-wolf-king-night-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ],
-          "mechanics": [
-            {
-              "id": "blood-combo",
-              "name": "Blood combo",
-              "trigger": {
-                "key": "LMB",
-                "label": "3 beats"
-              },
-              "text": "Cut, spin, chop. A war god's axe repeats each swing at your cursor for 70% damage. Hits stack Hemorrhage; five stacks grant Noxian Might.",
-              "clip": {
-                "id": "combo",
-                "label": "Blood combo",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v6-poster.webp",
-                    "durationSec": 6.6,
-                    "fps": 60,
-                    "frames": 396,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v6-poster.webp",
-                    "durationSec": 6.6,
-                    "fps": 60,
-                    "frames": 396,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              },
-              "meter": {
-                "type": "pips",
-                "at": [
-                  0.3,
-                  0.75,
-                  1.35
-                ]
-              }
-            },
-            {
-              "id": "guillotine",
-              "name": "Guillotine leap",
-              "trigger": {
-                "key": "RMB",
-                "label": "Leap to the cursor"
-              },
-              "text": "Leap and slam. With Noxian Might the landing calls the Wolf King, who breathes a beam across the field.",
-              "clip": {
-                "id": "leap",
-                "label": "Guillotine leap",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v6-poster.webp",
-                    "durationSec": 4.4,
-                    "fps": 60,
-                    "frames": 264,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v6-poster.webp",
-                    "durationSec": 4.4,
-                    "fps": 60,
-                    "frames": 264,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "ride",
-              "name": "Ride the Wolf King",
-              "trigger": {
-                "key": "R",
-                "label": "With Noxian Might"
-              },
-              "text": "Quick mount calls the wolf for 10s. He lunges and bites with every swing, and his time only drains while nothing bleeds.",
-              "clip": {
-                "id": "ride",
-                "label": "Ride the Wolf King",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v6-poster.webp",
-                    "durationSec": 6.3,
-                    "fps": 60,
-                    "frames": 378,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v6.mp4",
-                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v6-poster.webp",
-                    "durationSec": 6.3,
-                    "fps": 60,
-                    "frames": 378,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v6",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            }
-          ],
-          "updatedAt": "2026-12-25",
-          "story": "Bleed them and call the wolf"
+          "finishedAt": "2026-12-26T00:54"
         },
         {
           "id": "yorick_maiden",
@@ -1546,7 +1369,369 @@
                 }
               }
             }
-          ]
+          ],
+          "finishedAt": "2026-12-25T01:03"
+        },
+        {
+          "id": "thresh_death_sentence",
+          "highlights": [
+            {
+              "key": "LMB",
+              "text": "Three lashes chain a foe for 12s; while it is chained you take 10% less damage."
+            },
+            {
+              "key": "RMB",
+              "text": "At 20 souls, burst the chained foe: everything hit takes 10% more damage for 6s."
+            },
+            {
+              "key": "8s",
+              "text": "Soul Armor: +15% summon damage, defense and speed, 10% dodge."
+            }
+          ],
+          "tag": "Whip · Summon",
+          "headline": "Thresh's Death Sentence: Soul Chain & High Noon",
+          "bullets": [
+            "Three lashes chain a foe to you while each lash banks souls.",
+            "With 20 souls, right-click to loose them on the chained foe and take up Soul Armor."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "updatedAt": "2026-12-25",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Soul Chain & High Noon"
+          },
+          "clips": [
+            {
+              "id": "soul-armor",
+              "label": "Soul Chain & High Noon",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Soul Chain & High Noon"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v5.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v5.mp4",
+                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "death-sentence",
+              "name": "Death Sentence",
+              "trigger": {
+                "key": "LMB",
+                "label": "3 lashes"
+              },
+              "text": "Three lashes chain a foe to you for 12s. While it is chained, minion hits heal you and you take 10% less damage. Lashes bank souls, up to 20.",
+              "clip": {
+                "id": "lmb",
+                "label": "Death Sentence",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-day-v5.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-day-v5-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-night-v5.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-night-v5-poster.webp",
+                    "durationSec": 8.0,
+                    "fps": 60,
+                    "frames": 480,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              },
+              "meter": {
+                "type": "links",
+                "at": [
+                  1.25,
+                  1.95,
+                  2.75
+                ]
+              }
+            },
+            {
+              "id": "soul-release",
+              "name": "Soul release",
+              "trigger": {
+                "key": "RMB",
+                "label": "20 souls, foe chained"
+              },
+              "text": "20 souls strike the chained foe, then burst: all take 10% more damage for 6s.",
+              "clip": {
+                "id": "rmb",
+                "label": "Soul release",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-day-v5.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-day-v5-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-night-v5.mp4",
+                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-night-v5-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v5",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "soul-armor",
+              "name": "Soul Armor",
+              "trigger": {
+                "key": "RMB",
+                "label": "Lasts 8s"
+              },
+              "text": "+15% summon damage, defense and speed, 10% dodge, and your lashes inflict Soul Burn.",
+              "meter": {
+                "type": "timer"
+              },
+              "stage": {
+                "day": {
+                  "mp4": "./assets/story/thresh-armor-day.mp4",
+                  "poster": "./assets/story/thresh-armor-day.webp"
+                },
+                "night": {
+                  "mp4": "./assets/story/thresh-armor-night.mp4",
+                  "poster": "./assets/story/thresh-armor-night.webp"
+                }
+              }
+            }
+          ],
+          "story": "Chain them and take their souls",
+          "finishedAt": "2026-12-24T16:14"
+        },
+        {
+          "id": "darius_wolf_axe",
+          "tag": "Axe · Melee",
+          "headline": "Darius's Wolf King Axe: Wolf King",
+          "bullets": [
+            "A war god's axe copies your cuts, spins and chops at the cursor.",
+            "Five bleed stacks give you Noxian Might. Then you can leap to summon the Wolf King, or ride him."
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Wolf King"
+          },
+          "clips": [
+            {
+              "id": "wolf-king",
+              "label": "Wolf King",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Wolf King"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-day-v5.mp4",
+                  "poster": "./assets/media/darius_wolf_axe-wolf-king-day-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/darius_wolf_axe-wolf-king-night-v5.mp4",
+                  "poster": "./assets/media/darius_wolf_axe-wolf-king-night-v5-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v5",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "blood-combo",
+              "name": "Blood combo",
+              "trigger": {
+                "key": "LMB",
+                "label": "3 beats"
+              },
+              "text": "Cut, spin, chop. A war god's axe repeats each swing at your cursor for 70% damage. Hits stack Hemorrhage; five stacks grant Noxian Might.",
+              "clip": {
+                "id": "combo",
+                "label": "Blood combo",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-day-v6-poster.webp",
+                    "durationSec": 6.6,
+                    "fps": 60,
+                    "frames": 396,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-combo-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-combo-night-v6-poster.webp",
+                    "durationSec": 6.6,
+                    "fps": 60,
+                    "frames": 396,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              },
+              "meter": {
+                "type": "pips",
+                "at": [
+                  0.3,
+                  0.75,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "guillotine",
+              "name": "Guillotine leap",
+              "trigger": {
+                "key": "RMB",
+                "label": "Leap to the cursor"
+              },
+              "text": "Leap and slam. With Noxian Might the landing calls the Wolf King, who breathes a beam across the field.",
+              "clip": {
+                "id": "leap",
+                "label": "Guillotine leap",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-day-v6-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-leap-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-leap-night-v6-poster.webp",
+                    "durationSec": 4.4,
+                    "fps": 60,
+                    "frames": 264,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "ride",
+              "name": "Ride the Wolf King",
+              "trigger": {
+                "key": "R",
+                "label": "With Noxian Might"
+              },
+              "text": "Quick mount calls the wolf for 10s. He lunges and bites with every swing, and his time only drains while nothing bleeds.",
+              "clip": {
+                "id": "ride",
+                "label": "Ride the Wolf King",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-day-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-day-v6-poster.webp",
+                    "durationSec": 6.3,
+                    "fps": 60,
+                    "frames": 378,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/darius_wolf_axe-mech-ride-night-v6.mp4",
+                    "poster": "./assets/media/darius_wolf_axe-mech-ride-night-v6-poster.webp",
+                    "durationSec": 6.3,
+                    "fps": 60,
+                    "frames": 378,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v6",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ],
+          "updatedAt": "2026-12-25",
+          "story": "Bleed them and call the wolf",
+          "finishedAt": "2026-12-24T11:16"
         },
         {
           "id": "azir_sand_soldiers",
@@ -1769,185 +1954,8 @@
                 }
               }
             }
-          ]
-        },
-        {
-          "id": "thresh_death_sentence",
-          "highlights": [
-            {
-              "key": "LMB",
-              "text": "Three lashes chain a foe for 12s; while it is chained you take 10% less damage."
-            },
-            {
-              "key": "RMB",
-              "text": "At 20 souls, burst the chained foe: everything hit takes 10% more damage for 6s."
-            },
-            {
-              "key": "8s",
-              "text": "Soul Armor: +15% summon damage, defense and speed, 10% dodge."
-            }
           ],
-          "tag": "Whip · Summon",
-          "headline": "Thresh's Death Sentence: Soul Chain & High Noon",
-          "bullets": [
-            "Three lashes chain a foe to you while each lash banks souls.",
-            "With 20 souls, right-click to loose them on the chained foe and take up Soul Armor."
-          ],
-          "wide": true,
-          "category": "Weapon",
-          "updatedAt": "2026-12-25",
-          "version": "v2-s6b",
-          "trigger": {
-            "key": "LMB + RMB",
-            "label": "Soul Chain & High Noon"
-          },
-          "clips": [
-            {
-              "id": "soul-armor",
-              "label": "Soul Chain & High Noon",
-              "trigger": {
-                "key": "LMB + RMB",
-                "label": "Soul Chain & High Noon"
-              },
-              "variants": {
-                "day": {
-                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-day-v5.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-soul-armor-day-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Glass"
-                },
-                "night": {
-                  "mp4": "./assets/media/thresh_death_sentence-soul-armor-night-v5.mp4",
-                  "poster": "./assets/media/thresh_death_sentence-soul-armor-night-v5-poster.webp",
-                  "durationSec": 18.0,
-                  "fps": 60,
-                  "frames": 1080,
-                  "width": 1280,
-                  "height": 720,
-                  "fancyLighting": true,
-                  "tag": "v5",
-                  "lighting": "Sky Arena · Brick"
-                }
-              }
-            }
-          ],
-          "mechanics": [
-            {
-              "id": "death-sentence",
-              "name": "Death Sentence",
-              "trigger": {
-                "key": "LMB",
-                "label": "3 lashes"
-              },
-              "text": "Three lashes chain a foe to you for 12s. While it is chained, minion hits heal you and you take 10% less damage. Lashes bank souls, up to 20.",
-              "clip": {
-                "id": "lmb",
-                "label": "Death Sentence",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-day-v5.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-day-v5-poster.webp",
-                    "durationSec": 8.0,
-                    "fps": 60,
-                    "frames": 480,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v5",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-lmb-night-v5.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-lmb-night-v5-poster.webp",
-                    "durationSec": 8.0,
-                    "fps": 60,
-                    "frames": 480,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v5",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              },
-              "meter": {
-                "type": "links",
-                "at": [
-                  1.25,
-                  1.95,
-                  2.75
-                ]
-              }
-            },
-            {
-              "id": "soul-release",
-              "name": "Soul release",
-              "trigger": {
-                "key": "RMB",
-                "label": "20 souls, foe chained"
-              },
-              "text": "20 souls strike the chained foe, then burst: all take 10% more damage for 6s.",
-              "clip": {
-                "id": "rmb",
-                "label": "Soul release",
-                "variants": {
-                  "day": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-day-v5.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-day-v5-poster.webp",
-                    "durationSec": 5.4,
-                    "fps": 60,
-                    "frames": 324,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v5",
-                    "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/thresh_death_sentence-mech-rmb-night-v5.mp4",
-                    "poster": "./assets/media/thresh_death_sentence-mech-rmb-night-v5-poster.webp",
-                    "durationSec": 5.4,
-                    "fps": 60,
-                    "frames": 324,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v5",
-                    "lighting": "Sky Arena · Brick"
-                  }
-                }
-              }
-            },
-            {
-              "id": "soul-armor",
-              "name": "Soul Armor",
-              "trigger": {
-                "key": "RMB",
-                "label": "Lasts 8s"
-              },
-              "text": "+15% summon damage, defense and speed, 10% dodge, and your lashes inflict Soul Burn.",
-              "meter": {
-                "type": "timer"
-              },
-              "stage": {
-                "day": {
-                  "mp4": "./assets/story/thresh-armor-day.mp4",
-                  "poster": "./assets/story/thresh-armor-day.webp"
-                },
-                "night": {
-                  "mp4": "./assets/story/thresh-armor-night.mp4",
-                  "poster": "./assets/story/thresh-armor-night.webp"
-                }
-              }
-            }
-          ],
-          "story": "Chain them and take their souls"
+          "finishedAt": "2026-12-24T10:16"
         },
         {
           "id": "annie_tibbers",

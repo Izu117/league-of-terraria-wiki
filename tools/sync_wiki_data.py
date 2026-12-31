@@ -495,9 +495,9 @@ def main() -> int:
         brand_blobs.append((f"assets/brand/{name}", blob))
 
     showcase = read_json(showcase_path)
-    # The newest update always opens its release; ties keep the order they are written in.
+    # Newest finished weapon first. A rework does not move a weapon up; ties keep the written order.
     for sl in showcase["slices"]:
-        sl["items"].sort(key=lambda entry: entry["updatedAt"], reverse=True)
+        sl["items"].sort(key=lambda entry: entry.get("finishedAt", entry["updatedAt"]), reverse=True)
     counts = validate_showcase(showcase, valid_ids, out_dir, args.audit_media)
 
     meta = {

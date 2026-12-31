@@ -1859,7 +1859,7 @@
       if (sort.value === 'tier') return right.tier - left.tier;
       if (sort.value === 'name') return left.text[0].localeCompare(right.text[0]);
       // Stable sort retains release and item order for matching dates.
-      return b.updatedAt.localeCompare(a.updatedAt);
+      return (b.finishedAt || b.updatedAt).localeCompare(a.finishedAt || a.updatedAt);
     });
     // Tiles are kept and re-ordered, then each one slides from where it was.
     const before = new Map([...el.animationList.children].map((node) => [node, node.getBoundingClientRect()]));
