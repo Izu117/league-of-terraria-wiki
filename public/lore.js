@@ -142,10 +142,9 @@
       const k = Math.min(1, Math.max(0, (p - from) / (to - from)));
       el.style.opacity = String(k);
       el.style.translate = `0 ${(1 - k) * lift}px`;
-      el.style.filter = k < 1 ? `blur(${(1 - k) * 14}px)` : 'none';
     };
     show(below, -0.3, 0.14, 20);
-    words.forEach((s, i) => show(s, 0.24 + i * 0.14, 0.46 + i * 0.14, 60));
+    words.forEach((s, i) => show(s, 0.24 + i * 0.135, 0.46 + i * 0.135, 60));
   }
 
   const active = () => root.dataset.tab === 'lore' && !document.hidden;
@@ -211,6 +210,135 @@
       e.preventDefault();
       goTo(link.dataset.to, true);
     }
+  });
+
+  /* One scroll, one step. A weak flick still moves a whole step and a hard one cannot skip past it.
+   * With motion off the page scrolls the ordinary way. */
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const regions = [...view.querySelectorAll('.lore-region')];
+  const header = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 0;
+  const topOf = (el) => {
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  };
+  const stepping = () => active() && moving() && !still.matches;
+  const room = () => window.innerHeight - header() - rail.offsetHeight;
+  const limit = () => root.scrollHeight - window.innerHeight;
+
+  /* The smallest pieces that should never be cut in half by a step. */
+  const pieces = (el) => (el.matches('details, li, p, h2, h3, blockquote, dl > div') || !el.children.length
+    ? [el] : [...el.children].flatMap(pieces));
+
+  /* Stops are read fresh for every step, so an opened region or a resized window cannot leave them stale. */
+  function stops() {
+    const lead = header() + rail.offsetHeight + 24;
+    const under = header();
+    const span = dream.offsetHeight - window.innerHeight;
+    const list = [
+      { y: () => 0 },
+      { y: () => topOf(dream) - under + span * 0.14 },
+      { y: () => topOf(dream) + span },
+    ];
+    for (const s of acts) {
+      if (regions.length && s.contains(regions[0])) {
+        list.push({ y: () => topOf(s.querySelector('h2')) - lead });
+        regions.forEach((region, i) => list.push({
+          region,
+          /* Only one region is open at a time, so the closed rows above this one give its place. */
+          y: () => topOf(regions[0]) + regions.slice(0, i).reduce((sum, r) => sum + r.querySelector('summary').offsetHeight + 1, 0) - lead - 40,
+        }));
+        continue;
+      }
+      let first = null;
+      for (const el of pieces(s)) {
+        if (!el.offsetHeight) continue;
+        if (first && topOf(el) + el.offsetHeight - topOf(first) <= room() - 48) continue;
+        first = el;
+        const at = first;
+        list.push({ y: () => topOf(at) - lead });
+      }
+    }
+    list.push({ y: limit });
+    return list;
+  }
+
+  let tween = 0;
+  let place = -1;
+  let free = 0;
+
+  const clampY = (y) => Math.round(Math.min(limit(), Math.max(0, y)));
+
+  function glide(to) {
+    const from = window.scrollY;
+    const began = performance.now();
+    window.cancelAnimationFrame(tween);
+    const move = (t) => {
+      const k = Math.min(1, (t - began) / 620);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - ((-2 * k + 2) ** 3) / 2;
+      window.scrollTo({ top: from + (clampY(to()) - from) * e, behavior: 'instant' });
+      tween = k < 1 ? window.requestAnimationFrame(move) : 0;
+    };
+    tween = window.requestAnimationFrame(move);
+  }
+
+  function step(dir) {
+    const list = stops();
+    const here = window.scrollY;
+    /* Text taller than the window is read through before the next stop. */
+    const held = list[place];
+    if (held?.region?.open && Math.abs(clampY(held.y()) - here) < window.innerHeight) {
+      const bottom = topOf(held.region) + held.region.offsetHeight;
+      const over = bottom - (here + window.innerHeight) + 24;
+      if (dir > 0 && over > 24) return glide(() => here + Math.min(over, room() * 0.8));
+      const above = clampY(held.y());
+      if (dir < 0 && here > above + 8) return glide(() => Math.max(above, here - room() * 0.8));
+    }
+    let next = -1;
+    if (held && Math.abs(clampY(held.y()) - here) < 4) next = place + dir;
+    else if (dir > 0) next = list.findIndex((s) => clampY(s.y()) > here + 8);
+    else for (let i = 0; i < list.length && clampY(list[i].y()) < here - 8; i += 1) next = i;
+    if (next < 0 || next >= list.length) return undefined;
+    place = next;
+    const goal = list[next];
+    if (goal.region) goal.region.open = true;
+    return glide(goal.y);
+  }
+
+  const ours = (t) => t === document.body || t === root || view.contains(t) || Boolean(t.closest?.('footer'));
+  /* One gesture is one step: further input counts only after the glide ends and the wheel falls quiet. */
+  window.addEventListener('wheel', (e) => {
+    if (!stepping() || e.ctrlKey || !ours(e.target) || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    const now = performance.now();
+    const open = !tween && now > free;
+    free = now + 160;
+    if (open) step(Math.sign(e.deltaY));
+  }, { passive: false });
+
+  let touch = null;
+  window.addEventListener('touchstart', (e) => {
+    touch = stepping() && e.touches.length === 1 && ours(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (!touch || e.touches.length !== 1 || (window.visualViewport?.scale || 1) > 1.01) return;
+    const dx = touch.x - e.touches[0].clientX;
+    const dy = touch.y - e.touches[0].clientY;
+    if (Math.abs(dy) <= Math.abs(dx)) return;
+    if (e.cancelable) e.preventDefault();
+    if (Math.abs(dy) > 14 && !tween) {
+      step(Math.sign(dy));
+      touch = null;
+    }
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if (!stepping() || e.ctrlKey || e.metaKey || e.altKey || !ours(e.target)) return;
+    if (e.key === ' ' && e.target.closest?.('a, button, summary, input, textarea')) return;
+    const dir = e.key === 'PageDown' || e.key === 'ArrowDown' ? 1 : e.key === 'PageUp' || e.key === 'ArrowUp' ? -1 : e.key === ' ' ? (e.shiftKey ? -1 : 1) : 0;
+    if (!dir) return;
+    e.preventDefault();
+    if (!tween) step(dir);
   });
 
   window.LoTLore = {

@@ -1753,7 +1753,7 @@ kbd {
 .lore-dream-stick { position: sticky; top: var(--header-h); display: grid; align-content: center; justify-items: center; gap: 40px; height: calc(100svh - var(--header-h)); padding-inline: var(--gutter); text-align: center; }
 .lore-below { max-width: 34ch; margin: 0; color: var(--soft); font-size: clamp(1.125rem, 2.4vw, 1.625rem); line-height: 1.5; text-wrap: balance; }
 .lore-question { margin: 0; font-size: clamp(2.8rem, 10vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
-.lore-question span { display: inline-block; will-change: opacity, translate, filter; }
+.lore-question span { display: inline-block; will-change: opacity, translate; }
 
 .lore-rail { position: sticky; top: calc(var(--header-h) - 1px); z-index: 4; border-block: 1px solid var(--rule); background: var(--bg); transition: background-color 900ms var(--ease-out); }
 .lore-rail ol { position: relative; display: flex; justify-content: safe center; width: var(--lore-wrap); margin: 0 auto; padding: 0; overflow-x: auto; list-style: none; scrollbar-width: none; }
@@ -1843,8 +1843,8 @@ kbd {
 }
 
 /* Lines surface as they are reached; without the script everything is simply there. */
-.lore.is-armed .lore-in { opacity: 0; translate: 0 28px; filter: blur(8px); }
-.lore.is-armed .lore-in.is-in { opacity: 1; translate: 0 0; filter: blur(0); transition: opacity 620ms var(--ease-out), translate 720ms var(--ease-out), filter 620ms var(--ease-out); }
+.lore.is-armed .lore-in { opacity: 0; translate: 0 28px; }
+.lore.is-armed .lore-in.is-in { opacity: 1; translate: 0 0; transition: opacity 620ms var(--ease-out), translate 720ms var(--ease-out); }
 
 .lore-news { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-block: 16px 4px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--panel); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
 .lore-news:hover { border-color: var(--link); background: var(--panel-hi); }
@@ -1863,4 +1863,9 @@ kbd {
 @media (max-width: 420px) {
   .nav-tab { padding: 0 7px; font-size: 0.875rem; }
   .nav-axe { display: none; }
+}
+
+/* The Lore page steps one stop per swipe (lore.js), so the browser must not also pan it. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tab="lore"]:not([data-motion="off"]) body { touch-action: pan-x pinch-zoom; }
 }
