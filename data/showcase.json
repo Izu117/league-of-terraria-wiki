@@ -53,27 +53,27 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-day-v1.mp4",
-                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-day-v1-poster.webp",
-                  "durationSec": 26.4,
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-day-v2-poster.webp",
+                  "durationSec": 26.0,
                   "fps": 60,
-                  "frames": 1584,
+                  "frames": 1560,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v2",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-night-v1.mp4",
-                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-night-v1-poster.webp",
-                  "durationSec": 26.4,
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-night-v2-poster.webp",
+                  "durationSec": 26.0,
                   "fps": 60,
-                  "frames": 1584,
+                  "frames": 1560,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v2",
                   "lighting": "Sky Arena · Brick"
                 }
               }
