@@ -287,6 +287,28 @@ def asol_layers():
     flat.save(path + '-flat.webp', quality=94, method=6)
 
 
+def feeding():
+    """Jinx: the minigun feeding Kuro, eight frames of the giant pet taking the bite."""
+    gun = outline(Image.open(MOD + 'vfx_jinx_gun.png').convert('RGBA'))
+    gun = gun.resize((gun.width * 2, gun.height * 2), 0)
+    spark = outline(Image.open(MOD + 'vfx_jinx_star.png').convert('RGBA'))
+    bolts = []
+    for i in range(8):
+        im = Image.new('RGBA', (W, H))
+        d = ImageDraw.Draw(im)
+        for k in range(3):
+            x = 176 + (k * 22 + i * 66 // 8) % 66
+            d.ellipse((x - 1, 113, x + 17, 120), fill='#8a1a68')
+            d.ellipse((x + 1, 114, x + 17, 119), fill='#ff5fa8')
+            d.line((x + 7, 116, x + 15, 116), fill='#fff2fb', width=2)
+        put(im, gun, 140, 117)
+        for k, (sx, sy) in enumerate(((184, 70), (204, 40), (303, 34))):
+            put(im, spark, sx, sy + (1 if (i // 2 + k) % 2 else 0))
+        bolts.append(im)
+    kuro = reel('vfx_jinx_kuro_giant', 8, (3, 4, 5, 6, 7, 0, 1, 2), flip=True)    # the still card is the open mouth
+    return [([outline(f) for f in kuro], 262, FLOOR + 4, True), (bolts, W // 2, H // 2, False)]
+
+
 # id: layer -> (milliseconds for one loop, [(frames, x, y, stands on y)])
 MOVES = {
     'darius_wolf_axe': {'hero': (1680, lambda: [(reel('vfx_darius_head', 8, (0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 3, 1), flip=True), 226, 80, False)])},
@@ -299,6 +321,7 @@ MOVES = {
                                                   (reel('vfx_azir_soldier', 24, range(6), flip=True), 284, FLOOR + 2, True)])},
     'yi_project_blade': {'fx': (6480, lambda: [([bagua(-i * 10) for i in range(36)], 226, 82, False)])},
     'vayne_project_crossbow': {'hero': (560, lambda: [(rider(), 208, FLOOR + 3, True)])},
+    'jinx_pow_pow_kuro': {'hero': (960, feeding)},
 }
 
 
@@ -344,6 +367,17 @@ def vayne(back, front):
     put(front, rider()[0], 208, FLOOR + 3, True)
 
 
+def jinx(back, front):
+    # The star the big bite bursts into.
+    d = ImageDraw.Draw(back)
+    for r, color in ((86, '#5a1560'), (74, '#b0247e'), (58, '#ff4f9e'), (40, '#ffb0d8')):
+        pts = [(258 + np.sin(k * np.pi / 5) * (r if k % 2 == 0 else r * .46),
+                90 - np.cos(k * np.pi / 5) * (r if k % 2 == 0 else r * .46)) for k in range(10)]
+        d.polygon(pts, fill=color)
+    for reel_frames, x, y, stands in feeding():
+        put(front, reel_frames[0], x, y, stands)
+
+
 def fx(name, cols=1, rows=1, i=0, tint=None, height=150, x=CX, y=CY, dim=.85, flip=False):
     return lambda card: put(card, frame(name, cols, rows, i, tint, flip, height), x, y, dim=dim)
 
@@ -356,6 +390,7 @@ CARDS = {
     'azir_sand_soldiers': ('#3fae9c', 'dune', azir),
     'darius_wolf_axe': ('#c8324e', 'jagged', darius),
     'vayne_project_crossbow': ('#8a63e8', 'jagged', vayne),
+    'jinx_pow_pow_kuro': ('#e85fa0', 'round', jinx),
     'annie_tibbers': ('#e0502a', 'jagged', fx('vfx_thresh_pillar', 1, 3, 1, height=150, y=86)),
     'hexbolt_companion': ('#4fb0e0', 'round', fx('vfx_forge_rune_circle', tint='#4fb0e0', height=144, dim=.6)),
     'reality_fracture': ('#a45ae0', 'jagged', fx('vfx_prowler_collapse_ring', 2, 2, 0)),

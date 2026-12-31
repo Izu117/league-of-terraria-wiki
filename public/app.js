@@ -875,6 +875,7 @@
     azir_sand_soldiers: '#65c3b4',
     darius_wolf_axe: '#da5a72',
     vayne_project_crossbow: '#a78af2',
+    jinx_pow_pow_kuro: '#ee78b4',
     annie_tibbers: '#ee7453',
     hexbolt_companion: '#73c5ee',
     reality_fracture: '#bb7cee',
@@ -915,7 +916,7 @@
 
   /* What stands in for a clip until someone asks to play it. */
   /* The rebuilt champions have a cast that moves, exported as animated images. */
-  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow', 'yi_project_blade', 'asol_stormdragon_crown']);
+  const MOVING_COVERS = new Set(['darius_wolf_axe', 'yorick_maiden', 'thresh_death_sentence', 'azir_sand_soldiers', 'vayne_project_crossbow', 'yi_project_blade', 'asol_stormdragon_crown', 'jinx_pow_pow_kuro']);
 
   function buildCover(item, title, art) {
     const cover = makeEl('button', art ? 'cover has-art' : 'cover');
