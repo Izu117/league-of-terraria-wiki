@@ -6,8 +6,8 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapon clips at 60 fps, or look up all 151 items, their recipes and the Prismatic Anvil.",
     "specimens": [
-      "jinx_pow_pow_kuro",
       "asol_stormdragon_crown",
+      "jinx_pow_pow_kuro",
       "yi_project_blade",
       "vayne_project_crossbow",
       "darius_wolf_axe",
@@ -263,7 +263,37 @@
             "key": "LMB + RMB",
             "label": "Ride the storm"
           },
-          "updatedAt": "2026-12-30",
+          "updatedAt": "2027-01-01",
+          "update": {
+            "title": "New effects, harder hits",
+            "date": "1 January 2027",
+            "note": "Not in a playable build yet. The three pictures show the new version. The videos were recorded before it and still show the old effects.",
+            "points": [
+              "The breath, the storm gate, the black hole, the chain lightning, the meteor and the sky fall are all redrawn.",
+              "The dragon has a longer tail.",
+              "Damage is up by about 45% on the breath, 40% on the gauntlet bolts, 50% on the black hole burst and 33% on the meteor."
+            ],
+            "shots": [
+              {
+                "src": "./assets/devlog/asol-hole-20270101.webp",
+                "width": 960,
+                "height": 466,
+                "alt": "The player riding the dragon, breathing lightning into a black hole"
+              },
+              {
+                "src": "./assets/devlog/asol-meteor-20270101.webp",
+                "width": 960,
+                "height": 466,
+                "alt": "A blue meteor bursting into rings and shards"
+              },
+              {
+                "src": "./assets/devlog/asol-sky-20270101.webp",
+                "width": 960,
+                "height": 466,
+                "alt": "A huge burning meteor and two smaller ones falling over a golden ring"
+              }
+            ]
+          },
           "clips": [
             {
               "id": "storm",

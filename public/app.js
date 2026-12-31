@@ -1839,6 +1839,7 @@
     copyCol.appendChild(statusLine);
 
     article.appendChild(copyCol);
+    if (!gallery && entry.update) article.appendChild(buildUpdate(entry.update));
     return article;
   }
 
@@ -2135,6 +2136,30 @@
       list.appendChild(li);
     }
     return list;
+  }
+
+  // A dated note under an entry: what changed, with stills from the new version.
+  function buildUpdate(update) {
+    const box = makeEl('section', 'entry-update');
+    const text = makeEl('div', 'entry-update-text');
+    text.appendChild(makeEl('p', 'entry-update-date meta-num', update.date));
+    text.appendChild(makeEl('h3', '', update.title));
+    text.appendChild(makeEl('p', 'entry-update-note', update.note));
+    const list = makeEl('ul', 'hl-bullets');
+    for (const point of update.points) list.appendChild(makeEl('li', '', point));
+    text.appendChild(list);
+    const shots = makeEl('div', 'entry-update-shots');
+    for (const shot of update.shots) {
+      const img = makeEl('img');
+      img.loading = 'lazy';
+      img.width = shot.width;
+      img.height = shot.height;
+      img.alt = shot.alt;
+      img.src = relPath(shot.src);
+      shots.appendChild(img);
+    }
+    box.append(text, shots);
+    return box;
   }
 
   function buildFacts(item) {
