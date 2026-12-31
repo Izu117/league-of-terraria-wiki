@@ -6,6 +6,7 @@
     "title": "V2 Combat Overhaul Devlog",
     "summary": "Watch weapon clips at 60 fps, or look up all 151 items, their recipes and the Prismatic Anvil.",
     "specimens": [
+      "jinx_pow_pow_kuro",
       "asol_stormdragon_crown",
       "yi_project_blade",
       "vayne_project_crossbow",
@@ -34,6 +35,218 @@
       "status": "ready",
       "summary": "These are the weapons that are done so far. Each one has its own clip and notes on how it plays.",
       "items": [
+        {
+          "id": "jinx_pow_pow_kuro",
+          "tag": "Minigun · Ranged",
+          "headline": "Jinx's Pow-Pow & Kuro: Feed the pet",
+          "bullets": [
+            "Spin up the minigun, then call Kuro and fire into its mouth.",
+            "Every swallowed bolt comes back as a star. After 40 it takes one giant bite."
+          ],
+          "clips": [
+            {
+              "id": "guardian",
+              "label": "Pow-Pow & Kuro",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Fire and feed"
+              },
+              "variants": {
+                "day": {
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-day-v1.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-day-v1-poster.webp",
+                  "durationSec": 26.4,
+                  "fps": 60,
+                  "frames": 1584,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v1",
+                  "lighting": "Sky Arena · Glass"
+                },
+                "night": {
+                  "mp4": "./assets/media/jinx_pow_pow_kuro-guardian-night-v1.mp4",
+                  "poster": "./assets/media/jinx_pow_pow_kuro-guardian-night-v1-poster.webp",
+                  "durationSec": 26.4,
+                  "fps": 60,
+                  "frames": 1584,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v1",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            }
+          ],
+          "wide": true,
+          "category": "Weapon",
+          "version": "v2-s6b",
+          "trigger": {
+            "key": "LMB + RMB",
+            "label": "Fire and feed"
+          },
+          "updatedAt": "2026-12-31",
+          "story": "Feed the pet, get the bite",
+          "mechanics": [
+            {
+              "id": "spin",
+              "name": "Spin up",
+              "trigger": {
+                "key": "LMB",
+                "label": "Hold"
+              },
+              "text": "Hold left click and the minigun spins up in just under a second, firing faster with bigger bolts. At full spin every 12th shot is a heavy round that deals 2.2x damage. Let go and click again before the barrel stops and it keeps the speed. Two shots out of three cost no bullet.",
+              "clip": {
+                "id": "spin",
+                "label": "Spin up",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1-poster.webp",
+                    "durationSec": 5.2,
+                    "fps": 60,
+                    "frames": 312,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "call",
+              "name": "Call Kuro",
+              "trigger": {
+                "key": "RMB",
+                "label": "Call, then send"
+              },
+              "text": "Right click to call Kuro out. Right click again and it dashes to your cursor and stays there for 6s.",
+              "clip": {
+                "id": "call",
+                "label": "Call Kuro",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1-poster.webp",
+                    "durationSec": 4.2,
+                    "fps": 60,
+                    "frames": 252,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feed",
+              "name": "Feed Kuro",
+              "trigger": {
+                "key": "LMB",
+                "label": "Into its mouth"
+              },
+              "text": "Fire into Kuro. Every bolt it swallows comes back as a homing star, and every 8 bolts add a volley of 6 rockets.",
+              "clip": {
+                "id": "feed",
+                "label": "Feed Kuro",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1-poster.webp",
+                    "durationSec": 7.6,
+                    "fps": 60,
+                    "frames": 456,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1-poster.webp",
+                    "durationSec": 7.6,
+                    "fps": 60,
+                    "frames": 456,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            },
+            {
+              "id": "bite",
+              "name": "The big bite",
+              "trigger": {
+                "key": "Auto",
+                "label": "After 40 bolts"
+              },
+              "text": "Kuro finishes its rockets, grows huge and bites. It bursts into a star, more stars rain down, then it burps and flies home. After that it needs 6s.",
+              "clip": {
+                "id": "bite",
+                "label": "The big bite",
+                "variants": {
+                  "day": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Glass"
+                  },
+                  "night": {
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1-poster.webp",
+                    "durationSec": 5.4,
+                    "fps": 60,
+                    "frames": 324,
+                    "width": 1280,
+                    "height": 720,
+                    "fancyLighting": true,
+                    "tag": "v1",
+                    "lighting": "Sky Arena · Brick"
+                  }
+                }
+              }
+            }
+          ]
+        },
         {
           "id": "vayne_project_crossbow",
           "tag": "Crossbow · Ranged",
@@ -3835,13 +4048,13 @@
                 "film": 0.5
               },
               {
+                "id": "jinx_pow_pow_kuro",
                 "name": "Jinx",
-                "state": "next",
-                "shape": "jinx",
+                "state": "done",
                 "color": "#e85fa0",
-                "line": "Two very loud guns.",
-                "far": 2,
-                "note": "Up next"
+                "focus": 0.7,
+                "line": "A minigun, and a pet that eats your bullets.",
+                "film": 0.45
               },
               {
                 "name": "Caitlyn",

@@ -1,6 +1,38 @@
 {
   "items": [
     {
+      "id": "jinx_pow_pow_kuro",
+      "slot": "weapon",
+      "tier": 10,
+      "tierId": "T10_MoonLord",
+      "rarity": "Red",
+      "text": [
+        "Jinx's Pow-Pow & Kuro",
+        "[c/FFD166:Spin up]\nHold left click. Right click calls Kuro.\n[c/FFD166:Feed Kuro]\nBolts it swallows come back as stars.\nAt 40 it takes a giant bite.",
+        "[c/FFD166:Spin up]\nEvery 12th shot at full spin deals 2.2x.\n66% chance not to use a bullet.\n[c/FFD166:Feed Kuro]\nEvery 8 bolts add 6 rockets. At 40, one giant\nbite, then a 6s cooldown."
+      ],
+      "stats": {},
+      "passive": [],
+      "active": null,
+      "score": null,
+      "weapon": {
+        "damageClass": "Ranged",
+        "baseDamage": 88,
+        "useTime": 9
+      },
+      "method": "soon",
+      "gold": null,
+      "parts": {},
+      "mats": [],
+      "station": "",
+      "upgrades": [],
+      "size": [
+        34,
+        15
+      ],
+      "sprite": "assets/items/jinx_pow_pow_kuro.png"
+    },
+    {
       "id": "vayne_project_crossbow",
       "slot": "weapon",
       "tier": 10,
