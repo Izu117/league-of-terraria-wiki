@@ -485,6 +485,9 @@ def main() -> int:
     catalog, icon_blobs, weapon_count = build_catalog(mod_root)
     previews = add_previews(catalog, showcase_path.parent / "previews.json", out_dir)
     valid_ids = {item["id"] for item in catalog["items"]}
+    # Legacy items stay in the mod but are not listed on the site. Old showcase records may still name them.
+    weapon_count -= sum(1 for i in catalog["items"] if i["method"] == "legacy" and i["slot"] == "weapon")
+    catalog["items"] = [i for i in catalog["items"] if i["method"] != "legacy"]
 
     brand_blobs: list[tuple[str, bytes]] = []
     for name in ("icon.png", "icon_small.png"):

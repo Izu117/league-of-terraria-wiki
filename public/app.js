@@ -2384,6 +2384,7 @@
     allMethodOpt.value = '';
     el.filterMethod.appendChild(allMethodOpt);
     for (const [k, label] of Object.entries(METHOD_LABELS)) {
+      if (!state.catalog.items.some((item) => item.method === k)) continue;
       const opt = makeEl('option', '', label);
       opt.value = k;
       el.filterMethod.appendChild(opt);
