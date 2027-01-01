@@ -1729,9 +1729,28 @@
               }
             }
           ],
-          "updatedAt": "2026-12-25",
+          "updatedAt": "2027-01-01",
           "story": "Bleed them and call the wolf",
-          "finishedAt": "2026-12-24T11:16"
+          "finishedAt": "2026-12-24T11:16",
+          "update": {
+            "title": "The axe has new effects",
+            "date": "1 January 2027",
+            "note": "Not in a playable build yet. The picture shows the new version. The videos were recorded before it and still show the old effects.",
+            "points": [
+              "The swing trail, leap slam, Wolf King beam and the Black Blood on enemies are redrawn.",
+              "Base damage goes from 280 to 420.",
+              "Each Blood Fury stack gives 15% melee damage, 10 armor penetration, 2% life steal, 4% speed and 3% damage reduction, up to 5 stacks.",
+              "Hemorrhage drains 80 life per second for each stack. Black Blood drains 1200 per second."
+            ],
+            "shots": [
+              {
+                "src": "./assets/devlog/darius-swing-20270101.webp",
+                "width": 960,
+                "height": 520,
+                "alt": "A wide crimson arc following the axe through a downward swing"
+              }
+            ]
+          }
         },
         {
           "id": "azir_sand_soldiers",

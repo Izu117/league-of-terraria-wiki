@@ -586,7 +586,7 @@ a:hover { color: #ffd089; }
 .entry-update-shots { display: grid; align-content: start; gap: 12px; }
 .entry-update-shots img { display: block; width: 100%; height: auto; border-radius: var(--r); }
 @media (min-width: 900px) {
-  .hl-row.is-flagship .entry-update { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
+  .entry-update { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; }
 }
 .hl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
