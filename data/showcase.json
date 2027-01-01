@@ -102,27 +102,27 @@
                 "label": "Spin up",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v1-poster.webp",
-                    "durationSec": 5.2,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-day-v2-poster.webp",
+                    "durationSec": 5.4,
                     "fps": 60,
-                    "frames": 312,
+                    "frames": 324,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v1-poster.webp",
-                    "durationSec": 5.2,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-spin-night-v2-poster.webp",
+                    "durationSec": 5.4,
                     "fps": 60,
-                    "frames": 312,
+                    "frames": 324,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -141,27 +141,27 @@
                 "label": "Call Kuro",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v1-poster.webp",
-                    "durationSec": 4.2,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-day-v2-poster.webp",
+                    "durationSec": 4.4,
                     "fps": 60,
-                    "frames": 252,
+                    "frames": 264,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v1-poster.webp",
-                    "durationSec": 4.2,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-call-night-v2-poster.webp",
+                    "durationSec": 4.4,
                     "fps": 60,
-                    "frames": 252,
+                    "frames": 264,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -180,27 +180,27 @@
                 "label": "Feed Kuro",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-day-v2-poster.webp",
+                    "durationSec": 5.2,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 312,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v1-poster.webp",
-                    "durationSec": 7.6,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-feed-night-v2-poster.webp",
+                    "durationSec": 4.4,
                     "fps": 60,
-                    "frames": 456,
+                    "frames": 264,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -219,27 +219,27 @@
                 "label": "The big bite",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v1-poster.webp",
-                    "durationSec": 5.4,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-day-v2-poster.webp",
+                    "durationSec": 3.8,
                     "fps": 60,
-                    "frames": 324,
+                    "frames": 228,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Glass"
                   },
                   "night": {
-                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1.mp4",
-                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v1-poster.webp",
-                    "durationSec": 5.4,
+                    "mp4": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v2.mp4",
+                    "poster": "./assets/media/jinx_pow_pow_kuro-mech-bite-night-v2-poster.webp",
+                    "durationSec": 3.8,
                     "fps": 60,
-                    "frames": 324,
+                    "frames": 228,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v2",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
