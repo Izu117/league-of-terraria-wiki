@@ -353,7 +353,7 @@ a:hover { color: #ffd089; }
 .nav-count { color: var(--ink-3); font: 500 0.75rem/1 var(--font-mono); }
 
 /* ---------- Shell ---------- */
-.main-shell { min-height: 70vh; background-color: var(--sheet); border-bottom: 1px solid var(--line); }
+.main-shell { min-height: 100vh; background-color: var(--sheet); border-bottom: 1px solid var(--line); }
 .view-panel { padding-bottom: 0; }
 
 .state-banner {

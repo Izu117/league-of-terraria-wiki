@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const box = document.getElementById('loader');
   const SEEN = 'lot-loaded';
-  const BUILD = 750; // quickest build from first to last block, in ms
+  const BUILD = 500; // quickest build from first to last block, in ms
   const T = 8; // one tile in art pixels
 
   let seen = false;
@@ -271,7 +271,7 @@
     box.setAttribute('aria-valuenow', pct);
     if (shown >= 1 && !fullAt) fullAt = now + 120;
     draw(now, fullAt ? now - fullAt : 0);
-    if (fullAt && now - fullAt > 420) outAt = now;
+    if (fullAt && now - fullAt > 260) outAt = now;
   }
 
   size();
