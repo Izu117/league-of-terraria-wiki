@@ -538,27 +538,49 @@
               },
               "variants": {
                 "day": {
-                  "mp4": "./assets/media/yi_project_blade-ink-day-v1.mp4",
-                  "poster": "./assets/media/yi_project_blade-ink-day-v1-poster.webp",
-                  "durationSec": 10.95,
+                  "mp4": "./assets/media/yi_project_blade-ink-day-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-day-v3-poster.webp",
+                  "durationSec": 26.4,
                   "fps": 60,
-                  "frames": 657,
+                  "frames": 1584,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v3",
                   "lighting": "Sky Arena · Glass"
                 },
                 "night": {
-                  "mp4": "./assets/media/yi_project_blade-ink-night-v1.mp4",
-                  "poster": "./assets/media/yi_project_blade-ink-night-v1-poster.webp",
-                  "durationSec": 10.95,
+                  "mp4": "./assets/media/yi_project_blade-ink-night-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-ink-night-v3-poster.webp",
+                  "durationSec": 26.4,
                   "fps": 60,
-                  "frames": 657,
+                  "frames": 1584,
                   "width": 1280,
                   "height": 720,
                   "fancyLighting": true,
-                  "tag": "v1",
+                  "tag": "v3",
+                  "lighting": "Sky Arena · Brick"
+                }
+              }
+            },
+            {
+              "id": "fishron",
+              "label": "Against Duke Fishron",
+              "trigger": {
+                "key": "LMB + RMB",
+                "label": "Ink and gold"
+              },
+              "variants": {
+                "night": {
+                  "mp4": "./assets/media/yi_project_blade-fishron-night-v3.mp4",
+                  "poster": "./assets/media/yi_project_blade-fishron-night-v3-poster.webp",
+                  "durationSec": 18.0,
+                  "fps": 60,
+                  "frames": 1080,
+                  "width": 1280,
+                  "height": 720,
+                  "fancyLighting": true,
+                  "tag": "v3",
                   "lighting": "Sky Arena · Brick"
                 }
               }
@@ -571,7 +593,7 @@
             "key": "LMB + RMB",
             "label": "Ink and gold"
           },
-          "updatedAt": "2026-12-26",
+          "updatedAt": "2027-01-01",
           "story": "Mark them and open the bagua",
           "mechanics": [
             {
@@ -585,10 +607,10 @@
               "meter": {
                 "type": "pips",
                 "at": [
-                  0.45,
-                  1.8,
-                  2.95,
-                  4.75
+                  0.65,
+                  1.65,
+                  2.65,
+                  3.6
                 ]
               },
               "clip": {
@@ -596,28 +618,16 @@
                 "label": "The ink combo",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-combo-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-combo-day-v1-poster.webp",
-                    "durationSec": 5.5,
+                    "mp4": "./assets/media/yi_project_blade-mech-combo-day-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-combo-day-v3-poster.webp",
+                    "durationSec": 5.4,
                     "fps": 60,
-                    "frames": 330,
+                    "frames": 324,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-combo-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-combo-night-v1-poster.webp",
-                    "durationSec": 5.5,
-                    "fps": 60,
-                    "frames": 330,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Brick"
                   }
                 }
               }
@@ -634,28 +644,16 @@
                 "id": "alpha",
                 "label": "Alpha Strike",
                 "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-alpha-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-alpha-day-v1-poster.webp",
-                    "durationSec": 3.0,
-                    "fps": 60,
-                    "frames": 180,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
                   "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-alpha-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-alpha-night-v1-poster.webp",
-                    "durationSec": 3.0,
+                    "mp4": "./assets/media/yi_project_blade-mech-alpha-night-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-alpha-night-v3-poster.webp",
+                    "durationSec": 7.4,
                     "fps": 60,
-                    "frames": 180,
+                    "frames": 444,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -668,34 +666,22 @@
                 "key": "Auto",
                 "label": "On every hit"
               },
-              "text": "A hit leaves a mark for 6s. It grows after 2s and again after 4s, counting as 1, 2, then 3 stacks. Its poison grows too: 20%, 50%, then 100% of sword damage a second. Each stack, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage. Cut one marked foe and the others take 20%, 35% or 50% of it.",
+              "text": "A hit leaves a mark for 6s. It grows after 2s and again after 4s, counting as 1, 2, then 3 stacks. Yi does 40%, 70% or 100% more damage to a marked foe, and the poison takes 50%, 100% or 200% of sword damage a second. Each stack, up to five, gives Yi 15% attack speed, 15% crit chance and 5% melee damage. Cut one marked foe and the others take 20%, 35% or 50% of it.",
               "clip": {
                 "id": "marks",
                 "label": "Ink marks",
                 "variants": {
                   "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v2.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v2-poster.webp",
-                    "durationSec": 7.3,
+                    "mp4": "./assets/media/yi_project_blade-mech-marks-day-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-marks-day-v3-poster.webp",
+                    "durationSec": 16.4,
                     "fps": 60,
-                    "frames": 438,
+                    "frames": 984,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v2",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Glass"
-                  },
-                  "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-marks-night-v2.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-marks-night-v2-poster.webp",
-                    "durationSec": 7.3,
-                    "fps": 60,
-                    "frames": 438,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v2",
-                    "lighting": "Sky Arena · Brick"
                   }
                 }
               }
@@ -712,28 +698,16 @@
                 "id": "bagua",
                 "label": "Ink Bagua",
                 "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-bagua-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-bagua-day-v1-poster.webp",
-                    "durationSec": 5.2,
-                    "fps": 60,
-                    "frames": 312,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
                   "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-bagua-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-bagua-night-v1-poster.webp",
-                    "durationSec": 5.2,
+                    "mp4": "./assets/media/yi_project_blade-mech-bagua-night-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-bagua-night-v3-poster.webp",
+                    "durationSec": 10.6,
                     "fps": 60,
-                    "frames": 312,
+                    "frames": 636,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -751,28 +725,16 @@
                 "id": "meditate",
                 "label": "Meditate",
                 "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-meditate-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-meditate-day-v1-poster.webp",
-                    "durationSec": 3.2,
-                    "fps": 60,
-                    "frames": 192,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
                   "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-meditate-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-meditate-night-v1-poster.webp",
-                    "durationSec": 3.2,
+                    "mp4": "./assets/media/yi_project_blade-mech-meditate-night-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-meditate-night-v3-poster.webp",
+                    "durationSec": 2.8,
                     "fps": 60,
-                    "frames": 192,
+                    "frames": 168,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
@@ -790,35 +752,42 @@
                 "id": "highlander",
                 "label": "Highlander",
                 "variants": {
-                  "day": {
-                    "mp4": "./assets/media/yi_project_blade-mech-highlander-day-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-highlander-day-v1-poster.webp",
-                    "durationSec": 5.6,
-                    "fps": 60,
-                    "frames": 336,
-                    "width": 1280,
-                    "height": 720,
-                    "fancyLighting": true,
-                    "tag": "v1",
-                    "lighting": "Sky Arena · Glass"
-                  },
                   "night": {
-                    "mp4": "./assets/media/yi_project_blade-mech-highlander-night-v1.mp4",
-                    "poster": "./assets/media/yi_project_blade-mech-highlander-night-v1-poster.webp",
-                    "durationSec": 5.6,
+                    "mp4": "./assets/media/yi_project_blade-mech-highlander-night-v3.mp4",
+                    "poster": "./assets/media/yi_project_blade-mech-highlander-night-v3-poster.webp",
+                    "durationSec": 11.6,
                     "fps": 60,
-                    "frames": 336,
+                    "frames": 696,
                     "width": 1280,
                     "height": 720,
                     "fancyLighting": true,
-                    "tag": "v1",
+                    "tag": "v3",
                     "lighting": "Sky Arena · Brick"
                   }
                 }
               }
             }
           ],
-          "finishedAt": "2026-12-26T18:34"
+          "finishedAt": "2026-12-26T18:34",
+          "update": {
+            "title": "Older marks now hit much harder",
+            "date": "1 January 2027",
+            "note": "Not in a playable build yet. The videos and the picture show the new version.",
+            "points": [
+              "Yi now does 40%, 70% or 100% more damage to a marked foe, based on how old the mark is.",
+              "Mark poison goes from 20%, 50% and 100% of sword damage a second to 50%, 100% and 200%.",
+              "Cuts have a thin bright edge and flash on contact. Alpha Strike leaves slimmer strokes with a bright core.",
+              "The bagua pillars are narrow black ink with a glow at the base, and marks shine more as they grow."
+            ],
+            "shots": [
+              {
+                "src": "./assets/devlog/yi-bagua-20270101.webp",
+                "width": 960,
+                "height": 520,
+                "alt": "Gold ink pillars rising from bagua arrays around Yi"
+              }
+            ]
+          }
         },
         {
           "id": "vayne_project_crossbow",
