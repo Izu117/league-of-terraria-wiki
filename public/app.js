@@ -53,6 +53,13 @@
     lifestealPct: 'Lifesteal %',
     omnivampPct: 'Omnivamp %',
     damageReductionPct: 'Damage Red. %',
+    magicPenFlat: 'Magic Pen',
+    magicPenPct: 'Magic Pen %',
+    armorPenPct: 'Armor Pen %',
+    lifeStealPct: 'Lifesteal %',
+    healShieldPowerPct: 'Heal & Shield %',
+    tenacityPct: 'Tenacity %',
+    allDamagePct: 'All Damage %',
   };
 
   const WEAPON_LABELS = {
