@@ -1737,7 +1737,9 @@
       },
       clip: (id, asked) => {
         const entry = state.showcaseById.get(id)?.entry;
-        return entry?.clips?.length && (asked || canAutoplay()) ? relPath(sceneVariant(entry).mp4) : '';
+        if (!entry?.clips?.length || !(asked || canAutoplay())) return '';
+        /* The roadmap opens on the Darius card by itself, so it gets a six-second cut of that film (same pixels, a third of the bytes). */
+        return relPath(sceneVariant(entry).mp4).replace(/(darius_wolf_axe-wolf-king)-(day|night)-v5\.mp4$/, '$1-loop-$2-v5.mp4');
       },
       warm: warmClip,
     });
