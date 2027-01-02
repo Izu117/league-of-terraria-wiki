@@ -279,9 +279,8 @@ def asol_layers():
     casts = [asol_hero(k) for k in range(8)]
     for name, stills, loop in (('fx', gates, 2400), ('hero', casts, 720)):
         stills[0].save(f'{path}-{name}.webp', quality=92, method=6)
-        # The moving layers are the heaviest files on the devlog: full size, with the alpha channel packed harder.
         stills[0].save(f'{path}-{name}-move.webp', save_all=True, append_images=stills[1:], duration=loop // len(stills),
-                       loop=0, quality=80, alpha_quality=60, method=6)
+                       loop=0, quality=86, method=6)
     flat = Image.open(path + '-bg.webp').convert('RGBA').resize((W * ZOOM, H * ZOOM), 0)
     flat.alpha_composite(gates[0])
     flat.alpha_composite(casts[6])
